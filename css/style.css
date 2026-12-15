@@ -1,18 +1,12 @@
 :root {
-  color-scheme: light;
-  --bg: #fbfaf8; --surface-1: #ffffff; --surface-2: #f3f1ed; --border: #e2ded6;
-  --text-primary: #191919; --text-secondary: #666666; --accent: #257de0;
-  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894;
-  --good: #008a17; --bad: #ec4647; --grid: #ebe8e2;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #121212; --surface-1: #191919; --surface-2: #222222; --border: #333333;
-    --text-primary: #efefef; --text-secondary: #9c9c9c; --accent: #338ced;
-    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
-    --good: #0aac23; --bad: #eb6263; --grid: #2a2a2a;
-  }
+  color-scheme: dark;
+  /* G2 „neon” téma: sötét alap, üvegkártyák, szekciónként váltakozó neon kiemelőszín */
+  --bg: #070914; --surface-1: #121630; --surface-2: #1a1f3d; --border: rgba(255,255,255,.12);
+  --glass: rgba(255,255,255,.06);
+  --text-primary: #eef1ff; --text-secondary: #9aa3c7; --accent: #38e1ff; --accent-2: #5b8cff;
+  --series-1: #38e1ff; --series-2: #ff5fa2; --series-3: #a3ff7a;
+  --good: #4ade80; --bad: #fb7185; --grid: rgba(255,255,255,.07);
+  --neon-cyan: #38e1ff; --neon-pink: #ff5fa2; --neon-lime: #a3ff7a; --neon-amber: #ffc14d; --neon-violet: #b18cff; --neon-orange: #ff7a59;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text-primary);
@@ -103,7 +97,6 @@ table.t th, table.t td { border-bottom: 1px solid var(--border); padding: 5px 12
 /* ---- vizuális témaoldal-elemek ---- */
 .hero { --hero-accent: #ffb27a; --hero-good: #5fe3a1; --hero-bad: #ff8a8a;
   background: #0f2f66; color: #f3f6fb; border-radius: 16px; padding: 28px clamp(18px, 3vw, 36px) 22px; margin: -8px 0 18px; }
-@media (prefers-color-scheme: dark) { .hero { background: #10264d; } }
 .hero h1 { color: #fff; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.12; margin: 2px 0 8px; }
 .hero-kicker { margin: 0; font-size: 13px; color: #b9c7e2; }
 .hero-lead { margin: 0 0 6px; font-size: 17px; color: #dbe4f4; max-width: 60ch; }
@@ -169,3 +162,43 @@ h2 .num { display: inline-grid; place-items: center; width: 30px; height: 30px; 
 .adj-t .d { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid var(--surface-1); }
 .adj-t .raw { background: var(--text-secondary); } .adj-t .new { background: var(--series-1); }
 @media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); } .story { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* ==== G2 „neon” téma ==== */
+body { background: radial-gradient(900px 500px at 50% -10%, rgba(56,225,255,.18), transparent 60%), var(--bg); background-attachment: fixed; }
+h2 { border-top: 0; }
+.topbar, .sidebar { background: rgba(10,14,39,.7); backdrop-filter: blur(10px); border-color: var(--border); }
+.sidebar li a:hover { background: var(--glass); }
+.sidebar li a.active { background: linear-gradient(90deg, rgba(56,225,255,.18), rgba(255,95,162,.14)); }
+.card, .fcard, .tile, .mini, .viz, .box, .derive, .compare > div, .glossary > div, .quiz details {
+  background: var(--glass); border-radius: 18px; backdrop-filter: blur(10px); }
+.card:hover { border-color: var(--accent); box-shadow: 0 0 28px -10px var(--accent); }
+.deftip, .tip { background: var(--surface-2); }
+.chips { background: rgba(7,9,20,.8); backdrop-filter: blur(10px); }
+.chips a { background: var(--glass); }
+.chips a:nth-child(6n+1) { border-color: rgba(56,225,255,.5); } .chips a:nth-child(6n+2) { border-color: rgba(255,95,162,.5); }
+.chips a:nth-child(6n+3) { border-color: rgba(163,255,122,.45); } .chips a:nth-child(6n+4) { border-color: rgba(255,193,77,.5); }
+.chips a:nth-child(6n+5) { border-color: rgba(177,140,255,.55); } .chips a:nth-child(6n) { border-color: rgba(255,122,89,.5); }
+/* fejléc */
+.hero { background: #0d1126; border: 1px solid rgba(56,225,255,.45); border-radius: 22px;
+  box-shadow: 0 0 0 1px rgba(255,95,162,.25), 0 0 40px -6px rgba(56,225,255,.45), 0 0 80px -20px rgba(255,95,162,.5); }
+.hero h1 { background: linear-gradient(90deg, var(--neon-cyan), var(--neon-violet) 40%, var(--neon-pink) 70%, var(--neon-amber));
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .c-beta { color: var(--neon-cyan); } .hero .c-prem { color: var(--neon-pink); }
+.story li:nth-child(4n+1) a { background: linear-gradient(160deg, rgba(56,225,255,.28), rgba(56,225,255,.06)); }
+.story li:nth-child(4n+2) a { background: linear-gradient(160deg, rgba(255,95,162,.28), rgba(255,95,162,.06)); }
+.story li:nth-child(4n+3) a { background: linear-gradient(160deg, rgba(163,255,122,.24), rgba(163,255,122,.05)); }
+.story li:nth-child(4n+4) a { background: linear-gradient(160deg, rgba(255,193,77,.28), rgba(255,193,77,.06)); }
+.story li:nth-child(4n+1) svg { color: var(--neon-cyan); } .story li:nth-child(4n+2) svg { color: var(--neon-pink); }
+.story li:nth-child(4n+3) svg { color: var(--neon-lime); } .story li:nth-child(4n+4) svg { color: var(--neon-amber); }
+/* szekciónként váltakozó kiemelőszín (a hero az első section) */
+.sec:nth-of-type(6n+2) { --accent: var(--neon-cyan);   --accent-2: #5b8cff; }
+.sec:nth-of-type(6n+3) { --accent: var(--neon-pink);   --accent-2: #ff9a5f; }
+.sec:nth-of-type(6n+4) { --accent: var(--neon-lime);   --accent-2: var(--neon-cyan); }
+.sec:nth-of-type(6n+5) { --accent: var(--neon-amber);  --accent-2: var(--neon-pink); }
+.sec:nth-of-type(6n+6) { --accent: var(--neon-violet); --accent-2: var(--neon-pink); }
+.sec:nth-of-type(6n+7) { --accent: var(--neon-orange); --accent-2: var(--neon-amber); }
+h2 .num { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0a0e27; box-shadow: 0 0 16px var(--accent); }
+.sec .fcard, .sec .viz { border-top: 2px solid var(--accent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent), 0 0 28px -12px var(--accent); }
+.sec .mini, .sec .derive { border-top: 2px solid var(--accent); }
+.sec .callout { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, transparent), color-mix(in srgb, var(--accent-2) 12%, transparent)); }
+.c-beta-bg { background: var(--neon-cyan); } .c-prem-bg { background: var(--neon-pink); }
