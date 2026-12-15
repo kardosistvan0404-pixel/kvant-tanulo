@@ -361,15 +361,15 @@ $$\frac{\text{VaR}_{\text{új}}}{\text{VaR}} = \frac{1}{1{,}2} \;\Rightarrow\; \
       explain(f.calc, null, [
         [`<b>1. Az ár</b> a pénzáramok jelenértékeinek összege (${b.fr === 2 ? 'féléves' : 'éves'} kuponfizetés, ${fl.length} kifizetés, ${cm === 0 ? 'folytonos' : cm === 1 ? 'éves' : 'féléves'} kamatozás):`,
           String.raw`P = ${show.map(x => x ? `${F(x.cf, 2)}\\cdot ${dfTex(x.t)}` : '\\dots').join(' + ')} = ${F(P0, 3)}`],
-        ['<b>2. A Macaulay-duration</b>: minden időpontot a jelenértékének a teljes árhoz viszonyított arányával (\\(w_t = PV_t/P\\)) súlyozunk:',
+        ['<b>A Macaulay-duration</b>: minden időpontot a jelenértékének a teljes árhoz viszonyított arányával (\\(w_t = PV_t/P\\)) súlyozunk:',
           String.raw`D = \sum_t t\,w_t = ${show.map(x => x ? `${F(x.t, 1)}\\cdot ${F(x.pv / P0, 3)}` : '\\dots').join(' + ')} = ${F(b.D, 3)} \text{ év}`],
         [cm === 0 ? '<b>3. A módosított duration</b> folytonos kamatozásnál megegyezik a Macaulay-durationnel:' : `<b>3. A módosított duration</b>: a Macaulay-durationt osztjuk \\((1 + y/m)\\)-mel, ahol \\(m = ${b.fr}\\):`,
           cm === 0 ? String.raw`D^{*} = D = ${F(b.Dm, 3)}` : String.raw`D^{*} = \frac{${F(b.D, 3)}}{1 + ${F(y0, 4)}/${b.fr}} = ${F(b.Dm, 3)}`],
-        ['<b>4. A konvexitás</b>: az idő négyzetével (diszkrét esetben \\(t(t + 1/m)\\)-mel) súlyozott átlag, osztva a hozamtényező négyzetével:',
+        ['<b>A konvexitás</b>: az idő négyzetével (diszkrét esetben \\(t(t + 1/m)\\)-mel) súlyozott átlag, osztva a hozamtényező négyzetével:',
           cm === 0 ? String.raw`C = \sum_t t^2 w_t = ${F(b.C, 3)}` : String.raw`C = \frac{\sum_t t\,(t + 1/${b.fr})\,w_t}{(1 + ${F(y0, 4)}/${b.fr})^2} = ${F(b.C, 3)}`],
         [`<b>5. Az árváltozás ${(d >= 0 ? '+' : '') + n0(d * 10000)} bp hozamváltozásra.</b> A duration a görbe érintője (lineáris), a konvexitás egy másodfokú korrekció:`,
           String.raw`\frac{\Delta P}{P} \approx -${F(b.Dm, 3)}\cdot ${FP(d, 4)} + \tfrac12\cdot ${F(b.C, 2)}\cdot ${FP(d, 4)}^2 = ${Pc(-b.Dm * d, 3)} + ${Pc(0.5 * b.C * d * d, 3)} = ${Pc(ch(Pq), 3)}`],
-        ['<b>6. Pontos újraárazás</b> a sokkolt hozammal, és a közelítések hibája:',
+        ['<b>Pontos újraárazás</b> a sokkolt hozammal, és a közelítések hibája:',
           String.raw`\frac{P(y + \Delta y) - P}{P} = \frac{${F(Pex, 3)} - ${F(P0, 3)}}{${F(P0, 3)}} = ${Pc(ch(Pex), 3)}; \quad \text{hiba: } ${Pc(ch(Pl) - ch(Pex), 3)} \text{ (duration)}, \; ${Pc(ch(Pq) - ch(Pex), 4)} \text{ (konvexitással)}`],
         ['A duration-hiba mindig azonos előjelű: az érintő a görbe alatt fut, mert a görbe konvex. A hiba nagyjából \\(\\tfrac12 C(\\Delta y)^2\\), tehát a hozamváltozás négyzetével nő: kis sokknál elhanyagolható, nagynál (hosszú lejárat, 10 napos 99%-os horizont) nem.', null],
       ]);
@@ -411,15 +411,15 @@ $$\frac{\text{VaR}_{\text{új}}}{\text{VaR}} = \frac{1}{1{,}2} \;\Rightarrow\; \
       const err = (K.dur - K.full) / K.full;
       f.out.innerHTML = `<span>Hozamsokk: <b>${side > 0 ? '+' : '−'}${n1(dY * 10000)} bp</b></span><span>${n0(sel.value)} éves: D* = <b>${n2(K.b.Dm)}</b>, C = <b>${n1(K.b.C)}</b></span><span>VaR durationnel: <b>${ft(K.dur * V)} Ft</b></span><span>teljes újraértékeléssel: <b>${ft(K.full * V)} Ft</b></span><span>A duration ${err > 0 ? 'felül' : 'alá'}becsül: <b>${p1(Math.abs(err))}</b></span>`;
       explain(f.calc, null, [
-        ['<b>1. A hozamváltozás VaR-ja</b>: a szorzó, a napi szórás és az idő gyöke. Ennyivel ' + (side > 0 ? 'emelkedik' : 'csökken') + ' legfeljebb a hozam a megadott valószínűséggel (' + (side > 0 ? 'long pozíció az emelkedéstől veszít' : 'short pozíció a csökkenéstől veszít') + '):',
+        ['<b>A hozamváltozás VaR-ja</b>: a szorzó, a napi szórás és az idő gyöke. Ennyivel ' + (side > 0 ? 'emelkedik' : 'csökken') + ' legfeljebb a hozam a megadott valószínűséggel (' + (side > 0 ? 'long pozíció az emelkedéstől veszít' : 'short pozíció a csökkenéstől veszít') + '):',
           String.raw`\text{VaR}(\Delta y) = ${F(z, 3)}\cdot ${F(s * 10000, 0)}\text{ bp}\cdot\sqrt{${T}} = ${F(dY * 10000, 1)}\text{ bp}`],
         [`<b>2. A ${n0(sel.value)} éves kötvény</b> (kupon ${p1(c)}, hozam ${p2(y)}) módosított durationje és konvexitása:`,
           String.raw`D = ${F(K.b.D, 3)}, \quad D^{*} = \frac{${F(K.b.D, 3)}}{1 + ${F(y, 4)}} = ${F(K.b.Dm, 3)}, \quad C = ${F(K.b.C, 2)}`],
-        ['<b>3. Duration alapú (delta-normál) VaR</b>, az előadás képlete szerint:',
+        ['<b>Duration alapú (delta-normál) VaR</b>, az előadás képlete szerint:',
           String.raw`\text{VaR} = D^{*}\cdot P\cdot\text{VaR}(\Delta y) = ${F(K.b.Dm, 3)}\cdot 100\,000\,000\cdot ${F(dY, 5)} = ${FT(K.dur * V)} \text{ Ft}`],
-        ['<b>4. Konvexitással korrigálva.</b> Long pozíciónál a konvexitás csökkenti a veszteséget, shortnál növeli:',
+        ['<b>Konvexitással korrigálva.</b> Long pozíciónál a konvexitás csökkenti a veszteséget, shortnál növeli:',
           String.raw`\text{VaR} \approx \Big(D^{*}\,\Delta y ${side > 0 ? '-' : '+'} \tfrac12 C\,\Delta y^2\Big) P = \big(${Pc(K.b.Dm * dY, 3)} ${side > 0 ? '-' : '+'} ${Pc(0.5 * K.b.C * dY * dY, 3)}\big)\cdot P = ${FT(K.dc * V)} \text{ Ft}`],
-        ['<b>5. Teljes újraértékelés</b>: a kötvényt a sokkolt hozammal újraárazzuk. Ez a „pontos” érték, ha a hozamváltozás valóban ekkora:',
+        ['<b>Teljes újraértékelés</b>: a kötvényt a sokkolt hozammal újraárazzuk. Ez a „pontos” érték, ha a hozamváltozás valóban ekkora:',
           String.raw`\text{VaR} = \frac{|P(y ${side > 0 ? '+' : '-'} ${F(dY, 5)}) - P(y)|}{P(y)}\cdot V = ${Pc(K.full, 3)}\cdot 100\,000\,000 = ${FT(K.full * V)} \text{ Ft}`],
         ['A lejárattal a duration közel lineárisan nő (kuponos kötvénynél egy határ felé tart), ezért a VaR is. A konvexitás hatása a sokk négyzetével arányos: 10 napos, 99%-os horizonton és 15–30 éves lejáratnál már néhány százalékos eltérés.', null],
       ]);
@@ -473,14 +473,14 @@ $$\frac{\text{VaR}_{\text{új}}}{\text{VaR}} = \frac{1}{1{,}2} \;\Rightarrow\; \
       explain(f.calc, null, [
         [`<b>1. A szomszédos sztenderd pontok</b> a ${n2(t)} éves pénzáramhoz: ${a} és ${b} év. A hozamot és az ár volatilitását lineárisan interpoláljuk (a súly \\(h = (t - ${a})/(${b} - ${a}) = ${F(h, 3)}\\)):`,
           String.raw`r_{t} = ${Pc(RT[i - 1], 2)} + ${F(h, 3)}\cdot(${Pc(RT[i], 2)} - ${Pc(RT[i - 1], 2)}) = ${Pc(rt, 3)}, \qquad \sigma_{t} = ${F(s1 * 100, 2)}\% + ${F(h, 3)}\cdot(${F(s2 * 100, 2)}\% - ${F(s1 * 100, 2)}\%) = ${F(st * 100, 3)}\%`],
-        ['<b>2. A jelenérték</b> az interpolált hozammal:', String.raw`PV = \frac{10\,000}{(1 + ${F(rt, 4)})^{${F(t, 2)}}} = ${F(PV, 1)}`],
-        ['<b>3. A variancia egyezése.</b> Ha \\(\\alpha\\) hányadot teszünk az alsó, \\(1 - \\alpha\\) hányadot a felső pontra, a leképezett pozíció varianciája egyenlő legyen az eredetiével:',
+        ['<b>A jelenérték</b> az interpolált hozammal:', String.raw`PV = \frac{10\,000}{(1 + ${F(rt, 4)})^{${F(t, 2)}}} = ${F(PV, 1)}`],
+        ['<b>A variancia egyezése.</b> Ha \\(\\alpha\\) hányadot teszünk az alsó, \\(1 - \\alpha\\) hányadot a felső pontra, a leképezett pozíció varianciája egyenlő legyen az eredetiével:',
           String.raw`${F(st * 100, 3)}^2 = ${F(s1 * 100, 2)}^2\alpha^2 + ${F(s2 * 100, 2)}^2(1 - \alpha)^2 + 2\cdot ${FP(r, 2)}\cdot ${F(s1 * 100, 2)}\cdot ${F(s2 * 100, 2)}\,\alpha(1 - \alpha)`],
-        ['<b>4. Rendezve másodfokú egyenlet</b> \\(\\alpha\\)-ra (\\(a\\alpha^2 + b\\alpha + c = 0\\), a számok %²-ben):',
+        ['<b>Rendezve másodfokú egyenlet</b> \\(\\alpha\\)-ra (\\(a\\alpha^2 + b\\alpha + c = 0\\), a számok %²-ben):',
           String.raw`${F(A * 1e4, 4)}\,\alpha^2 ${B < 0 ? '-' : '+'} ${F(Math.abs(B) * 1e4, 4)}\,\alpha ${Cq < 0 ? '-' : '+'} ${F(Math.abs(Cq) * 1e4, 4)} = 0 \;\Rightarrow\; \alpha = ${roots.length ? roots.map(x => F(x, 4)).join('\\text{ vagy }') : '\\text{nincs valós gyök}'}`],
         [isFinite(al) ? '<b>5. A 0 és 1 közötti gyököt választjuk</b>, és a jelenértéket ennek arányában osztjuk szét. A kapott két zérókupon pozíció jelenértéke együtt az eredeti, a varianciája is az eredeti:' : '<b>5. Nincs 0 és 1 közötti gyök.</b> A RiskMetrics ilyenkor az egész jelenértéket a közelebbi pontra teszi.',
           isFinite(al) ? String.raw`${F(PV, 1)}\cdot ${F(al, 4)} = ${F(al * PV, 1)} \;\; (${a}\text{ év}), \qquad ${F(PV, 1)}\cdot ${F(1 - al, 4)} = ${F((1 - al) * PV, 1)} \;\; (${b}\text{ év})` : null],
-        ['<b>6. A VaR</b> ebből egyszerű: a leképezett pozíció napi szórása dollárban \\(PV\\cdot\\sigma_t\\), a 99%-os 1 napos VaR ennek 2,326-szorosa. Egy teljes kötvénynél minden pénzáramot így képezünk le, a sztenderd pontokon összeadjuk, és a 3. tétel mátrixos képletével számolunk.',
+        ['<b>A VaR</b> ebből egyszerű: a leképezett pozíció napi szórása dollárban \\(PV\\cdot\\sigma_t\\), a 99%-os 1 napos VaR ennek 2,326-szorosa. Egy teljes kötvénynél minden pénzáramot így képezünk le, a sztenderd pontokon összeadjuk, és a 3. tétel mátrixos képletével számolunk.',
           String.raw`\text{VaR}_{99\%} = 2{,}326\cdot ${F(PV, 1)}\cdot ${F(st * 100, 3)}\% = ${F(z * st * PV, 1)} \text{ \$}`],
         [`Összevetés: a kulcsidőpont-delták szokásos lineáris felosztása a ${n2(t)} éves kitettséget ${n3(linA)} : ${n3(1 - linA)} arányban osztaná, ami az α-tól eltér: a RiskMetrics a varianciát őrzi meg, a lineáris szabály a hozamérzékenységet.`, null],
       ]);
@@ -524,13 +524,13 @@ $$\frac{\text{VaR}_{\text{új}}}{\text{VaR}} = \frac{1}{1{,}2} \;\Rightarrow\; \
         <p class="small">Az értékváltozás 100-as jelenértékre. Kulcsidőpont-érzékenység (DV01 a ponton, 1 bp-re): golyó: 5 év → ${n3(100 * 5 * 1e-4)}; súlyzó: 2 év → ${n3(62.5 * 2 * 1e-4)}, 10 év → ${n3(37.5 * 10 * 1e-4)}.</p>`;
       f.out.innerHTML = `<span>Hozamváltozás: 2 év <b>${n0(dy(2) * 1e4)} bp</b>, 5 év <b>${n0(dy(5) * 1e4)} bp</b>, 10 év <b>${n0(dy(10) * 1e4)} bp</b></span><span>Golyó: <b>${n3(bu)}</b></span><span>Súlyzó: <b>${n3(ba)}</b></span>`;
       explain(f.calc, null, [
-        ['<b>1. A hozamváltozás lejáratonként</b> a Nelson–Siegel-terhelésekkel: a szint minden lejáratot egyformán, a \\(\\beta_1\\) főleg a rövid véget, a \\(\\beta_2\\) a középső lejáratokat mozgatja:',
+        ['<b>A hozamváltozás lejáratonként</b> a Nelson–Siegel-terhelésekkel: a szint minden lejáratot egyformán, a \\(\\beta_1\\) főleg a rövid véget, a \\(\\beta_2\\) a középső lejáratokat mozgatja:',
           String.raw`\Delta y(t) = \Delta\beta_0 + \Delta\beta_1 L_1(t) + \Delta\beta_2 L_2(t): \quad \Delta y(2) = ${F(dy(2) * 1e4, 1)}, \; \Delta y(5) = ${F(dy(5) * 1e4, 1)}, \; \Delta y(10) = ${F(dy(10) * 1e4, 1)} \text{ bp}`],
-        ['<b>2. A golyóportfólió</b> pontos újraárazása (folytonos kamatozás, a zérókupon ár \\(e^{-y t}\\)):',
+        ['<b>A golyóportfólió</b> pontos újraárazása (folytonos kamatozás, a zérókupon ár \\(e^{-y t}\\)):',
           String.raw`\Delta P_{\text{golyó}} = 100\left(e^{-${FP(dy(5), 5)}\cdot 5} - 1\right) = ${F(bu, 3)}`],
-        ['<b>3. A súlyzóportfólió</b> két pozíciója külön mozog:',
+        ['<b>A súlyzóportfólió</b> két pozíciója külön mozog:',
           String.raw`\Delta P_{\text{súlyzó}} = 62{,}5\left(e^{-${FP(dy(2), 5)}\cdot 2} - 1\right) + 37{,}5\left(e^{-${FP(dy(10), 5)}\cdot 10} - 1\right) = ${F(ba, 3)}`],
-        ['<b>4. A duration-modell</b> mindkét portfóliót egyetlen számmal jellemzi (\\(D = 5\\), \\(P = 100\\)), és egy párhuzamos eltolódást feltételez. Ha a 5 éves hozam változását vesszük alapul:',
+        ['<b>A duration-modell</b> mindkét portfóliót egyetlen számmal jellemzi (\\(D = 5\\), \\(P = 100\\)), és egy párhuzamos eltolódást feltételez. Ha a 5 éves hozam változását vesszük alapul:',
           String.raw`\Delta P \approx -D\cdot P\cdot\Delta y = -5\cdot 100\cdot ${FP(dy(5), 5)} = ${F(de, 3)}`],
         ['Párhuzamos eltolódásnál a két portfólió szinte egyformán mozog (a súlyzó kicsit jobban jár a nagyobb konvexitása miatt). Meredekedésnél (a rövid hozam csökken, a hosszú alig változik) vagy púpnál viszont a különbség nagyságrendekkel nagyobb, mint a konvexitás hatása: ezt a kockázatot a duration egyáltalán nem méri.', null],
       ]);
@@ -578,11 +578,11 @@ $$\frac{\text{VaR}_{\text{új}}}{\text{VaR}} = \frac{1}{1{,}2} \;\Rightarrow\; \
       g3.innerHTML = `<div class="dbars">${PCS.map((s, k) => { cum += s * s; return dbar(`PC${k + 1}: ${n1(s * s / tot * 100)}%`, s * s / tot, 1, `Σ ${n1(cum / tot * 100)}%`, k < 3); }).join('')}</div>`;
       f.out.innerHTML = `<span>Teljes variancia: <b>${n1(tot)} bp²</b></span><span>Az első három faktor: <b>${p1((PCS[0] ** 2 + PCS[1] ** 2 + PCS[2] ** 2) / tot)}</b></span><span>1 év: <b>${n2(dr[0][1])} bp</b>, 10 év: <b>${n2(dr[5][1])} bp</b>, 30 év: <b>${n2(dr[7][1])} bp</b></span>`;
       explain(f.calc, null, [
-        ['<b>1. A görbe változása</b> a faktorok összege: minden lejárat változása a faktorpontszámok és a terhelések szorzatösszege. A pontszám itt \\(f_k = (\\text{szórások száma})\\cdot s_k\\):',
+        ['<b>A görbe változása</b> a faktorok összege: minden lejárat változása a faktorpontszámok és a terhelések szorzatösszege. A pontszám itt \\(f_k = (\\text{szórások száma})\\cdot s_k\\):',
           String.raw`\Delta r_j = \sum_{k=1}^{3} L_{jk} f_k, \qquad f = (${sc.map((s, k) => F(s * PCS[k], 2)).join(';\ ')}) \text{ bp}`],
-        ['<b>2. Például a 10 éves hozam</b> (a terhelések a 10 éves sorból: 0,428; 0,119; −0,153):',
+        ['<b>Például a 10 éves hozam</b> (a terhelések a 10 éves sorból: 0,428; 0,119; −0,153):',
           String.raw`\Delta r_{10} = 0{,}428\cdot ${FP(sc[0] * PCS[0], 2)} + 0{,}119\cdot ${FP(sc[1] * PCS[1], 2)} - 0{,}153\cdot ${FP(sc[2] * PCS[2], 2)} = ${F(dr[5][1], 2)} \text{ bp}`],
-        ['<b>3. A faktorok fontossága</b> a pontszámok szórásával mérhető. A varianciák összege a 8 hozam varianciáinak összege, ezért az arányuk a magyarázott hányad:',
+        ['<b>A faktorok fontossága</b> a pontszámok szórásával mérhető. A varianciák összege a 8 hozam varianciáinak összege, ezért az arányuk a magyarázott hányad:',
           String.raw`\sum_k s_k^2 = 11{,}54^2 + 3{,}55^2 + \dots + 0{,}57^2 = ${F(tot, 1)}, \qquad \frac{11{,}54^2}{${F(tot, 1)}} = ${Pc(PCS[0] ** 2 / tot, 1)}`],
         ['A terhelések négyzetösszege minden faktorra 1 (egységvektorok), és a faktorok korrelálatlanok. Ezért egy szórásnyi PC1-mozgás az 1 éves hozamot csak 0,96 bp-tel, a 10 évest 4,94 bp-tel mozdítja: a „szinteltolódás” sem tökéletesen párhuzamos.', null],
       ]);
@@ -605,17 +605,17 @@ $$\frac{\text{VaR}_{\text{új}}}{\text{VaR}} = \frac{1}{1{,}2} \;\Rightarrow\; \
       f.plot.innerHTML = `<div class="dbars">${dbar('Párhuzamos eltolódás (duration, DV01 = ' + n0(dv01) + ')', vPar, mx, n1(vPar))}${dbar('1 főkomponens (szint)', v[0], mx, n1(v[0]))}${dbar('2 főkomponens (Hull)', v[1], mx, n1(v[1]), true)}${dbar('3 főkomponens', v[2], mx, n1(v[2]))}${dbar('Mind a 8 faktor (teljes kovariancia)', v[3], mx, n1(v[3]), true)}</div>`;
       f.out.innerHTML = `<span>Kitettség PC1-re: <b>${n2(e[0])}</b>, PC2-re: <b>${n2(e[1])}</b>, PC3-ra: <b>${n2(e[2])}</b></span><span>99% 1 napos VaR (2 faktor): <b>${n1(v[1])} M$</b>, ES: <b>${n1(es(sdK(2)))} M$</b></span><span>teljes modellel: <b>${n1(v[3])} M$</b></span>`;
       explain(f.calc, null, [
-        ['<b>1. Kitettség az első faktorra</b>: a kulcsidőpont-delták a PC1 terheléseivel súlyozva (2, 3, 5, 7, 10 év):',
+        ['<b>Kitettség az első faktorra</b>: a kulcsidőpont-delták a PC1 terheléseivel súlyozva (2, 3, 5, 7, 10 év):',
           String.raw`e_1 = ${idx.map((j, i) => `${FP(del[j], 0)}\\cdot ${F(PCL[j][0], 3)}`).join(' + ')} = ${F(e[0], 3)}`],
-        ['<b>2. Kitettség a második faktorra</b>, ugyanígy a PC2 terheléseivel:',
+        ['<b>Kitettség a második faktorra</b>, ugyanígy a PC2 terheléseivel:',
           String.raw`e_2 = ${idx.map((j, i) => `${FP(del[j], 0)}\\cdot ${FP(PCL[j][1], 3)}`).join(' + ')} = ${F(e[1], 3)}`],
-        ['<b>3. A portfólió szórása két faktorral.</b> A faktorok korrelálatlanok, ezért a varianciák egyszerűen összeadódnak:',
+        ['<b>A portfólió szórása két faktorral.</b> A faktorok korrelálatlanok, ezért a varianciák egyszerűen összeadódnak:',
           String.raw`\sigma_P = \sqrt{e_1^2 s_1^2 + e_2^2 s_2^2} = \sqrt{${FP(e[0], 3)}^2\cdot 11{,}54^2 + ${FP(e[1], 3)}^2\cdot 3{,}55^2} = ${F(sdK(2), 2)}`],
-        ['<b>4. VaR és ES</b> (normális eloszlás, 99%, 1 nap). Az ES képlete: \\(\\sigma\\,\\varphi(z)/(1 - 0{,}99)\\):',
+        ['<b>VaR és ES</b> (normális eloszlás, 99%, 1 nap). Az ES képlete: \\(\\sigma\\,\\varphi(z)/(1 - 0{,}99)\\):',
           String.raw`\text{VaR} = 2{,}326\cdot ${F(sdK(2), 2)} = ${F(v[1], 1)}, \qquad \text{ES} = ${F(sdK(2), 2)}\cdot\frac{e^{-2{,}326^2/2}}{\sqrt{2\pi}\cdot 0{,}01} = ${F(es(sdK(2)), 1)} \text{ M\$}`],
-        ['<b>5. Több faktorral</b> a VaR nő, mert a 3. faktorra (görbület) is nagy a kitettség. Mind a 8 faktorral ugyanazt kapjuk, mintha a 8 hozam teljes kovarianciamátrixával számolnánk (a felbontás csak elforgatás):',
+        ['<b>Több faktorral</b> a VaR nő, mert a 3. faktorra (görbület) is nagy a kitettség. Mind a 8 faktorral ugyanazt kapjuk, mintha a 8 hozam teljes kovarianciamátrixával számolnánk (a felbontás csak elforgatás):',
           String.raw`e_3 = ${F(e[2], 3)}, \quad \text{VaR}_{3} = ${F(v[2], 1)}, \qquad \text{VaR}_{8} = 2{,}326\sqrt{\textstyle\sum_{k=1}^{8} e_k^2 s_k^2} = ${F(v[3], 1)}`],
-        ['<b>6. A duration-modell</b> csak a deltákat összegzi (DV01), és egy párhuzamos eltolódást feltételez, amelynek szórása itt a 8 hozam szórásának átlaga (' + n2(avg) + ' bp):',
+        ['<b>A duration-modell</b> csak a deltákat összegzi (DV01), és egy párhuzamos eltolódást feltételez, amelynek szórása itt a 8 hozam szórásának átlaga (' + n2(avg) + ' bp):',
           String.raw`\text{VaR}_{\text{párh.}} = 2{,}326\cdot|${F(dv01, 0)}|\cdot ${F(avg, 2)} = ${F(vPar, 1)}`],
         ['Ez a portfólió „durationsemleges”: a long és short pozíciók szinte kioltják egymást, a DV01 csak 1. A duration-modell ezért kis kockázatot mutat, holott a portfólió érzékeny a meredekségre és a görbületre. Ilyen fedezett portfóliónál a főkomponensek számát nem a magyarázott variancia, hanem a portfólió szerkezete alapján kell megválasztani.', null],
       ]);

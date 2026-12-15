@@ -357,17 +357,17 @@ $$P(S_T > K) = P\Big(Z > \frac{\ln(K/S) - (\mu - \sigma^2/2)T}{\sigma\sqrt T}\Bi
       explain(f.calc, null, [
         [`<b>1. A BSM-ár és a görögök ma</b> (K = ${n0(K)}, σ = ${p0(s)}, T = ${n2(T)} év). A pozíció (${POS[pi].name}) deltája és gammája a darabszámokkal súlyozva:`,
           String.raw`d_1 = ${F(b0.d1, 3)}, \; N(d_1) = ${F(b0.dc, 3)}, \; \Gamma_1 = \frac{N'(d_1)}{S\sigma\sqrt T} = ${F(b0.g, 4)} \;\Rightarrow\; \Delta_P = ${F(dlt, 1)}, \; \Gamma_P = ${F(gam, 2)}`],
-        ['<b>2. Az alaptermék változásának szórása</b> a horizontra (évi volatilitás × gyök(napok/250)):',
+        ['<b>Az alaptermék változásának szórása</b> a horizontra (évi volatilitás × gyök(napok/250)):',
           String.raw`\sigma_h = ${F(s, 2)}\sqrt{${h}/250} = ${Pc(sh, 3)}, \qquad \sigma(\Delta S) = 100\cdot ${F(sh, 4)} = ${F(sdS, 3)}`],
-        ['<b>3. Delta-normál VaR</b>: a pozíciót \\(\\Delta_P\\) darab részvénynek tekintjük:',
+        ['<b>Delta-normál VaR</b>: a pozíciót \\(\\Delta_P\\) darab részvénynek tekintjük:',
           String.raw`\text{VaR} = z\,|\Delta_P|\,S\,\sigma_h = ${F(z, 3)}\cdot ${F(Math.abs(dlt), 1)}\cdot 100\cdot ${F(sh, 4)} = ${FT(vDN)}`],
-        ['<b>4. Delta–gamma normál</b> (az előadás képlete): a gamma tag a varianciát növeli, de az eloszlást továbbra is normálisnak és nulla várható értékűnek vesszük:',
+        ['<b>Delta–gamma normál</b> (az előadás képlete): a gamma tag a varianciát növeli, de az eloszlást továbbra is normálisnak és nulla várható értékűnek vesszük:',
           String.raw`\text{VaR} = z\sqrt{\Delta_P^2 S^2\sigma_h^2 + \tfrac12\Gamma_P^2 S^4\sigma_h^4} = ${F(z, 3)}\sqrt{${FT(dd * dd * sh * sh)} + ${FT(0.5 * gg * gg * sh ** 4)}} = ${FT(vDGN)}`],
-        ['<b>5. Cornish–Fisher</b>: a delta–gamma közelítés momentumaiból (Isserlis) átlag, szórás és ferdeség, majd a korrigált kvantilis:',
+        ['<b>Cornish–Fisher</b>: a delta–gamma közelítés momentumaiból (Isserlis) átlag, szórás és ferdeség, majd a korrigált kvantilis:',
           String.raw`\mu = ${FT(mu)}, \quad \sigma_P = ${FT(sdP)}, \quad \xi = ${F(xi, 3)} \\ w_q = ${F(zq, 3)} + \tfrac16(${F(zq * zq, 3)} - 1)\cdot ${FP(xi, 3)} = ${F(wq, 3)}, \quad \text{VaR} = -(\mu + w_q\sigma_P) = ${FT(vCF)}`],
-        ['<b>6. Delta–gamma MC (részleges szimuláció)</b>: a szimulált árváltozásokat a másodfokú közelítésbe tesszük, és a kvantilist vesszük. Gyors, mert nem kell újraárazni:',
+        ['<b>Delta–gamma MC (részleges szimuláció)</b>: a szimulált árváltozásokat a másodfokú közelítésbe tesszük, és a kvantilist vesszük. Gyors, mert nem kell újraárazni:',
           String.raw`\Delta P_i = \delta x_i + \tfrac12\gamma x_i^2, \quad \delta = ${FT(dd)}, \; \gamma = ${FT(gg)} \;\Rightarrow\; \text{VaR} = ${FT(vDG)}`],
-        ['<b>7. Teljes újraértékelés</b>: minden szimulált árfolyamon újraárazzuk a pozíciót BSM-mel, \\(T - h\\) hátralévő idővel, és a 20 000 P/L ' + (conf === 0.99 ? '1%-os (a 200. legrosszabb)' : '5%-os (az 1000. legrosszabb)') + ' kvantilisét vesszük:',
+        ['<b>Teljes újraértékelés</b>: minden szimulált árfolyamon újraárazzuk a pozíciót BSM-mel, \\(T - h\\) hátralévő idővel, és a 20 000 P/L ' + (conf === 0.99 ? '1%-os (a 200. legrosszabb)' : '5%-os (az 1000. legrosszabb)') + ' kvantilisét vesszük:',
           String.raw`\text{VaR} = -\Delta P_{(${conf === 0.99 ? 200 : 1000})} = ${FT(vFull)}`],
         [vDN < 0.2 * vFull ? 'A delta itt közel nulla, ezért a delta-normál VaR szinte semmit nem mutat, holott a pozíció mindkét irányú nagy mozgásnál veszít. Ez a Barings-csapda.' : (gam < 0 ? 'Negatív gammánál a veszteségoldali farok hosszabb: a delta-normál módszer alábecsül, a Cornish–Fisher és a delta–gamma MC közelebb kerül a teljes újraértékeléshez.' : (gam > 0 ? 'Pozitív gammánál a veszteség korlátos (legfeljebb a díj), az eloszlás jobbra ferde: a delta-normál VaR túl magas.' : 'Lineáris pozíciónál a módszerek (a lognormális eloszlás kis ferdeségétől eltekintve) egybeesnek.')), null],
       ]);
@@ -404,10 +404,10 @@ $$P(S_T > K) = P\Big(Z > \frac{\ln(K/S) - (\mu - \sigma^2/2)T}{\sigma\sqrt T}\Bi
       g2.innerHTML = `<div class="dbars">${dbar('Normális VaR', -qN, mx, n3(-qN))}${dbar('Ferdeséggel (CF3)', -q3, mx, n3(-q3), true)}${dbar('Ferdeséggel és csúcsossággal (CF4)', -q4, mx, n3(-q4), true)}</div><p class="small">A VaR a ${p0(q)}-os kvantilis ellentettje. Negatív ferdeség (short gamma) és 3-nál nagyobb csúcsosság (vastag farok) növeli.</p>`;
       f.out.innerHTML = `<span>z_q = <b>${n3(zq)}</b></span><span>w_q (ferdeséggel) = <b>${n3(w3)}</b></span><span>w_q (+ csúcsosság) = <b>${n3(w4)}</b></span><span>VaR: <b>${n3(-qN)}</b> → <b>${n3(-q4)}</b> (${p0(-q4 / -qN - 1)})</span>`;
       explain(f.calc, null, [
-        ['<b>1. Normális kvantilis</b>: átlag + z-szer szórás:', String.raw`\Delta P_q = ${F(m, 2)} + (${F(zq, 3)})\cdot ${F(s, 2)} = ${F(qN, 3)}`],
-        ['<b>2. Ferdeségkorrekció.</b> Negatív ferdeségnél (\\(\\xi < 0\\)) a \\(w_q\\) negatívabb lesz, mint \\(z_q\\), a kvantilis lejjebb csúszik:',
+        ['<b>Normális kvantilis</b>: átlag + z-szer szórás:', String.raw`\Delta P_q = ${F(m, 2)} + (${F(zq, 3)})\cdot ${F(s, 2)} = ${F(qN, 3)}`],
+        ['<b>Ferdeségkorrekció.</b> Negatív ferdeségnél (\\(\\xi < 0\\)) a \\(w_q\\) negatívabb lesz, mint \\(z_q\\), a kvantilis lejjebb csúszik:',
           String.raw`w_q = ${F(zq, 3)} + \tfrac16(${F(zq * zq, 3)} - 1)\cdot ${FP(x, 2)} = ${F(w3, 3)}, \qquad \Delta P_q = ${F(m, 2)} + (${F(w3, 3)})\cdot ${F(s, 2)} = ${F(q3, 3)}`],
-        ['<b>3. Csúcsosságkorrekció</b>: a többletcsúcsosság (\\(\\kappa - 3\\)) vastagítja a farkakat:',
+        ['<b>Csúcsosságkorrekció</b>: a többletcsúcsosság (\\(\\kappa - 3\\)) vastagítja a farkakat:',
           String.raw`w_q = ${F(w3, 3)} + \tfrac1{24}\big((${F(zq, 3)})^3 - 3\cdot(${F(zq, 3)})\big)(${F(k, 1)} - 3) = ${F(w4, 3)}, \qquad \Delta P_q = ${F(q4, 3)}`],
         ['A Cornish–Fisher-közelítés kis és közepes ferdeségnél jó; nagyon ferde eloszlásnál (például erősen short gamma pozíció 10 napra) pontatlan lehet, ott a szimuláció megbízhatóbb.', null],
       ]);
@@ -441,10 +441,10 @@ $$P(S_T > K) = P\Big(Z > \frac{\ln(K/S) - (\mu - \sigma^2/2)T}{\sigma\sqrt T}\Bi
       explain(f.calc, null, [
         [`<b>1. A d₂ a kiemelt K = ${n0(K0)} kötési árra</b>: a lejárati log-árfolyam várható értéke (kockázatsemlegesen \\(r\\)-rel) és a kötési ár távolsága, szórásegységben:`,
           String.raw`d_2 = \frac{\ln(100/${F(K0, 0)}) + (0{,}05 - ${F(s * s / 2, 4)})\cdot ${F(T, 1)}}{${F(s, 2)}\sqrt{${F(T, 1)}}} = \frac{${F(Math.log(S / K0), 4)} + ${F((r - s * s / 2) * T, 4)}}{${F(sq, 4)}} = ${F(a, 4)}`],
-        ['<b>2. A kockázatsemleges lehívási valószínűség</b> a standard normális eloszlásfüggvény értéke:', String.raw`Q(S_T > ${F(K0, 0)}) = N(${F(a, 4)}) = ${Pc(normCdf(a), 2)}`],
+        ['<b>A kockázatsemleges lehívási valószínűség</b> a standard normális eloszlásfüggvény értéke:', String.raw`Q(S_T > ${F(K0, 0)}) = N(${F(a, 4)}) = ${Pc(normCdf(a), 2)}`],
         [`<b>3. A valódi valószínűség</b> ugyanez, csak \\(r\\) helyett a várható hozam \\(\\mu = ${F(m, 3)}\\) áll a képletben:`,
           String.raw`P(S_T > ${F(K0, 0)}) = N\Big(\frac{${F(Math.log(S / K0), 4)} + (${F(m, 3)} - ${F(s * s / 2, 4)})\cdot ${F(T, 1)}}{${F(sq, 4)}}\Big) = N(${F(b, 4)}) = ${Pc(normCdf(b), 2)}`],
-        ['<b>4. Az N(d₁)</b> a d₂-nél egy \\(\\sigma\\sqrt T\\)-vel nagyobb argumentumú: mindig nagyobb, mint N(d₂). Ez a call deltája, nem a lehívás valószínűsége:',
+        ['<b>Az N(d₁)</b> a d₂-nél egy \\(\\sigma\\sqrt T\\)-vel nagyobb argumentumú: mindig nagyobb, mint N(d₂). Ez a call deltája, nem a lehívás valószínűsége:',
           String.raw`d_1 = d_2 + \sigma\sqrt T = ${F(a, 4)} + ${F(sq, 4)} = ${F(a + sq, 4)}, \qquad N(d_1) = ${Pc(normCdf(a + sq), 2)}`],
         ['Ha a volatilitás nő, a görbék laposodnak: a pénzen kívüli opciók lehívása valószínűbbé, a pénzen belülieké kevésbé valószínűvé válik. Hosszabb futamidőnél a kockázati prémium (\\(\\mu - r\\)) hatása is nő, ezért a valódi és a kockázatsemleges valószínűség jobban eltér.', null],
       ]);

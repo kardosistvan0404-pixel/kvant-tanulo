@@ -351,9 +351,9 @@ $$\Gamma = \frac{\varphi(d_1)}{S\sigma\sqrt{T}}, \qquad \mathcal{V} = S\sqrt{T}\
       if (mode === 0) steps.push(['A részvény deltája 1, ezért ugyanennyi részvényt shortolunk. A short eladásból bevétel keletkezik; a gamma nem változik.', String.raw`h = -${F(D0)}, \qquad \text{bevétel} = ${F(D0)}\cdot 150 = ${F(-h * S)}`]);
       if (mode === 1) steps.push(['A c₁₅₀ deltájával osztva kapjuk, hány darabot kell kiírni. Bevétel a díjakból; a gamma viszont erősen negatív lesz, mert sok opciót írtunk ki.', String.raw`w = -\frac{${F(D0)}}{0{,}077} = ${F(w)}, \quad \text{bevétel} = ${F(-w)}\cdot 0{,}639 = ${F(-w * H.v)}, \quad \Gamma = ${F(G0, 3)} - ${F(-w)}\cdot 0{,}007 = ${F(G1)}`]);
       if (mode === 2) steps.push(
-        ['1. Gamma nullázása c₁₅₀-nel (a részvény ehhez nem jó, mert gammája 0):', String.raw`w = -\frac{\Gamma_{\text{poz}}}{\Gamma_{150}} = -\frac{${F(G0, 3)}}{0{,}007} = ${F(w)}`],
-        ['2. A kiírt c₁₅₀-ek a deltát is csökkentik; a maradékot részvénnyel nullázzuk:', String.raw`\Delta = ${F(D0)} + (${F(w)})\cdot 0{,}077 = ${F(D0 + w * H.d)} \ \Rightarrow\ h = ${F(h)}`],
-        ['3. A pénzmozgás: a kiírt opciók díja és a shortolt részvények ára is bevétel.', String.raw`${F(-w)}\cdot 0{,}639 + ${F(-h)}\cdot 150 = ${F(-w * H.v)} + ${F(-h * S)} = ${F(cash)}`]);
+        ['Gamma nullázása c₁₅₀-nel (a részvény ehhez nem jó, mert gammája 0):', String.raw`w = -\frac{\Gamma_{\text{poz}}}{\Gamma_{150}} = -\frac{${F(G0, 3)}}{0{,}007} = ${F(w)}`],
+        ['A kiírt c₁₅₀-ek a deltát is csökkentik; a maradékot részvénnyel nullázzuk:', String.raw`\Delta = ${F(D0)} + (${F(w)})\cdot 0{,}077 = ${F(D0 + w * H.d)} \ \Rightarrow\ h = ${F(h)}`],
+        ['A pénzmozgás: a kiírt opciók díja és a shortolt részvények ára is bevétel.', String.raw`${F(-w)}\cdot 0{,}639 + ${F(-h)}\cdot 150 = ${F(-w * H.v)} + ${F(-h * S)} = ${F(cash)}`]);
       explain(f.calc, null, steps);
     }
     upd();
