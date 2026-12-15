@@ -91,6 +91,9 @@ svg.tree text { text-anchor: middle; font-size: 13px; fill: var(--text-primary);
 svg.tree .tr-s { fill: var(--text-secondary); }
 svg.tree .tr-v { font-weight: 700; fill: var(--accent); }
 svg.tree .tr-n.ex .tr-v { fill: var(--neon-amber); }
+svg.tree .tr-g { font-size: 12px; fill: var(--text-secondary); }
+svg.tree .tr-e.on { stroke: var(--neon-amber); stroke-width: 3; }
+svg.tree .tr-n.on rect { stroke: var(--neon-amber); stroke-width: 2; }
 
 /* Ügyletábrák (KTPlot.deal / cfline) */
 .deal { margin: 12px 0; padding: 10px 8px 6px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; overflow-x: auto; }
