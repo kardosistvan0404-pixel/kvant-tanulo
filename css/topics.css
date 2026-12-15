@@ -153,3 +153,10 @@ table.fof td.emp { color: var(--text-secondary); }
 table.fof tr.fb td { font-weight: 700; border-bottom: 2px solid var(--text-secondary); }
 table.fof tr.tot td { color: var(--text-secondary); font-style: italic; }
 .fofwrap { overflow-x: auto; }
+/* Monetáris trilemma */
+.trigrid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 14px; align-items: start; }
+@media (max-width: 760px) { .trigrid { grid-template-columns: 1fr; } }
+.tri svg { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; }
+.tri .tri-l { fill: var(--text-primary); font-size: 18px; font-weight: 700; }
+.tri .tri-s { fill: var(--text-secondary); font-size: 15px; }
+.tri .tri-ex { margin: 6px 0 2px; font-size: 14px; }

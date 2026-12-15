@@ -243,12 +243,14 @@
     after.after(box); el.style.display = 'none';
     return (el._kt = box);
   }
+  // a magyarázó szövegben \( ... \) közötti rész soron belüli képlet (újrarajzoláskor is)
+  const inl = t => String(t).replace(/\\\(([\s\S]+?)\\\)/g, (m, x) => tex(x, false));
   function explain(el, title, steps) {
     if (!el) return;
     const host = el; el = explainTarget(host);
     if (el !== host && !title) title = 'Hogyan jön ki? Lépésről lépésre' + (el.dataset.title ? ` <span class="calc-of">(${el.dataset.title})</span>` : '');
     el.innerHTML = `<details class="calc" ${el.dataset.open === '0' ? '' : 'open'}><summary>${title || 'Hogyan jön ki? Lépésről lépésre'}</summary><ol>${steps.map(([txt, f]) =>
-      `<li><div class="calc-t">${txt}</div>${f ? `<div class="calc-f">${tex(f, true)}</div>` : ''}</li>`).join('')}</ol></details>`;
+      `<li><div class="calc-t">${inl(txt)}</div>${f ? `<div class="calc-f">${tex(f, true)}</div>` : ''}</li>`).join('')}</ol></details>`;
     const d = el.querySelector('details'); d.addEventListener('toggle', () => { el.dataset.open = d.open ? '1' : '0'; });
   }
   // százalék LaTeX-ben: 0.0512 -> 5{,}12\%
