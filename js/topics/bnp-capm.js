@@ -1,7 +1,10 @@
 /* BNP · CAPM, portfólióelmélet, SML
    Források: BNP 4. heti előadás (CAPM & SML), Bodie–Kane–Marcus: Investments, 7–9. fejezet. */
 (function () {
-  const { draw, slider, pct, num } = KTPlot;
+  const { draw, slider, pct, num, explain, fmtTex, pTex } = KTPlot;
+  const F = (v, d = 2) => fmtTex(v, d), Pc = (v, d = 2) => pTex(v, d);
+  // negatív szám zárójelben, hogy a behelyettesítés olvasható maradjon
+  const FP = (v, d = 2) => v < 0 ? `(${fmtTex(v, d)})` : fmtTex(v, d), PP = (v, d = 2) => v < 0 ? `(${pTex(v, d)})` : pTex(v, d);
   const C1 = 'var(--series-1)', C2 = 'var(--series-2)', C3 = 'var(--series-3)', MUTED = 'var(--text-secondary)';
   const p1 = pct(1), p0 = pct(0), n2 = num(2);
 
@@ -34,10 +37,51 @@
 </section>
 
 <nav class="chips" aria-label="Fejezetek">
-  <a href="#capm-div">Diverzifikáció</a><a href="#capm-ket">Két eszköz</a><a href="#capm-cml">CML</a><a href="#capm-sml">SML</a>
+  <a href="#capm-elmelet">Elmélet</a><a href="#capm-div">Diverzifikáció</a><a href="#capm-ket">Két eszköz</a><a href="#capm-cml">CML</a><a href="#capm-sml">SML</a>
   <a href="#capm-beta">Béta</a><a href="#capm-scl">Becslés</a><a href="#capm-szotar">Szótár</a><a href="#capm-hibak">Hibák</a><a href="#capm-quiz">Gyakorlás</a>
 </nav>
 <p class="hint">Tipp: vidd az egeret egy képletváltozóra vagy egy pontozott aláhúzású fogalomra, és megjelenik a definíciója.</p>
+
+<section class="sec" id="capm-elmelet">
+<h2><span class="num">0</span>Elméleti háttér: honnan jön a CAPM?</h2>
+<h3>Egy kis történet</h3>
+<p>A modell három lépésben született. <b>Harry Markowitz</b> 1952-ben megmutatta, hogy a befektetőnek nem az egyes értékpapírok, hanem a <i>portfólió</i> hozamát és kockázatát kell néznie, és hogy a kockázatot a kovarianciák miatt diverzifikációval csökkenteni lehet. Ebből született az átlag–variancia optimalizálás és a hatékony front. <b>James Tobin</b> 1958-ban hozzátette a kockázatmentes eszközt, és belátta a szeparációs tételt: a kockázatos portfólió összetétele független attól, mennyire kockázatkerülő valaki. Végül <b>William Sharpe</b> (1964), <b>John Lintner</b> (1965) és <b>Jan Mossin</b> (1966) feltette a kérdést: mi történik, ha <i>mindenki</i> így gondolkodik? A válasz az egyensúlyi árazási modell, a CAPM. Markowitz és Sharpe 1990-ben közgazdasági Nobel-díjat kapott.</p>
+
+<h3>A befektető döntési problémája</h3>
+<p>A modell befektetője csak a portfólió <b>várható hozamát</b> és <b>szórását</b> nézi. Ezt a preferenciát egy egyszerű hasznossági függvény írja le, ahol $A$ a kockázatkerülés mértéke:</p>
+<div class="fcard wide"><span class="flabel">Átlag–variancia hasznosság</span>$$U = E(r) - \tfrac12\,A\,\sigma^2$$</div>
+<p>Miért elég két szám? Két eset indokolja: ha a hozamok (többdimenziós) normális eloszlásúak, akkor az eloszlást a várható érték és a kovarianciamátrix teljesen leírja; vagy ha a befektető hasznossági függvénye kvadratikus. Egyik sem igaz pontosan, de közelítésként jól működik, és ebből a feltevésből már szigorúan levezethető minden további lépés.</p>
+
+<h3>Az érvelés négy lépése</h3>
+<ol class="steps">
+  <li><b>Minden befektető hatékony portfóliót választ.</b> Adott szórás mellett a lehető legnagyobb várható hozamot akarja, ezért a hatékony front felső ágán választ.</li>
+  <li><b>A kockázatmentes eszköz miatt mindenki ugyanazt a kockázatos portfóliót tartja.</b> A kockázatmentes eszközzel való keverés egyenest ad, és a legmeredekebb egyenes (a legnagyobb Sharpe-mutató) az érintési portfólión megy át. A kockázatkerülés csak azt dönti el, hol ülünk ezen az egyenesen.</li>
+  <li><b>Egyensúlyban ez a közös portfólió a piaci portfólió.</b> Ha mindenki ugyanazt a kockázatos portfóliót tartja, és a piacnak ki kell tisztulnia (minden kibocsátott értékpapírt valakinek tartania kell), akkor ennek a portfóliónak minden eszközt piaci értéke arányában kell tartalmaznia.</li>
+  <li><b>A piaci portfólió hatékony, ebből jön az SML.</b> Ha $M$ az érintési portfólió, akkor egyetlen eszköz súlyának kis módosítása sem javíthat a Sharpe-mutatón. Ez a feltétel minden eszközre pontosan a CAPM-egyenletet adja.</li>
+</ol>
+<details class="derive"><summary>A CAPM levezetése a 4. lépésből</summary>
+<p>Tekintsünk egy portfóliót, amely $w$ súllyal az $i$. eszközt, $1-w$ súllyal a piaci portfóliót tartalmazza:</p>
+$$E(r_w) = w\,E(r_i) + (1-w)\,E(r_M), \qquad \sigma_w^2 = w^2\sigma_i^2 + (1-w)^2\sigma_M^2 + 2w(1-w)\operatorname{Cov}(r_i,r_M)$$
+<p>A $w = 0$ pontban (ott vagyunk magában a piaci portfólióban) a görbe meredeksége:</p>
+$$\frac{\partial E(r_w)}{\partial w}\Big|_{w=0} = E(r_i) - E(r_M), \qquad \frac{\partial \sigma_w}{\partial w}\Big|_{w=0} = \frac{\operatorname{Cov}(r_i,r_M) - \sigma_M^2}{\sigma_M}$$
+$$\frac{dE}{d\sigma}\Big|_{w=0} = \frac{\big(E(r_i) - E(r_M)\big)\,\sigma_M}{\operatorname{Cov}(r_i,r_M) - \sigma_M^2}$$
+<p>Mivel $M$ az érintési pont, ez a meredekség meg kell egyezzen a CML meredekségével, $\big(E(r_M) - r_f\big)/\sigma_M$-mel (különben a görbe átmetszené a CML-t, és lenne $M$-nél jobb portfólió). Az egyenlőséget átrendezve:</p>
+$$E(r_i) - E(r_M) = \big(E(r_M) - r_f\big)\Big(\frac{\operatorname{Cov}(r_i,r_M)}{\sigma_M^2} - 1\Big) \;\Rightarrow\; E(r_i) = r_f + \beta_i\big(E(r_M) - r_f\big)$$
+</details>
+
+<h3>A modell feltevései, és miért kellenek</h3>
+<div class="assume">
+  <p><b>1. Sok, kicsi, árelfogadó befektető van.</b> Egyetlen szereplő sem elég nagy ahhoz, hogy a vételeivel vagy eladásaival elmozdítsa az árakat. Erre azért van szükség, mert különben a nagy befektetők figyelembe vennék saját árhatásukat, és nem az adott árakon optimalizálnának.</p>
+  <p><b>2. Mindenki ugyanarra az egy periódusra tervez.</b> A befektetők egy közös időtávon (pl. egy év) maximalizálják a hasznosságukat, és nem foglalkoznak azzal, mi történik utána. Ez teszi a modellt statikussá; többperiódusos világban a befektetők a jövőbeli befektetési lehetőségek változása ellen is fedezkednének (ezt kezeli Merton intertemporális CAPM-je).</p>
+  <p><b>3. Csak nyilvánosan forgalmazott pénzügyi eszközökbe lehet fektetni, és korlátlanul lehet hitelt felvenni és nyújtani a kockázatmentes kamaton.</b> Az első rész miatt a piaci portfólió jól definiált. A második biztosítja, hogy a tőkeallokációs egyenes mindkét irányban, $r_f$-ből indulva meghosszabbítható legyen. Ha a hitelfelvételi kamat magasabb, az egyenes megtörik, és Black zéró béta modellje lép a helyébe.</p>
+  <p><b>4. Nincsenek adók és tranzakciós költségek.</b> Így a befektetők számára csak a hozam és a kockázat számít, és a portfólió súlyai bármikor költség nélkül módosíthatók. Adók esetén eltérne, hogy kinek melyik eszköz előnyös (pl. osztalék és árfolyamnyereség eltérő adózása), és már nem tartaná mindenki ugyanazt a portfóliót.</p>
+  <p><b>5. Minden befektető racionális átlag–variancia optimalizáló.</b> Csak a várható hozamot és a szórást veszik figyelembe, és Markowitz módszerével választanak. Ez adja a hatékony front szerepét az egész gondolatmenetben.</p>
+  <p><b>6. Homogén várakozások.</b> Mindenki ugyanazokat a várható hozamokat, szórásokat és korrelációkat feltételezi. Ez a legerősebb feltevés: csak emiatt lesz mindenkinek ugyanaz az érintési portfóliója, és csak így lehet az a piaci portfólió. Eltérő várakozások mellett mindenki más portfóliót tartana.</p>
+</div>
+
+<h3>Mit mond a modell, és mit nem?</h3>
+<p>A CAPM <b>egyensúlyi</b> és <b>előretekintő</b> modell: azt mondja meg, mekkora várható hozamot <i>kell</i> egy eszköznek kínálnia a kockázatáért. Nem állítja, hogy a múltbeli hozamok pontosan az SML-en lesznek. A gyakorlatban két nehézség van. Roll (1977) rámutatott, hogy a valódi piaci portfólió (minden vagyontárgy, ingatlan, humán tőke is) nem figyelhető meg, ezért a modell szigorúan nem is tesztelhető, csak egy index közelítésével. Az empirikus tesztek (Black, Jensen és Scholes 1972; Fama és MacBeth 1973) azt találták, hogy az SML a valóságban laposabb a vártnál, Fama és French (1992) pedig azt, hogy a béta önmagában alig magyarázza a hozamkülönbségeket, a vállalatméret és a könyv szerinti/piaci érték arány viszont igen. Ez vezetett a faktormodellekhez. A CAPM ennek ellenére a gyakorlat alapmodellje maradt: a tőkeköltség becslésénél, a teljesítményértékelésnél (alfa) és a kockázat gondolkodási keretének megadásánál.</p>
+</section>
 
 <section class="sec" id="capm-div">
 <h2><span class="num">1</span>Diverzifikáció: melyik kockázat tűnik el?</h2>
@@ -219,8 +263,7 @@
   <div class="bad"><b>✗ „SML felett = túlárazott.”</b><p class="ok">✓ Felette nagy a várható hozam, tehát alacsony az ár: <b>alulárazott</b>.</p></div>
   <div class="bad"><b>✗ „Nagy szórás = nagy várható hozam.”</b><p class="ok">✓ Csak a béta számít. Nagy szórású, alacsony bétájú részvény várható hozama alacsony.</p></div>
 </div>
-<h3>A CAPM feltevései</h3>
-<div class="pills"><span>Sok, árelfogadó befektető</span><span>Egyperiódusos horizont</span><span>Korlátlan hitel $r_f$-en</span><span>Nincs adó és tranzakciós költség</span><span>Átlag–variancia optimalizálás</span><span>Homogén várakozások</span><span>Csak forgalmazott eszközök</span></div>
+<p class="small">A modell feltevéseit részletesen lásd az <a href="#capm-elmelet">Elméleti háttér</a> részben.</p>
 </section>
 
 <section class="sec" id="capm-quiz">
@@ -254,7 +297,7 @@ $w_E^* = 0{,}60$, $E(r_P) = 11\%$, $\sigma_P \approx 14{,}2\%$, Sharpe $\approx 
 
   function vizDiversification(root) {
     root.innerHTML = `<div class="viz-title">Portfólió szórása a részvények számának függvényében</div>
-      <div class="viz-note">Egyenlő súlyok, minden részvény szórása és páronkénti korrelációja azonos.</div><div class="controls"></div><div class="plot"></div><div class="readout"></div>`;
+      <div class="viz-note">Egyenlő súlyok, minden részvény szórása és páronkénti korrelációja azonos.</div><div class="controls"></div><div class="plot"></div><div class="readout"></div><div class="calcbox"></div>`;
     const ctr = root.querySelector('.controls');
     const s = slider(ctr, { label: 'Egyedi szórás σ', min: 0.2, max: 0.7, step: 0.01, value: 0.5, format: p0 }, upd);
     const r = slider(ctr, { label: 'Korreláció ρ', min: 0, max: 0.8, step: 0.01, value: 0.15, format: n2 }, upd);
@@ -273,6 +316,14 @@ $w_E^* = 0{,}60$, $E(r_P) = 11\%$, $\sigma_P \approx 14{,}2\%$, Sharpe $\approx 
       const at20 = data[19][1];
       root.querySelector('.readout').innerHTML = `<span>1 részvény: <b>${p1(sig)}</b></span><span>20 részvény: <b>${p1(at20)}</b></span>
         <span>Végtelen sok: <b>${p1(floor)}</b></span><span>20 részvénynél az eltüntethető kockázat <b>${p0((sig - at20) / (sig - floor || 1))}</b>-a már eltűnt</span>`;
+      const A = sig * sig / 20, B = (1 - 1 / 20) * rho * sig * sig;
+      explain(root.querySelector('.calcbox'), null, [
+        ['A portfólió varianciája két tagból áll: az <b>egyedi</b> rész N-nel osztódik (ez tűnik el), a <b>közös</b> rész a korreláción keresztül megmarad.', String.raw`\sigma_P^2 = \frac{\sigma^2}{N} + \Big(1-\frac{1}{N}\Big)\rho\,\sigma^2`],
+        [`Behelyettesítünk N = 20, σ = ${p0(sig)}, ρ = ${n2(rho)} értékekkel. Az első tag az egyedi, a második a közös variancia:`, String.raw`\sigma_P^2 = \frac{${F(sig)}^2}{20} + \Big(1-\frac{1}{20}\Big)\cdot ${F(rho)}\cdot ${F(sig)}^2 = ${F(A, 4)} + ${F(B, 4)} = ${F(A + B, 4)}`],
+        ['A szórás a variancia gyöke:', String.raw`\sigma_P = \sqrt{${F(A + B, 4)}} = ${Pc(at20)}`],
+        ['Végtelen sok részvénynél az első tag nullához tart, csak a közös rész marad. Ez a szisztematikus kockázat, a narancs vonal:', String.raw`\sigma_P \to \sqrt{\rho}\,\sigma = \sqrt{${F(rho)}}\cdot ${F(sig)} = ${Pc(floor)}`],
+        ['Az eltüntethető rész (1 részvény és a padló különbsége) ekkora hányada tűnt el 20 részvénynél:', String.raw`\frac{${Pc(sig, 1)} - ${Pc(at20)}}{${Pc(sig, 1)} - ${Pc(floor)}} = ${Pc((sig - at20) / (sig - floor || 1), 0)}`],
+      ]);
     }
     upd();
   }
@@ -280,7 +331,7 @@ $w_E^* = 0{,}60$, $E(r_P) = 11\%$, $\sigma_P \approx 14{,}2\%$, Sharpe $\approx 
   function vizFrontier(root) {
     root.innerHTML = `<div class="viz-title">Két eszköz lehetséges portfóliói, minimális varianciájú és optimális portfólió</div>
       <div class="viz-note">Kötvényalap: E(r)=8%, σ=12%. Részvényalap: E(r)=13%, σ=20% (BKM példa). A szaggatott rész short pozíciót jelent.</div>
-      <div class="controls"></div><div class="plot"></div><div class="readout"></div>`;
+      <div class="controls"></div><div class="plot"></div><div class="readout"></div><div class="calcbox"></div>`;
     const ED = 0.08, SD = 0.12, EE = 0.13, SE = 0.20;
     const ctr = root.querySelector('.controls');
     const r = slider(ctr, { label: 'Korreláció ρ', min: -1, max: 0.8, step: 0.05, value: 0.3, format: n2 }, upd);
@@ -321,6 +372,17 @@ $w_E^* = 0{,}60$, $E(r_P) = 11\%$, $\sigma_P \approx 14{,}2\%$, Sharpe $\approx 
       root.querySelector('.readout').innerHTML = `<span>Min. variancia: w<sub>D</sub> = <b>${p1(wMin)}</b>, σ = <b>${p1(pMin[0])}</b>, E(r) = <b>${p1(pMin[1])}</b></span>` +
         (ok ? `<span>Optimális: w<sub>D</sub> = <b>${p1(wT)}</b>, σ = <b>${p1(pT[0])}</b>, E(r) = <b>${p1(pT[1])}</b>, Sharpe = <b>${n2(sharpe)}</b></span>`
             : `<span>Ennél az r<sub>f</sub>-nél nincs érintési pont a front felső ágán (r<sub>f</sub> ≥ a min. variancia hozama).</span>`);
+      const RDv = ED - rf, REv = EE - rf;
+      explain(root.querySelector('.calcbox'), null, [
+        [`Először a kovariancia a korrelációból: a két szórás szorzata szorozva ρ-val.`, String.raw`\operatorname{Cov}(r_D,r_E) = \rho\,\sigma_D\sigma_E = ${FP(r.value)}\cdot ${F(SD)}\cdot ${F(SE)} = ${F(cov, 4)}`],
+        ['A minimális varianciájú portfólió kötvénysúlya (a görbe bal csúcsa):', String.raw`w_D^{\min} = \frac{\sigma_E^2 - \operatorname{Cov}}{\sigma_D^2 + \sigma_E^2 - 2\operatorname{Cov}} = \frac{${F(SE * SE, 4)} - ${FP(cov, 4)}}{${F(SD * SD, 4)} + ${F(SE * SE, 4)} - 2\cdot ${FP(cov, 4)}} = ${F(wMin, 3)}`],
+        [`Ennek várható hozama a súlyozott átlag, szórása a varianciaképletből jön (a részvény súlya 1 − w<sub>D</sub> = ${F(1 - wMin, 3).replace('{,}', ',')}):`, String.raw`E(r) = ${FP(wMin, 3)}\cdot 8\% + ${FP(1 - wMin, 3)}\cdot 13\% = ${Pc(pMin[1])}, \quad \sigma = ${Pc(pMin[0])}`],
+        ...(ok ? [
+          [`Az optimális portfólióhoz többlethozamok kellenek (hozam mínusz r<sub>f</sub> = ${p1(rf)}):`, String.raw`R_D = 8\% - ${Pc(rf, 1)} = ${Pc(RDv, 1)}, \qquad R_E = 13\% - ${Pc(rf, 1)} = ${Pc(REv, 1)}`],
+          ['Az érintési pont kötvénysúlya:', String.raw`w_D^{*} = \frac{${F(RDv, 3)}\cdot ${F(SE * SE, 4)} - ${F(REv, 3)}\cdot ${FP(cov, 4)}}{${F(RDv, 3)}\cdot ${F(SE * SE, 4)} + ${F(REv, 3)}\cdot ${F(SD * SD, 4)} - ${F(RDv + REv, 3)}\cdot ${FP(cov, 4)}} = ${F(wT, 3)}`],
+          [`Ezzel a portfólió hozama, szórása és Sharpe-mutatója (az egyenes meredeksége). ${wT < 0 || wT > 1 ? 'A súly 0 és 1 közé nem esik: ez short pozíciót jelent.' : ''}`, String.raw`E(r_P) = ${Pc(pT[1])}, \quad \sigma_P = ${Pc(pT[0])}, \quad S_P = \frac{${Pc(pT[1])} - ${Pc(rf, 1)}}{${Pc(pT[0])}} = ${F(sharpe)}`],
+        ] : [[`Itt r<sub>f</sub> (${p1(rf)}) nem kisebb a minimális varianciájú portfólió hozamánál, ezért a front felső ágát egyetlen r<sub>f</sub>-ből húzott egyenes sem érinti: nincs optimális kockázatos portfólió.`, null]]),
+      ]);
     }
     upd();
   }
@@ -328,7 +390,8 @@ $w_E^* = 0{,}60$, $E(r_P) = 11\%$, $\sigma_P \approx 14{,}2\%$, Sharpe $\approx 
   function vizSML(root) {
     root.innerHTML = `<div class="viz-title">Értékpapír-piaci egyenes és egy részvény alfája</div>
       <div class="viz-note">Állítsd be a piacot, majd a részvény bétáját és a rá vonatkozó saját hozamvárakozásodat.</div>
-      <div class="controls"></div><div class="plot"></div><div class="readout"></div>`;
+      <div class="controls"></div><div class="plot"></div><div class="readout"></div><div class="calcbox"></div>`;
+
     const ctr = root.querySelector('.controls');
     const rf = slider(ctr, { label: 'r<sub>f</sub>', min: 0, max: 0.08, step: 0.005, value: 0.04, format: p1 }, upd);
     const em = slider(ctr, { label: 'E(r<sub>M</sub>)', min: 0.04, max: 0.15, step: 0.005, value: 0.10, format: p1 }, upd);
@@ -355,6 +418,14 @@ $w_E^* = 0{,}60$, $E(r_P) = 11\%$, $\sigma_P \approx 14{,}2\%$, Sharpe $\approx 
         : alpha > 0 ? 'az SML <b>felett</b> van: <b>alulárazott</b> (vétel)' : 'az SML <b>alatt</b> van: <b>túlárazott</b> (eladás)';
       root.querySelector('.readout').innerHTML = `<span>Piaci kockázati prémium: <b>${p1(em.value - rf.value)}</b></span>
         <span>CAPM szerinti hozam: <b>${p1(capm)}</b></span><span>Alfa: <b>${p1(alpha)}</b></span><span>A részvény ${verdict}</span>`;
+      explain(root.querySelector('.calcbox'), null, [
+        ['A piaci kockázati prémium: ennyivel hoz többet a piac a kockázatmentes eszköznél.', String.raw`E(r_M) - r_f = ${Pc(em.value, 1)} - ${Pc(rf.value, 1)} = ${Pc(em.value - rf.value, 1)}`],
+        [`A CAPM szerinti (egyensúlyi) hozam: a kockázatmentes hozamhoz hozzáadjuk a prémium β-szorosát (β = ${n2(b.value)}).`, String.raw`E(r_i) = ${Pc(rf.value, 1)} + ${F(b.value)}\cdot ${Pc(em.value - rf.value, 1)} = ${Pc(capm)}`],
+        ['Az alfa a saját (elemzői) várakozásod és a CAPM-hozam különbsége:', String.raw`\alpha = ${Pc(ex.value, 1)} - ${Pc(capm)} = ${Pc(alpha)}`],
+        [alpha > 0.0025 ? 'Pozitív alfa: a részvény többet hoz, mint amennyit a kockázata indokol. Ez csak úgy lehet, ha az ára alacsony, tehát <b>alulárazott</b>; a pontja az SML felett van.'
+          : alpha < -0.0025 ? 'Negatív alfa: kevesebbet hoz, mint amennyit a kockázata indokol, tehát az ára túl magas: <b>túlárazott</b>; a pontja az SML alatt van.'
+          : 'Az alfa közel nulla: a részvény helyesen árazott, rajta van az SML-en.', null],
+      ]);
     }
     upd();
   }
@@ -363,7 +434,7 @@ $w_E^* = 0{,}60$, $E(r_P) = 11\%$, $\sigma_P \approx 14{,}2\%$, Sharpe $\approx 
   function vizBeta(root) {
     root.innerHTML = `<div class="viz-title">A béta két összetevője és a kockázat felbontása</div>
       <div class="viz-note">β = ρ · σ<sub>i</sub> / σ<sub>M</sub>. A sáv a részvény teljes varianciáját bontja szisztematikus és egyedi részre.</div>
-      <div class="controls"></div><div class="bars"></div><div class="readout"></div>`;
+      <div class="controls"></div><div class="bars"></div><div class="readout"></div><div class="calcbox"></div>`;
     const ctr = root.querySelector('.controls');
     const rho = slider(ctr, { label: 'Korreláció a piaccal ρ', min: -0.5, max: 1, step: 0.05, value: 0.6, format: n2 }, upd);
     const si = slider(ctr, { label: 'Részvény szórása σ<sub>i</sub>', min: 0.05, max: 0.6, step: 0.01, value: 0.30, format: p0 }, upd);
@@ -380,6 +451,13 @@ $w_E^* = 0{,}60$, $E(r_P) = 11\%$, $\sigma_P \approx 14{,}2\%$, Sharpe $\approx 
       root.querySelector('.readout').innerHTML = `<span>Béta: <b>${n2(b)}</b> (${cls})</span>
         <span>Teljes variancia σ<sub>i</sub>² = <b>${num(4)(tot)}</b></span><span>R² = ρ² = <b>${n2(rho.value ** 2)}</b></span>
         <span>+1% piaci többlethozam → várhatóan <b>${(b >= 0 ? '+' : '') + n2(b)}%</b> a részvényen</span>`;
+      explain(root.querySelector('.calcbox'), null, [
+        ['A béta a korreláció és a két szórás arányának szorzata:', String.raw`\beta = \rho\,\frac{\sigma_i}{\sigma_M} = ${F(rho.value)}\cdot\frac{${F(si.value)}}{${F(sm.value)}} = ${F(b)}`],
+        ['A részvény teljes varianciája a szórás négyzete:', String.raw`\sigma_i^2 = ${F(si.value)}^2 = ${F(tot, 4)}`],
+        ['A szisztematikus (piaci) rész: a béta négyzete szorozva a piac varianciájával.', String.raw`\beta^2\sigma_M^2 = ${FP(b)}^2\cdot ${F(sm.value)}^2 = ${F(sys, 4)}`],
+        ['Ami nem piaci, az egyedi kockázat (a különbség):', String.raw`\sigma^2(e) = ${F(tot, 4)} - ${F(sys, 4)} = ${F(idio, 4)}`],
+        ['A szisztematikus rész aránya az R², ami mindig a korreláció négyzete:', String.raw`R^2 = \frac{${F(sys, 4)}}{${F(tot, 4)}} = ${F(sys / tot)} = \rho^2 = ${FP(rho.value)}^2`],
+      ]);
     }
     upd();
   }
@@ -388,7 +466,7 @@ $w_E^* = 0{,}60$, $E(r_P) = 11\%$, $\sigma_P \approx 14{,}2\%$, Sharpe $\approx 
   function vizAlloc(root) {
     root.innerHTML = `<div class="viz-title">Mennyit tegyek a kockázatos portfólióba?</div>
       <div class="viz-note">P: E(r) = 11%, σ = 14,2% (a 2. ábra alapbeállítása), r<sub>f</sub> = 5%. A narancs görbe a befektető közömbösségi görbéje.</div>
-      <div class="controls"></div><div class="plot"></div><div class="readout"></div>`;
+      <div class="controls"></div><div class="plot"></div><div class="readout"></div><div class="calcbox"></div>`;
     const EP = 0.11, SP = 0.142, RF = 0.05;
     const A = slider(root.querySelector('.controls'), { label: 'Kockázatkerülés A', min: 1, max: 10, step: 0.5, value: 4, format: num(1) }, upd);
     function upd() {
@@ -411,6 +489,12 @@ $w_E^* = 0{,}60$, $E(r_P) = 11\%$, $\sigma_P \approx 14{,}2\%$, Sharpe $\approx 
       });
       root.querySelector('.readout').innerHTML = `<span>y* = <b>${p0(y)}</b> a P-be, <b>${p0(1 - y)}</b> ${y > 1 ? 'hitel (r<sub>f</sub>-en)' : 'kockázatmentesbe'}</span>
         <span>E(r<sub>C</sub>) = <b>${p1(eC)}</b>, σ<sub>C</sub> = <b>${p1(sC)}</b></span>`;
+      explain(root.querySelector('.calcbox'), null, [
+        [`Az optimális kockázatos arány: a kockázati prémium osztva a kockázatkerüléssel (A = ${num(1)(A.value)}) és a P varianciájával.`, String.raw`y^* = \frac{E(r_P) - r_f}{A\,\sigma_P^2} = \frac{11\% - 5\%}{${F(A.value, 1)}\cdot ${F(SP, 3)}^2} = \frac{${F(EP - RF)}}{${F(A.value * SP * SP, 4)}} = ${F(y, 3)}`],
+        [y > 1 ? `y* > 1, tehát a vagyonnál többet teszünk P-be: a különbséget (${p0(y - 1)}) kockázatmentes kamaton vesszük fel hitelként.` : `A vagyon ${p0(y)}-a megy P-be, a maradék ${p0(1 - y)} kockázatmentes eszközbe.`, null],
+        ['A teljes portfólió várható hozama és szórása (a kockázatmentes rész szórása 0):', String.raw`E(r_C) = r_f + y^*(E(r_P) - r_f) = 5\% + ${F(y, 3)}\cdot 6\% = ${Pc(eC)}, \quad \sigma_C = y^*\sigma_P = ${Pc(sC)}`],
+        ['Minél nagyobb A, annál kisebb y*: a C pont lecsúszik a CAL-on r<sub>f</sub> felé. A CAL meredeksége (Sharpe) közben nem változik.', null],
+      ]);
     }
     upd();
   }
@@ -438,7 +522,7 @@ $w_E^* = 0{,}60$, $E(r_P) = 11\%$, $\sigma_P \approx 14{,}2\%$, Sharpe $\approx 
   // Célbéta: piac és kockázatmentes eszköz keverése
   function vizTarget(root) {
     root.innerHTML = `<div class="viz-title">Célbéta beállítása</div><div class="viz-note">r<sub>f</sub> = 3%, E(r<sub>M</sub>) = 9%</div>
-      <div class="controls"></div><div class="alloc"></div><div class="readout"></div>`;
+      <div class="controls"></div><div class="alloc"></div><div class="readout"></div><div class="calcbox"></div>`;
     const b = slider(root.querySelector('.controls'), { label: 'Cél β', min: 0, max: 2, step: 0.05, value: 1.4, format: n2 }, upd);
     function upd() {
       const w = b.value, scale = 100 / Math.max(1, w);
@@ -447,6 +531,12 @@ $w_E^* = 0{,}60$, $E(r_P) = 11\%$, $\sigma_P \approx 14{,}2\%$, Sharpe $\approx 
           ${w < 1 ? `<span style="width:${(1 - w) * scale}%;background:var(--series-3)">${1 - w > 0.15 ? 'Kockázatmentes ' + p0(1 - w) : ''}</span>` : ''}</div>
         ${w > 1 ? `<div class="abar"><span style="width:${(w - 1) * scale}%;background:var(--series-2)">Hitel ${p0(w - 1)}</span></div>` : ''}`;
       root.querySelector('.readout').innerHTML = `<span>β<sub>P</sub> = <b>${n2(w)}</b></span><span>E(r<sub>P</sub>) = 3% + ${n2(w)} · 6% = <b>${p1(0.03 + w * 0.06)}</b></span>`;
+      explain(root.querySelector('.calcbox'), null, [
+        ['A portfólió bétája a súlyozott átlag. A piac bétája 1, a kockázatmentes eszközé 0, ezért a piaci súly <i>egyenlő</i> a célbétával:', String.raw`\beta_P = w\cdot 1 + (1-w)\cdot 0 = w \;\Rightarrow\; w = ${F(w)}`],
+        [w > 1 ? `Mivel w > 1, a vagyonunk ${p0(w)}-át tesszük a piacba. Ehhez ${p0(w - 1)}-nyi hitelt veszünk fel r<sub>f</sub> kamaton: a kockázatmentes súly negatív, ${F(1 - w).replace('{,}', ',')}.`
+          : w < 1 ? `A vagyon ${p0(w)}-a a piacba, ${p0(1 - w)}-a kockázatmentes eszközbe kerül.` : 'A teljes vagyon a piaci portfólióba kerül.', null],
+        ['A várható hozam a két rész súlyozott átlaga, ami ugyanaz, mint a CAPM-képlet:', String.raw`E(r_P) = ${F(w)}\cdot 9\% + ${FP(1 - w)}\cdot 3\% = 3\% + ${F(w)}\cdot 6\% = ${Pc(0.03 + w * 0.06)}`],
+      ]);
     }
     upd();
   }
@@ -460,7 +550,12 @@ $w_E^* = 0{,}60$, $E(r_P) = 11\%$, $\sigma_P \approx 14{,}2\%$, Sharpe $\approx 
         return `<div class="adj-row" title="β̂ = ${n2(r)} → korrigált ${n2(a)}"><span class="adj-l">${n2(r)} → ${n2(a)}</span><div class="adj-t">
           <i class="one" style="left:${pos(1)}"></i><i class="seg" style="left:${pos(lo)};width:calc(${pos(hi)} - ${pos(lo)})"></i>
           <i class="d raw" style="left:${pos(r)}"></i><i class="d new" style="left:${pos(a)}"></i></div></div>`; }).join('')}
-      </div><div class="viz-note" style="margin-top:6px">A függőleges vonal a β = 1. Minden becslés harmadával közelebb kerül hozzá.</div>`;
+      </div><div class="viz-note" style="margin-top:6px">A függőleges vonal a β = 1. Minden becslés harmadával közelebb kerül hozzá.</div><div class="calcbox"></div>`;
+    explain(root.querySelector('.calcbox'), null, [
+      ['A korrigált béta a becslés és az 1 súlyozott átlaga, ⅔ és ⅓ súllyal. Például β̂ = 2,0 esetén:', String.raw`\beta_{\text{korr}} = \tfrac23\cdot 2{,}0 + \tfrac13\cdot 1 = 1{,}333 + 0{,}333 = 1{,}67`],
+      ['Az 1-től való távolság mindig a harmadával csökken, mert:', String.raw`\beta_{\text{korr}} - 1 = \tfrac23\,(\hat\beta - 1)`],
+      ['Ezért a magas béták lefelé, az alacsonyak felfelé mozdulnak, az 1 pedig nem változik (0,3 → 0,53; 1,4 → 1,27).', null],
+    ]);
   }
 
   // Kidolgozott példa ábrája
@@ -482,7 +577,7 @@ $w_E^* = 0{,}60$, $E(r_P) = 11\%$, $\sigma_P \approx 14{,}2\%$, Sharpe $\approx 
   function vizSCL(root) {
     root.innerHTML = `<div class="viz-title">Béta becslése regresszióval</div>
       <div class="viz-note">Szimulált adatok: 60 havi piaci többlethozam (átlag 0,6%, szórás 4,5%), a részvényé a beállított valódi paraméterekből + véletlen zaj.</div>
-      <div class="controls"></div><div class="plot"></div><div class="readout"></div>`;
+      <div class="controls"></div><div class="plot"></div><div class="readout"></div><div class="calcbox"></div>`;
     const ctr = root.querySelector('.controls');
     const b = slider(ctr, { label: 'Valódi β', min: 0, max: 2, step: 0.05, value: 1.2, format: n2 }, upd);
     const a = slider(ctr, { label: 'Valódi α (havi)', min: -0.01, max: 0.01, step: 0.001, value: 0, format: p1 }, upd);
@@ -509,6 +604,13 @@ $w_E^* = 0{,}60$, $E(r_P) = 11\%$, $\sigma_P \approx 14{,}2\%$, Sharpe $\approx 
       });
       root.querySelector('.readout').innerHTML = `<span>Becsült béta: <b>${n2(bh)}</b> (valódi: ${n2(b.value)}), standard hiba: <b>${n2(se)}</b>, 95%-os intervallum: ${n2(bh - 2 * se)} – ${n2(bh + 2 * se)}</span>
         <span>Becsült alfa: <b>${p1(ah)}</b> havonta</span><span>R² = <b>${n2(r2)}</b>: a kockázat ennyi része piaci</span>`;
+      explain(root.querySelector('.calcbox'), null, [
+        ['A béta becslése: az együttmozgás (kovariancia-összeg) osztva a piac szóródásával (variancia-összeg). x a piac, y a részvény többlethozama, 60 hónap.', String.raw`\hat\beta = \frac{\sum (x_t-\bar x)(y_t-\bar y)}{\sum (x_t-\bar x)^2} = \frac{${F(sxy, 5)}}{${F(sxx, 5)}} = ${F(bh)}`],
+        ['Az alfa a tengelymetszet: az egyenes átmegy az átlagok pontján.', String.raw`\hat\alpha = \bar y - \hat\beta\,\bar x = ${Pc(my, 3)} - ${F(bh)}\cdot ${PP(mx, 3)} = ${Pc(ah, 3)}`],
+        ['Az R² azt méri, a részvény ingadozásának mekkora részét magyarázza a piac:', String.raw`R^2 = \frac{\big(\sum(x-\bar x)(y-\bar y)\big)^2}{\sum(x-\bar x)^2\,\sum(y-\bar y)^2} = ${F(r2)}`],
+        ['A béta standard hibája a reziduumok szórásából jön (n − 2 = 58 szabadságfok). Minél nagyobb a zaj és kisebb a piac szóródása, annál bizonytalanabb a becslés:', String.raw`SE(\hat\beta) = \frac{\sqrt{\text{SSR}/58}}{\sqrt{\sum (x_t-\bar x)^2}} = ${F(se)}`],
+        [`Kb. 95%-os intervallum: β̂ ± 2·SE. A valódi β (${n2(b.value)}) ${Math.abs(b.value - bh) <= 2 * se ? 'benne van' : '<b>nincs</b> benne (ez kb. 20 mintából egyszer előfordul)'}.`, String.raw`${F(bh)} \pm 2\cdot ${F(se)} = [${F(bh - 2 * se)};\ ${F(bh + 2 * se)}]`],
+      ]);
     }
     upd();
   }

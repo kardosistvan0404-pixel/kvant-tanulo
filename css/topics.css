@@ -10,3 +10,14 @@ table.t { display: block; max-width: 100%; overflow-x: auto; }
 .hb-t i { display: block; height: 100%; background: var(--series-1); border-radius: 5px; }
 .hb-v { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
 code { font-size: .92em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+/* lépésenkénti számolás az ábrák alatt */
+.calc { margin-top: 10px; border-top: 1px dashed var(--border); padding-top: 8px; }
+.calc summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--accent); }
+.calc ol { margin: 8px 0 2px; padding-left: 22px; font-size: 14.5px; }
+.calc li { margin: 8px 0; }
+.calc li::marker { font-weight: 700; color: var(--accent); }
+.calc-t { line-height: 1.5; }
+.calc-f { overflow-x: auto; padding: 2px 0; }
+.calc-f .katex-display { margin: 4px 0; text-align: left; }
+.calc-f .katex-display > .katex { text-align: left; }
+.assume p { background: var(--surface-1); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 10px 14px; margin: 8px 0; }

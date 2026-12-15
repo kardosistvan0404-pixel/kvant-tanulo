@@ -208,11 +208,29 @@
       const t = c.querySelector(a.getAttribute('href')); if (!t) return; ev.preventDefault(); t.scrollIntoView({ behavior: 'smooth' });
     }));
   }
+  // Lépésenkénti, magyarázott számolás egy ábra alá.
+  // explain(elem, 'Cím', [['magyarázó szöveg', 'LaTeX képlet behelyettesítve'], ...])
+  const fmtTex = (v, d = 2) => (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d).replace('.', '{,}').replace('-', '-');
+  function tex(t, display) {
+    if (!window.katex) return t;
+    const src = KT.glossary ? KT.glossary.preprocess(t) : t;
+    return katex.renderToString(src, { displayMode: !!display, throwOnError: false, strict: false,
+      trust: c => c.command === '\\htmlData' || c.command === '\\htmlClass' });
+  }
+  function explain(el, title, steps) {
+    if (!el) return;
+    el.innerHTML = `<details class="calc" ${el.dataset.open === '0' ? '' : 'open'}><summary>${title || 'Hogyan jön ki? Lépésről lépésre'}</summary><ol>${steps.map(([txt, f]) =>
+      `<li><div class="calc-t">${txt}</div>${f ? `<div class="calc-f">${tex(f, true)}</div>` : ''}</li>`).join('')}</ol></details>`;
+    const d = el.querySelector('details'); d.addEventListener('toggle', () => { el.dataset.open = d.open ? '1' : '0'; });
+  }
+  // százalék LaTeX-ben: 0.0512 -> 5{,}12\%
+  const pTex = (v, d = 2) => fmtTex(v * 100, d) + '\\%';
+
   // egyszerű "viz" keret: cím, megjegyzés, vezérlők, rajzterület, kiírás
   function frame(root, title, note) {
-    root.innerHTML = `<div class="viz-title">${title}</div>${note ? `<div class="viz-note">${note}</div>` : ''}<div class="controls"></div><div class="plot"></div><div class="readout"></div>`;
-    return { ctr: root.querySelector('.controls'), plot: root.querySelector('.plot'), out: root.querySelector('.readout') };
+    root.innerHTML = `<div class="viz-title">${title}</div>${note ? `<div class="viz-note">${note}</div>` : ''}<div class="controls"></div><div class="plot"></div><div class="readout"></div><div class="calcbox"></div>`;
+    return { ctr: root.querySelector('.controls'), plot: root.querySelector('.plot'), out: root.querySelector('.readout'), calc: root.querySelector('.calcbox') };
   }
 
-  window.KTPlot = { draw, slider, pct, num, niceTicks, rng, normal, normPdf, normCdf, normInv, wireJumps, frame };
+  window.KTPlot = { draw, slider, pct, num, niceTicks, rng, normal, normPdf, normCdf, normInv, wireJumps, frame, explain, tex, fmtTex, pTex };
 })();

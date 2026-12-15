@@ -80,7 +80,7 @@
       if (!best) { out += tex.slice(i); break; }
       const k = best.key(...best.m);
       let tok = best.m[0];
-      const pw = tex.slice(best.m.index + tok.length).match(/^\^(?:2|\{2\})/);  // a négyzetet is a szimbólumhoz vesszük
+      const pw = tex.slice(best.m.index + tok.length).match(/^\^(?:\{[^{}]*\}|[0-9*])/);  // a négyzetet is a szimbólumhoz vesszük
       if (pw) tok += pw[0];
       out += tex.slice(i, best.m.index) + (define(k) ? `{\\htmlData{g=${k}}{${tok}}}` : tok);
       i = best.m.index + tok.length;
