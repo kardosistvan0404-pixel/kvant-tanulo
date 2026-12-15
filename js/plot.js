@@ -86,7 +86,12 @@
     const hoverPts = [];
     (o.series || []).forEach(s => {
       if (s.type === 'line') {
-        const d = s.data.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('');
+        // nem véges értéknél megszakítjuk a vonalat (pl. végtelen meredekség szélső beállításnál)
+        let pen = 'M'; const d = s.data.map(p => {
+          const px = X(p[0]), py = Y(p[1]);
+          if (!isFinite(px) || !isFinite(py)) { pen = 'M'; return ''; }
+          const seg = pen + Math.max(-1e4, Math.min(1e4, px)).toFixed(1) + ' ' + Math.max(-1e4, Math.min(1e4, py)).toFixed(1); pen = 'L'; return seg;
+        }).join('');
         el('path', { d, fill: 'none', stroke: s.color, 'stroke-width': s.width || 2, 'stroke-dasharray': s.dash || '',
           'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, plot);
         if (s.hover !== false) s.data.forEach(p => { if (p[0] >= x0 && p[0] <= x1 && p[1] >= y0 && p[1] <= y1) hoverPts.push({ p, s, line: true }); });
@@ -113,12 +118,13 @@
     (o.series || []).forEach(s => { if (s.type === 'line') for (let k = 1; k < s.data.length; k++) {
       const ax = X(s.data[k - 1][0]), ay = Y(s.data[k - 1][1]), bx = X(s.data[k][0]), by = Y(s.data[k][1]);
       const n = Math.min(400, Math.ceil(Math.hypot(bx - ax, by - ay) / 8));
+      if (!isFinite(ax + ay + bx + by)) continue;
       for (let j = 0; j <= n; j++) { const px = ax + (bx - ax) * j / (n || 1), py = ay + (by - ay) * j / (n || 1); boxes.push([px - 3, py - 3, px + 3, py + 3]); }
     } });
     const overlap = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
     const inside = b => b[0] >= m.left + 2 && b[2] <= W - m.right - 2 && b[1] >= m.top && b[3] <= H - m.bottom - 2;
     (o.labels || []).forEach(l => {
-      if (!(l.x >= x0 && l.x <= x1 && l.y >= y0 && l.y <= y1)) return;
+      if (!(isFinite(l.x) && isFinite(l.y) && l.x >= x0 && l.x <= x1 && l.y >= y0 && l.y <= y1)) return;
       const px = X(l.x), py = Y(l.y), w = l.text.length * (l.bold ? 7.2 : 6.6) + 2, h = 14;
       const cands = [];
       if (l.dx !== undefined || l.dy !== undefined) cands.push([l.dx || 8, l.dy || -8, l.anchor || 'start']);
@@ -129,7 +135,7 @@
         const left = an === 'start' ? px + dx : an === 'end' ? px + dx - w : px + dx - w / 2;
         const b = [left, py + dy - h + 3, left + w, py + dy + 3];
         let cost = boxes.reduce((a, bx) => a + overlap(b, bx), 0) + (inside(b) ? 0 : 1e6) + i * 0.5;
-        if (cost < bestCost) { bestCost = cost; best = { dx, dy, an, b }; }
+        if (!best || cost < bestCost) { bestCost = cost; best = { dx, dy, an, b }; }
       });
       boxes.push(best.b);
       const t = el('text', { x: px + best.dx, y: py + best.dy, 'text-anchor': best.an, class: 'lbl' }, svg);

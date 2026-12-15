@@ -11,7 +11,7 @@ KT.subjects = [
       { id: 'hozamok', title: 'Hozamok', keys: ['Effektív hozam és loghozam: $r_{\\log}=\\ln(1+r)$', 'Kumulált loghozam', 'Befektetési együttható, kamattömeg'] },
       { id: 'hozamgorbe', title: 'Hozamgörbe, spot és forward', keys: ['Spot és forward hozamok kapcsolata', 'Hozamgörbe-elméletek (várakozási, likviditás-preferencia, szegmentált piacok)'] },
       { id: 'kotvenyek', title: 'Kötvények árazása és kockázata', keys: ['Pénzáramlások jelenértéke', 'Lejáratig számított hozam', 'Nettó és bruttó árfolyam', 'Átlagidő (duration), konvexitás, immunizáció'] },
-      { id: 'capm', title: 'CAPM, portfólióelmélet, SML', keys: [] },
+      { id: 'capm', title: 'CAPM, portfólióelmélet, SML', keys: [], file: true },
       { id: 'faktor', title: 'APT és faktormodellek (Fama–French)', keys: ['Többfaktoros modell', 'Fama–French 3 faktor: piac, SMB, HML', 'Faktorterhelések becslése regresszióval', 'Smart beta'] },
       { id: 'swap', title: 'Csereügyletek', keys: ['Kamatswap, devizaswap', 'Komparatív előny', 'Swap értékelése kötvénymódszerrel'] },
       { id: 'kifizetes', title: 'Határidős és opciós kifizetések', keys: ['Forward, call, put kifizetésfüggvénye', 'Put–call paritás: $c-p=S-Ke^{-rT}$', 'Statikus összefüggések'] },

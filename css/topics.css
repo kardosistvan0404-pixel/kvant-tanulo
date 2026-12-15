@@ -1,0 +1,5 @@
+/* Témaoldalak közös kiegészítő elemei (a fő téma a style.css-ben) */
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; max-width: 100%; }
+.hero-formula, .fcard, .formula, .derive, .ans { max-width: 100%; overflow-x: auto; }
+.viz { overflow: hidden; }
+table.t { display: block; max-width: 100%; overflow-x: auto; }

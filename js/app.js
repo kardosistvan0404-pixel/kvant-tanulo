@@ -1,7 +1,22 @@
 /* Egyoldalas navigáció: #/ főoldal, #/tárgy, #/tárgy/téma */
 (function () {
   const $ = id => document.getElementById(id);
-  const isDone = (s, t) => !!KT.topics[s.id + '/' + t.id];
+  // Egy téma kész, ha a data.js-ben "file: true" jelölést kapott; a fájlja (js/topics/<tárgy>-<téma>.js)
+  // csak megnyitáskor töltődik be, így az index.html-t nem kell témánként módosítani.
+  const isDone = (s, t) => !!(t.file || KT.topics[s.id + '/' + t.id]);
+  const loading = {};
+  function loadTopic(s, t) {
+    const key = s.id + '/' + t.id;
+    if (KT.topics[key] || !t.file) return Promise.resolve();
+    return loading[key] || (loading[key] = new Promise((res, rej) => {
+      const sc = document.createElement('script'); sc.src = `js/topics/${s.id}-${t.id}.js`;
+      sc.onload = res; sc.onerror = rej; document.body.appendChild(sc);
+    }));
+  }
+  // témaoldalak közös kiegészítő stílusai
+  if (!document.querySelector('link[href="css/topics.css"]')) {
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/topics.css'; document.head.appendChild(l);
+  }
 
   function renderMath(root) {
     if (window.renderMathInElement) renderMathInElement(root, {
@@ -58,6 +73,11 @@
     const s = KT.subjects.find(x => x.id === r[0]);
     const t = s && s.topics.find(x => x.id === r[1]);
     sidebar(r);
+    if (t && t.file && !KT.topics[s.id + '/' + t.id]) {
+      c.innerHTML = '<p class="meta">Betöltés…</p>';
+      loadTopic(s, t).then(route, () => { c.innerHTML = '<p>A téma betöltése nem sikerült. Frissítsd az oldalt.</p>'; });
+      return;
+    }
     if (t) topic(c, s, t); else if (s) subject(c, s); else home(c);
     $('crumbs').textContent = [s && s.short, t && t.title].filter(Boolean).join(' › ');
     document.title = (t ? t.title + ' · ' : s ? s.title + ' · ' : '') + 'Kvant tanuló';
