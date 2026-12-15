@@ -1,7 +1,9 @@
 /* BNP · Hozamgörbe: spot és forward hozamok, diszkontfaktorok, hozamgörbe-elméletek, piaci hatékonyság
    Források: BNP gyakorló feladatsor „hozamok”, tárgykiírás (Száz: AKE), 3. gyakorlat. */
 (function () {
-  const { draw, slider, pct, num, wireJumps, frame } = KTPlot;
+  const { draw, slider, pct, num, wireJumps, frame, explain, fmtTex, pTex } = KTPlot;
+  const F = (v, d = 2) => fmtTex(v, d), Pc = (v, d = 2) => pTex(v, d);
+  const FP = (v, d = 2) => v < 0 ? `(${fmtTex(v, d)})` : fmtTex(v, d), PP = (v, d = 2) => v < 0 ? `(${pTex(v, d)})` : pTex(v, d);
   const C1 = 'var(--series-1)', C2 = 'var(--series-2)', C3 = 'var(--series-3)', MUTED = 'var(--text-secondary)';
   const p1 = pct(1), p2 = pct(2), n4 = num(4);
 
@@ -22,10 +24,38 @@
 </section>
 
 <nav class="chips" aria-label="Fejezetek">
-  <a href="#hg-spot">Spot</a><a href="#hg-forward">Forward</a><a href="#hg-szamol">Számolás</a><a href="#hg-ar">Forward ár</a><a href="#hg-alak">Alakok</a>
+  <a href="#hg-hatter">Elmélet</a><a href="#hg-spot">Spot</a><a href="#hg-forward">Forward</a><a href="#hg-szamol">Számolás</a><a href="#hg-ar">Forward ár</a><a href="#hg-alak">Alakok</a>
   <a href="#hg-elmelet">Elméletek</a><a href="#hg-expost">Ex-post hozam</a><a href="#hg-hatekony">Hatékonyság</a><a href="#hg-hibak">Hibák</a><a href="#hg-quiz">Gyakorlás</a>
 </nav>
 <p class="hint">Tipp: vidd az egeret egy képletváltozóra vagy egy pontozott aláhúzású fogalomra, és megjelenik a definíciója.</p>
+
+<section class="sec" id="hg-hatter">
+<h2><span class="num">0</span>Elméleti háttér: mit mér a hozamgörbe, és miért egyértelmű?</h2>
+<h3>Egy kis történet</h3>
+<p>Azt a gondolatot, hogy a hosszú kamat a várt rövid kamatokat tükrözi, <b>Irving Fisher</b> fogalmazta meg először (1896). <b>John Hicks</b> 1939-ben azzal egészítette ki, hogy a hosszú futamidőért a befektetők külön kárpótlást kérnek, ez a likviditási prémium. <b>John Culbertson</b> (1957) ezzel szemben azt mondta, hogy a futamidők elkülönült piacok. <b>Franco Modigliani és Richard Sutch</b> (1966) a kettő közé tette a lejárati preferencia elméletét. A gyakorlati becslés másik ága a görbeillesztés: <b>Charles Nelson és Andrew Siegel</b> 1987-ben mutatta meg, hogy három tényező (szint, meredekség, görbület) szinte minden megfigyelt alakot leír. Ezt a módszert (és Svensson 1994-es bővítését) ma is sok jegybank, köztük az EKB, használja a hivatalos hozamgörbéje becsléséhez.</p>
+
+<h3>Mit mér a görbe?</h3>
+<p>A hozamgörbe a pénz <b>árát</b> mutatja különböző futamidőkre. Egyetlen rövid kamat (például a jegybanki alapkamat) csak azt mondja meg, mennyibe kerül ma a pénz egy napra vagy egy hónapra. Egy 10 éves befektetés ára ettől eltérhet, mert a 10 év alatt a rövid kamat változhat, és mert a hosszú lekötés kockázatosabb (az árfolyama érzékenyebb a kamatváltozásra). A görbe tehát egyszerre tartalmazza a piac <b>várakozásait</b> a jövőbeli kamatokról és a futamidőért kért <b>prémiumot</b>. Az elméletek abban térnek el, hogy a kettő közül melyiknek mekkora szerepet adnak.</p>
+
+<h3>Miért egyértelmű a forward? Az egy ár törvénye</h3>
+<p>A forward hozam nem vélemény, hanem a spot görbéből <i>kikényszerített</i> szám. Ha két befektetési stratégia ugyanazt a biztos kifizetést adja, ugyanannyiba kell kerülniük, különben az olcsóbbat megvéve és a drágábbat eladva kockázat nélkül nyerni lehetne (<b>arbitrázs</b>). A kétéves befektetés két módon is megvalósítható: vagy ma veszünk egy kétéves elemi kötvényt, vagy ma veszünk egy egyévest, és már ma megállapodunk (forward), hogy a pénzt egy év múlva egy újabb évre befektetjük. Mindkettő ma ismert, biztos végső összeget ad, ezért a forward kamatnak olyannak kell lennie, hogy a két út egyformán hozzon.</p>
+<details class="derive"><summary>Levezetés: a spot a forwardok átlaga, a forward a spot „határértéke”</summary>
+<p>Loghozamokkal $t$ futamidőre a kumulált loghozam $t\,r_t$. Ha az időszakot apró szeletekre bontjuk, és minden szeletre a ma rögzíthető pillanatnyi forward kamat $f(s)$, akkor arbitrázsmentesen:</p>
+$$t\,r_t = \int_0^t f(s)\,ds \quad\Longleftrightarrow\quad r_t = \frac{1}{t}\int_0^t f(s)\,ds$$
+<p>A spot hozam tehát a forward hozamok <b>átlaga</b> a 0 és $t$ között. Mindkét oldalt $t$ szerint deriválva megkapjuk a fordított irányt:</p>
+$$f(t) = \frac{d}{dt}\big(t\,r_t\big) = r_t + t\,\frac{dr_t}{dt}$$
+<p>Ez pontosan az átlag és a határérték viszonya, mint az átlagköltség és a határköltség között. Ha az átlag nő ($dr_t/dt &gt; 0$), akkor a határérték felette van, ha csökken, alatta. Diszkrét időre ugyanez a $f_{t_1,t_2} = (t_2 r_{t_2} - t_1 r_{t_1})/(t_2 - t_1)$ képlet: a kumulált loghozam növekménye osztva az időszak hosszával.</p>
+</details>
+
+<h3>A fejezet feltevései, és miért kellenek</h3>
+<div class="assume">
+<p><b>1. Nincs arbitrázs.</b> Feltesszük, hogy a piacon nem lehet kockázat nélkül, saját tőke nélkül nyereséget elérni. Erre épül minden forward képlet: ha a forward kamat eltérne a spot görbéből számolttól, a kereskedők azonnal kihasználnák, és az árak visszaállnának. E nélkül a forward hozam egy tetszőleges szám volna.</p>
+<p><b>2. Súrlódásmentes piac: azonos betéti és hitelkamat, korlátlan short eladás.</b> A replikáló érvelésben elemi kötvényeket veszünk és adunk el (shortolunk), és a pénzt ugyanazon a kamaton fektetjük be és vesszük fel. Ha a vételi és az eladási ár eltér (bid–ask spread), vagy a short eladás korlátozott, akkor a forward nem egyetlen szám, hanem egy sáv, amelyen belül nincs arbitrázs.</p>
+<p><b>3. A kötvények nemfizetési kockázata nulla.</b> A hozamgörbét állampapírokból építjük, és feltesszük, hogy biztosan fizetnek. Így a görbe tisztán az idő árát méri. Kockázatos kibocsátók görbéje a kockázatmentes felett fut, a különbség (spread) a hitelkockázat ára.</p>
+<p><b>4. Minden futamidőre ismert az elemi kötvény ára.</b> A valóságban kevés zérókupon papír van, ezért a görbét kuponos kötvényekből kell visszafejteni (bootstrapping) vagy egy függvényt (Nelson–Siegel) illeszteni rájuk. A fejezet képletei a már megbecsült görbével dolgoznak.</p>
+<p><b>5. A tiszta várakozási elmélethez kockázatsemleges befektetők kellenek.</b> Ha a befektetőket nem érdekli a kockázat, csak a várható hozam, akkor minden futamidő tökéletes helyettesítő, és a forward a jövőbeli spot várható értéke lesz. Ha kockázatkerülők, a hosszabb lekötésért prémiumot kérnek, és ekkor a forward a várt kamat <i>felett</i> van. Ezért a forward görbe csak prémium nélkül tekinthető a piac kamat-előrejelzésének.</p>
+</div>
+</section>
 
 <section class="sec" id="hg-spot">
 <h2><span class="num">1</span>A spot hozamgörbe</h2>
@@ -91,6 +121,13 @@
   <div><b>Likviditás-preferencia elmélet</b><i>liquidity preference</i><p>A befektetők rövid távra szeretnek befektetni, a hitelfelvevők hosszú távra eladósodni. A hosszabb futamidőért prémium jár: $f > E[r]$, ezért a görbe általában emelkedő.</p></div>
   <div><b>Lejárati preferencia</b><i>preferred habitat</i><p>Minden befektetőnek van kedvelt futamideje, de prémiumért hajlandó elmozdulni onnan. A prémium lehet pozitív vagy negatív.</p></div>
   <div><b>Szegmentált piacok</b><i>market segmentation</i><p>A futamidők külön piacok, saját keresletük és kínálatuk van; egyik szegmens hozama nem mond semmit a másikéról.</p></div>
+</div>
+<h3>Mit feltételeznek az elméletek, és mi következik belőlük?</h3>
+<div class="assume">
+<p><b>Tiszta várakozási elmélet.</b> Azt feltételezi, hogy a befektetők kockázatsemlegesek, és bármelyik futamidőt szívesen tartják, ha a várható hozam ugyanaz. Ebből következik, hogy a forward hozam a jövőbeli rövid kamat várható értéke, a görbe alakja pedig kizárólag a várakozásokat tükrözi: emelkedő görbe kamatemelkedést, fordított görbe kamatcsökkenést jelez. Gyengesége, hogy nem magyarázza, miért emelkedő a görbe az esetek többségében, holott a kamatok nem emelkednek folyamatosan.</p>
+<p><b>Likviditás-preferencia elmélet.</b> Azt feltételezi, hogy a befektetők kockázatkerülők, és a hosszú lekötést kockázatosabbnak látják, mert a hosszú kötvény ára erősebben ingadozik, és a pénzük tovább van lekötve. Ezért a hosszabb futamidőért prémiumot kérnek, és a forward a várt kamat felett van. Ez megmagyarázza, miért emelkedő a görbe akkor is, ha a piac nem vár kamatváltozást. Fordított görbe csak akkor alakul ki, ha a várt kamatcsökkenés nagyobb a prémiumnál.</p>
+<p><b>Lejárati preferencia elmélet.</b> Azt feltételezi, hogy minden befektetőcsoportnak van egy kedvelt futamideje (egy nyugdíjpénztárnak hosszú, egy banknak rövid), és csak prémiumért hajlandó onnan elmozdulni. A prémium így bármilyen előjelű lehet, attól függően, hogy melyik futamidőn nagyobb a kereslet a kínálathoz képest. Ez a legrugalmasabb magyarázat, a púpos görbéket is lefedi.</p>
+<p><b>Szegmentált piacok elmélete.</b> Azt feltételezi, hogy a befektetők egyáltalán nem mozdulnak el a saját futamidejükről, ezért minden futamidő hozamát a saját kereslete és kínálata határozza meg. Ebből az következne, hogy a különböző futamidők hozamai egymástól függetlenül mozognak. A valóságban viszont a hozamok erősen együtt mozognak, ezért ez az elmélet tisztán ritkán állja meg a helyét.</p>
 </div>
 <div class="viz" id="viz-exp"></div>
 </section>
@@ -178,6 +215,14 @@
       });
       const r1 = sp[3][1], r10 = sp[39][1];
       f.out.innerHTML = `<span>1 éves spot: <b>${p2(r1)}</b></span><span>10 éves spot: <b>${p2(r10)}</b></span><span>Alak: <b>${r10 - r1 > 0.002 ? 'emelkedő' : r10 - r1 < -0.002 ? 'fordított' : 'közel vízszintes'}</b></span>`;
+      const B0 = b0.value, B1 = b1.value, B2 = b2.value, L1 = (1 - Math.exp(-0.5)) / 0.5, E1 = Math.exp(-0.5), L10 = (1 - Math.exp(-5)) / 5, E10 = Math.exp(-5);
+      explain(f.calc, null, [
+        ['A modell három „terhelési” függvényt súlyoz. Az első konstans (szint), a második 1-ről 0-ra csökken (meredekség), a harmadik 0-ból indul, púpot ad, majd visszamegy 0-ra (görbület). τ = 2 évnél t = 1-re a két függvény értéke:', String.raw`\frac{1 - e^{-t/\tau}}{t/\tau} = \frac{1 - e^{-0{,}5}}{0{,}5} = ${F(L1, 4)}, \qquad \frac{1 - e^{-t/\tau}}{t/\tau} - e^{-t/\tau} = ${F(L1, 4)} - ${F(E1, 4)} = ${F(L1 - E1, 4)}`],
+        ['Behelyettesítve az 1 éves spot hozam:', String.raw`r_1 = ${Pc(B0, 1)} + ${PP(B1, 1)}\cdot ${F(L1, 4)} + ${PP(B2, 1)}\cdot ${F(L1 - E1, 4)} = ${Pc(r1)}`],
+        ['10 évnél (t/τ = 5) a meredekség-tag már kicsi, ezért a hozam közel van a szinthez:', String.raw`r_{10} = ${Pc(B0, 1)} + ${PP(B1, 1)}\cdot ${F(L10, 4)} + ${PP(B2, 1)}\cdot ${F(L10 - E10, 4)} = ${Pc(r10)}`],
+        ['A paraméterek értelmezése a két végpontból: nagyon rövid futamidőre mindkét terhelés 1-hez, illetve 0-hoz tart, nagyon hosszúra mindkettő 0-hoz. Ezért:', String.raw`r_{0} = \beta_0 + \beta_1 = ${Pc(B0 + B1, 1)}, \qquad r_{\infty} = \beta_0 = ${Pc(B0, 1)}`],
+        ['A forward görbe a spotból a határhozam-képlettel jön. Ahol a spot emelkedik, a forward felette van, ahol csökken, alatta, és a hosszú végen a kettő ugyanahhoz a szinthez tart.', String.raw`f(t) = r_t + t\,\frac{dr_t}{dt}`],
+      ]);
     }
     upd();
   }
@@ -203,6 +248,18 @@
         series: [{ type: 'line', data: step, color: C2, name: 'Forward' }, { type: 'points', data: R.map((v, i) => [i + 1, v]), color: C1, r: 6, name: 'Spot' }],
         tooltip: (p, s) => `<b>${s.name}</b><br>t = ${num(1)(p[0])}<br>${p2(p[1])}`,
       });
+      const [a, b, c3] = R, f13 = (3 * c3 - a) / 2;
+      explain(f.calc, null, [
+        ['Az effektív spot hozam a loghozamból: egy évre ugyanannak a befektetési együtthatónak kell kijönnie, ezért exponenciálissal váltunk át. Például a kétéves:', String.raw`r^{\text{eff}}_2 = e^{r_2} - 1 = e^{${F(b, 3)}} - 1 = ${Pc(Math.exp(b) - 1)}`],
+        ['Az első év forwardja maga az egyéves spot, hiszen ma kezdődik:', String.raw`f_{0,1} = r_1 = ${Pc(a)}`],
+        ['A második év forwardja: a két év kumulált loghozamából levonjuk az első évét. Ami marad, az a második év „saját” hozama:', String.raw`f_{1,2} = 2\,r_2 - 1\cdot r_1 = 2\cdot ${F(b, 3)} - ${F(a, 3)} = ${F(2 * b, 3)} - ${F(a, 3)} = ${Pc(fw[1])}`],
+        ['A harmadik évé ugyanígy:', String.raw`f_{2,3} = 3\,r_3 - 2\,r_2 = ${F(3 * c3, 3)} - ${F(2 * b, 3)} = ${Pc(fw[2])}`],
+        [fw[2] > c3 ? `Mivel a spot görbe emelkedik, a forward (határhozam) a spot (átlag) felett van: a 3. év forwardja ${p2(fw[2])}, a háromévi átlag csak ${p2(c3)}.`
+          : fw[2] < c3 ? `Mivel a spot görbe a végén csökken, a forward (határhozam) a spot (átlag) alatt van: a 3. év forwardja ${p2(fw[2])}, a háromévi átlag ${p2(c3)}.`
+          : 'A spot görbe vízszintes, ezért a forward megegyezik vele.', null],
+        ['A diszkontfaktorok és a forward ár. A diszkontfaktor a kumulált loghozamból jön, a forward ár pedig két diszkontfaktor hányadosa:', String.raw`P(2) = e^{-2\cdot ${F(b, 3)}} = ${F(P[1], 4)}, \qquad P(1,2) = \frac{P(2)}{P(1)} = \frac{${F(P[1], 4)}}{${F(P[0], 4)}} = ${F(P[1] / P[0], 4)} = e^{-${F(fw[1], 3)}}`],
+        ['Kétéves forward egy év múlva (1-től 3-ig): a kumulált loghozam növekményét osztjuk az időszak hosszával, ez a két egyéves forward átlaga is:', String.raw`f_{1,3} = \frac{3\,r_3 - 1\cdot r_1}{3 - 1} = \frac{${F(3 * c3, 3)} - ${F(a, 3)}}{2} = ${Pc(f13)} = \frac{f_{1,2} + f_{2,3}}{2}`],
+      ]);
     }
     upd();
   }
@@ -225,6 +282,15 @@
         tooltip: (p, s) => `<b>${s.name}</b><br>${num(1)(p[0])}. év: ${p2(p[1])}`,
       });
       f.out.innerHTML = `<span>${lp.value === 0 ? 'Prémium nélkül ez a <b>tiszta várakozási elmélet</b>: forward = várt kamat.' : 'Pozitív prémiummal (<b>likviditás-preferencia</b>) a görbe akkor is emelkedik, ha a kamatok nem változnak.'}</span>`;
+      const e5 = exp[4][1], f5 = fwd[4][1], s5 = spot[4][1];
+      explain(f.calc, null, [
+        ['A piac a ma 4%-os egyéves kamatot évente a beállított mértékben várja változni. Az 5. évre (4 év múlva kezdődő évre) várt kamat:', String.raw`E[r_{4,5}] = 4\% + 4\cdot ${PP(ch.value, 1)} = ${Pc(e5)}`],
+        ['A forward ehhez hozzáadja a futamidővel növő prémiumot. 4 év múlva kezdődő évnél ez 4 évnyi prémium:', String.raw`f_{4,5} = E[r_{4,5}] + 4\cdot ${Pc(lp.value)} = ${Pc(e5)} + ${Pc(4 * lp.value)} = ${Pc(f5)}`],
+        ['Az 5 éves spot hozam az első öt év forwardjainak átlaga (loghozamokkal pontosan):', String.raw`r_5 = \frac{f_{0,1} + f_{1,2} + \dots + f_{4,5}}{5} = \frac{${fwd.slice(0, 5).map(q => F(q[1] * 100, 2)).join(' + ')}}{5}\% = ${Pc(s5)}`],
+        [lp.value === 0 && ch.value === 0 ? 'Se várt kamatváltozás, se prémium: minden görbe vízszintes, 4%-on.'
+          : lp.value === 0 ? 'Prémium nélkül a forward pontosan a várt kamat, ezért a forward görbéből közvetlenül kiolvasható a piac kamat-előrejelzése (tiszta várakozási elmélet).'
+          : `A prémium miatt a forward görbe a várt kamatok felett fut. Aki a forwardot előrejelzésként olvasná, ${ch.value < 0 ? 'kisebb kamatcsökkenést' : 'nagyobb kamatemelkedést'} látna bele, mint amit a piac ténylegesen vár.`, null],
+      ]);
     }
     upd();
   }
