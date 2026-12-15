@@ -160,3 +160,5 @@ table.fof tr.tot td { color: var(--text-secondary); font-style: italic; }
 .tri .tri-l { fill: var(--text-primary); font-size: 18px; font-weight: 700; }
 .tri .tri-s { fill: var(--text-secondary); font-size: 15px; }
 .tri .tri-ex { margin: 6px 0 2px; font-size: 14px; }
+/* két egymás melletti ábra */
+.twin { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
