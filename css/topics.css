@@ -56,3 +56,11 @@ code { font-size: .92em; background: var(--surface-2); padding: 1px 5px; border-
 .concepts > div > b { display: block; color: var(--accent); margin-bottom: 4px; }
 .concepts > div > i { display: block; font-size: 12.5px; color: var(--text-secondary); margin: -2px 0 4px; }
 .concepts p { margin: 0; font-size: 15px; }
+/* swap: felek és fizetési irányok */
+.swapflow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, .8fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: 6px; align-items: center; margin: 10px 0; font-size: 13.5px; }
+.sf-party { border: 1px solid var(--border); border-radius: 10px; padding: 10px 8px; text-align: center; background: var(--surface-1); }
+.sf-party b { display: block; } .sf-party small { display: block; color: var(--text-secondary); font-size: 12px; }
+.sf-party.bank { border-color: var(--accent); }
+.sf-arrows { display: flex; flex-direction: column; gap: 6px; text-align: center; font-variant-numeric: tabular-nums; }
+.sf-arrows span { border-bottom: 1px dashed var(--border); padding: 2px 0; }
+@media (max-width: 640px) { .swapflow { grid-template-columns: 1fr; } .sf-arrows { flex-direction: row; justify-content: center; } }

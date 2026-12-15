@@ -13,7 +13,7 @@ KT.subjects = [
       { id: 'kotvenyek', title: 'Kötvények árazása és kockázata', keys: ['Pénzáramlások jelenértéke', 'Lejáratig számított hozam', 'Nettó és bruttó árfolyam', 'Átlagidő (duration), konvexitás, immunizáció'], file: true },
       { id: 'capm', title: 'CAPM, portfólióelmélet, SML', keys: [], file: true },
       { id: 'faktor', title: 'APT és faktormodellek (Fama–French)', keys: ['Többfaktoros modell', 'Fama–French 3 faktor: piac, SMB, HML', 'Faktorterhelések becslése regresszióval', 'Smart beta'], file: true },
-      { id: 'swap', title: 'Csereügyletek', keys: ['Kamatswap, devizaswap', 'Komparatív előny', 'Swap értékelése kötvénymódszerrel'] },
+      { id: 'swap', title: 'Csereügyletek', keys: ['Kamatswap, devizaswap', 'Komparatív előny', 'Swap értékelése kötvénymódszerrel'], file: true },
       { id: 'kifizetes', title: 'Határidős és opciós kifizetések', keys: ['Forward, call, put kifizetésfüggvénye', 'Put–call paritás: $c-p=S-Ke^{-rT}$', 'Statikus összefüggések'] },
       { id: 'crr', title: 'CRR binomiális modell', keys: ['Kockázatsemleges valószínűség: $q=\\frac{e^{r\\Delta t}-d}{u-d}$', 'Arrow–Debreu árak', 'Visszafelé indukció'] },
       { id: 'bsm', title: 'Black–Scholes–Merton modell', keys: ['Geometriai Brown-mozgás', '$c=SN(d_1)-Ke^{-rT}N(d_2)$'] },

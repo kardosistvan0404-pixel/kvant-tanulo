@@ -179,7 +179,7 @@
     const upd = () => { out.textContent = (format || (v => v))(+inp.value); };
     inp.addEventListener('input', () => { upd(); onChange(); });
     l.append(inp, out); parent.appendChild(l); upd();
-    return { get value() { return +inp.value; }, set value(v) { inp.value = v; upd(); } };
+    return { get value() { return +inp.value; }, set value(v) { inp.value = v; upd(); }, set label(t) { l.firstChild.innerHTML = t; }, el: l };
   }
 
   // Közös matematikai és oldalsegédek a témafájloknak
