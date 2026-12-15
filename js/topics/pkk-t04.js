@@ -611,7 +611,7 @@ $$\frac{\text{VaR}_{\text{új}}}{\text{VaR}} = \frac{1}{1{,}2} \;\Rightarrow\; \
           String.raw`e_2 = ${idx.map((j, i) => `${FP(del[j], 0)}\\cdot ${FP(PCL[j][1], 3)}`).join(' + ')} = ${F(e[1], 3)}`],
         ['<b>3. A portfólió szórása két faktorral.</b> A faktorok korrelálatlanok, ezért a varianciák egyszerűen összeadódnak:',
           String.raw`\sigma_P = \sqrt{e_1^2 s_1^2 + e_2^2 s_2^2} = \sqrt{${FP(e[0], 3)}^2\cdot 11{,}54^2 + ${FP(e[1], 3)}^2\cdot 3{,}55^2} = ${F(sdK(2), 2)}`],
-        ['<b>4. VaR és ES</b> (normális eloszlás, 99%, 1 nap). Az ES képlete: \\(\\sigma\\,\\varphi(z)/(1 - \\alpha)\\):',
+        ['<b>4. VaR és ES</b> (normális eloszlás, 99%, 1 nap). Az ES képlete: \\(\\sigma\\,\\varphi(z)/(1 - 0{,}99)\\):',
           String.raw`\text{VaR} = 2{,}326\cdot ${F(sdK(2), 2)} = ${F(v[1], 1)}, \qquad \text{ES} = ${F(sdK(2), 2)}\cdot\frac{e^{-2{,}326^2/2}}{\sqrt{2\pi}\cdot 0{,}01} = ${F(es(sdK(2)), 1)} \text{ M\$}`],
         ['<b>5. Több faktorral</b> a VaR nő, mert a 3. faktorra (görbület) is nagy a kitettség. Mind a 8 faktorral ugyanazt kapjuk, mintha a 8 hozam teljes kovarianciamátrixával számolnánk (a felbontás csak elforgatás):',
           String.raw`e_3 = ${F(e[2], 3)}, \quad \text{VaR}_{3} = ${F(v[2], 1)}, \qquad \text{VaR}_{8} = 2{,}326\sqrt{\textstyle\sum_{k=1}^{8} e_k^2 s_k^2} = ${F(v[3], 1)}`],
