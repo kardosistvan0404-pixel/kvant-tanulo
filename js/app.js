@@ -60,6 +60,7 @@
 
   function topic(c, s, t) {
     const impl = KT.topics[s.id + '/' + t.id];
+    if (KT.glossary) KT.glossary.setLocal(impl && impl.glossary);
     if (impl) { impl.render(c); return; }
     c.innerHTML = `<p class="meta">${s.title}</p><h1>${t.title}</h1>
       <p><span class="badge">Hamarosan</span></p>

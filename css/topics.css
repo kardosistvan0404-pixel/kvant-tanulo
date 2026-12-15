@@ -3,3 +3,10 @@
 .hero-formula, .fcard, .formula, .derive, .ans { max-width: 100%; overflow-x: auto; }
 .viz { overflow: hidden; }
 table.t { display: block; max-width: 100%; overflow-x: auto; }
+/* vízszintes sávdiagram (HTML) */
+.hbars { display: grid; gap: 6px; margin: 8px 0 4px; }
+.hbar { display: grid; grid-template-columns: minmax(80px, 130px) minmax(0, 1fr) 70px; align-items: center; gap: 10px; font-size: 13.5px; }
+.hb-t { height: 18px; background: var(--surface-2); border-radius: 5px; overflow: hidden; }
+.hb-t i { display: block; height: 100%; background: var(--series-1); border-radius: 5px; }
+.hb-v { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+code { font-size: .92em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }

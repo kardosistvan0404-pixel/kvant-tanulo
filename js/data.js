@@ -8,7 +8,7 @@ KT.subjects = [
     topics: [
       { id: 'penz', title: 'Pénz, pénzteremtés, flow of funds', keys: ['Fizetési forgalom', 'A pénz keletkezése és megszűnése', 'Szektorok mérlegei', 'Pénzáramlási (flow of funds) tábla'] },
       { id: 'makro', title: 'Makró alapok', keys: ['GDP-azonosság', 'Megtakarítás és beruházás', 'Fizetési mérleg'] },
-      { id: 'hozamok', title: 'Hozamok', keys: ['Effektív hozam és loghozam: $r_{\\log}=\\ln(1+r)$', 'Kumulált loghozam', 'Befektetési együttható, kamattömeg'] },
+      { id: 'hozamok', title: 'Hozamok', keys: ['Effektív hozam és loghozam: $r_{\\log}=\\ln(1+r)$', 'Kumulált loghozam', 'Befektetési együttható, kamattömeg'], file: true },
       { id: 'hozamgorbe', title: 'Hozamgörbe, spot és forward', keys: ['Spot és forward hozamok kapcsolata', 'Hozamgörbe-elméletek (várakozási, likviditás-preferencia, szegmentált piacok)'] },
       { id: 'kotvenyek', title: 'Kötvények árazása és kockázata', keys: ['Pénzáramlások jelenértéke', 'Lejáratig számított hozam', 'Nettó és bruttó árfolyam', 'Átlagidő (duration), konvexitás, immunizáció'] },
       { id: 'capm', title: 'CAPM, portfólióelmélet, SML', keys: [], file: true },

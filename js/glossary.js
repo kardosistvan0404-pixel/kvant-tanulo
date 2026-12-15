@@ -37,7 +37,16 @@
     'Er-M': ['Piaci várható hozam E(r_M)', 'A piaci portfólió várható hozama. E(r_M) − r_f a piaci kockázati prémium.'],
     'beta-M': ['Piaci béta', 'A piaci portfólió bétája definíció szerint 1.'],
   };
+  // Témánkénti kiegészítés: egy téma saját jelöléseit (pl. G, P, y) és fogalmait itt adja meg.
+  // KT.glossary.setLocal({ defs: { kulcs: [cím, magyarázat] }, symbols: [[regex-szöveg, kulcs]], terms: [[szótő, cím, magyarázat]] })
+  let LOCAL = { defs: {}, rules: [], terms: [] };
+  function setLocal(o) {
+    o = o || {};
+    LOCAL = { defs: o.defs || {}, terms: o.terms || [],
+      rules: (o.symbols || []).map(([re, key]) => [new RegExp(re, 'g'), () => key]) };
+  }
   function define(key) {
+    if (LOCAL.defs[key]) return LOCAL.defs[key];
     if (SPECIAL[key]) return SPECIAL[key];
     const [base, sub] = key.split('-');
     const b = BASE[base]; if (!b) return null;
@@ -64,7 +73,7 @@
     let out = '', i = 0;
     while (i < tex.length) {
       let best = null;
-      for (const [re, key] of RULES) {
+      for (const [re, key] of LOCAL.rules.concat(RULES)) {
         re.lastIndex = i; const m = re.exec(tex);
         if (m && (!best || m.index < best.m.index || (m.index === best.m.index && m[0].length > best.m[0].length))) best = { m, key };
       }
@@ -73,7 +82,7 @@
       let tok = best.m[0];
       const pw = tex.slice(best.m.index + tok.length).match(/^\^(?:2|\{2\})/);  // a négyzetet is a szimbólumhoz vesszük
       if (pw) tok += pw[0];
-      out += tex.slice(i, best.m.index) + (define(k) ? `\\htmlData{g=${k}}{${tok}}` : tok);
+      out += tex.slice(i, best.m.index) + (define(k) ? `{\\htmlData{g=${k}}{${tok}}}` : tok);
       i = best.m.index + tok.length;
     }
     return out;
@@ -104,8 +113,9 @@
     ['standard hiba', 'Standard hiba', 'A becslés mintavételi szórása: mennyire ingadozna a becslés más minta esetén.'],
   ];
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const termRe = new RegExp('(' + TERMS.map(t => esc(t[0])).join('|') + ')[a-záéíóöőúüű]*', 'gi');
   function decorateTerms(root) {
+    const ALL = LOCAL.terms.concat(TERMS);
+    const termRe = new RegExp('(' + ALL.map(t => esc(t[0])).join('|') + ')[a-záéíóöőúüű]*', 'gi');
     root.querySelectorAll('p, li, td, .tile, .fcard p').forEach(el => {
       if (el.closest('.viz, .quiz summary, h1, h2, h3, .chips, .glossary')) return;
       const seen = new Set();
@@ -119,7 +129,7 @@
         if (!termRe.test(txt)) return;
         const frag = document.createDocumentFragment(); let last = 0; termRe.lastIndex = 0; let m;
         while ((m = termRe.exec(txt))) {
-          const t = TERMS.find(t => t[0].toLowerCase() === m[1].toLowerCase());
+          const t = ALL.find(t => t[0].toLowerCase() === m[1].toLowerCase());
           if (!t || seen.has(t[0])) continue;
           seen.add(t[0]);
           frag.append(txt.slice(last, m.index));
@@ -157,5 +167,5 @@
   document.addEventListener('click', e => { const t = findT(e); if (t) show(t); else hide(); });
   window.addEventListener('scroll', hide, { passive: true });
 
-  KT.glossary = { preprocess, decorateTerms, define };
+  KT.glossary = { preprocess, decorateTerms, define, setLocal };
 })();
