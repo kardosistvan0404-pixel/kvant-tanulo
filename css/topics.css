@@ -91,3 +91,38 @@ svg.tree text { text-anchor: middle; font-size: 13px; fill: var(--text-primary);
 svg.tree .tr-s { fill: var(--text-secondary); }
 svg.tree .tr-v { font-weight: 700; fill: var(--accent); }
 svg.tree .tr-n.ex .tr-v { fill: var(--neon-amber); }
+
+/* Ügyletábrák (KTPlot.deal / cfline) */
+.deal { margin: 12px 0; padding: 10px 8px 6px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; overflow-x: auto; }
+.deal-t { font-weight: 700; font-size: 14.5px; margin: 0 4px 4px; color: var(--accent); }
+svg.dealsvg { display: block; width: 100%; height: auto; margin: 0 auto; }
+svg.dealsvg text { font-family: inherit; }
+.d-node rect { fill: var(--surface-2); stroke: var(--border); stroke-width: 1.4; }
+.d-node.bank rect { stroke: var(--neon-amber); stroke-width: 2; }
+.d-node.ccp rect { stroke: var(--neon-violet); stroke-width: 2; stroke-dasharray: 6 3; }
+.d-node.me rect { stroke: var(--accent); stroke-width: 2.2; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 45%, transparent)); }
+.d-node.mkt rect { fill: transparent; stroke-dasharray: 4 4; }
+.d-nl { font-size: 14px; font-weight: 700; fill: var(--text-primary); }
+.d-ns, .d-sub { font-size: 12px; fill: var(--text-secondary); }
+.d-lt { font-size: 12.5px; font-weight: 700; }
+.d-lbg { fill: var(--bg); fill-opacity: .82; stroke: var(--border); stroke-width: 1; }
+.d-note { font-size: 12px; fill: var(--text-secondary); font-style: italic; }
+.cfl-axis { stroke: var(--text-secondary); stroke-width: 1.4; }
+.cfl-tick { stroke: var(--grid); stroke-width: 1; }
+.cfl-t { font-variant-numeric: tabular-nums; fill: var(--text-primary); }
+.deal-cap { font-size: 13.5px; color: var(--text-secondary); margin: 6px 6px 2px; line-height: 1.5; }
+.deal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 12px 0; }
+.deal-grid .deal { margin: 0; }
+.dtype { background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin: 14px 0; }
+.dtype > h4 { margin: 0 0 4px; font-size: 1.05em; color: var(--accent); }
+.dtype > h4 small { font-weight: 400; color: var(--text-secondary); font-style: italic; margin-left: 6px; }
+.dtype .deal { background: transparent; border: 0; padding: 4px 0; margin: 6px 0; }
+.dtype .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+.dtype .meta b { color: var(--text-primary); font-weight: 600; }
+/* folyamatlépések (ügyletkötés menete) */
+ol.steps { list-style: none; counter-reset: st; padding: 0; margin: 12px 0; display: grid; gap: 10px; }
+ol.steps > li { counter-increment: st; position: relative; background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px 10px 54px; }
+ol.steps > li::before { content: counter(st); position: absolute; left: 12px; top: 10px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: var(--bg); background: var(--accent); box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 50%, transparent); }
+ol.steps > li > b { display: block; margin-bottom: 2px; }
+ol.steps > li p { margin: 4px 0 0; }
+ol.steps .who { font-size: 12.5px; color: var(--text-secondary); }

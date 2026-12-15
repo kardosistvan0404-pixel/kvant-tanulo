@@ -7,6 +7,64 @@
   const C1 = 'var(--series-1)', C2 = 'var(--series-2)', C3 = 'var(--series-3)', MUTED = 'var(--text-secondary)';
   const p1 = pct(1), p2 = pct(2), p0 = pct(0), n2 = num(2), n3 = num(3);
 
+  // ---------- Ügyletábrák ----------
+  const party = (x, y, label, sub, kind, w) => ({ x, y, label, sub, kind, w });
+  const DEALS = {
+    irs: { w: 720, h: 210, aria: 'Vállalati kamatswap szereplői',
+      nodes: { L: party(100, 95, 'Hitelező bank', 'a meglévő hitel'), V: party(360, 95, 'Vállalat', 'fix kamatot akar', 'me'), B: party(620, 95, 'Swapbank', 'árjegyző (dealer)', 'bank') },
+      edges: [{ from: 'V', to: 'L', label: 'BUBOR + 1%', color: 'c2' }, { from: 'V', to: 'B', label: 'fix 5%', color: 'c2', lane: 1 }, { from: 'B', to: 'V', label: 'BUBOR', color: 'c3', lane: 1 }],
+      notes: [{ x: 360, y: 195, text: 'A vállalat összesen: (BUBOR + 1%) + 5% − BUBOR = fix 6%' }] },
+    'irs-cf': { type: 'cf', n: 5, w: 720, rowH: 110, rows: [
+      { name: 'Fix láb', sub: 'a vállalat fizeti', flows: [1, 2, 3, 4, 5].map(t => ({ t, v: -5, text: '−5,0' })) },
+      { name: 'Változó láb', sub: 'a vállalat kapja', flows: [4.0, 4.6, 5.3, 5.8, 5.1].map((v, i) => ({ t: i + 1, v, text: '+' + v.toFixed(1).replace('.', ','), color: 'c1' })) },
+      { name: 'Nettó utalás', sub: 'ténylegesen', flows: [4.0, 4.6, 5.3, 5.8, 5.1].map((v, i) => ({ t: i + 1, v: v - 5, text: (v - 5 > 0 ? '+' : '−') + Math.abs(v - 5).toFixed(1).replace('.', ',') })) }],
+      ticks: ['ma', '1. év', '2. év', '3. év', '4. év', '5. év'], caption: 'Millió forintban, 100 millió Ft névleges tőkére. A BUBOR-pálya (4,0%; 4,6%; 5,3%; 5,8%; 5,1%) csak szemléltetés. A 3. évtől, amikor a BUBOR 5% fölé megy, a bank fizet a vállalatnak.' },
+    struct: { w: 760, h: 300, aria: 'Swapügylet szereplői és elszámolása',
+      nodes: { V: party(110, 70, 'Vállalat', 'ügyfél', 'me'), A: party(380, 70, 'A bank', 'árjegyző', 'bank'), B: party(650, 70, 'B bank', 'bankközi partner', 'bank'),
+        C: party(515, 235, 'Központi szerződő fél', 'CCP (pl. LCH)', 'ccp', 190), T: party(170, 235, 'Kereskedési adattár', 'EMIR-jelentés', 'mkt', 170) },
+      edges: [{ from: 'V', to: 'A', label: 'fix 6,20%', color: 'c2', lane: 1 }, { from: 'A', to: 'V', label: 'BUBOR', color: 'c3', lane: 1 },
+        { from: 'A', to: 'B', label: 'fix 6,12%', color: 'c2', lane: 1 }, { from: 'B', to: 'A', label: 'BUBOR', color: 'c3', lane: 1 },
+        { from: 'A', to: 'C', label: 'letét', color: 'c4', dash: '6 4', side: -1 }, { from: 'B', to: 'C', label: 'letét', color: 'c4', dash: '6 4' },
+        { from: 'A', to: 'T', label: 'jelentés', color: 'muted', dash: '3 4', side: -1 }, { from: 'V', to: 'T', label: 'jelentés', color: 'muted', dash: '3 4', side: 1, at: 0.45 }],
+      caption: 'A bank a két swap közötti 8 bázispontot keresi meg, kamatkockázat nélkül. A bankközi swapot a CCP számolja el (a két bank helyett ő lesz mindkettő partnere), és naponta letétet szed.' },
+    't-irs': { w: 640, h: 130, nodes: { A: party(110, 65, 'A fél', 'fix fizető'), B: party(530, 65, 'B fél', 'változó fizető') },
+      edges: [{ from: 'A', to: 'B', label: 'fix kamat (pl. 5%) × névérték', color: 'c2', lane: 1 }, { from: 'B', to: 'A', label: 'BUBOR × névérték', color: 'c3', lane: 1 }] },
+    't-basis': { w: 640, h: 130, nodes: { A: party(110, 65, 'A bank'), B: party(530, 65, 'B bank') },
+      edges: [{ from: 'A', to: 'B', label: '3 havi BUBOR + bázis', color: 'c1', lane: 1 }, { from: 'B', to: 'A', label: '6 havi BUBOR', color: 'c3', lane: 1 }] },
+    't-ois': { w: 640, h: 130, nodes: { A: party(110, 65, 'A fél', 'fix fizető'), B: party(530, 65, 'B fél') },
+      edges: [{ from: 'A', to: 'B', label: 'fix OIS-ráta', color: 'c2', lane: 1 }, { from: 'B', to: 'A', label: 'napi kamatok kamatos összege', color: 'c3', lane: 1 }] },
+    't-ccs': { w: 640, h: 150, nodes: { A: party(110, 75, 'Magyar cég', 'dollárkötvényt adott ki'), B: party(530, 75, 'Bank', '', 'bank') },
+      edges: [{ from: 'A', to: 'B', label: 'forintkamat + a végén Ft-tőke', color: 'c2', lane: 1 }, { from: 'B', to: 'A', label: 'dollárkamat + a végén $-tőke', color: 'c3', lane: 1 }],
+      notes: [{ x: 320, y: 142, text: 'induláskor fordítva: a cég dollárt ad, forintot kap' }] },
+    't-fxs': { w: 360, h: 170, nodes: { A: party(62, 70, 'A bank', '', '', 96), B: party(298, 70, 'B bank', '', '', 96) },
+      edges: [{ from: 'A', to: 'B', label: '1 millió $', color: 'c4', lane: 1 }, { from: 'B', to: 'A', label: '360 millió Ft', color: 'c1', lane: 1 }],
+      notes: [{ x: 180, y: 160, text: 'ma: azonnali csere, S = 360 Ft/$' }], minScale: 0.66 },
+    't-fxs2': { w: 360, h: 170, nodes: { A: party(62, 70, 'A bank', '', '', 96), B: party(298, 70, 'B bank', '', '', 96) },
+      edges: [{ from: 'A', to: 'B', label: '363 millió Ft', color: 'c1', lane: 1 }, { from: 'B', to: 'A', label: '1 millió $', color: 'c4', lane: 1 }],
+      notes: [{ x: 180, y: 160, text: '3 hó múlva: visszacsere, F = 363 Ft/$' }], minScale: 0.66 },
+    't-trs': { w: 640, h: 130, nodes: { A: party(110, 65, 'Bank', 'tartja a részvényt', 'bank'), B: party(530, 65, 'Fedezeti alap', 'a hozamot akarja') },
+      edges: [{ from: 'A', to: 'B', label: 'részvény teljes hozama', color: 'c3', lane: 1 }, { from: 'B', to: 'A', label: 'BUBOR + felár', color: 'c2', lane: 1 }] },
+    't-cmd': { w: 760, h: 160, nodes: { S: party(95, 75, 'Szállító', 'fizikai kerozin', '', 140), V: party(390, 75, 'Légitársaság', '', 'me'), B: party(675, 75, 'Bank', '', 'bank', 140) },
+      edges: [{ from: 'V', to: 'S', label: 'piaci ár', color: 'c2' }, { from: 'V', to: 'B', label: 'fix 700 $/t', color: 'c2', lane: 1 }, { from: 'B', to: 'V', label: 'piaci átlagár', color: 'c3', lane: 1 }],
+      notes: [{ x: 390, y: 150, text: 'együtt: fix 700 $/tonna üzemanyagköltség' }] },
+    't-cds': { w: 720, h: 225, nodes: { A: party(110, 70, 'Védelem vevője', 'pl. kötvénytulajdonos'), B: party(610, 70, 'Védelem eladója', 'pl. bank', 'bank'), R: party(110, 185, 'Referencia-adós', 'cég vagy állam', 'mkt', 170) },
+      edges: [{ from: 'A', to: 'B', label: 'évente: CDS-felár (pl. 150 bp)', color: 'c2', lane: 1 }, { from: 'B', to: 'A', label: 'csak csődkor: névérték − visszaszerzés', color: 'c3', lane: 1, dash: '6 4' },
+        { from: 'R', to: 'A', label: 'ennek a csődkockázatát fedezi', color: 'muted', dash: '3 4', side: 1 }] },
+    'ccs-1': { w: 360, h: 170, nodes: { A: party(62, 70, 'Cég', '', 'me', 96), B: party(298, 70, 'Bank', '', 'bank', 96) },
+      edges: [{ from: 'A', to: 'B', label: '950 e €', color: 'c1', lane: 1 }, { from: 'B', to: 'A', label: '850 e $', color: 'c4', lane: 1 }],
+      notes: [{ x: 180, y: 160, text: '1. kezdő tőkecsere (0. év)' }], minScale: 0.66 },
+    'ccs-2': { w: 360, h: 170, nodes: { A: party(62, 70, 'Cég', '', 'me', 96), B: party(298, 70, 'Bank', '', 'bank', 96) },
+      edges: [{ from: 'A', to: 'B', label: '51 e $ (6%)', color: 'c4', lane: 1 }, { from: 'B', to: 'A', label: '38 e € (4%)', color: 'c1', lane: 1 }],
+      notes: [{ x: 180, y: 160, text: '2. kamatcsere (1–4. év, évente)' }], minScale: 0.66 },
+    'ccs-3': { w: 360, h: 170, nodes: { A: party(62, 70, 'Cég', '', 'me', 96), B: party(298, 70, 'Bank', '', 'bank', 96) },
+      edges: [{ from: 'A', to: 'B', label: '850 e $', color: 'c4', lane: 1 }, { from: 'B', to: 'A', label: '950 e €', color: 'c1', lane: 1 }],
+      notes: [{ x: 180, y: 160, text: '3. tőke visszacserélése (4. év)' }], minScale: 0.66 },
+    'ccs-cf': { type: 'cf', n: 4, w: 720, rowH: 150, rows: [
+      { name: 'Euró láb', sub: 'ezer €', flows: [{ t: 0, v: -950, text: '−950', color: 'c2' }, { t: 1, v: 38, text: '+38', color: 'c1' }, { t: 2, v: 38, text: '+38', color: 'c1' }, { t: 3, v: 38, text: '+38', color: 'c1' }, { t: 4, v: 988, text: '+988', color: 'c1' }] },
+      { name: 'Dollár láb', sub: 'ezer $', flows: [{ t: 0, v: 850, text: '+850', color: 'c4' }, { t: 1, v: -51, text: '−51', color: 'c2' }, { t: 2, v: -51, text: '−51', color: 'c2' }, { t: 3, v: -51, text: '−51', color: 'c2' }, { t: 4, v: -901, text: '−901', color: 'c2' }] }],
+      ticks: ['kötés', '1. év', '2. év', '3. év', '4. év'] },
+  };
+
   const html = String.raw`
 <section class="hero">
   <p class="hero-kicker">Bevezetés a Numerikus Pénzügyekbe · Származtatott ügyletek</p>
@@ -24,7 +82,7 @@
 </section>
 
 <nav class="chips" aria-label="Fejezetek">
-  <a href="#sw-hatter">Elmélet</a><a href="#sw-mi">Kamatswap</a><a href="#sw-komp">Komparatív előny</a><a href="#sw-deviza">Devizaswap</a><a href="#sw-ertek">Értékelés</a>
+  <a href="#sw-hatter">Elmélet</a><a href="#sw-mi">Kamatswap</a><a href="#sw-kotes">Ügyletkötés</a><a href="#sw-tipusok">Swaptípusok</a><a href="#sw-komp">Komparatív előny</a><a href="#sw-deviza">Devizaswap</a><a href="#sw-ertek">Értékelés</a>
   <a href="#sw-rata">Swapráta</a><a href="#sw-hibak">Hibák</a><a href="#sw-quiz">Gyakorlás</a>
 </nav>
 <p class="hint">Tipp: vidd az egeret egy képletváltozóra vagy egy pontozott aláhúzású fogalomra, és megjelenik a definíciója.</p>
@@ -81,11 +139,80 @@ $$c\sum_{k=1}^{n} P(k) + P(n) = 1 \quad\Rightarrow\quad c = \frac{1 - P(n)}{\sum
   <div class="fcard"><span class="flabel">A fix fizető nettó kapott összege a k-adik év végén</span>$$CF_k = N\,(L_{k-1} - c)\,\delta$$<p class="small">$L_{k-1}$ a periódus elején fixált változó kamat, $c$ a fix kamat, $\delta$ a periódus hossza (itt 1 év).</p></div>
   <div class="fcard"><span class="flabel">Példa: fix hitel átalakítása változóvá</span>$$\underbrace{-c_{\text{hitel}}}_{\text{fix hitel}} + \underbrace{c - L}_{\text{fix kapó swap}} = -L - (c_{\text{hitel}} - c)$$<p class="small">A fix hitel és a fix kapó swap együtt változó kamatú hitelt ad.</p></div>
 </div>
+<h3>Ki kinek fizet? Egy tipikus vállalati kamatswap</h3>
+<p>Egy vállalat 5 évre változó kamatozású hitelt vett fel (BUBOR + 1%), de fél a kamatemelkedéstől. Nem a hitelt cseréli le (az drága és lassú volna), hanem mellé köt egy kamatswapot egy bankkal: a banknak fix 5%-ot fizet, a banktól BUBOR-t kap. A kapott BUBOR pontosan fedezi a hitel változó részét, így a vállalat ténylegesen fix 6%-ot fizet, akármerre mozog a BUBOR.</p>
+<div class="deal" data-deal="irs"></div>
+<p>Időben ábrázolva (100 millió Ft névleges tőke, feltételezett BUBOR-pálya): a fix láb minden évben ugyanannyi, a változó láb az év elején fixált BUBOR szerint mozog, és ténylegesen csak a különbözetet utalják. A névleges tőke sosem cserél gazdát, csak a kamatok kiszámításához kell.</p>
+<div class="deal" data-deal="irs-cf"></div>
 <div class="viz" id="viz-flows"></div>
 </section>
 
+<section class="sec" id="sw-kotes">
+<h2><span class="num">2</span>Hogyan jön létre egy swapügylet?</h2>
+<p>A swap nem tőzsdei termék, hanem két fél közötti, egyedileg megkötött szerződés (tőzsdén kívüli, angolul <i>over-the-counter, OTC</i>). Ezért a kötés menete inkább egy hitelszerződéshez hasonlít, mint egy részvényvásárláshoz. Az alábbi lépések egy vállalat és egy bank közötti kamatswapot követnek végig, a fenti példával.</p>
+<ol class="steps">
+  <li><b>Az igény: a kockázat azonosítása</b><span class="who">vállalati pénzügy (treasury)</span><p>A vállalat észreveszi, hogy 1 milliárd forintos, BUBOR-alapú hitelének kamata a jegybanki kamatemeléssel nőhet. A fedezési politikája szerint a kamatkockázat egy részét fixálni kell. Eldönti a fedezendő összeget, a futamidőt (a hitel lejáratáig) és azt, hogy fix kamatot akar fizetni.</p></li>
+  <li><b>Keretszerződés és ügyfélminősítés</b><span class="who">jogi háttér, egyszer kell megkötni</span><p>Mielőtt bármilyen swapot kötnének, a felek aláírnak egy keretszerződést. Nemzetközileg ez az <b>ISDA Master Agreement</b> (az International Swaps and Derivatives Association mintája, 1992-es vagy 2002-es változat): rögzíti a nemteljesítés eseteit, a nettósítást és a felmondás menetét. Az egyedi eltéréseket a hozzá csatolt <i>Schedule</i> tartalmazza, a biztosítékadás szabályait a <b>CSA</b> (Credit Support Annex). Hazai vállalati ügyfeleknél gyakran a bank saját, ISDA-mintára épülő treasury keretszerződése tölti be ezt a szerepet. A bank az uniós befektetővédelmi szabályok (MiFID II) szerint ügyfélkategóriába sorolja a céget, és felméri, érti-e a termék kockázatát.</p></li>
+  <li><b>Árajánlatkérés</b><span class="who">vállalat → több bank</span><p>A vállalat árajánlatot kér (angolul <i>request for quote</i>). A bank kétoldalú árat ad, például az 5 éves forint kamatswapra „6,10% – 6,20%”: 6,10%-ot fizet, ha ő fizeti a fixet, és 6,20%-ot kér, ha az ügyfél fizeti. A különbség a bank árrése, amelybe beépíti az ügyfél hitelkockázatát is, hiszen ha a cég csődbe megy, a swap pozitív értéke elveszhet. A cég több bankot is megkérdez, és a legjobb árat választja.</p></li>
+  <li><b>Kötés: a paraméterek rögzítése</b><span class="who">telefonon (rögzített vonalon) vagy elektronikus platformon</span><p>A kötés pillanatában szóban vagy elektronikusan megállapodnak a lényeges feltételekben: <b>névleges tőke</b> (1 mrd Ft), <b>kezdőnap</b> (tipikusan a kötés utáni második munkanap), <b>lejárat</b> (5 év), <b>fix kamat</b> (6,20%), <b>változó index és tenor</b> (3 havi BUBOR), <b>fizetési gyakoriság</b> lábanként, <b>napszámítási konvenció</b> (például a fix láb tényleges/365, a változó tényleges/360, lásd a <a href="#/bnp/hozamok">Hozamok</a> fejezetet), a <b>munkaszüneti napok szabálya</b> (ha a fizetési nap ünnepre esik, a következő munkanapra tolódik) és az, hogy ki számolja a kifizetéseket (<i>calculation agent</i>, általában a bank). A szerződés ezzel létrejött.</p></li>
+  <li><b>Megerősítés</b><span class="who">bank → vállalat, írásban</span><p>A bank írásos visszaigazolást (<i>confirmation</i>) küld az összes paraméterrel, amelyet a cég ellenőriz és visszaigazol. Ez a dokumentum a keretszerződéssel együtt alkotja a teljes szerződést. Ha eltérés van, most kell kiderülnie, nem az első fizetéskor.</p></li>
+  <li><b>A bank fedezi magát</b><span class="who">bank → bankközi piac</span><p>A bank nem akar kamatkockázatot tartani, ezért egy másik banknál (vagy több kisebb ügyletből összesítve) köt egy ellentétes swapot: ott ő fizet fixet, például 6,12%-ot. A két swap között a bank a különbözetet (itt 8 bázispontot) keresi meg, kamatkockázat nélkül. Neki csak a partnerek hitelkockázata marad.</p></li>
+  <li><b>Központi elszámolás és biztosíték</b><span class="who">bankok → központi szerződő fél</span><p>A 2008-as válság után a G20 (2009) előírta, hogy a szabványos swapokat központi szerződő félen (<i>central counterparty, CCP</i>, például az LCH SwapClear) keresztül kell elszámolni. Az EU-ban ezt az EMIR rendelet, az USA-ban a Dodd–Frank-törvény írja elő. A CCP belép a két bank közé, és mindkettőnek ő lesz a partnere. Naponta átértékeli a swapokat, és a vesztes féltől <b>változó letétet</b> (variation margin) szed, ezen felül mindkét féltől <b>kezdő letétet</b> (initial margin) tart. Így egy bank csődje nem dönti magával a partnereit. A kisebb vállalatok mentesülnek ez alól; az ő swapjuk kétoldalú marad, gyakran biztosíték nélkül, ezért a bank magasabb felárat kér.</p></li>
+  <li><b>Adatszolgáltatás</b><span class="who">mindkét fél, kötés utáni munkanapon</span><p>Az EU-ban minden derivatív ügyletet jelenteni kell egy kereskedési adattárnak (<i>trade repository</i>), hogy a felügyeletek lássák a rendszerszintű kockázatokat. Ehhez a cégnek is kell egy nemzetközi jogalany-azonosító (LEI kód).</p></li>
+  <li><b>Az élettartam alatt</b><span class="who">5 évig, negyedévente</span><p>Minden kamatperiódus elején rögzítik (fixálják) az aktuális 3 havi BUBOR-t, a periódus végén kiszámolják mindkét lábat, és csak a különbözetet utalják. A bank előtte értesítőt küld az összegekről. A cég könyvelése a swapot piaci értéken tartja nyilván, és ha fedezeti elszámolást alkalmaz, a hitellel együtt mutatja ki.</p></li>
+  <li><b>Lezárás</b><span class="who">lejárat vagy előtörlesztés</span><p>A swap rendesen a lejáratkor szűnik meg. Ha a cég korábban visszafizeti a hitelt, a swapot is le kell zárnia: ekkor a swap aktuális piaci értékét (<a href="#sw-ertek">kötvénymódszerrel</a> számolva) az egyik fél kifizeti a másiknak. Ha a kamatok azóta estek, a fix fizető cégnek kell fizetnie. Másik lehetőség egy ellentétes swap kötése vagy a szerződés átruházása egy harmadik félre (<i>novation</i>).</p></li>
+</ol>
+<p>A szereplők és a köztük futó áramlások egy ábrán. A vállalat csak a saját bankjával áll kapcsolatban; a bank a kockázatot továbbadja, a bankközi swapokat pedig a központi szerződő fél számolja el:</p>
+<div class="deal" data-deal="struct"></div>
+</section>
+
+<section class="sec" id="sw-tipusok">
+<h2><span class="num">3</span>Swaptípusok rajzokban</h2>
+<p>A „swap” szó csak annyit jelent, hogy két fél pénzáramlásokat cserél egy előre rögzített szabály szerint. Hogy mit cserélnek, abban nagyon különbözhetnek. Az alábbi ábrákon a nyilak a pénz útját mutatják; a kék és a zöld nyíl a két láb.</p>
+
+<div class="dtype"><h4>Kamatswap: fix kamat változóra<small>plain vanilla interest rate swap</small></h4>
+<div class="deal" data-deal="t-irs"></div>
+<p>A leggyakoribb swap. Az egyik fél fix kamatot fizet, a másik egy referencia-kamatot (BUBOR, EURIBOR, €STR, SOFR). Tőkét nem cserélnek, a kifizetéseket nettósítják. Változatai: <b>amortizáló swap</b> (a névleges tőke a hitel törlesztésével együtt csökken), <b>forward induló swap</b> (később kezdődik), <b>step-up swap</b> (a fix kamat előre rögzítetten emelkedik).</p>
+<div class="meta"><span>Tőkecsere: <b>nincs</b></span><span>Ki használja: <b>vállalatok hitelfedezésre, bankok mérlegkezelésre</b></span><span>Kockázat: <b>kamatláb</b></span></div></div>
+
+<div class="dtype"><h4>Bázisswap: változó kamat másik változóra<small>basis swap</small></h4>
+<div class="deal" data-deal="t-basis"></div>
+<p>Mindkét láb változó, de más referenciához kötött: például 3 havi BUBOR 6 havi BUBOR-ra, vagy EURIBOR €STR-re. Egy kis felárat (bázis) adnak az egyik lábhoz, mert a két kamat nem pontosan egyformán mozog. Olyan bankok használják, amelyek egyik indexhez kötött hitelt adnak, de másik indexhez kötött forrásuk van.</p>
+<div class="meta"><span>Tőkecsere: <b>nincs</b></span><span>Ki használja: <b>bankok</b></span><span>Kockázat: <b>két kamatindex eltérése</b></span></div></div>
+
+<div class="dtype"><h4>Egynapos kamatindexhez kötött swap<small>overnight indexed swap, OIS</small></h4>
+<div class="deal" data-deal="t-ois"></div>
+<p>A változó láb a napi (overnight) bankközi kamatok kamatos kamattal felhalmozott értéke a periódusra (euróban €STR, dollárban SOFR, forintban HUFONIA). Mivel a napi kamat szinte csak a jegybanki alapkamattól függ, az OIS-ráta a piac alapkamat-várakozását mutatja, és ma ezzel diszkontálják a biztosítékkal fedezett derivatívákat.</p>
+<div class="meta"><span>Tőkecsere: <b>nincs</b></span><span>Ki használja: <b>bankok, jegybanki várakozások mérése</b></span><span>Kockázat: <b>jegybanki kamatpálya</b></span></div></div>
+
+<div class="dtype"><h4>Devizaswap (kamat- és tőkecsere két devizában)<small>cross-currency swap</small></h4>
+<div class="deal" data-deal="t-ccs"></div>
+<p>Két devizában számolt kamatot cserélnek, és a tőkét is: az elején odaadják, a végén visszakapják, ugyanazon az árfolyamon. A lábak lehetnek fix–fix, fix–változó vagy változó–változó. Tipikus felhasználás: egy magyar cég dollárkötvényt bocsát ki, mert ott olcsóbb, de forintra van szüksége; a swappal forintkötelezettséggé alakítja. A <a href="#sw-deviza">devizaswap részben</a> lépésről lépésre végigmegyünk rajta.</p>
+<div class="meta"><span>Tőkecsere: <b>van, az elején és a végén</b></span><span>Ki használja: <b>devizában eladósodott cégek, államok, bankok</b></span><span>Kockázat: <b>árfolyam és két kamat</b></span></div></div>
+
+<div class="dtype"><h4>Devizacsere ügylet (rövid lejáratú)<small>FX swap</small></h4>
+<div class="deal-grid"><div class="deal" data-deal="t-fxs"></div><div class="deal" data-deal="t-fxs2"></div></div>
+<p>Nevében hasonló, de más termék: egy azonnali devizavétel és egy vele egyidejűleg kötött határidős visszaeladás. Közben nincs kamatfizetés, a két deviza kamatkülönbsége a határidős árfolyamban (a <a href="#/bnp/kifizetes">fedezett kamatparitás</a> szerint) jelenik meg. Lényegében biztosítékkal fedezett hitel egy másik devizában. A bankok a napi likviditáskezeléshez használják, az MNB pedig devizacsere-tendereken így ad a bankoknak forint- vagy devizalikviditást.</p>
+<div class="meta"><span>Tőkecsere: <b>van, az elején és a végén, eltérő árfolyamon</b></span><span>Futamidő: <b>tipikusan 1 naptól 1 évig</b></span><span>Kockázat: <b>kamatkülönbség, partnerkockázat</b></span></div></div>
+
+<div class="dtype"><h4>Részvényswap, teljeshozam-swap<small>equity swap, total return swap</small></h4>
+<div class="deal" data-deal="t-trs"></div>
+<p>Az egyik fél egy részvény vagy index teljes hozamát fizeti (árfolyamváltozás plusz osztalék; ha az árfolyam esik, a különbözetet ő kapja), a másik változó kamatot és felárat. Aki a hozamot kapja, gazdaságilag olyan, mintha hitelből vette volna meg a részvényt, de nem kell megvennie. Ezért alkalmas tőkeáttételre és rejtett pozíciók építésére is: az Archegos alap 2021-es összeomlása ilyen swapokon keresztül okozott a bankoknak több mint 10 milliárd dolláros veszteséget.</p>
+<div class="meta"><span>Tőkecsere: <b>nincs</b></span><span>Ki használja: <b>fedezeti alapok, bankok</b></span><span>Kockázat: <b>részvényár, partnerkockázat</b></span></div></div>
+
+<div class="dtype"><h4>Árupiaci swap<small>commodity swap</small></h4>
+<div class="deal" data-deal="t-cmd"></div>
+<p>Egy árupiaci termék (olaj, kerozin, gáz, áram, búza) fix ára cserélődik a piaci átlagárra, egy megadott mennyiségre. Egy légitársaság fix árat fizet a banknak, és a piaci átlagárat kapja tőle; a kerozint továbbra is piaci áron veszi a szállítótól, de a kettő együtt fix üzemanyagköltséget ad. Fizikai áru nem cserél gazdát a swapban, csak a különbözetet számolják el.</p>
+<div class="meta"><span>Tőkecsere: <b>nincs (csak árkülönbözet)</b></span><span>Ki használja: <b>légitársaságok, energiacégek, termelők</b></span><span>Kockázat: <b>áruár</b></span></div></div>
+
+<div class="dtype"><h4>Hitel-nemteljesítési csereügylet<small>credit default swap, CDS</small></h4>
+<div class="deal" data-deal="t-cds"></div>
+<p>A védelem vevője rendszeres díjat (a CDS-felárat, bázispontban) fizet; ha a referencia-adós (egy cég vagy állam) csődbe megy, az eladó megtéríti a veszteséget: a névérték és a visszaszerzett érték különbségét. Nevében swap, de gazdaságilag egy hitelbiztosítás. A CDS-felár a piac szerinti csődkockázat mércéje; a Magyarországra szóló 5 éves CDS-felárat például az állam kockázatának jelzőszámaként idézik. A hitelkockázattal a Pénzügyi Kockázatok Kezelése tárgy részletesen foglalkozik.</p>
+<div class="meta"><span>Tőkecsere: <b>csak csőd esetén fizet az eladó</b></span><span>Ki használja: <b>bankok, kötvénybefektetők, spekulánsok</b></span><span>Kockázat: <b>hitel (csőd)</b></span></div></div>
+</section>
+
 <section class="sec" id="sw-komp">
-<h2><span class="num">2</span>Komparatív előny: miért éri meg mindkét félnek?</h2>
+<h2><span class="num">4</span>Komparatív előny: miért éri meg mindkét félnek?</h2>
 <p>A klasszikus gyakorló feladat: két vállalat különböző feltételekkel jut fix és változó hitelhez, és mindkettő a „másik fajtát” szeretné. Lehet, hogy az egyik mindkét piacon olcsóbban kap hitelt (abszolút előny), de a két piacon nem ugyanannyival. Ott érdemes hitelt felvennie, ahol a <b>viszonylagos</b> előnye nagyobb, a másiknak pedig ott, ahol a hátránya kisebb. Utána a swap átfordítja mindkettőjük kamatait a kívánt formára.</p>
 <div class="fgrid">
   <div class="fcard"><span class="flabel">A teljes megtakarítás</span>$$G = (A_{\text{vált}} - B_{\text{vált}}) - (A_{\text{fix}} - B_{\text{fix}})$$<p class="small">A két kamatkülönbség eltérése. Ha pozitív, A-nak a fix piacon van komparatív előnye.</p></div>
@@ -95,12 +222,17 @@ $$c\sum_{k=1}^{n} P(k) + P(n) = 1 \quad\Rightarrow\quad c = \frac{1 - P(n)}{\sum
 </section>
 
 <section class="sec" id="sw-deviza">
-<h2><span class="num">3</span>Devizaswap</h2>
+<h2><span class="num">5</span>Devizaswap</h2>
 <p>A devizaswapban két különböző devizában számolt kamatfizetéseket cserélnek, és a tőkét is kicserélik: az elején az egyik fél odaadja a saját devizáját, a végén visszakapja. A komparatív előny logikája ugyanaz, mint a kamatswapnál, csak a „fix és változó” helyett a „forint és dollár” a két piac. Az előző ábrán a „Devizaswap” gombbal válthatsz a gyakorló feladat adataira (A: forint 8%, dollár 2%; B: forint 10%, dollár 1%; jutalék 60 bázispont).</p>
 <div class="tiles">
   <div class="tile t1"><b>Az árfolyamkockázat</b><p>Ha a bank az egyik vállalattól forintot kap és a másiknak dollárt fizet, a különbözete két devizában keletkezik, és a forint–dollár árfolyam mozgása ezt megváltoztatja. A feladatban a bank vállalja ezt a kockázatot, a vállalatok saját devizában fizetnek és kapnak.</p></div>
   <div class="tile t2"><b>Értékelés</b><p>A devizaswap is két kötvény különbsége, de a két kötvény más devizában van. Mindkettőt a saját deviza hozamgörbéjével diszkontáljuk, majd a mai azonnali árfolyamon közös devizára váltjuk.</p></div>
 </div>
+<h3>A devizaswap három szakasza rajzban</h3>
+<p>A gyakorló feladat ügyletén (cégünk 950 ezer eurót és 850 ezer dollárt cserélt, 4% euró- és 6% dollárkamattal, 4 évre) a pénz útja. A cég kezdetben eurót ad és dollárt kap, ezért évente az euró kamatát kapja és a dollárét fizeti, a végén pedig visszacserélik a tőkét, ugyanazon az összegen.</p>
+<div class="deal-grid"><div class="deal" data-deal="ccs-1"></div><div class="deal" data-deal="ccs-2"></div><div class="deal" data-deal="ccs-3"></div></div>
+<p>Ugyanez idővonalon, a cég szemszögéből (ezer egységben; felfelé nyíl: kap, lefelé: fizet). Jól látszik, hogy az euró láb egy megvásárolt euró kötvény, a dollár láb egy kibocsátott dollár kötvény pénzáramlása:</p>
+<div class="deal" data-deal="ccs-cf"></div>
 <details class="derive"><summary>Kidolgozott példa: devizaswap értéke két év után (gyakorló feladat)</summary>
 <p>Cégünk két éve négyéves devizaswapot kötött: évente 950 ezer euró 4%-os kamatát kapja, és 850 ezer dollár 6%-os kamatát fizeti. Kötéskor minden pénzáramlás jelenértéke a névérték volt, tehát a görbék akkor 4%-on (euró) és 6%-on (dollár) voltak vízszintesek. Ma, közvetlenül a kamatfizetés után az euró görbe 2%, a dollár görbe 3%. A mai árfolyam a két évvel ezelőtti, mára szóló határidős árfolyam.</p>
 <p><b>1. A kötéskori azonnali és a mára szóló határidős árfolyam.</b> Kötéskor a két láb értéke egyenlő volt, ezért $S_0 = 850/950 = 0{,}8947$ dollár/euró. A fedezett kamatparitás szerint a két évre szóló határidős árfolyam:</p>
@@ -116,7 +248,7 @@ $$V = 986{,}89 - \frac{898{,}79}{0{,}9295} = 986{,}89 - 966{,}98 = 19{,}90\ \tex
 </section>
 
 <section class="sec" id="sw-ertek">
-<h2><span class="num">4</span>Értékelés kötvénymódszerrel</h2>
+<h2><span class="num">6</span>Értékelés kötvénymódszerrel</h2>
 <p>A fix fizető fél pozíciója olyan, mintha kibocsátott volna egy fix kamatozású kötvényt (ezt fizeti), és vett volna egy változó kamatozásút (ezt kapja). A swap értéke a két kötvény árának különbsége. A változó kötvény értékéhez elég a következő, már rögzített kifizetés, mert utána a kötvény ismét a névértéket éri.</p>
 <div class="fgrid">
   <div class="fcard"><span class="flabel">Fix kötvény</span>$$B_{\text{fix}} = \sum_{k} \frac{c\,N}{(1+r)^{t_k}} + \frac{N}{(1+r)^{t_n}}$$</div>
@@ -127,14 +259,14 @@ $$V = 986{,}89 - \frac{898{,}79}{0{,}9295} = 986{,}89 - 966{,}98 = 19{,}90\ \tex
 </section>
 
 <section class="sec" id="sw-rata">
-<h2><span class="num">5</span>A swapráta és a hozamgörbe</h2>
+<h2><span class="num">7</span>A swapráta és a hozamgörbe</h2>
 <p>Szerződéskor a fix kamatot (swaprátát) úgy állítják be, hogy a swap értéke nulla legyen. A különböző futamidejű swapráták a <b>swapgörbét</b> adják, amely a piac egyik legfontosabb hozamgörbéje: a bankok ehhez árazzák a fix kamatú hiteleket.</p>
 <div class="fcard wide"><span class="flabel">Swapráta (éves fizetés)</span>$$c_n = \frac{1 - P(n)}{\sum_{k=1}^{n} P(k)}$$</div>
 <div class="viz" id="viz-rate"></div>
 </section>
 
 <section class="sec" id="sw-hibak">
-<h2><span class="num">6</span>Gyakori hibák</h2>
+<h2><span class="num">8</span>Gyakori hibák</h2>
 <div class="compare">
   <div class="bad"><b>✗ „Kamatswapban a névleges tőkét is kicserélik.”</b><p class="ok">✓ Kamatswapban csak a kamatok cserélődnek (nettósítva); a tőkecsere a devizaswap sajátja.</p></div>
   <div class="bad"><b>✗ „A swap azért éri meg, mert az egyik fél mindenhol olcsóbb.”</b><p class="ok">✓ Az abszolút előny nem elég; a nyereség a két kamatkülönbség <i>eltéréséből</i> (komparatív előny) jön.</p></div>
@@ -145,7 +277,7 @@ $$V = 986{,}89 - \frac{898{,}79}{0{,}9295} = 986{,}89 - 966{,}98 = 19{,}90\ \tex
 </section>
 
 <section class="sec" id="sw-quiz">
-<h2><span class="num">7</span>Gyakorló kérdések (a BNP gyakorló feladatsor alapján)</h2>
+<h2><span class="num">9</span>Gyakorló kérdések (a BNP gyakorló feladatsor alapján)</h2>
 <div class="quiz">
 <details><summary>A: fix 10%, változó B+1,4%. B: fix 9,7%, változó B+0,7%. A változót, B fixet szeretne. Tervezz swapot 10 bp jutalékkal, egyformán vonzóan!</summary>
 <div class="ans">Különbségek: fix $0{,}3\%$, változó $0{,}7\%$, tehát A-nak a fix piacon van komparatív előnye. Teljes nyereség $0{,}7 - 0{,}3 = 0{,}4\%$, jutalék után $0{,}3\%$, fejenként $0{,}15\%$. A felvesz fix 10%-ot, B változó B+0,7%-ot. Végső költség: A: B+1,25%, B: 9,55%. Egy lehetséges swap: a bank A-nak 10%-ot fizet, A a banknak B+1,25%-ot; B a banknak 9,55%-ot fizet, a bank B-nek B+0,7%-ot. A bank: $(9{,}55 - 10) + (1{,}25 - 0{,}7) = 0{,}10\%$.</div></details>
@@ -344,6 +476,7 @@ $$V = 986{,}89 - \frac{898{,}79}{0{,}9295} = 986{,}89 - 966{,}98 = 19{,}90\ \tex
     },
     render(c) {
       c.innerHTML = html;
+      KTPlot.deals(c, DEALS);
       vizFlows(c.querySelector('#viz-flows')); vizComp(c.querySelector('#viz-comp')); vizValue(c.querySelector('#viz-value')); vizRate(c.querySelector('#viz-rate'));
       wireJumps(c);
     },

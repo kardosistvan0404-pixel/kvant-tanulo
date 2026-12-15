@@ -95,6 +95,15 @@
         el('path', { d, fill: 'none', stroke: s.color, 'stroke-width': s.width || 2, 'stroke-dasharray': s.dash || '',
           'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, plot);
         if (s.hover !== false) s.data.forEach(p => { if (p[0] >= x0 && p[0] <= x1 && p[1] >= y0 && p[1] <= y1) hoverPts.push({ p, s, line: true }); });
+      } else if (s.type === 'area') {
+        // kitöltött terület a görbe és az alapvonal (s.base, alapból a tengely alja) között
+        const pts = s.data.filter(p => isFinite(X(p[0])) && isFinite(Y(p[1])));
+        if (pts.length > 1) {
+          const b = Y(s.base !== undefined ? s.base : y0);
+          const d = 'M' + X(pts[0][0]).toFixed(1) + ' ' + b.toFixed(1) + pts.map(p => 'L' + X(p[0]).toFixed(1) + ' ' + Math.max(-1e4, Math.min(1e4, Y(p[1]))).toFixed(1)).join('')
+            + 'L' + X(pts[pts.length - 1][0]).toFixed(1) + ' ' + b.toFixed(1) + 'Z';
+          el('path', { d, fill: s.color, 'fill-opacity': s.opacity || 0.25, stroke: 'none' }, plot);
+        }
       } else if (s.type === 'points') {
         s.data.forEach(p => {
           if (!(p[0] >= x0 && p[0] <= x1 && p[1] >= y0 && p[1] <= y1)) return;
@@ -245,11 +254,92 @@
   // százalék LaTeX-ben: 0.0512 -> 5{,}12\%
   const pTex = (v, d = 2) => fmtTex(v * 100, d) + '\\%';
 
+  // ---------- Ügyletábrák ----------
+  // Szereplők (dobozok) és köztük nyilak a pénz- és termékáramlásokkal.
+  // deal(el, { w, h, nodes: { id: { x, y, label, sub, kind, w } }, edges: [{ from, to, label, sub, color, dash, lane, side, at }], notes: [{ x, y, text }] })
+  // A két irányú nyilak lane = 1-gyel automatikusan két oldalra kerülnek.
+  const DCOL = { c1: 'var(--series-1)', c2: 'var(--series-2)', c3: 'var(--series-3)', c4: 'var(--neon-amber)', c5: 'var(--neon-violet)', muted: 'var(--text-secondary)' };
+  function deal(el, o) {
+    const W = o.w || 720, H = o.h || 240, NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('class', 'dealsvg'); svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', o.aria || 'Ügyletábra'); svg.style.minWidth = Math.round(W * (o.minScale || 0.72)) + 'px'; svg.style.maxWidth = Math.round(W * 1.12) + 'px';
+    const defs = el2('defs', {}, svg);
+    const used = new Set((o.edges || []).map(e => e.color || 'c1'));
+    used.forEach(c => { const m = el2('marker', { id: 'dm-' + c + o._id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
+      el2('path', { d: 'M0 0 L10 5 L0 10 z', fill: DCOL[c] || c }, m); });
+    function el2(n, a, p) { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+    const box = id => { const n = o.nodes[id], w = n.w || 150, h = n.h || (n.sub ? 58 : 44); return { cx: n.x, cy: n.y, w, h }; };
+    // a középpontból induló sugár és a doboz szélének metszéspontja
+    const clip = (b, dx, dy, px, py) => { const tx = dx ? (b.w / 2 + 4) / Math.abs(dx) : Infinity, ty = dy ? (b.h / 2 + 4) / Math.abs(dy) : Infinity, t = Math.min(tx, ty); return [px + dx * t, py + dy * t]; };
+    const gE = el2('g', { class: 'd-edges' }, svg), gN = el2('g', { class: 'd-nodes' }, svg), gL = el2('g', { class: 'd-labels' }, svg);
+    (o.edges || []).forEach(e => {
+      const a = box(e.from), b = box(e.to), col = e.color || 'c1';
+      let dx = b.cx - a.cx, dy = b.cy - a.cy; const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
+      const nx = -dy, ny = dx, gap = e.gap || 12, lane = e.lane || 0;
+      const ox = nx * lane * gap, oy = ny * lane * gap;
+      const [x1, y1] = clip(a, dx, dy, a.cx + ox, a.cy + oy), [x2, y2] = clip(b, -dx, -dy, b.cx + ox, b.cy + oy);
+      el2('line', { x1, y1, x2, y2, stroke: DCOL[col] || col, 'stroke-width': e.width || 2.2, 'stroke-dasharray': e.dash || '', 'marker-end': `url(#dm-${col}${o._id})`,
+        ...(e.both ? { 'marker-start': `url(#dm-${col}${o._id})` } : {}) }, gE);
+      if (e.label) {
+        const side = e.side !== undefined ? e.side : (lane < 0 ? -1 : 1), at = e.at !== undefined ? e.at : 0.5;
+        const lx = x1 + (x2 - x1) * at + nx * side * (e.off || 14), ly = y1 + (y2 - y1) * at + ny * side * (e.off || 14);
+        const lines = [e.label].concat(e.sub ? [e.sub] : []), fs = 12.5, lw = Math.max(...lines.map(t => t.length)) * fs * 0.54 + 10, lh = lines.length * 15 + 4;
+        // a felirat a nyíl melletti oldalra kerül; függőleges nyílnál balra/jobbra igazítjuk
+        const anchorShift = Math.abs(nx) > 0.7 ? side * nx * lw / 2 : 0;
+        const cx = lx + anchorShift, cy = ly + (Math.abs(ny) > 0.7 ? side * ny * (lh / 2 - 8) : 0);
+        el2('rect', { x: cx - lw / 2, y: cy - lh / 2, width: lw, height: lh, rx: 6, class: 'd-lbg' }, gL);
+        lines.forEach((t, i) => { const tx = el2('text', { x: cx, y: cy - lh / 2 + 15 + i * 15, 'text-anchor': 'middle', class: i ? 'd-sub' : 'd-lt', fill: i ? '' : (DCOL[col] || col) }, gL); tx.textContent = t; });
+      }
+    });
+    Object.keys(o.nodes).forEach(id => {
+      const n = o.nodes[id], b = box(id), g = el2('g', { class: 'd-node ' + (n.kind || '') }, gN);
+      el2('rect', { x: b.cx - b.w / 2, y: b.cy - b.h / 2, width: b.w, height: b.h, rx: 10 }, g);
+      const t = el2('text', { x: b.cx, y: b.cy + (n.sub ? -4 : 5), 'text-anchor': 'middle', class: 'd-nl' }, g); t.textContent = n.label;
+      if (n.sub) { const s = el2('text', { x: b.cx, y: b.cy + 15, 'text-anchor': 'middle', class: 'd-ns' }, g); s.textContent = n.sub; }
+    });
+    (o.notes || []).forEach(nt => { const t = el2('text', { x: nt.x, y: nt.y, 'text-anchor': nt.anchor || 'middle', class: 'd-note' }, svg); t.textContent = nt.text; });
+    el.innerHTML = ''; el.appendChild(svg);
+    if (o.caption) { const c = document.createElement('div'); c.className = 'deal-cap'; c.innerHTML = o.caption; el.appendChild(c); }
+  }
+  let dealSeq = 0;
+  // Pénzáramlás-idővonal: soronként egy szereplő vagy láb; felfelé nyíl = kap, lefelé = fizet.
+  // cfline(el, { n, ticks: ['0','1',...], rows: [{ name, flows: [{ t, v, text, color }] }], w, rowH })
+  function cfline(el, o) {
+    const NS = 'http://www.w3.org/2000/svg', n = o.n, W = o.w || 720, rowH = o.rowH || 120, left = o.left || 130, right = 30, top = 10;
+    const H = top + o.rows.length * rowH + 30, X = t => left + t * (W - left - right) / n;
+    const mx = Math.max(...o.rows.flatMap(r => r.flows.map(f => Math.abs(f.v))), 1e-9), maxL = rowH / 2 - 22;
+    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('class', 'dealsvg cfl'); svg.style.minWidth = Math.round(W * 0.72) + 'px'; svg.style.maxWidth = Math.round(W * 1.12) + 'px';
+    const id = 'cf' + (++dealSeq);
+    function el2(nm, a, p) { const e = document.createElementNS(NS, nm); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+    const defs = el2('defs', {}, svg);
+    ['c1', 'c2', 'c3', 'c4', 'c5', 'muted'].forEach(c => { const m = el2('marker', { id: id + c, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto' }, defs); el2('path', { d: 'M0 0 L10 5 L0 10 z', fill: DCOL[c] }, m); });
+    o.rows.forEach((r, i) => {
+      const y0 = top + i * rowH + rowH / 2;
+      el2('line', { x1: left - 6, x2: W - right + 6, y1: y0, y2: y0, class: 'cfl-axis' }, svg);
+      const nm = el2('text', { x: 8, y: y0 - 4, class: 'd-nl', 'text-anchor': 'start' }, svg); nm.textContent = r.name;
+      if (r.sub) { const s = el2('text', { x: 8, y: y0 + 13, class: 'd-ns', 'text-anchor': 'start' }, svg); s.textContent = r.sub; }
+      r.flows.forEach(f => {
+        const len = Math.max(16, Math.abs(f.v) / mx * maxL), up = f.v > 0, col = f.color || (up ? 'c3' : 'c2'), x = X(f.t) + (f.dx || 0);
+        const y1 = up ? y0 - 2 : y0 + 2, y2 = up ? y0 - len : y0 + len;
+        el2('line', { x1: x, x2: x, y1, y2, stroke: DCOL[col], 'stroke-width': 3, 'marker-end': `url(#${id}${col})` }, svg);
+        if (f.text) { const t = el2('text', { x, y: up ? y2 - 6 : y2 + 15, 'text-anchor': 'middle', class: 'd-sub cfl-t' }, svg); t.textContent = f.text; }
+      });
+    });
+    (o.ticks || Array.from({ length: n + 1 }, (_, k) => String(k))).forEach((t, k) => { const x = X(k); el2('line', { x1: x, x2: x, y1: top, y2: H - 26, class: 'cfl-tick' }, svg); const tx = el2('text', { x, y: H - 8, 'text-anchor': 'middle', class: 'd-ns' }, svg); tx.textContent = t; });
+    el.innerHTML = ''; el.appendChild(svg);
+    if (o.caption) { const c = document.createElement('div'); c.className = 'deal-cap'; c.innerHTML = o.caption; el.appendChild(c); }
+  }
+  // a [data-deal] helyőrzőket kitölti a megadott leírásokból
+  function deals(root, specs) {
+    root.querySelectorAll('[data-deal]').forEach(el => { const s = specs[el.dataset.deal]; if (!s) return; s._id = ++dealSeq; (s.type === 'cf' ? cfline : deal)(el, s); });
+  }
+
   // egyszerű "viz" keret: cím, megjegyzés, vezérlők, rajzterület, kiírás
   function frame(root, title, note) {
     root.innerHTML = `<div class="viz-title">${title}</div>${note ? `<div class="viz-note">${note}</div>` : ''}<div class="controls"></div><div class="plot"></div><div class="readout"></div><div class="calcbox"></div>`;
     return { ctr: root.querySelector('.controls'), plot: root.querySelector('.plot'), out: root.querySelector('.readout'), calc: root.querySelector('.calcbox') };
   }
 
-  window.KTPlot = { draw, slider, pct, num, niceTicks, rng, normal, normPdf, normCdf, normInv, wireJumps, frame, explain, tex, fmtTex, pTex };
+  window.KTPlot = { draw, slider, pct, num, niceTicks, rng, normal, normPdf, normCdf, normInv, wireJumps, frame, explain, tex, fmtTex, pTex, deal, cfline, deals };
 })();
