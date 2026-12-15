@@ -1,7 +1,9 @@
 /* BNP · Hozamok: befektetési együttható, egyszerű, effektív és loghozam, évesítés, diszkontálás, átlagolás
    Források: BNP tárgykiírás (Száz: AKE 1–2), 3. gyakorlat (G(lin), G(eff), G(log), diszkontfaktorok). */
 (function () {
-  const { draw, slider, pct, num, rng, normal, wireJumps, frame } = KTPlot;
+  const { draw, slider, pct, num, rng, normal, wireJumps, frame, explain, fmtTex, pTex } = KTPlot;
+  const F = (v, d = 2) => fmtTex(v, d), Pc = (v, d = 2) => pTex(v, d);
+  const FP = (v, d = 2) => v < 0 ? `(${fmtTex(v, d)})` : fmtTex(v, d), PP = (v, d = 2) => v < 0 ? `(${pTex(v, d)})` : pTex(v, d);
   const C1 = 'var(--series-1)', C2 = 'var(--series-2)', C3 = 'var(--series-3)', MUTED = 'var(--text-secondary)';
   const p1 = pct(1), p2 = pct(2), p0 = pct(0), n2 = num(2), n3 = num(3), n4 = num(4);
 
@@ -30,11 +32,50 @@
 </section>
 
 <nav class="chips" aria-label="Fejezetek">
-  <a href="#hoz-g">Együttható</a><a href="#hoz-harom">Konvenciók</a><a href="#hoz-atvalt">Átváltás</a><a href="#hoz-gyakori">Gyakoribb kamatozás</a>
+  <a href="#hoz-elmelet">Elmélet</a><a href="#hoz-g">Együttható</a><a href="#hoz-harom">Konvenciók</a><a href="#hoz-atvalt">Átváltás</a><a href="#hoz-gyakori">Gyakoribb kamatozás</a>
   <a href="#hoz-diszkont">Diszkontálás</a><a href="#hoz-additiv">Összeadhatóság</a><a href="#hoz-atlag">Átlagok</a><a href="#hoz-real">Reálhozam</a>
   <a href="#hoz-cf">Pénzáramlások</a><a href="#hoz-hibak">Hibák</a><a href="#hoz-quiz">Gyakorlás</a>
 </nav>
 <p class="hint">Tipp: vidd az egeret egy képletváltozóra vagy egy pontozott aláhúzású fogalomra, és megjelenik a definíciója.</p>
+
+<section class="sec" id="hoz-elmelet">
+<h2><span class="num">0</span>Elméleti háttér: miért ér többet a mai forint?</h2>
+<h3>Egy kis történet</h3>
+<p>A kamatos kamat ősrégi: már a mezopotámiai agyagtáblákon is vannak feladatok arról, mennyi idő alatt duplázódik meg egy kölcsön. A modern matematikai keret a 17. században kezdődik. <b>Jacob Bernoulli</b> 1683-ban azt kérdezte: ha egy évi 100%-os kamatot nem egyszer, hanem félévente, negyedévente, havonta, végül minden pillanatban jóváírnak, akkor a pénz vajon a végtelenségig nő? Kiderült, hogy nem: az $(1 + 1/m)^m$ sorozat egy határértékhez tart, ez a <b>2,71828…</b> szám, amelyet később <b>Leonhard Euler</b> jelölt $e$-vel. A loghozam és a folytonos kamatozás tehát szó szerint a kamatszámításból született. A nominális és a reálkamat megkülönböztetését <b>Irving Fisher</b> tette a közgazdaságtan alapjává (<i>The Theory of Interest</i>, 1930).</p>
+
+<h3>A pénz időértéke</h3>
+<p>Egy mai forint több, mint egy jövőbeli forint, és ennek három független oka van. Az első a <b>türelmetlenség</b>: az emberek a mai fogyasztást előnyben részesítik a későbbivel szemben, ezért a halasztásért kárpótlást várnak. A második a <b>lehetőségköltség</b>: a mai forintot be lehet fektetni, így a jövőben már több lesz belőle; aki ma nem kapja meg, az ettől a hozamtól esik el. A harmadik az <b>infláció</b>: a jövőbeli forint kevesebb jószágot vásárol. (A kockázat egy negyedik ok, de azt a CAPM és a kockázati prémium külön kezeli; ebben a fejezetben a pénzáramlások biztosak.) A kamatláb az az „árfolyam”, amely a mai és a jövőbeli pénzt egymásra váltja: $G(t)$ megmondja, hány jövőbeli forint ér egy mait, a diszkontfaktor $P(t) = 1/G(t)$ pedig fordítva.</p>
+
+<h3>Honnan jönnek a képletek?</h3>
+<p>Mindhárom konvenció egyetlen kérdésre ad más választ: <i>mi kamatozik?</i></p>
+<div class="tiles">
+  <div class="tile t1"><b>Csak a tőke kamatozik</b><p>Minden évben ugyanannyi, $V_0\,r$ kamat jár, a kamat pedig kifizetésre kerül, nem fektetik újra. Évenként összeadva $V_0(1 + rt)$, ez az <strong>egyszerű kamat</strong>.</p></div>
+  <div class="tile t2"><b>A kamat is kamatozik, évente</b><p>Az év végén a kamatot hozzáadják a tőkéhez, így a következő évben már a nagyobb összeg kamatozik: $V_{k+1} = V_k(1+r)$. Ez $t$ év után $(1+r)^t$, ez az <strong>effektív hozam</strong>.</p></div>
+  <div class="tile t3"><b>A kamat azonnal kamatozik</b><p>Ha a jóváírás folyamatos, a vagyon növekedési üteme mindig arányos a vagyonnal: $dV/dt = y\,V$. Ennek a megoldása $V_0 e^{yt}$, ez a <strong>loghozam</strong>.</p></div>
+</div>
+<details class="derive"><summary>Levezetés: miért éppen e a határérték?</summary>
+<p>Évi $m$-szeri jóváírásnál egy év alatt a befektetési együttható $(1 + y/m)^m$. Vegyük a logaritmusát, és használjuk a $\ln(1+x) = x - x^2/2 + x^3/3 - \dots$ sorfejtést kis $x = y/m$-re:</p>
+$$\ln\Big(1 + \frac{y}{m}\Big)^m = m\,\ln\Big(1 + \frac{y}{m}\Big) = m\Big(\frac{y}{m} - \frac{y^2}{2m^2} + \dots\Big) = y - \frac{y^2}{2m} + \dots$$
+<p>Ha $m \to \infty$, minden tag eltűnik az elsőn kívül, tehát a logaritmus $y$-hoz tart, maga az együttható pedig $e^{y}$-hoz. Ebből két dolog is következik. Egyrészt a gyakoribb jóváírás egyre kisebb többletet ad (a $y^2/(2m)$ tag gyorsan csökken), ezért van felső korlát. Másrészt a differenciálegyenletes megfogalmazás ugyanezt adja: a $dV/V = y\,dt$ egyenletet integrálva $\ln V_t - \ln V_0 = y\,t$, azaz $V_t = V_0 e^{yt}$.</p>
+</details>
+
+<h3>Miért szeretik a modellek a loghozamot?</h3>
+<p>A loghozamnak három kényelmes tulajdonsága van, és mindhárom a logaritmus azonosságaiból következik. Először is <b>időben összeadódik</b>: mivel a befektetési együtthatók szorzódnak, a logaritmusuk összeadódik, és összegekkel sokkal könnyebb számolni, mint szorzatokkal. Másodszor a sok kis, független loghozam összege a centrális határeloszlás-tétel miatt közelítőleg <b>normális eloszlású</b>; ebből jön a BSM-modell lognormális árfolyam-feltevése. Harmadszor a loghozam értelmezési tartománya a teljes számegyenes, míg az effektív hozam nem lehet −100% alatt; a normális eloszlás tehát csak a loghozamra lehet egyáltalán értelmes modell.</p>
+<details class="derive"><summary>Levezetés: honnan jön a σ²/2 a számtani és a mértani átlag között?</summary>
+<p>Tegyük fel, hogy az éves loghozam $y \sim N(\mu, \sigma^2)$. A hosszú távon ténylegesen elért növekedést a loghozam átlaga, $\mu$ határozza meg, tehát a mértani átlag $\bar r_G = e^{\mu} - 1$. Egyetlen év <i>várható</i> befektetési együtthatója viszont a lognormális eloszlás várható értéke:</p>
+$$E\big[e^{y}\big] = e^{\mu + \sigma^2/2} \quad\Rightarrow\quad 1 + \bar r_A = (1 + \bar r_G)\,e^{\sigma^2/2}$$
+<p>Logaritmust véve és kis értékekre közelítve: $\ln(1+\bar r_A) \approx \ln(1+\bar r_G) + \sigma^2/2$, ebből $\bar r_G \approx \bar r_A - \sigma^2/2$. A különbség oka a <b>Jensen-egyenlőtlenség</b>: az exponenciális függvény konvex, ezért a felfelé és lefelé ugyanakkora kilengések átlagban többet adnak a várható értékhez, mint amennyit a tipikus pályához. A számtani átlag tehát egy év várható hozamát becsli jól, a mértani átlag a hosszú távon ténylegesen elért növekedést.</p>
+</details>
+
+<h3>A fejezet feltevései, és miért kellenek</h3>
+<div class="assume">
+<p><b>1. A pénzáramlások biztosak.</b> Feltesszük, hogy a betét vagy a kötvény pontosan a megígért összegeket fizeti, a megígért időpontokban. Erre azért van szükség, mert így a diszkontráta tisztán a pénz időértékét méri. Ha a kifizetés bizonytalan (csődkockázat), akkor a hozamba kockázati prémium is beépül, és a diszkontfaktor már nem egy elemi kötvény ára.</p>
+<p><b>2. A kamatot ugyanazon a rátán lehet újrabefektetni.</b> Az effektív és a loghozam képlete azt feltételezi, hogy a jóváírt kamat ugyanazon a $r$-en (vagy $y$-on) kamatozik tovább. Ez teszi a $(1+r)^t$ szorzatot lehetővé. Ha az újrabefektetési ráta változik, a tényleges végső vagyon eltér, és ezt a kötvényeknél újrabefektetési kockázatnak hívjuk.</p>
+<p><b>3. Nincsenek tranzakciós költségek és adók.</b> A számítások szerint a pénz súrlódás nélkül mozgatható, és a teljes kamat a befektetőé. Adó esetén a nettó hozam kisebb, és a különböző konvenciókban más-más módon számít (például a kamatot évente adóztatják, akkor is, ha nem veszik ki).</p>
+<p><b>4. A kamatláb a vizsgált időszakban állandó, vagy ismert.</b> Egy egyszerű képlet, mint a $(1+r)^t$, egyetlen rátát használ minden évre. Ha a ráta évről évre más, akkor a befektetési együttható az évenkénti együtthatók szorzata, és a futamidőnként eltérő rátákból lesz a <a href="#/bnp/hozamgorbe">hozamgörbe</a>.</p>
+<p><b>5. A volatilitási veszteség képlete normális eloszlású loghozamot feltételez.</b> A $\bar r_G \approx \bar r_A - \sigma^2/2$ közelítés pontosan akkor igaz, ha a loghozamok normálisak, és a hozamok nem túl nagyok. Vastag szélű vagy ferde eloszlásnál a különbség nagyobb is lehet, de az irány (a mértani átlag kisebb) mindig igaz.</p>
+</div>
+</section>
 
 <section class="sec" id="hoz-g">
 <h2><span class="num">1</span>A befektetési együttható és a kamattömeg</h2>
@@ -237,6 +278,15 @@ $$r = G_\tau^{1/\tau} - 1, \qquad y = \frac{\ln G_\tau}{\tau}, \qquad r_{\text{l
       const L = 1 + r.value * T.value, E = Math.pow(1 + r.value, T.value), G = Math.exp(r.value * T.value);
       f.out.innerHTML = `<span>${T.value} év után: lineáris <b>${n3(L)}</b>, effektív <b>${n3(E)}</b>, log <b>${n3(G)}</b></span>
         <span>Az effektív és a lineáris eltérése: <b>${p1(E - L)}</b></span>`;
+      const rr = r.value, TT = T.value, c2 = TT * (TT - 1) / 2;
+      explain(f.calc, null, [
+        [`Lineáris kamatozásnál minden évben csak a tőke kamatozik, ezért ${TT} év alatt ${TT}-szer kapjuk meg ugyanazt a kamatot:`, String.raw`G_{\text{lin}} = 1 + r\,t = 1 + ${FP(rr)}\cdot ${TT} = ${F(L, 3)}`],
+        ['Effektív (kamatos kamat) esetén minden év végén a teljes addigi vagyon szorzódik (1 + r)-rel, ezért a szorzó a kitevőbe kerül:', String.raw`G_{\text{eff}} = (1+r)^{t} = ${F(1 + rr)}^{${TT}} = ${F(E, 3)}`],
+        ['Folytonos kamatozásnál ugyanazt a számot loghozamként használjuk, és az exponenciális függvénybe tesszük:', String.raw`G_{\log} = e^{\,r\,t} = e^{${F(rr * TT)}} = ${F(G, 3)}`],
+        [`Miért tér el az effektív a lineáristól? A binomiális tétel szerint az effektív együttható a lineáris tagok után még „kamat a kamatra” tagokat is tartalmaz. A legnagyobb ilyen tag a második, ebben a példában ${n3(c2 * rr * rr)}:`, String.raw`(1+r)^t = \underbrace{1 + t\,r}_{\text{lineáris}} + \underbrace{\tbinom{t}{2} r^2}_{${F(c2 * rr * rr, 3)}} + \tbinom{t}{3} r^3 + \dots`],
+        [rr >= 0 ? 'Pozitív hozamnál ezek a tagok mind pozitívak, ezért hosszabb távon az effektív mindig a lineáris fölé kerül, a folytonos pedig még fölé (az e<sup>rt</sup> sorában minden tag nagyobb).'
+          : 'Negatív hozamnál a páratlan kitevős tagok negatívak, ezért a sorrend megfordul: a lineáris esik a legjobban, a folytonos a legkevésbé (lásd a G értékeket fent).', null],
+      ]);
     }
     upd();
   }
@@ -257,6 +307,14 @@ $$r = G_\tau^{1/\tau} - 1, \qquad y = \frac{\ln G_\tau}{\tau}, \qquad r_{\text{l
         tooltip: (p, s) => `<b>${s.name}</b><br>r = ${p1(p[0])}<br>y = ${p2(p[1])}`,
       });
       f.out.innerHTML = `<span>r = <b>${p1(r.value)}</b> → y = <b>${p2(y)}</b></span><span>eltérés: <b>${p2(r.value - y)}</b> (közelítés r²/2 = ${p2(r.value * r.value / 2)})</span>`;
+      const rv = r.value;
+      explain(f.calc, null, [
+        ['Az átváltás elve: egy év alatt a két konvenciónak ugyanazt a befektetési együtthatót kell adnia.', String.raw`1 + r = e^{\,y} \;\Rightarrow\; y = \ln(1 + r)`],
+        ['Behelyettesítve a beállított effektív hozamot:', String.raw`y = \ln(1 + ${FP(rv)}) = \ln ${F(1 + rv, 2)} = ${F(y, 4)} = ${Pc(y)}`],
+        ['Visszafelé ugyanez exponenciálissal megy, így ellenőrizhető az eredmény:', String.raw`r = e^{\,y} - 1 = e^{${F(y, 4)}} - 1 = ${Pc(rv)}`],
+        ['A különbség nagyságát a logaritmus sorfejtése adja meg. Kis hozamnál a második tag dominál, ezért a loghozam nagyjából r²/2-vel kisebb:', String.raw`\ln(1+r) = r - \tfrac{r^2}{2} + \tfrac{r^3}{3} - \dots \;\Rightarrow\; r - y \approx \tfrac{${F(rv, 2)}^2}{2} = ${Pc(rv * rv / 2)}`],
+        [Math.abs(rv) > 0.3 ? `Itt a hozam már nagy (${p0(rv)}), ezért a közelítés pontatlan: a pontos eltérés ${p2(rv - y)}. A magasabb rendű tagok már számítanak.` : `Itt a pontos eltérés ${p2(rv - y)}, a közelítés tehát jól működik.`, null],
+      ]);
     }
     upd();
   }
@@ -271,6 +329,13 @@ $$r = G_\tau^{1/\tau} - 1, \qquad y = \frac{\ln G_\tau}{\tau}, \qquad r_{\text{l
       const mx = vals[vals.length - 1][1], base = r.value * 0.97;  // a sávok a névleges kamat alól indulnak, hogy a különbség látsszon
       bars.innerHTML = vals.map(([l, v]) => `<div class="hbar"><span class="hb-l">${l}</span><span class="hb-t"><i style="width:${((v - base) / (mx - base) * 100).toFixed(1)}%"></i></span><span class="hb-v">${p2(v)}</span></div>`).join('');
       f.out.innerHTML = `<span>Névleges: <b>${p1(r.value)}</b></span><span>Felső korlát (folytonos): e<sup>r</sup> − 1 = <b>${p2(mx)}</b></span>`;
+      const rv = r.value, mo = Math.pow(1 + rv / 12, 12) - 1;
+      explain(f.calc, null, [
+        [`Évi m-szeri jóváírásnál egy alperiódusra a névleges kamat m-ed része jár. Havi jóváírásnál (m = 12) ez ${p2(rv / 12)}:`, String.raw`\frac{r_{\text{névl}}}{m} = \frac{${Pc(rv)}}{12} = ${Pc(rv / 12, 3)}`],
+        ['Ez a kamat minden hónapban az addigi vagyonra jár, ezért egy év alatt tizenkétszer szorzunk vele:', String.raw`1 + r = \Big(1 + ${F(rv / 12, 5)}\Big)^{12} = ${F(1 + mo, 4)} \;\Rightarrow\; r = ${Pc(mo)}`],
+        ['Minél nagyobb m, annál több „kamat a kamatra” halmozódik fel, de a növekedés lelassul. A határérték az exponenciális függvény:', String.raw`\lim_{m\to\infty}\Big(1 + \frac{${F(rv)}}{m}\Big)^{m} = e^{${F(rv)}} = ${F(1 + mx, 4)} \;\Rightarrow\; r = ${Pc(mx)}`],
+        [`Az évi egyszeri és a folytonos jóváírás közötti teljes különbség csak ${p2(mx - rv)}. Ez nagyjából r²/2 = ${p2(rv * rv / 2)}, ugyanaz az ok, mint az effektív és a loghozam eltérésénél.`, null],
+      ]);
     }
     upd();
   }
@@ -290,6 +355,15 @@ $$r = G_\tau^{1/\tau} - 1, \qquad y = \frac{\ln G_\tau}{\tau}, \qquad r_{\text{l
         tooltip: (p, s) => `<b>${s.name}</b><br>t = ${num(2)(p[0])} év<br>P(t) = ${n4(p[1])}`,
       });
       f.out.innerHTML = `<span>P(5) = <b>${n4(Math.pow(1 + r.value, -5))}</b></span><span>P(10) = <b>${n4(Math.pow(1 + r.value, -10))}</b></span>`;
+      const rv = r.value, g5 = Math.pow(1 + rv, 5);
+      explain(f.calc, null, [
+        ['A diszkontfaktor a befektetési együttható reciproka. 5 évre először kiszámoljuk, mennyivé nő 1 Ft:', String.raw`G(5) = (1 + r)^5 = ${F(1 + rv, 3)}^5 = ${F(g5, 4)}`],
+        ['A mai érték az, amiből 5 év alatt éppen 1 Ft lesz, ezért osztunk:', String.raw`P(5) = \frac{1}{G(5)} = \frac{1}{${F(g5, 4)}} = ${F(1 / g5, 4)}`],
+        ['Értelmezés: egy 5 év múlva esedékes 1000 Ft ma ennyit ér:', String.raw`1000 \cdot ${F(1 / g5, 4)} = ${F(1000 / g5, 2)}\ \text{Ft}`],
+        rv > 0 ? ['A „felezési idő” az a t, ahol a diszkontfaktor 0,5. Mindkét oldal logaritmusát véve t kifejezhető:', String.raw`(1+r)^{-t} = 0{,}5 \;\Rightarrow\; t = \frac{\ln 2}{\ln(1+r)} = \frac{0{,}6931}{${F(Math.log(1 + rv), 4)}} = ${F(half, 1)}\ \text{év}`]
+          : ['Nulla kamatnál a diszkontfaktor minden futamidőre 1: a jövőbeli pénz ugyanannyit ér, mint a mai.', null],
+        ...(rv > 0 ? [[`Fejszámolásra a „72-es szabály” jó közelítés: 72 / ${num(1)(rv * 100)} ≈ ${num(1)(72 / (rv * 100))} év. Ez azért működik, mert ln 2 ≈ 0,69 és ln(1+r) ≈ r, a 72 pedig a valódi 69 kicsit felkerekített, jól osztható változata.`, null]] : []),
+      ]);
     }
     upd();
   }
@@ -303,6 +377,13 @@ $$r = G_\tau^{1/\tau} - 1, \qquad y = \frac{\ln G_\tau}{\tau}, \qquad r_{\text{l
       const rows = [['Kezdés', 1], [`+${p0(x.value)} után`, a], [`majd −${p0(x.value)} után`, b]];
       bars.innerHTML = rows.map(([l, v]) => `<div class="hbar"><span class="hb-l">${l}</span><span class="hb-t"><i style="width:${(v / a * 100).toFixed(1)}%"></i></span><span class="hb-v">${n3(v)}</span></div>`).join('');
       f.out.innerHTML = `<span>Számtani átlag: <b>0%</b></span><span>Tényleges: <b>${p1(b - 1)}</b></span><span>Loghozamok összege: <b>${n3(Math.log(1 + x.value) + Math.log(1 - x.value))}</b> = ln ${n3(b)}</span>`;
+      const xv = x.value, la = Math.log(1 + xv), lb = Math.log(1 - xv);
+      explain(f.calc, null, [
+        ['Az egymás utáni periódusok befektetési együtthatói szorzódnak, nem összeadódnak:', String.raw`G = (1 + ${F(xv)})\cdot(1 - ${F(xv)}) = ${F(1 + xv)}\cdot ${F(1 - xv)} = ${F(b, 4)}`],
+        ['A szorzat egy nevezetes azonosság, ezért a veszteség mindig a mozgás négyzete:', String.raw`(1+x)(1-x) = 1 - x^2 = 1 - ${F(xv * xv, 4)} \;\Rightarrow\; \text{hozam} = ${Pc(b - 1)}`],
+        ['Loghozamokkal ugyanez összeadással megy, és a kumulált loghozamból visszakapjuk a tényleges eredményt:', String.raw`\ln ${F(1 + xv)} + \ln ${F(1 - xv)} = ${F(la, 4)} + ${FP(lb, 4)} = ${F(la + lb, 4)}, \quad e^{${F(la + lb, 4)}} = ${F(b, 4)}`],
+        [`A visszaszerzéshez nem elég +${p0(xv)}: ennyi kell az esés után, hogy visszaérjünk a kiinduló értékre.`, String.raw`(1 - x)(1 + z) = 1 \;\Rightarrow\; z = \frac{x}{1-x} = \frac{${F(xv)}}{${F(1 - xv)}} = ${Pc(xv / (1 - xv), 1)}`],
+      ]);
     }
     upd();
   }
@@ -326,6 +407,15 @@ $$r = G_\tau^{1/\tau} - 1, \qquad y = \frac{\ln G_\tau}{\tau}, \qquad r_{\text{l
       });
       f.out.innerHTML = `<span>Számtani átlag: <b>${p2(sumR / 30)}</b></span><span>Mértani átlag: <b>${p2(geo)}</b></span>
         <span>Közelítés r̄<sub>A</sub> − σ²/2: <b>${p2(sumR / 30 - s.value * s.value / 2)}</b></span><span>Átlagos loghozam: <b>${p2(sumY / 30)}</b></span>`;
+      const sv = s.value, ar = sumR / 30;
+      explain(f.calc, null, [
+        ['A számtani átlag a 30 szimulált éves hozam egyszerű átlaga:', String.raw`\bar r_A = \frac{1}{30}\sum_{k=1}^{30} r_k = \frac{${F(sumR, 3)}}{30} = ${Pc(ar)}`],
+        ['A mértani átlag abból indul, amennyivé ténylegesen nőtt a vagyon, és azt a konstans éves hozamot keresi, amely ugyanide vezetne:', String.raw`G_{30} = \prod_{k=1}^{30}(1 + r_k) = ${F(V, 3)} \;\Rightarrow\; \bar r_G = G_{30}^{1/30} - 1 = ${Pc(geo)}`],
+        ['Ugyanez loghozamokkal: a kumulált loghozam a loghozamok összege, az átlaguk pedig pontosan a mértani átlag loghozam-változata:', String.raw`\bar y = \frac{1}{30}\sum_k \ln(1+r_k) = \frac{${F(sumY, 3)}}{30} = ${Pc(sumY / 30)} = \ln(1 + ${F(geo, 4)})`],
+        ['A volatilitási veszteség becslése a számtani átlagból és a beállított szórásból:', String.raw`\bar r_G \approx \bar r_A - \frac{\sigma^2}{2} = ${Pc(ar)} - \frac{${F(sv)}^2}{2} = ${Pc(ar)} - ${Pc(sv * sv / 2)} = ${Pc(ar - sv * sv / 2)}`],
+        [sv === 0 ? 'Nulla volatilitásnál minden év pontosan 8%, ezért a két átlag egyenlő, és a két pálya egybeesik.'
+          : `A tényleges mértani átlag (${p2(geo)}) és a közelítés (${p2(ar - sv * sv / 2)}) a véletlen minta miatt nem egyezik pontosan, de a különbség iránya mindig ugyanaz: a nagyobb ingadozás csökkenti a ténylegesen elért növekedést. Próbáld ki az „Új minta” gombbal!`, null],
+      ]);
     }
     upd();
   }
@@ -349,6 +439,15 @@ $$r = G_\tau^{1/\tau} - 1, \qquad y = \frac{\ln G_\tau}{\tau}, \qquad r_{\text{l
         tooltip: (p, s) => `<b>${s.name}</b><br>ráta: ${p2(p[0])}<br>PV = ${num(2)(p[1])}`,
       });
       f.out.innerHTML = `<span>Lejáratig számított hozam: <b>${p2(irr)}</b></span><span>${P.value < 100 ? 'Diszkontos ár → IRR > kupon' : P.value > 100 ? 'Prémiumos ár → IRR < kupon' : 'Névértéken → IRR = kupon'}</span>`;
+      const C = 100 * c.value, Pv = P.value, approx = (C + (100 - Pv) / 5) / ((100 + Pv) / 2);
+      const terms = [1, 2, 3, 4, 5].map(t => (C + (t === 5 ? 100 : 0)) / Math.pow(1 + irr, t));
+      explain(f.calc, null, [
+        [`A kötvény pénzáramlása: évente ${num(2)(C)} kupon (a névérték ${p1(c.value)}-a), az 5. évben ezen felül a 100-as névérték. Az IRR az a ráta, amellyel ezek jelenértéke éppen az ár:`, String.raw`${Pv} = \sum_{t=1}^{5}\frac{${F(C)}}{(1+\text{IRR})^{t}} + \frac{100}{(1+\text{IRR})^{5}}`],
+        ['Az egyenletet nem lehet zárt alakban megoldani. Viszont a jelenérték a rátában szigorúan csökkenő, ezért intervallumfelezéssel biztosan megtalálható: ha az adott rátán a PV nagyobb az árnál, a ráta túl kicsi, ha kisebb, túl nagy.', null],
+        ['Ellenőrzés: a megtalált rátával az egyes kifizetések jelenértéke, és az összegük:', String.raw`${terms.map(v => F(v)).join(' + ')} = ${F(terms.reduce((a, b) => a + b, 0))}`],
+        ['A kupon és az IRR viszonya: kuponrátán diszkontálva az ár pontosan 100. Ha az ár ennél kisebb, a befektető a kupon mellett árfolyamnyereséget is kap, ezért a teljes hozam a kupon fölött van, és fordítva.', String.raw`P < 100 \Leftrightarrow \text{IRR} > c, \qquad P > 100 \Leftrightarrow \text{IRR} < c`],
+        ['Gyors közelítés fejszámoláshoz: az éves kupon és az évente egyenletesen elosztott árfolyamnyereség összege, osztva az átlagos befektetett összeggel.', String.raw`\text{IRR} \approx \frac{C + (100 - P)/n}{(100 + P)/2} = \frac{${F(C)} + ${FP((100 - Pv) / 5)}}{${F((100 + Pv) / 2, 1)}} = ${Pc(approx)}`],
+      ]);
     }
     upd();
   }

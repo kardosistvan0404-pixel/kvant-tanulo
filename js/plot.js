@@ -217,8 +217,23 @@
     return katex.renderToString(src, { displayMode: !!display, throwOnError: false, strict: false,
       trust: c => c.command === '\\htmlData' || c.command === '\\htmlClass' });
   }
+  // Ha az ábra egy keskeny .split oszlopban van, a magyarázat a split alá kerül, teljes szélességben,
+  // hogy a képletek ne lógjanak ki. Az eredeti calcbox elem marad a hívó azonosítója.
+  function explainTarget(el) {
+    if (el._kt) return el._kt;
+    const split = el.closest('.split');
+    if (!split) return (el._kt = el);
+    const viz = el.closest('.viz'), t = viz && viz.querySelector('.viz-title');
+    const box = document.createElement('div'); box.className = 'calc-wide';
+    if (t) box.dataset.title = t.textContent;
+    let after = split; while (after.nextElementSibling && after.nextElementSibling.classList.contains('calc-wide')) after = after.nextElementSibling;
+    after.after(box); el.style.display = 'none';
+    return (el._kt = box);
+  }
   function explain(el, title, steps) {
     if (!el) return;
+    const host = el; el = explainTarget(host);
+    if (el !== host && !title) title = 'Hogyan jön ki? Lépésről lépésre' + (el.dataset.title ? ` <span class="calc-of">(${el.dataset.title})</span>` : '');
     el.innerHTML = `<details class="calc" ${el.dataset.open === '0' ? '' : 'open'}><summary>${title || 'Hogyan jön ki? Lépésről lépésre'}</summary><ol>${steps.map(([txt, f]) =>
       `<li><div class="calc-t">${txt}</div>${f ? `<div class="calc-f">${tex(f, true)}</div>` : ''}</li>`).join('')}</ol></details>`;
     const d = el.querySelector('details'); d.addEventListener('toggle', () => { el.dataset.open = d.open ? '1' : '0'; });

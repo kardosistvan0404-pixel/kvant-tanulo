@@ -21,3 +21,16 @@ code { font-size: .92em; background: var(--surface-2); padding: 1px 5px; border-
 .calc-f .katex-display { margin: 4px 0; text-align: left; }
 .calc-f .katex-display > .katex { text-align: left; }
 .assume p { background: var(--surface-1); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 10px 14px; margin: 8px 0; }
+.tile.t3 { border-top: 4px solid var(--series-3); } .tile.t3 svg { color: var(--series-3); }
+.sec h3 { margin: 22px 0 8px; font-size: 1.08em; }
+/* kötvény pénzáramlás-sávok (oszlopok: tőke + kamat egymásra rakva, alul az év) */
+.cfbars { display: flex; align-items: stretch; gap: 6px; height: 200px; padding: 8px 4px 0; }
+.cfb { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; }
+.cfs { width: 100%; max-width: 48px; margin: 0 auto; }
+.cfb .cfs:last-of-type { border-radius: 4px 4px 0 0; }
+.cfb > span { text-align: center; font-size: 12px; color: var(--text-secondary); padding-top: 4px; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+/* keskeny oszlopban lévő ábrák magyarázata: a split alatt, teljes szélességben */
+.calc-wide { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 4px 16px 10px; margin: 12px 0; }
+.calc-wide .calc { border-top: 0; margin-top: 0; }
+.calc-of { font-weight: 400; color: var(--text-secondary); }
+.calc-f .katex-display > .katex { font-size: 1.1em; }
