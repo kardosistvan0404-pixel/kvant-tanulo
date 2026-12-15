@@ -36,7 +36,7 @@ KT.subjects = [
       { id: 't10', title: '10. Merton (KMV) modell', file: true, keys: ['Részvény = call, hitel = PV(D) − put', 'Kalibráció: V₀ és σ_V', 'Distance to default', 'EDF, csődpont', 'Felárgörbe, valós vs. kockázatsemleges PD', 'KMV a gyakorlatban'] },
       { id: 't11', title: '11. CreditMetrics, átmenetmátrix', file: true, keys: ['Átmenetmátrix, Pⁿ', 'CreditMetrics: újraértékelés, VaR', 'Gauss-kopula korreláció', 'Portfólió hitel-VaR', 'CreditRisk+', 'Vasicek és Bázel II tőke'] },
       { id: 't12', title: '12. Partnerkockázat, CVA', file: true, keys: ['Kitettség: EE, PFE', 'Bilaterális vs. CCP, nettósítás', 'CCP veszteségfedezési lépcső', 'Biztosíték, CSA, kockázati időszak', 'CVA, DVA, rossz irányú kockázat', 'SA-CCR'] },
-      { id: 't13', title: '13. Működési kockázat', keys: ['Bázel II módszerek', 'AMA modell'] },
+      { id: 't13', title: '13. Működési kockázat', file: true, keys: ['Definíció, eseménytípusok', 'BIA, TSA, AMA', 'Az AMA feltételei', 'Gyakoriság × súlyosság (LDA)', 'Forgatókönyvek, biztosítás', 'Új sztenderd módszer (BI, ILM)'] },
       { id: 't14', title: '14. Rendszerkockázat', keys: ['Mag–periféria modell', 'Magsági mutató', 'Hálózatelméleti alapfogalmak'] },
       { id: 't15', title: '15. Stressztesztelés', keys: ['Forgatókönyvelemzés', 'Fordított stresszteszt'] },
       { id: 't16', title: '16. ERM, CFaR, EaR', keys: ['ERM koncepció', 'CFaR, EaR', 'Korrelált faktorok szimulációja'] },
