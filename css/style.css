@@ -1,17 +1,21 @@
 :root {
   color-scheme: light;
-  --bg: #fbfaf8; --surface-1: #ffffff; --surface-2: #f3f1ed; --border: #e2ded6;
-  --text-primary: #191919; --text-secondary: #666666; --accent: #257de0;
-  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894;
-  --good: #008a17; --bad: #ec4647; --grid: #ebe8e2;
+  --bg: #f4f5fb; --surface-1: #ffffff; --surface-2: #eef0fa; --border: #e3e6f3;
+  --text-primary: #14162b; --text-secondary: #5d6280; --accent: #5b4bdb;
+  --series-1: #5b4bdb; --series-2: #f0604d; --series-3: #0fa596;
+  --good: #12924a; --bad: #e5484d; --grid: #eceefa;
+  --shadow: 0 1px 2px rgba(20,22,43,.05), 0 8px 24px -8px rgba(20,22,43,.12);
+  --hero-bg: linear-gradient(135deg, #3b2bb8 0%, #6d4ae8 55%, #c04fd8 100%);
 }
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --bg: #121212; --surface-1: #191919; --surface-2: #222222; --border: #333333;
-    --text-primary: #efefef; --text-secondary: #9c9c9c; --accent: #338ced;
-    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
-    --good: #0aac23; --bad: #eb6263; --grid: #2a2a2a;
+    --bg: #0f1020; --surface-1: #181a2e; --surface-2: #21243b; --border: #2b2f4a;
+    --text-primary: #ecedf7; --text-secondary: #a0a4c0; --accent: #8f82ff;
+    --series-1: #8f82ff; --series-2: #ff7a66; --series-3: #2dd4bf;
+    --good: #34c77b; --bad: #ff6b6f; --grid: #24273f;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px -10px rgba(0,0,0,.6);
+    --hero-bg: linear-gradient(135deg, #2a1f86 0%, #4e36b8 55%, #8a3aa0 100%);
   }
 }
 * { box-sizing: border-box; }
@@ -102,8 +106,7 @@ table.t th, table.t td { border-bottom: 1px solid var(--border); padding: 5px 12
 .deftip b { display: block; margin-bottom: 2px; }
 /* ---- vizuális témaoldal-elemek ---- */
 .hero { --hero-accent: #ffb27a; --hero-good: #5fe3a1; --hero-bad: #ff8a8a;
-  background: #0f2f66; color: #f3f6fb; border-radius: 16px; padding: 28px clamp(18px, 3vw, 36px) 22px; margin: -8px 0 18px; }
-@media (prefers-color-scheme: dark) { .hero { background: #10264d; } }
+  background: var(--hero-bg); color: #f3f6fb; border-radius: 24px; box-shadow: 0 20px 50px -24px rgba(91,75,219,.65); padding: 28px clamp(18px, 3vw, 36px) 22px; margin: -8px 0 18px; }
 .hero h1 { color: #fff; font-size: clamp(26px, 3.6vw, 38px); line-height: 1.12; margin: 2px 0 8px; }
 .hero-kicker { margin: 0; font-size: 13px; color: #b9c7e2; }
 .hero-lead { margin: 0 0 6px; font-size: 17px; color: #dbe4f4; max-width: 60ch; }
@@ -169,3 +172,23 @@ h2 .num { display: inline-grid; place-items: center; width: 30px; height: 30px; 
 .adj-t .d { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid var(--surface-1); }
 .adj-t .raw { background: var(--text-secondary); } .adj-t .new { background: var(--series-1); }
 @media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); } .story { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* ---- B téma: modern, kártyás megjelenés ---- */
+body { font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+h1, h2 { letter-spacing: -.02em; font-weight: 800; }
+h2 { border-top: 0; }
+.topbar { background: color-mix(in srgb, var(--surface-1) 82%, transparent); backdrop-filter: blur(10px); }
+.sidebar li a.active { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); }
+.card, .fcard, .tile, .mini, .viz, .box, .derive, .compare > div, .glossary > div, .quiz details {
+  border-color: transparent; border-radius: 18px; box-shadow: var(--shadow); }
+.card { transition: transform .15s, box-shadow .15s; }
+.card:hover { transform: translateY(-2px); border-color: transparent; box-shadow: 0 2px 4px rgba(20,22,43,.06), 0 14px 32px -10px rgba(91,75,219,.35); }
+.story a { background: rgba(255,255,255,.14); backdrop-filter: blur(4px); }
+.story a:hover { background: rgba(255,255,255,.22); }
+.callout { border-radius: 18px; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, var(--surface-1)), color-mix(in srgb, #c04fd8 8%, var(--surface-1))); }
+h2 .num { background: linear-gradient(135deg, var(--accent), #c04fd8); }
+.chips { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(6px); }
+.chips a { border-color: transparent; box-shadow: 0 2px 8px -2px rgba(20,22,43,.18); }
+.tile.t1, .tile.t2 { border-top-width: 4px; border-top-style: solid; }
+.tile.t1 { border-top-color: var(--series-1); } .tile.t2 { border-top-color: var(--series-2); }
+.tile.good { border-left: 5px solid var(--good); } .tile.bad { border-left: 5px solid var(--bad); }
+button.btn { border-radius: 10px; }
