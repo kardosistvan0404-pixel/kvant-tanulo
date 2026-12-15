@@ -22,7 +22,7 @@
   const DEALS = {
     seller: { w: 900, h: 300, aria: 'Opció eladása és fedezése a kötvény–részvény piacon',
       nodes: { V: party(150, 70, 'Opció vevője', 'kifizetést vár T-ben', 'mkt', 220), E: party(450, 70, 'Opció eladója', 'kiírja és fedezi', 'me', 220), K: party(750, 70, 'Kötvény (bankbetét)', 'B(t) = (1 + r)ᵗ B(0)', 'bank', 230), R: party(750, 230, 'Részvény', 'S(t), véletlen ár', 'mkt', 200) },
-      edges: [{ from: 'V', to: 'E', label: 'ár C (t = 0)', color: 'c3', lane: -1 }, { from: 'E', to: 'V', label: 'f_T (t = T)', color: 'c2', lane: -1 },
+      edges: [{ from: 'V', to: 'E', label: 'ár C (t = 0)', color: 'c3', lane: -1 }, { from: 'E', to: 'V', label: 'kifizetés fᴛ (t = T)', color: 'c2', lane: -1 },
         { from: 'E', to: 'K', label: 'β(t) darab', color: 'c1', lane: -1 }, { from: 'K', to: 'E', label: 'kamat', color: 'c3', lane: -1 }, { from: 'E', to: 'R', label: 'γ(t) darab', color: 'c4' }],
       caption: 'Az opció eladója a kapott C árat a kötvény–részvény piacon fekteti be, és a portfólióját minden kereskedési időpontban átrendezi. Ha a stratégia önfinanszírozó (közben nem tesz bele és nem vesz ki pénzt), és a lejáratkori érték minden lehetséges kimenetben legalább akkora, mint a kifizetés, akkor ez egy fedezeti stratégia (hedge). A fair ár az a legkisebb kezdőtőke, amellyel ez lehetséges.' },
     sfcf: { type: 'cf', n: 3, w: 720, rowH: 130, left: 200, right: 70, ticks: ['0', '1', '2', '3'],
