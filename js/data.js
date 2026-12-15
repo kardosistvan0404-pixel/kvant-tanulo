@@ -46,7 +46,7 @@ KT.subjects = [
     id: 'pfm', title: 'Pénzügyi Folyamatok Matematikája I', short: 'PFM',
     desc: 'Diszkrét és folytonos idejű piacok, martingálmérték, eszközárazási alaptételek, Itô, Girszanov, BS.',
     topics: [
-      { id: 'diszkret', title: 'Diszkrét idejű kötvény–részvény piac', keys: ['Befektetési stratégia, értékfolyamat', 'Önfinanszírozó stratégia', 'Fedezeti stratégia (hedge)'] },
+      { id: 'diszkret', file: true, title: 'Diszkrét idejű kötvény–részvény piac', keys: ['Befektetési stratégia, értékfolyamat', 'Önfinanszírozó stratégia', 'Fedezeti stratégia (hedge)'] },
       { id: 'martingal', title: 'Martingálmérték bináris piacon', keys: ['Martingál tulajdonság', 'Elégségességi lemma', 'Martingál reprezentáció'] },
       { id: 'amerikai', title: 'Amerikai opciók, optimális megállítás', keys: ['Snell-burkoló', 'Doob–Meyer-felbontás'] },
       { id: 'alaptetel', title: 'Az eszközárazás I. és II. alaptétele', keys: ['Arbitrázsmentesség és martingálmérték', 'Piacok teljessége'] },
