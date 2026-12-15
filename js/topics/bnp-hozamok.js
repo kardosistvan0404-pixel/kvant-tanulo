@@ -40,6 +40,16 @@
 
 <section class="sec" id="hoz-elmelet">
 <h2><span class="num">0</span>Elméleti háttér: miért ér többet a mai forint?</h2>
+<h3>Alapfogalmak, mielőtt belevágunk</h3>
+<div class="concepts">
+  <div><b>Hozam</b><i>return</i><p>Megmutatja, hogy egy befektetés értéke egy adott időszak alatt mennyivel nőtt a kiinduló értékhez képest. A hozam tehát egy arány, nem egy forintösszeg: 10 000 Ft-on 1 000 Ft nyereség ugyanakkora hozam, mint 1 millión 100 000 Ft.</p></div>
+  <div><b>Kamatláb és hozam</b><i>interest rate vs. return</i><p>A kamatláb előre <i>megígért</i> díj a pénz kölcsönadásáért (betét, kötvény). A hozam az, amit ténylegesen elérünk, és részvényeknél előre nem is ismert. Ebben a fejezetben a két szót sokszor felcserélhetően használjuk, mert biztos pénzáramlásokkal számolunk.</p></div>
+  <div><b>Kamatjóváírás (tőkésítés)</b><i>compounding</i><p>Az a pillanat, amikor a kamatot hozzáadják a tőkéhez, és onnantól az is kamatozik. Ha évente egyszer írják jóvá, a második évben már a kamat is kamatot hoz. Minél gyakoribb a jóváírás, annál több ilyen „kamat a kamatra” halmozódik fel.</p></div>
+  <div><b>Konvenció</b><i>convention</i><p>Piaci megállapodás arról, hogyan fordítjuk le a növekedést egy éves százalékra, és hogyan mérjük az időt. Ugyanazt a befektetést különböző konvenciókban különböző számok írják le, ezért egy százalék csak a konvencióval együtt értelmes. Részletesen <a href="#hoz-harom">a 2. részben</a>.</p></div>
+  <div><b>Évesítés</b><i>annualisation</i><p>Egy nem egyéves időszak hozamának átszámítása éves szintre, hogy különböző hosszú befektetéseket össze lehessen hasonlítani. Egy negyedéves 2% és egy kétéves 21% csak évesítve vethető össze, és az évesítés eredménye is konvenciótól függ.</p></div>
+  <div><b>Jelenérték és diszkontálás</b><i>present value, discounting</i><p>A jövőben esedékes pénz mai értéke. Úgy kapjuk, hogy a jövőbeli összeget visszafelé „kamatoztatjuk”, azaz elosztjuk a befektetési együtthatóval. A diszkontálás a kamatozás fordítottja: az mondja meg, mennyit kellene ma befektetni, hogy a jövőben éppen az adott összeg legyen.</p></div>
+  <div><b>Nominális és reál</b><i>nominal vs. real</i><p>A nominális hozam forintban méri a növekedést, a reálhozam vásárlóerőben, vagyis az inflációval korrigálva. Ha a pénz 5%-ot kamatozik, de az árak 5%-kal nőnek, a nominális hozam 5%, a reálhozam nulla.</p></div>
+</div>
 <h3>Egy kis történet</h3>
 <p>A kamatos kamat ősrégi: már a mezopotámiai agyagtáblákon is vannak feladatok arról, mennyi idő alatt duplázódik meg egy kölcsön. A modern matematikai keret a 17. században kezdődik. <b>Jacob Bernoulli</b> 1683-ban azt kérdezte: ha egy évi 100%-os kamatot nem egyszer, hanem félévente, negyedévente, havonta, végül minden pillanatban jóváírnak, akkor a pénz vajon a végtelenségig nő? Kiderült, hogy nem: az $(1 + 1/m)^m$ sorozat egy határértékhez tart, ez a <b>2,71828…</b> szám, amelyet később <b>Leonhard Euler</b> jelölt $e$-vel. A loghozam és a folytonos kamatozás tehát szó szerint a kamatszámításból született. A nominális és a reálkamat megkülönböztetését <b>Irving Fisher</b> tette a közgazdaságtan alapjává (<i>The Theory of Interest</i>, 1930).</p>
 
@@ -93,6 +103,22 @@ $$E\big[e^{y}\big] = e^{\mu + \sigma^2/2} \quad\Rightarrow\quad 1 + \bar r_A = (
 
 <section class="sec" id="hoz-harom">
 <h2><span class="num">2</span>A három konvenció</h2>
+<h3>Mi az a konvenció, és miért van belőle több?</h3>
+<p>A konvenció szó szerint <b>megállapodás</b>. A hozamszámításban azt rögzíti, hogyan fordítjuk le a megfigyelt növekedést, a $G$ befektetési együtthatót egyetlen éves százalékos számra. A pénz viselkedése ettől nem változik: ha 100-ból két év alatt 121 lett, az tény. A kérdés csak az, milyen „nyelven” mondjuk ki. Jó analógia a hőmérséklet: 20 °C és 68 °F ugyanaz a meleg, csak két skálán. Ezért egy „10%-os hozam” önmagában nem teljes információ: hozzá kell tenni, hogy egyszerű, effektív vagy loghozamról van szó.</p>
+<p>Egy konvenció két dolgot rögzít:</p>
+<div class="tiles">
+  <div class="tile t1"><b>1. A kamatozási szabályt</b><p>Hogyan kapjuk a rátából a befektetési együtthatót: lineárisan ($1 + rt$), évenkénti kamatos kamattal ($(1+r)^t$), évi $m$-szeri jóváírással, vagy folytonosan ($e^{yt}$).</p></div>
+  <div class="tile t2"><b>2. Az idő mérését (napszámítás)</b><p>Hogyan lesz a napokból „év”: <strong>tényleges/360</strong> (a pénzpiacon gyakori), <strong>tényleges/365</strong>, <strong>30/360</strong> (minden hónap 30 napnak számít), vagy tényleges/tényleges. Ugyanaz a 90 napos betét 8%-on tényleges/360 szerint $100\cdot0{,}08\cdot90/360 = 2{,}00$, tényleges/365 szerint $1{,}97$ kamatot hoz.</p></div>
+</div>
+<p><b>Miért nem használ mindenki egyet?</b> Mert mindegyik másra jó. A lineáris a legegyszerűbb, és egy éven belül, ahol nincs közbenső jóváírás, pontosan azt írja le, ami történik. Az effektív hozam teszi összehasonlíthatóvá a különböző futamidejű és jóváírású termékeket, ezért a jogszabályok is ezt írják elő a lakossági termékekre. A loghozam a matematikában a legkényelmesebb, mert időben összeadódik. A piacok történetileg más-más konvenciót rögzítettek, és ezeket ma már a szerződések és a jegyzések is így használják.</p>
+<table class="t"><tr><th>Konvenció</th><th>Hol találkozunk vele?</th><th>Miért ott?</th></tr>
+<tr><td>Egyszerű (lineáris)</td><td>Rövid lejáratú pénzpiaci termékek, bankközi kamatlábak (pl. BUBOR), egy éven belüli betétek kamata</td><td>Egy periódusban egyszer fizetnek kamatot, nincs mit tőkésíteni; egyszerű számolni</td></tr>
+<tr><td>Effektív (éves kamatos kamat)</td><td>Kötvények lejáratig számított hozama, EBKM a betéteknél, THM a hiteleknél</td><td>Összehasonlíthatóvá teszi a különböző futamidejű és jóváírású termékeket</td></tr>
+<tr><td>Névleges, évi m-szeri jóváírással</td><td>„Évi 12% havi tőkésítéssel” típusú banki kamat, félévente kuponos kötvények hozama</td><td>Ez követi a tényleges jóváírási ütemet; az effektív hozamot ebből kell kiszámolni</td></tr>
+<tr><td>Folytonos (log)</td><td>Elméleti modellek (BSM, kamatlábmodellek), idősorelemzés, kockázatkezelés</td><td>Időben összeadódik, és a normális eloszlással jól kezelhető</td></tr>
+</table>
+<p class="small">EBKM: egységesített betéti kamatláb mutató, THM: teljes hiteldíj mutató. Mindkettő effektív éves szám, éppen azért, hogy a különböző ajánlatok összevethetők legyenek.</p>
+<h3>A három kamatozási szabály</h3>
 <div class="fgrid">
   <div class="fcard"><span class="flabel">Egyszerű (lineáris) kamatozás</span>$$G_{\text{lin}}(t) = 1 + r_{\text{lin}}\,t$$<p class="small">A kamat nem kamatozik. Rövid (egy éven belüli) betéteknél, pénzpiaci termékeknél használják.</p></div>
   <div class="fcard"><span class="flabel">Effektív (kamatos kamat)</span>$$G_{\text{eff}}(t) = (1+r)^{t}$$<p class="small">Évente egyszer jóváírt, újrabefektetett kamat. A „hozam” szó alapértelmezése.</p></div>

@@ -44,6 +44,17 @@
 
 <section class="sec" id="capm-elmelet">
 <h2><span class="num">0</span>Elméleti háttér: honnan jön a CAPM?</h2>
+<h3>Alapfogalmak, mielőtt belevágunk</h3>
+<div class="concepts">
+  <div><b>Várható hozam</b><i>expected return</i><p>A lehetséges hozamok valószínűségekkel súlyozott átlaga: amit „átlagosan” várunk egy befektetéstől. Nem azt jelenti, hogy pontosan ennyit kapunk, csak hogy sok ismétlésben ez lenne az átlag. A gyakorlatban múltbeli átlagokból vagy modellből becsüljük.</p></div>
+  <div><b>Szórás (volatilitás)</b><i>standard deviation</i><p>Megmutatja, mennyire ingadozik a hozam az átlaga körül. Minél nagyobb, annál bizonytalanabb a kimenet. A portfólióelméletben ez a kockázat mértéke.</p></div>
+  <div><b>Kovariancia és korreláció</b><i>covariance, correlation</i><p>Azt mérik, mennyire mozog együtt két hozam. A korreláció a kovariancia −1 és 1 közé normált változata: 1 esetén mindig együtt mozognak, 0 esetén függetlenül, −1 esetén mindig ellentétesen. Minél kisebb a korreláció, annál jobban csökkenti a kockázatot a két eszköz együttes tartása.</p></div>
+  <div><b>Diverzifikáció</b><i>diversification</i><p>A vagyon szétosztása sok, nem tökéletesen együtt mozgó eszköz között. Az egyes cégek saját meglepetései (egy rossz termék, egy jó szerződés) kioltják egymást, így a portfólió kockázata kisebb lesz, mint az elemek átlagos kockázata.</p></div>
+  <div><b>Szisztematikus és egyedi kockázat</b><i>systematic vs. idiosyncratic</i><p>Az egyedi kockázat egy cégre jellemző, és diverzifikációval eltüntethető. A szisztematikus kockázat az egész piacot éri (recesszió, kamatemelés), ezért diverzifikációval sem tűnik el. A CAPM legfontosabb állítása, hogy csak ez utóbbiért jár többlethozam.</p></div>
+  <div><b>Kockázatmentes eszköz</b><i>risk-free asset</i><p>Olyan befektetés, amelynek a hozama a vizsgált időszakra biztos, például egy rövid lejáratú állampapír. A hozama, $r_f$, a pénz tiszta időértéke; minden kockázatos befektetésnek ennél többet kell ígérnie.</p></div>
+  <div><b>Kockázati prémium</b><i>risk premium</i><p>A várható hozam és a kockázatmentes hozam különbsége: ennyit kér a befektető azért, hogy kockázatot vállaljon. A piaci kockázati prémium, $E(r_M) - r_f$, a teljes piac kockázatáért járó jutalom.</p></div>
+  <div><b>Piaci portfólió</b><i>market portfolio</i><p>Elméletben az összes kockázatos eszköz, mindegyik a piaci értéke arányában. A gyakorlatban egy széles részvényindexszel (például S&amp;P 500) közelítjük. A béta mindig ehhez képest méri a kockázatot.</p></div>
+</div>
 <h3>Egy kis történet</h3>
 <p>A modell három lépésben született. <b>Harry Markowitz</b> 1952-ben megmutatta, hogy a befektetőnek nem az egyes értékpapírok, hanem a <i>portfólió</i> hozamát és kockázatát kell néznie, és hogy a kockázatot a kovarianciák miatt diverzifikációval csökkenteni lehet. Ebből született az átlag–variancia optimalizálás és a hatékony front. <b>James Tobin</b> 1958-ban hozzátette a kockázatmentes eszközt, és belátta a szeparációs tételt: a kockázatos portfólió összetétele független attól, mennyire kockázatkerülő valaki. Végül <b>William Sharpe</b> (1964), <b>John Lintner</b> (1965) és <b>Jan Mossin</b> (1966) feltette a kérdést: mi történik, ha <i>mindenki</i> így gondolkodik? A válasz az egyensúlyi árazási modell, a CAPM. Markowitz és Sharpe 1990-ben közgazdasági Nobel-díjat kapott.</p>
 

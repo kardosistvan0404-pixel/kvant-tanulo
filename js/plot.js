@@ -204,9 +204,13 @@
   }
   // fejezetugró linkek (.chips, .story) görgessenek, ne a hash-routert váltsák
   function wireJumps(c) {
-    c.querySelectorAll('.chips a, .story a').forEach(a => a.addEventListener('click', ev => {
-      const t = c.querySelector(a.getAttribute('href')); if (!t) return; ev.preventDefault(); t.scrollIntoView({ behavior: 'smooth' });
-    }));
+    // minden oldalon belüli #azonosító link görgessen (a #/... linkek továbbra is a routerhez mennek)
+    c.addEventListener('click', ev => {
+      const a = ev.target.closest && ev.target.closest('a[href^="#"]'); if (!a) return;
+      const h = a.getAttribute('href'); if (h.startsWith('#/') || h === '#') return;
+      let t = null; try { t = c.querySelector(h); } catch (e) { return; }
+      if (!t) return; ev.preventDefault(); t.scrollIntoView({ behavior: 'smooth' });
+    });
   }
   // Lépésenkénti, magyarázott számolás egy ábra alá.
   // explain(elem, 'Cím', [['magyarázó szöveg', 'LaTeX képlet behelyettesítve'], ...])

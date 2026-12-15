@@ -31,6 +31,17 @@
 
 <section class="sec" id="kv-hatter">
 <h2><span class="num">0</span>Elméleti háttér: a kötvény mint elemi kötvények csomagja</h2>
+<h3>Alapfogalmak, mielőtt belevágunk</h3>
+<div class="concepts">
+  <div><b>Kötvény</b><i>bond</i><p>Hitelviszonyt megtestesítő értékpapír: aki megveszi, pénzt kölcsönöz a kibocsátónak (államnak, cégnek), amely cserébe előre rögzített időpontokban kamatot és tőkét fizet. A részvénnyel szemben nem tulajdonrészt ad, hanem követelést.</p></div>
+  <div><b>Névérték</b><i>face value, par</i><p>Az az összeg, amelyre a kamatot számolják, és amelyet a futamidő alatt (vagy a végén) visszafizetnek. A példákban 100, így az árat a névérték százalékában olvashatjuk.</p></div>
+  <div><b>Kupon és névleges kamatláb</b><i>coupon</i><p>A kupon a kötvény időszakos kamatfizetése. A névleges kamatláb a kupon a névérték százalékában, éves szinten: 6%-os névleges kamatlábú, 100-as névértékű kötvény évente 6-ot fizet (félévente fizetve kétszer 3-at). Ez a szerződésben rögzített szám, nem a piaci hozam.</p></div>
+  <div><b>Par, diszkontos, prémiumos</b><i>at par, discount, premium</i><p>Egy kötvény „parin” van, ha az ára a névértéke. Ha olcsóbb, diszkontos, ha drágább, prémiumos. Az ár azért tér el a névértéktől, mert a piaci hozam eltér a kupontól: ha a piac többet vár, mint amennyit a kupon fizet, csak alacsonyabb áron veszik meg.</p></div>
+  <div><b>Lejáratig számított hozam (YTM)</b><i>yield to maturity</i><p>Az az egyetlen éves hozam, amellyel a kötvény összes kifizetését diszkontálva éppen a mai árat kapjuk. Az ár és a hozam ugyanannak a ténynek két leírása: ha az egyiket ismerjük, a másik kiszámolható.</p></div>
+  <div><b>Bázispont</b><i>basis point, bp</i><p>A hozamok változásának szokásos egysége: egy bázispont 0,01 százalékpont. Ha a hozam 5,00%-ról 5,25%-ra nő, az 25 bázispontos emelkedés.</p></div>
+  <div><b>Kamatlábkockázat</b><i>interest rate risk</i><p>Annak a veszélye, hogy a piaci hozamok változnak, és ezért változik a kötvény ára vagy az újrabefektetett kuponok hozama. Két, egymással ellentétes formája az árfolyamkockázat és az újrabefektetési kockázat. Az átlagidő méri, a konvexitás pontosítja, az immunizáció kezeli.</p></div>
+  <div><b>Napszámítási konvenció</b><i>day count convention</i><p>Megállapodás arról, hogyan számoljuk a napokból az eltelt időt (például tényleges/365, 30/360). A felhalmozott kamat kiszámításánál ez dönti el, hány nap kamata jár az eladónak. A konvenciók általános szerepéről <a href="#/bnp/hozamok">a Hozamok fejezetben</a> olvashatsz.</p></div>
+</div>
 <h3>Egy kis történet</h3>
 <p>Az államok már a középkorban adósságpapírokkal finanszírozták magukat: Velence a 12–13. században kötelező kölcsönöket (<i>prestiti</i>) bocsátott ki, amelyek kamatot fizettek és adhatók-vehetők voltak. A 18. századi angol <i>consol</i> lejárat nélküli, örökjáradék-kötvény volt. A kamatlábérzékenység mérése sokkal később született meg. <b>Frederick Macaulay</b> 1938-ban, amerikai kötvényhozamokat vizsgálva vezette be az átlagidőt (duration), mert a lejárat félrevezető mérőszámnak bizonyult: két ugyanolyan lejáratú kötvény nagyon különbözően reagálhat. <b>John Hicks</b> 1939-ben tőle függetlenül ugyanerre jutott, az ár hozam szerinti rugalmasságaként. <b>Frank Redington</b> brit aktuárius 1952-ben a biztosítók számára írta le az immunizációt, <b>Lawrence Fisher és Roman Weil</b> 1971-ben pedig megmutatta, mikor működik pontosan.</p>
 

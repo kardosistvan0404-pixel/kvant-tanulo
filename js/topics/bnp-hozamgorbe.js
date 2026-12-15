@@ -31,6 +31,17 @@
 
 <section class="sec" id="hg-hatter">
 <h2><span class="num">0</span>Elméleti háttér: mit mér a hozamgörbe, és miért egyértelmű?</h2>
+<h3>Alapfogalmak, mielőtt belevágunk</h3>
+<div class="concepts">
+  <div><b>Futamidő és lejárat</b><i>maturity</i><p>A lejárat az a nap, amikor a kötvény utolsó kifizetése esedékes, a futamidő pedig a mától addig hátralévő idő években. A hozamgörbe vízszintes tengelyén mindig a futamidő áll.</p></div>
+  <div><b>Elemi (zérókupon) kötvény</b><i>zero-coupon bond</i><p>Olyan kötvény, amely egyetlen kifizetést ad, a lejáratkor. Közbenső kamatot nem fizet, ezért a névértékénél olcsóbban vesszük meg, és a hozama az ár és a névérték különbségéből jön. Mivel egyetlen időponthoz tartozik, a hozama tisztán egy futamidő hozama.</p></div>
+  <div><b>Spot hozam</b><i>spot rate</i><p>A ma induló, $t$ évre szóló befektetés éves hozama. A „spot” azonnalit jelent: a pénzt ma adjuk oda. A $t$ éves spot hozam az egész 0–$t$ időszak átlagos éves hozama.</p></div>
+  <div><b>Forward hozam</b><i>forward rate</i><p>Olyan kamatláb, amelyben <i>ma</i> állapodunk meg, de egy <i>jövőbeli</i> időszakra vonatkozik, például az egy év múlva induló egyéves befektetésre. A „forward” előre rögzítettet jelent: a feltételek ma dőlnek el, a pénz később mozdul.</p></div>
+  <div><b>Átlag- és határhozam</b><i>average vs. marginal</i><p>A spot hozam a teljes időszak átlaga, a forward az utolsó, hozzáadott időszak saját hozama. Ha egy hosszabb befektetés átlaga nő, akkor a hozzáadott időszak hozamának az átlag felett kell lennie, ahogy egy diák átlaga is csak akkor nő, ha az új jegy az átlagnál jobb.</p></div>
+  <div><b>Arbitrázs</b><i>arbitrage</i><p>Kockázat és saját pénz nélküli biztos nyereség, például ugyanazt olcsón megvenni és drágán eladni. Hatékony piacon nem maradhat fenn, mert mindenki kihasználná. Az „arbitrázsmentes ár” az az ár, amelynél ilyen lehetőség nincs.</p></div>
+  <div><b>Ex-ante és ex-post</b><i>before vs. after the fact</i><p>Az ex-ante (előzetes) hozam az, amire a döntéskor számítunk, az ex-post (utólagos) az, amit ténylegesen elértünk. Lejárat előtti eladásnál a kettő eltérhet, mert az eladási ár a jövőbeli hozamgörbétől függ.</p></div>
+  <div><b>Kockázati (futamidő-) prémium</b><i>term premium</i><p>A hosszabb lekötésért kért többlethozam azon felül, amit a várt kamatok indokolnának. Azért kérik, mert a hosszú kötvény ára jobban ingadozik, és a pénz tovább van lekötve.</p></div>
+</div>
 <h3>Egy kis történet</h3>
 <p>Azt a gondolatot, hogy a hosszú kamat a várt rövid kamatokat tükrözi, <b>Irving Fisher</b> fogalmazta meg először (1896). <b>John Hicks</b> 1939-ben azzal egészítette ki, hogy a hosszú futamidőért a befektetők külön kárpótlást kérnek, ez a likviditási prémium. <b>John Culbertson</b> (1957) ezzel szemben azt mondta, hogy a futamidők elkülönült piacok. <b>Franco Modigliani és Richard Sutch</b> (1966) a kettő közé tette a lejárati preferencia elméletét. A gyakorlati becslés másik ága a görbeillesztés: <b>Charles Nelson és Andrew Siegel</b> 1987-ben mutatta meg, hogy három tényező (szint, meredekség, görbület) szinte minden megfigyelt alakot leír. Ezt a módszert (és Svensson 1994-es bővítését) ma is sok jegybank, köztük az EKB, használja a hivatalos hozamgörbéje becsléséhez.</p>
 
