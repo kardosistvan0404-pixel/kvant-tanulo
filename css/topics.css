@@ -126,3 +126,30 @@ ol.steps > li::before { content: counter(st); position: absolute; left: 12px; to
 ol.steps > li > b { display: block; margin-bottom: 2px; }
 ol.steps > li p { margin: 4px 0 0; }
 ol.steps .who { font-size: 12.5px; color: var(--text-secondary); }
+
+/* T-számlák (mérlegek) tranzakciók könyveléséhez */
+.tacc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 10px 0; }
+.tacc { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; font-size: 13px; }
+.tacc.bank { border-color: color-mix(in srgb, var(--neon-amber) 60%, transparent); }
+.tacc.cb { border-color: color-mix(in srgb, var(--neon-violet) 70%, transparent); }
+.tacc h5 { margin: 0 0 6px; font-size: 14px; text-align: center; }
+.tacc .cols { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--text-secondary); }
+.tacc .cols > div { padding: 4px 4px 0; min-height: 44px; }
+.tacc .cols > div:first-child { border-right: 2px solid var(--text-secondary); }
+.tacc .hd { display: grid; grid-template-columns: 1fr 1fr; font-size: 11px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .04em; text-align: center; }
+.tacc .it { display: flex; justify-content: space-between; gap: 4px; padding: 1px 3px; border-radius: 4px; font-variant-numeric: tabular-nums; }
+.tacc .it.chg { background: color-mix(in srgb, var(--accent) 22%, transparent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.tacc .it.zero { opacity: .45; }
+.tacc .sum { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px dashed var(--border); margin-top: 4px; padding-top: 2px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.stepnav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
+.stepnav .st-t { font-weight: 600; }
+.steptext { background: color-mix(in srgb, var(--accent) 8%, var(--surface-1)); border-left: 4px solid var(--accent); border-radius: 8px; padding: 8px 12px; margin: 8px 0; font-size: 14.5px; }
+/* pénzáramlási mátrix */
+table.fof { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 14px; }
+table.fof th, table.fof td { border: 1px solid var(--border); padding: 6px 8px; text-align: center; }
+table.fof th:first-child, table.fof td:first-child { text-align: left; }
+table.fof td.new { background: color-mix(in srgb, var(--accent) 22%, transparent); font-weight: 700; }
+table.fof td.emp { color: var(--text-secondary); }
+table.fof tr.fb td { font-weight: 700; border-bottom: 2px solid var(--text-secondary); }
+table.fof tr.tot td { color: var(--text-secondary); font-style: italic; }
+.fofwrap { overflow-x: auto; }

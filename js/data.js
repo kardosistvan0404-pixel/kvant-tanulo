@@ -6,7 +6,7 @@ KT.subjects = [
     id: 'bnp', title: 'Bevezetés a Numerikus Pénzügyekbe', short: 'BNP',
     desc: 'Pénz és pénzteremtés, hozamok, kötvények, CAPM és faktormodellek, swapok, opciók, BSM.',
     topics: [
-      { id: 'penz', title: 'Pénz, pénzteremtés, flow of funds', keys: ['Fizetési forgalom', 'A pénz keletkezése és megszűnése', 'Szektorok mérlegei', 'Pénzáramlási (flow of funds) tábla'] },
+      { id: 'penz', file: true, title: 'Pénz, pénzteremtés, flow of funds', keys: ['Fizetési forgalom', 'A pénz keletkezése és megszűnése', 'Szektorok mérlegei', 'Pénzáramlási (flow of funds) tábla'] },
       { id: 'makro', title: 'Makró alapok', keys: ['GDP-azonosság', 'Megtakarítás és beruházás', 'Fizetési mérleg'] },
       { id: 'hozamok', title: 'Hozamok', keys: ['Effektív hozam és loghozam: $r_{\\log}=\\ln(1+r)$', 'Kumulált loghozam', 'Befektetési együttható, kamattömeg'], file: true },
       { id: 'hozamgorbe', title: 'Hozamgörbe, spot és forward', keys: ['Spot és forward hozamok kapcsolata', 'Hozamgörbe-elméletek (várakozási, likviditás-preferencia, szegmentált piacok)'], file: true },
