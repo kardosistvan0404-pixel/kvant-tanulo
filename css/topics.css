@@ -64,3 +64,30 @@ code { font-size: .92em; background: var(--surface-2); padding: 1px 5px; border-
 .sf-arrows { display: flex; flex-direction: column; gap: 6px; text-align: center; font-variant-numeric: tabular-nums; }
 .sf-arrows span { border-bottom: 1px dashed var(--border); padding: 2px 0; }
 @media (max-width: 640px) { .swapflow { grid-template-columns: 1fr; } .sf-arrows { flex-direction: row; justify-content: center; } }
+
+/* Aktív gomb (üzemmódválasztók) */
+button.btn.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--surface-1)); color: var(--text-primary); box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 35%, transparent); }
+
+/* CRR: egylépéses fa */
+.onestep { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr); gap: 10px; align-items: center; margin: 10px 0; font-size: 14px; }
+.os-node { border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; background: var(--surface-1); }
+.os-node b { display: block; color: var(--accent); margin-bottom: 2px; }
+.os-node span { display: block; }
+.os-node .os-v { font-weight: 700; color: var(--neon-amber); }
+.os-col { display: flex; flex-direction: column; gap: 14px; }
+.os-arrows { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; font-size: 12.5px; color: var(--text-secondary); text-align: center; position: relative; }
+.os-arrows span { border-bottom: 1.5px solid color-mix(in srgb, var(--accent) 60%, transparent); padding-bottom: 3px; }
+.os-arrows span:first-child { transform: rotate(-12deg); }
+.os-arrows span:last-child { transform: rotate(12deg); }
+@media (max-width: 640px) { .onestep { grid-template-columns: 1fr; } .os-arrows { gap: 4px; } .os-arrows span { transform: none !important; } }
+
+/* CRR: többlépéses fa (SVG) */
+.treebox { overflow-x: auto; margin: 8px 0; }
+svg.tree { display: block; margin: 0 auto; width: 100%; min-width: 320px; height: auto; max-height: 560px; }
+svg.tree .tr-e { stroke: color-mix(in srgb, var(--accent) 45%, transparent); stroke-width: 1.5; fill: none; }
+svg.tree .tr-n rect { fill: var(--surface-1); stroke: var(--border); stroke-width: 1.2; }
+svg.tree .tr-n.ex rect { fill: color-mix(in srgb, var(--neon-amber) 16%, var(--surface-1)); stroke: var(--neon-amber); stroke-width: 2; }
+svg.tree text { text-anchor: middle; font-size: 13px; fill: var(--text-primary); }
+svg.tree .tr-s { fill: var(--text-secondary); }
+svg.tree .tr-v { font-weight: 700; fill: var(--accent); }
+svg.tree .tr-n.ex .tr-v { fill: var(--neon-amber); }

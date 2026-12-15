@@ -105,7 +105,7 @@
       } else if (s.type === 'vline' || s.type === 'hline') {
         const a = s.type === 'vline' ? { x1: X(s.value), x2: X(s.value), y1: m.top, y2: H - m.bottom }
                                      : { x1: m.left, x2: W - m.right, y1: Y(s.value), y2: Y(s.value) };
-        el('line', Object.assign(a, { stroke: s.color || 'var(--text-secondary)', 'stroke-dasharray': s.dash || '4 4', 'stroke-width': 1.2 }), plot);
+        el('line', Object.assign(a, { stroke: s.color || 'var(--text-secondary)', 'stroke-dasharray': s.dash || '4 4', 'stroke-width': s.width || 1.2 }), plot);
       } else if (s.type === 'segment') {
         el('line', { x1: X(s.from[0]), y1: Y(s.from[1]), x2: X(s.to[0]), y2: Y(s.to[1]), stroke: s.color, 'stroke-width': s.width || 1.5,
           'stroke-dasharray': s.dash || '' }, plot);
