@@ -189,3 +189,12 @@ table.scg td.worst { outline: 2px solid var(--neon-amber); outline-offset: -2px;
 table.pel td:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 560px) { .lcol .lb { font-size: 9px; } .ladder { gap: 1px; } table.scg { font-size: 11.5px; } }
 .scen { min-width: 0; } .scen .scgw { overflow-x: auto; }
+/* PKK 9: Altman Z-skála */
+.zscale { position: relative; display: flex; height: 30px; margin: 34px 0 6px; border-radius: 6px; overflow: visible; font-size: 12.5px; }
+.zscale span { display: flex; align-items: center; justify-content: center; color: var(--text-primary); white-space: nowrap; overflow: hidden; }
+.zscale .z1 { background: color-mix(in srgb, var(--series-2) 45%, transparent); border-radius: 6px 0 0 6px; }
+.zscale .z2 { background: color-mix(in srgb, var(--neon-amber) 40%, transparent); }
+.zscale .z3 { background: color-mix(in srgb, var(--neon-amber) 22%, transparent); }
+.zscale .z4 { background: color-mix(in srgb, var(--series-3) 35%, transparent); border-radius: 0 6px 6px 0; }
+.zscale b { position: absolute; top: -26px; transform: translateX(-50%); white-space: nowrap; font-size: 13px; padding: 1px 6px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--accent); }
+.zscale b::after { content: ''; position: absolute; left: 50%; top: 100%; width: 2px; height: 34px; background: var(--accent); transform: translateX(-50%); }
