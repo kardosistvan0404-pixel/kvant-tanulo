@@ -34,3 +34,19 @@ code { font-size: .92em; background: var(--surface-2); padding: 1px 5px; border-
 .calc-wide .calc { border-top: 0; margin-top: 0; }
 .calc-of { font-weight: 400; color: var(--text-secondary); }
 .calc-f .katex-display > .katex { font-size: 1.1em; }
+/* előjeles (diverging) sávok: a nulla középen */
+.dbars { display: grid; gap: 6px; margin: 8px 0 4px; }
+.dbar { display: grid; grid-template-columns: minmax(90px, 170px) minmax(0, 1fr) 76px; align-items: center; gap: 10px; font-size: 13.5px; }
+.dbar.tot { font-weight: 700; border-top: 1px dashed var(--border); padding-top: 6px; }
+.db-t { position: relative; height: 18px; background: var(--surface-2); border-radius: 5px; }
+.db-t::after { content: ''; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--text-secondary); }
+.db-t i { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: var(--series-1); }
+.db-t i.neg { background: var(--series-2); }
+.db-v { font-variant-numeric: tabular-nums; text-align: right; }
+/* Fama–French 2×3 rács */
+.ffgrid { display: grid; grid-template-columns: minmax(70px, 110px) repeat(3, minmax(0, 1fr)); gap: 6px; margin: 8px 0; font-size: 13.5px; }
+.ffh { text-align: center; font-weight: 600; align-self: center; line-height: 1.2; }
+.ffh small { font-weight: 400; color: var(--text-secondary); font-size: 11.5px; }
+.ffc { border-radius: 8px; padding: 10px 6px; text-align: center; border: 1px solid var(--border); background: var(--surface-1); }
+.ffc b { display: block; } .ffc span { font-variant-numeric: tabular-nums; }
+.ffc.v { border-top: 3px solid var(--series-3); } .ffc.g { border-top: 3px solid var(--series-2); } .ffc.n { border-top: 3px solid var(--text-secondary); }
