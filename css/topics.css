@@ -27,7 +27,7 @@ code { font-size: .92em; background: var(--surface-2); padding: 1px 5px; border-
 .cfbars { display: flex; align-items: stretch; gap: 6px; height: 200px; padding: 8px 4px 0; }
 .cfb { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; }
 .cfs { width: 100%; max-width: 48px; margin: 0 auto; }
-.cfb .cfs:last-of-type { border-radius: 4px 4px 0 0; }
+.cfb .cfs:first-of-type { border-radius: 4px 4px 0 0; }
 .cfb > span { text-align: center; font-size: 12px; color: var(--text-secondary); padding-top: 4px; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; }
 /* keskeny oszlopban lévő ábrák magyarázata: a split alatt, teljes szélességben */
 .calc-wide { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 4px 16px 10px; margin: 12px 0; }
