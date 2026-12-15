@@ -24,6 +24,7 @@
 <li><a href="#capm-ket">Két kockázatos eszköz</a></li>
 <li><a href="#capm-cml">Tőkepiaci egyenes (CML)</a></li>
 <li><a href="#capm-sml">CAPM és SML</a></li>
+<li><a href="#capm-beta">A béta részletesen</a></li>
 <li><a href="#capm-scl">Béta becslése: SCL</a></li>
 <li><a href="#capm-szotar">Szótár</a></li>
 <li><a href="#capm-hibak">Gyakori hibák</a></li>
@@ -71,7 +72,77 @@
 <p>Egy portfólió bétája a súlyozott átlag: $\beta_P = \sum_i w_i\beta_i$. A piac bétája 1, a kockázatmentes eszközé 0.</p>
 <div class="viz" id="viz-sml"></div>
 
-<h2 id="capm-scl">5. A béta becslése: értékpapír-karakterisztikus egyenes (SCL)</h2>
+<h2 id="capm-beta">5. A béta részletesen</h2>
+
+<h3>5.1 Definíció: mit mér a béta?</h3>
+<p>A béta azt méri, hogy egy eszköz hozama <b>mennyire mozog együtt a piaccal</b>, a piac saját ingadozásához viszonyítva. Három egyenértékű alakja van:</p>
+<div class="formula">$$\beta_i = \frac{\operatorname{Cov}(r_i, r_M)}{\sigma_M^2} = \rho_{iM}\,\frac{\sigma_i}{\sigma_M} = \frac{\partial\, E(r_i)}{\partial\, E(r_M)}\ \text{(a regresszió meredeksége)}$$</div>
+<p><b>Szó szerinti jelentés:</b> ha a piaci többlethozam 1 százalékponttal nő, a részvény többlethozama várhatóan $\beta_i$ százalékponttal nő. $\beta = 1{,}5$ esetén egy +2%-os piaci hónapban a részvénytől átlagosan +3%-ot, egy −2%-os hónapban −3%-ot várunk (plusz az alfát és a véletlen egyedi tagot).</p>
+<p>A középső alak mutatja, hogy a béta <b>két dolog szorzata</b>: mennyire szoros a kapcsolat a piaccal ($\rho_{iM}$), és mennyire ingadozik a részvény a piachoz képest ($\sigma_i/\sigma_M$). Egy nagy szórású részvény bétája is lehet kicsi, ha alig korrelál a piaccal.</p>
+<div class="viz" id="viz-beta"></div>
+
+<h3>5.2 Miért a béta a jó kockázati mérték, és nem a szórás?</h3>
+<p>A piaci portfólió varianciája felbontható az egyes eszközök hozzájárulására. Ha $w_i$ az $i$. eszköz súlya a piacban:</p>
+<div class="formula">$$\sigma_M^2 = \operatorname{Cov}\Big(\sum_i w_i r_i,\ r_M\Big) = \sum_i w_i \operatorname{Cov}(r_i, r_M) = \sigma_M^2 \sum_i w_i \beta_i$$</div>
+<p>Vagyis az $i$. eszköz a piaci kockázatból pontosan $w_i\beta_i$ arányban részesedik. Egy diverzifikált befektetőt az érdekel, mennyivel nő a <i>portfóliója</i> kockázata, ha egy kicsit több $i$-t vesz, és ez a határhozzájárulás arányos $\beta_i$-vel. Az egyedi kockázat ($\sigma^2(e_i)$) a portfólióban kiátlagolódik, ezért nem jár prémium. Egyensúlyban a kockázati prémium és a kockázati hozzájárulás aránya minden eszközre ugyanaz kell legyen, ebből adódik:</p>
+<div class="formula">$$\frac{E(r_i) - r_f}{\beta_i} = \frac{E(r_M) - r_f}{1} \quad\Longrightarrow\quad E(r_i) = r_f + \beta_i\big(E(r_M) - r_f\big)$$</div>
+
+<h3>5.3 Hogyan olvassuk a béta értékét?</h3>
+<table class="t">
+<tr><th>Béta</th><th>Elnevezés</th><th>Jelentés</th><th>Tipikus példa</th></tr>
+<tr><td>$\beta &lt; 0$</td><td>Negatív béta</td><td>A piaccal ellentétesen mozog, fedezeti eszköz. A CAPM szerint várható hozama $r_f$ <i>alatt</i> van.</td><td>Arany bizonyos időszakokban, put opció</td></tr>
+<tr><td>$\beta = 0$</td><td>Piacfüggetlen</td><td>Nincs szisztematikus kockázat, várható hozam $= r_f$. Ettől még lehet nagy a szórása!</td><td>Kockázatmentes eszköz</td></tr>
+<tr><td>$0 &lt; \beta &lt; 1$</td><td>Defenzív</td><td>Kisebb kilengés, mint a piac</td><td>Közművek, alapvető fogyasztási cikkek</td></tr>
+<tr><td>$\beta = 1$</td><td>Piaci</td><td>Átlagosan együtt mozog a piaccal</td><td>Indexkövető alap</td></tr>
+<tr><td>$\beta &gt; 1$</td><td>Agresszív, ciklikus</td><td>Felerősíti a piac mozgását</td><td>Technológia, autóipar, tőkeáttételes cégek</td></tr>
+</table>
+<p>Minden eszköz bétájának piaci súlyokkal vett átlaga pontosan 1: $\sum_i w_i\beta_i = 1$.</p>
+
+<h3>5.4 A kockázat felbontása az indexmodellben</h3>
+<p>Az egyfaktoros (Sharpe-féle index-) modell: $R_i = \alpha_i + \beta_i R_M + e_i$, ahol $e_i$ a piactól független, nulla várható értékű egyedi tag. Ebből:</p>
+<div class="formula">$$\underbrace{\sigma_i^2}_{\text{teljes}} = \underbrace{\beta_i^2\sigma_M^2}_{\text{szisztematikus}} + \underbrace{\sigma^2(e_i)}_{\text{egyedi}}$$</div>
+<div class="formula">$$\operatorname{Cov}(r_i, r_j) = \beta_i\beta_j\sigma_M^2, \qquad \operatorname{Corr}(r_i, r_j) = \operatorname{Corr}(r_i, r_M)\cdot\operatorname{Corr}(r_j, r_M)$$</div>
+<p>Két részvény tehát csak a piacon keresztül korrelál. Ez a modell nagy előnye: $n$ részvényhez nem kell $n(n-1)/2$ kovarianciát becsülni, elég $n$ bétát, $n$ egyedi varianciát és a piac varianciáját. A szisztematikus rész aránya a determinációs együttható: $R^2 = \beta_i^2\sigma_M^2/\sigma_i^2 = \rho_{iM}^2$.</p>
+
+<h3>5.5 Portfólió bétája és célbéta beállítása</h3>
+<p>A béta lineáris a súlyokban (a kovariancia az), ezért:</p>
+<div class="formula">$$\beta_P = \sum_i w_i\beta_i$$</div>
+<p>Ha a kockázatmentes eszközt ($\beta = 0$) és a piaci portfóliót ($\beta = 1$) keverjük, $w$ piaci súllyal $\beta_P = w$. Így bármilyen célbéta beállítható: $\beta^* = 1{,}4$-hez a vagyon 140%-át fektetjük a piacba, 40%-ot kockázatmentes kamaton hitelből finanszírozva. Egy meglévő portfólió bétáját határidős indexpozícióval is módosíthatjuk.</p>
+
+<h3>5.6 A béta becslése a gyakorlatban</h3>
+<p>A bétát nem ismerjük, múltbeli adatokból regresszióval becsüljük (lásd a 6. részt). A becslés eredménye függ a választásainktól:</p>
+<ul>
+<li><b>Időszak és gyakoriság:</b> jellemzően 5 év havi (60 megfigyelés) vagy 2 év heti adat. Hosszabb időszak kisebb mintavételi hibát ad, de a béta közben változhat.</li>
+<li><b>Piaci index:</b> a valódi piaci portfólió nem figyelhető meg, helyette pl. S&amp;P 500, MSCI World, BUX. Más index más bétát ad.</li>
+<li><b>Többlethozam:</b> elméletileg a többlethozamokat ($r - r_f$) regresszáljuk egymásra.</li>
+<li><b>Mintavételi hiba:</b> a becsült béta standard hibája $\;SE(\hat\beta) \approx \dfrac{\sigma(e)}{\sigma_M\sqrt{n}}$. Egyedi részvénynél ez gyakran 0,2–0,3, ezért a portfólió- és iparági béták megbízhatóbbak.</li>
+</ul>
+
+<h3>5.7 A béta időben változik: korrigált béta</h3>
+<p>A becsült béták idővel <b>1 felé húznak</b> (a cégek nagyobbak, diverzifikáltabbak lesznek, és a szélsőséges becslések részben csak mintavételi zajok). Ezért a gyakorlatban (pl. Bloomberg, Blume módszere) korrigált bétát használnak:</p>
+<div class="formula">$$\beta_{\text{korr}} = \tfrac{2}{3}\,\hat\beta + \tfrac{1}{3}\cdot 1$$</div>
+<p>Rosenberg és Guy szerint a jövőbeli béta előrejelzését ezek a vállalati jellemzők segítik: a nyereség szórása, a cash flow szórása, az EPS növekedése, a piaci kapitalizáció, az osztalékhozam és az adósság/eszköz arány.</p>
+
+<h3>5.8 Kiegészítés: tőkeáttétel és béta</h3>
+<p>Egy cég részvényének bétája az eszközök üzleti kockázatát <i>és</i> a finanszírozási kockázatot is tartalmazza. Adósság nélküli (unlevered) bétából a Hamada-összefüggés adja a tőkeáttételes bétát:</p>
+<div class="formula">$$\beta_L = \beta_U\Big[1 + (1-T)\frac{D}{E}\Big]$$</div>
+<p>Ezért ugyanabban az iparágban a nagyobb adósságú cég részvényének bétája magasabb.</p>
+
+<h3>5.9 Kidolgozott példa: béta kézzel</h3>
+<p>Öt időszak többlethozamai (%):</p>
+<table class="t">
+<tr><th>Időszak</th><th>$R_M$</th><th>$R_i$</th><th>$R_M-\bar R_M$</th><th>$R_i-\bar R_i$</th><th>szorzat</th><th>$(R_M-\bar R_M)^2$</th></tr>
+<tr><td>1</td><td>2</td><td>3</td><td>1</td><td>2</td><td>2</td><td>1</td></tr>
+<tr><td>2</td><td>−1</td><td>−2</td><td>−2</td><td>−3</td><td>6</td><td>4</td></tr>
+<tr><td>3</td><td>3</td><td>5</td><td>2</td><td>4</td><td>8</td><td>4</td></tr>
+<tr><td>4</td><td>−2</td><td>−3</td><td>−3</td><td>−4</td><td>12</td><td>9</td></tr>
+<tr><td>5</td><td>3</td><td>2</td><td>2</td><td>1</td><td>2</td><td>4</td></tr>
+<tr><th>Összeg / átlag</th><th>$\bar R_M = 1$</th><th>$\bar R_i = 1$</th><th></th><th></th><th>30</th><th>22</th></tr>
+</table>
+<div class="formula">$$\hat\beta = \frac{\sum (R_M-\bar R_M)(R_i-\bar R_i)}{\sum (R_M-\bar R_M)^2} = \frac{30}{22} \approx 1{,}36, \qquad \hat\alpha = \bar R_i - \hat\beta\,\bar R_M = 1 - 1{,}36 = -0{,}36\%$$</div>
+<p>(Az $n-1$-es osztó a kovarianciánál és a varianciánál is szerepelne, ezért kiesik.) A részvény eltérés-négyzetösszege $4+9+16+16+1 = 46$, így $\rho = 30/\sqrt{22\cdot46} \approx 0{,}94$ és $R^2 \approx 0{,}89$: a mozgás 89%-a piaci.</p>
+
+<h2 id="capm-scl">6. A béta becslése: értékpapír-karakterisztikus egyenes (SCL)</h2>
 <p>A gyakorlatban a bétát regresszióval becsüljük, a részvény többlethozamát a piac többlethozamára regresszálva (pl. 60 havi adat):</p>
 <div class="formula">$$r_{i,t} - r_{f,t} = \alpha_i + \beta_i\,(r_{M,t} - r_{f,t}) + e_{i,t}$$</div>
 <p>A tengelymetszet az alfa, a meredekség a béta. A teljes variancia felbomlik szisztematikus és egyedi részre:</p>
@@ -115,7 +186,18 @@
 <div class="ans">$\operatorname{Cov} = 0{,}3\cdot0{,}12\cdot0{,}2 = 0{,}0072$, $R_D = 3\%$, $R_E = 8\%$.
 $$w_D^* = \frac{0{,}03\cdot0{,}04 - 0{,}08\cdot0{,}0072}{0{,}03\cdot0{,}04 + 0{,}08\cdot0{,}0144 - 0{,}11\cdot0{,}0072} = 0{,}40$$
 Így $w_E^* = 0{,}60$, $E(r_P) = 11\%$, $\sigma_P \approx 14{,}2\%$, Sharpe $\approx 0{,}42$. Ellenőrizd a 2. ábrán az alapbeállításokkal!</div></details>
-<details><summary>6. Milyen feltevésekre épül a CAPM?</summary>
+<details><summary>6. Egy részvény korrelációja a piaccal 0,6, szórása 30%, a piac szórása 18%. Mennyi a bétája, és a kockázat mekkora része szisztematikus?</summary>
+<div class="ans">$\beta = 0{,}6\cdot 0{,}30/0{,}18 = 1{,}0$. Szisztematikus arány: $R^2 = 
+ho^2 = 0{,}36$, vagyis a variancia 36%-a. Hiába 1 a béta, a szórás nagy része egyedi.</div></details>
+<details><summary>7. A regresszióval becsült béta 1,6. Mennyi a korrigált (Blume) béta?</summary>
+<div class="ans">$\beta_{\text{korr}} = \tfrac23\cdot1{,}6 + \tfrac13 = 1{,}4$.</div></details>
+<details><summary>8. Mekkora piaci súllyal érünk el $\beta_P = 0{,}7$-et, ha csak a piaci portfóliót és kockázatmentes eszközt használhatunk? Mennyi lesz a várható hozam, ha $r_f = 3\%$, $E(r_M) = 9\%$?</summary>
+<div class="ans">$w = 0{,}7$ a piacba, $0{,}3$ kockázatmentesbe. $E(r_P) = 3\% + 0{,}7\cdot6\% = 7{,}2\%$.</div></details>
+<details><summary>9. Két részvény bétája 0,8 és 1,5, a piac szórása 20%. Mennyi a kovarianciájuk az indexmodell szerint?</summary>
+<div class="ans">$\operatorname{Cov} = 0{,}8\cdot1{,}5\cdot0{,}2^2 = 0{,}048$.</div></details>
+<details><summary>10. Egy adósságmentes cég bétája 0,9. Ha $D/E = 0{,}5$ arányban adósságot vesz fel és a társasági adó 20%, mennyi lesz a részvény bétája?</summary>
+<div class="ans">$\beta_L = 0{,}9\cdot[1 + 0{,}8\cdot0{,}5] = 1{,}26$.</div></details>
+<details><summary>11. Milyen feltevésekre épül a CAPM?</summary>
 <div class="ans">Sok, árelfogadó befektető; azonos (egyperiódusos) befektetési horizont; csak nyilvánosan forgalmazott eszközök, korlátlan hitelfelvétel és -nyújtás $r_f$-en; nincs adó és tranzakciós költség; mindenki átlag–variancia optimalizáló; homogén várakozások.</div></details>
 </div>
 `;
@@ -225,6 +307,31 @@ $$w_D^* = \frac{0{,}03\cdot0{,}04 - 0{,}08\cdot0{,}0072}{0{,}03\cdot0{,}04 + 0{,
     upd();
   }
 
+
+  function vizBeta(root) {
+    root.innerHTML = `<div class="viz-title">A béta két összetevője és a kockázat felbontása</div>
+      <div class="viz-note">β = ρ · σ<sub>i</sub> / σ<sub>M</sub>. A sáv a részvény teljes varianciáját bontja szisztematikus és egyedi részre.</div>
+      <div class="controls"></div><div class="bars"></div><div class="readout"></div>`;
+    const ctr = root.querySelector('.controls');
+    const rho = slider(ctr, { label: 'Korreláció a piaccal ρ', min: -0.5, max: 1, step: 0.05, value: 0.6, format: n2 }, upd);
+    const si = slider(ctr, { label: 'Részvény szórása σ<sub>i</sub>', min: 0.05, max: 0.6, step: 0.01, value: 0.30, format: p0 }, upd);
+    const sm = slider(ctr, { label: 'Piac szórása σ<sub>M</sub>', min: 0.08, max: 0.35, step: 0.01, value: 0.18, format: p0 }, upd);
+    function upd() {
+      const b = rho.value * si.value / sm.value, tot = si.value ** 2, sys = (b * sm.value) ** 2, idio = tot - sys, sh = sys / tot;
+      const cls = b < 0 ? 'negatív béta: a piaccal ellentétesen mozog' : b < 0.05 ? 'gyakorlatilag piacfüggetlen' : b < 0.95 ? 'defenzív' : b <= 1.05 ? 'a piaccal együtt mozog' : 'agresszív';
+      root.querySelector('.bars').innerHTML = `
+        <div style="display:flex;height:34px;border-radius:6px;overflow:hidden;margin:6px 0 4px;gap:2px">
+          <div title="Szisztematikus variancia" style="width:${(sh * 100).toFixed(1)}%;background:var(--series-1)"></div>
+          <div title="Egyedi variancia" style="flex:1;background:var(--series-2)"></div></div>
+        <div class="legend"><span><i style="background:var(--series-1)"></i>Szisztematikus: β²σ<sub>M</sub>² = ${num(4)(sys)} (${p0(sh)})</span>
+          <span><i style="background:var(--series-2)"></i>Egyedi: σ²(e) = ${num(4)(idio)} (${p0(1 - sh)})</span></div>`;
+      root.querySelector('.readout').innerHTML = `<span>Béta: <b>${n2(b)}</b> (${cls})</span>
+        <span>Teljes variancia σ<sub>i</sub>² = <b>${num(4)(tot)}</b></span><span>R² = ρ² = <b>${n2(rho.value ** 2)}</b></span>
+        <span>+1% piaci többlethozam → várhatóan <b>${(b >= 0 ? '+' : '') + n2(b)}%</b> a részvényen</span>`;
+    }
+    upd();
+  }
+
   function vizSCL(root) {
     root.innerHTML = `<div class="viz-title">Béta becslése regresszióval</div>
       <div class="viz-note">Szimulált adatok: 60 havi piaci többlethozam (átlag 0,6%, szórás 4,5%), a részvényé a beállított valódi paraméterekből + véletlen zaj.</div>
@@ -242,6 +349,7 @@ $$w_D^* = \frac{0{,}03\cdot0{,}04 - 0{,}08\cdot0{,}0072}{0{,}03\cdot0{,}04 + 0{,
       const mx = pts.reduce((s, p) => s + p[0], 0) / 60, my = pts.reduce((s, p) => s + p[1], 0) / 60;
       let sxy = 0, sxx = 0, syy = 0; pts.forEach(p => { sxy += (p[0] - mx) * (p[1] - my); sxx += (p[0] - mx) ** 2; syy += (p[1] - my) ** 2; });
       const bh = sxy / sxx, ah = my - bh * mx, r2 = syy ? (sxy * sxy) / (sxx * syy) : 1;
+      const se = Math.sqrt(Math.max(0, (syy - bh * sxy) / 58) / sxx);
       draw(root.querySelector('.plot'), {
         x: { domain: [-0.15, 0.15], label: 'Piaci többlethozam (havi)', format: p0 },
         y: { domain: [-0.35, 0.35], label: 'Részvény többlethozama (havi)', format: p0 },
@@ -252,7 +360,7 @@ $$w_D^* = \frac{0{,}03\cdot0{,}04 - 0{,}08\cdot0{,}0072}{0{,}03\cdot0{,}04 + 0{,
         tooltip: p => `Piac: ${p1(p[0])}<br>Részvény: ${p1(p[1])}`,
         ariaLabel: 'Szóródási ábra a részvény és a piac többlethozamairól, illesztett regressziós egyenessel.',
       });
-      root.querySelector('.readout').innerHTML = `<span>Becsült béta: <b>${n2(bh)}</b> (valódi: ${n2(b.value)})</span>
+      root.querySelector('.readout').innerHTML = `<span>Becsült béta: <b>${n2(bh)}</b> (valódi: ${n2(b.value)}), standard hiba: <b>${n2(se)}</b>, 95%-os intervallum: ${n2(bh - 2 * se)} – ${n2(bh + 2 * se)}</span>
         <span>Becsült alfa: <b>${p1(ah)}</b> havonta</span><span>R² = <b>${n2(r2)}</b>: a kockázat ennyi része piaci</span>`;
     }
     upd();
@@ -264,6 +372,7 @@ $$w_D^* = \frac{0{,}03\cdot0{,}04 - 0{,}08\cdot0{,}0072}{0{,}03\cdot0{,}04 + 0{,
       vizDiversification(c.querySelector('#viz-div'));
       vizFrontier(c.querySelector('#viz-front'));
       vizSML(c.querySelector('#viz-sml'));
+      vizBeta(c.querySelector('#viz-beta'));
       vizSCL(c.querySelector('#viz-scl'));
       // a tartalomjegyzék linkjei ne a hash-routert váltsák, hanem görgessenek
       c.querySelectorAll('.toc a').forEach(a => a.addEventListener('click', ev => {
