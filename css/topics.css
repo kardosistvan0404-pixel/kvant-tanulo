@@ -198,3 +198,21 @@ table.pel td:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-n
 .zscale .z4 { background: color-mix(in srgb, var(--series-3) 35%, transparent); border-radius: 0 6px 6px 0; }
 .zscale b { position: absolute; top: -26px; transform: translateX(-50%); white-space: nowrap; font-size: 13px; padding: 1px 6px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--accent); }
 .zscale b::after { content: ''; position: absolute; left: 50%; top: 100%; width: 2px; height: 34px; background: var(--accent); transform: translateX(-50%); }
+/* hálózatrajz, szomszédsági mátrix, G-SIB-skála (PKK 14) */
+.net svg, .adj svg { width: 100%; height: auto; display: block; max-width: 440px; margin: 0 auto; }
+.net .e { stroke: var(--text-secondary); stroke-opacity: .4; stroke-width: 1.1; }
+.net .e.hot { stroke: var(--neon-amber); stroke-opacity: .95; stroke-width: 2.2; }
+.net circle { stroke: var(--surface-1); stroke-width: 1.5; }
+.net text { font-size: 10px; font-weight: 700; fill: #10131c; text-anchor: middle; pointer-events: none; }
+.adj .ml { font-size: 9px; fill: var(--text-secondary); }
+.adj .dg { fill: var(--surface-2); }
+.adj .on { fill: var(--series-1); opacity: .85; }
+.adj .er { fill: var(--series-2); }
+.adj .ms { fill: none; stroke: var(--neon-amber); stroke-width: 1.6; stroke-dasharray: 2 2; }
+.adj .cb { fill: none; stroke: var(--neon-violet); stroke-width: 2.2; }
+.gscale { position: relative; display: flex; height: 30px; margin: 34px 0 12px; border-radius: 6px; font-size: 11.5px; }
+.gscale span { display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; color: var(--text-secondary); background: var(--surface-2); border-right: 2px solid var(--surface-1); }
+.gscale span:first-child { border-radius: 6px 0 0 6px; } .gscale span:last-child { border-radius: 0 6px 6px 0; border-right: 0; }
+.gscale span.on { background: color-mix(in srgb, var(--neon-amber) 40%, transparent); color: var(--text-primary); font-weight: 700; }
+.gscale b { position: absolute; top: -26px; transform: translateX(-50%); white-space: nowrap; font-size: 13px; }
+.gscale b::after { content: ''; position: absolute; left: 50%; top: 100%; width: 2px; height: 34px; background: var(--neon-amber); }
