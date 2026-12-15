@@ -31,7 +31,7 @@ KT.subjects = [
       { id: 't05', file: true, title: '5. Opciók VaR-ja', keys: ['Teljes újraértékelés vs. görögök', 'Cornish–Fisher', 'Derivatívárazás modelljei', 'Delta-gamma közelítés', 'Lehívási valószínűség a BSM-ben: $N(d_2)$'] },
       { id: 't06', file: true, title: '6. Piaci kockázat szabályozása', keys: ['Bázel, CRR', 'Sztenderd és IRB módszer', 'FRTB'] },
       { id: 't07', title: '7. Sztenderd módszer, pozíciókockázat', file: true, keys: ['Kockázati tényezőkre bontás', 'Részvény: bruttó és nettó 8%', 'Kamatlétra: sávok, zónák, beszámítás', 'Futamidő-alapú módszer', 'Deviza 8% a 2% felett', 'Opciók: delta-plusz, forgatókönyv'] },
-      { id: 't08', title: '8. Bázel I–II, hitelkockázati tőke', keys: ['PD, LGD, EAD', 'Kockázati súlyfüggvény'] },
+      { id: 't08', title: '8. Bázel I–II, hitelkockázati tőke', file: true, keys: ['Cooke-ráta, nettósítás', 'Sztenderd módszer, kockázati súlyok', 'PD, LGD, EAD, M', 'IRB tőkefüggvény', 'Vasicek-modell', 'Bázel III, CRR3'] },
       { id: 't09', title: '9. Hitelkockázat, CDS', keys: ['Aktuáriusi szemlélet', 'CDS árazása', 'Feltételes és feltétel nélküli csődvalószínűség'] },
       { id: 't10', title: '10. Merton (KMV) modell', keys: ['Distance to default', 'EDF'] },
       { id: 't11', title: '11. CreditMetrics, átmenetmátrix', keys: ['Rating alapú megközelítés', 'Átmenetvalószínűségek'] },
