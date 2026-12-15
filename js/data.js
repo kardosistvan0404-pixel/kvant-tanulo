@@ -16,7 +16,7 @@ KT.subjects = [
       { id: 'swap', title: 'Csereügyletek', keys: ['Kamatswap, devizaswap', 'Komparatív előny', 'Swap értékelése kötvénymódszerrel'], file: true },
       { id: 'kifizetes', title: 'Határidős és opciós kifizetések', keys: ['Forward, call, put kifizetésfüggvénye', 'Put–call paritás: $c-p=S-Ke^{-rT}$', 'Statikus összefüggések'], file: true },
       { id: 'crr', file: true, title: 'CRR binomiális modell', keys: ['Kockázatsemleges valószínűség: $q=\\frac{e^{r\\Delta t}-d}{u-d}$', 'Arrow–Debreu árak', 'Visszafelé indukció'] },
-      { id: 'bsm', title: 'Black–Scholes–Merton modell', keys: ['Geometriai Brown-mozgás', '$c=SN(d_1)-Ke^{-rT}N(d_2)$'] },
+      { id: 'bsm', file: true, title: 'Black–Scholes–Merton modell', keys: ['Geometriai Brown-mozgás', '$c=SN(d_1)-Ke^{-rT}N(d_2)$'] },
       { id: 'gorogok', title: 'Görögök, MC-árazás, numerikus BS', keys: ['Delta, gamma, theta, vega', 'Delta-gamma semlegesítés', 'Monte Carlo árazás', 'A BS egyenlet numerikus megoldása'] },
     ],
   },

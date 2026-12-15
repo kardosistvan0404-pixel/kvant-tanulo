@@ -7,6 +7,18 @@
   const C1 = 'var(--series-1)', C2 = 'var(--series-2)', C3 = 'var(--series-3)', MUTED = 'var(--text-secondary)';
   const p1 = pct(1), p2 = pct(2), n4 = num(4);
 
+  const party = (x, y, label, sub, kind, w) => ({ x, y, label, sub, kind, w });
+  const mini = (A, B, edges, note) => ({ w: 440, h: 175, minScale: 0.6, nodes: { A: party(62, 72, A[0], A[1], A[2], 104), B: party(378, 72, B[0], B[1], B[2], 104) }, edges, notes: [{ x: 220, y: 162, text: note }] });
+  const DEALS = {
+    'fwd-repl': { type: 'cf', n: 2, w: 720, rowH: 150, left: 170, rows: [
+      { name: '2 éves hitel', sub: '5% évente', flows: [{ t: 0, v: 100, text: '+100' }, { t: 2, v: -110.25, text: '−110,25' }] },
+      { name: '1 éves betét', sub: '4%', flows: [{ t: 0, v: -100, text: '−100' }, { t: 1, v: 104, text: '+104' }] },
+      { name: 'Együtt', sub: 'forward hitel', flows: [{ t: 1, v: 104, text: '+104', color: 'c4' }, { t: 2, v: -110.25, text: '−110,25' }] }],
+      ticks: ['ma', '1 év', '2 év'], caption: 'Ma a két ügylet nettó pénzmozgása nulla, mégis rögzítettünk egy egy év múlva induló, egyéves hitelt 6,01%-os kamattal: 104 · 1,0601 = 110,25.' },
+    'fra-0': mini(['Cég', 'hitelt vesz fel', 'me'], ['Bank', '', 'bank'], [{ from: 'A', to: 'B', label: 'rögzített kamat: 6,01%', color: 'muted', dash: '4 4', both: true, side: 1, off: 22 }], 'ma: megállapodás, pénz nem mozog'),
+    'fra-1': mini(['Cég', '', 'me'], ['Bank', '', 'bank'], [{ from: 'B', to: 'A', label: 'ha BUBOR > 6,01%: különbözet', color: 'c3', lane: 1 }, { from: 'A', to: 'B', label: 'ha BUBOR < 6,01%: különbözet', color: 'c2', lane: 1 }], '1 év múlva: csak a különbözet, diszkontálva'),
+  };
+
   const html = String.raw`
 <section class="hero">
   <p class="hero-kicker">Bevezetés a Numerikus Pénzügyekbe · Kamatlábak</p>
@@ -97,6 +109,11 @@ $$f(t) = \frac{d}{dt}\big(t\,r_t\big) = r_t + t\,\frac{dr_t}{dt}$$
     <p>A loghozamos forward képlet kényelmes, mert a loghozamok összeadódnak: $t_2 r_{t_2}$ a teljes időszak „kumulált loghozama”.</p>
   </div>
 </div>
+<h3>Hogyan „zárolható” ma egy jövőbeli kamat? Rajzban</h3>
+<p>Tegyük fel, hogy az egyéves spot hozam 4%, a kétéves 5%, és egy cég egy év múlva egy évre 100 forint hitelt akar felvenni, de a mai feltételekkel. Ezt két mai ügylettel előállíthatja: ma felvesz egy kétéves hitelt, és a pénzt egy évre betétbe teszi. Ma a két pénzmozgás kioltja egymást, egy év múlva a betétből 104 jön vissza (ez a „hitel” összege), két év múlva 110,25-öt kell visszafizetni. Ez éppen egy egy év múlva induló, egyéves hitel, $110{,}25/104 - 1 = 6{,}01\%$ kamattal: a forward hozammal.</p>
+<div class="deal" data-deal="fwd-repl"></div>
+<p>A gyakorlatban ezt nem két hitellel csinálják, hanem egy <b>határidős kamatláb-megállapodással</b> (forward rate agreement, FRA). A cég és a bank ma rögzít egy kamatot (itt 6,01%) egy jövőbeli időszakra. Pénz csak az időszak elején mozog: a bank kifizeti a különbséget, ha az akkori piaci kamat (BUBOR) magasabb a rögzítettnél, a cég fizet, ha alacsonyabb. A hitelt magát a cég bárhol felveheti, az FRA csak a kamatot rögzíti.</p>
+<div class="deal-grid"><div class="deal" data-deal="fra-0"></div><div class="deal" data-deal="fra-1"></div></div>
 </section>
 
 <section class="sec" id="hg-szamol">
@@ -341,6 +358,7 @@ $$f(t) = \frac{d}{dt}\big(t\,r_t\big) = r_t + t\,\frac{dr_t}{dt}$$
     },
     render(c) {
       c.innerHTML = html;
+      KTPlot.deals(c, DEALS);
       vizCalc(c.querySelector('#viz-calc')); vizNS(c.querySelector('#viz-ns')); vizExp(c.querySelector('#viz-exp'));
       wireJumps(c);
     },

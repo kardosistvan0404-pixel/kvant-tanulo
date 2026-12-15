@@ -306,7 +306,7 @@
   // Pénzáramlás-idővonal: soronként egy szereplő vagy láb; felfelé nyíl = kap, lefelé = fizet.
   // cfline(el, { n, ticks: ['0','1',...], rows: [{ name, flows: [{ t, v, text, color }] }], w, rowH })
   function cfline(el, o) {
-    const NS = 'http://www.w3.org/2000/svg', n = o.n, W = o.w || 720, rowH = o.rowH || 120, left = o.left || 130, right = 30, top = 10;
+    const NS = 'http://www.w3.org/2000/svg', n = o.n, W = o.w || 720, rowH = o.rowH || 120, left = o.left || 130, right = o.right || 60, top = 10;
     const H = top + o.rows.length * rowH + 30, X = t => left + t * (W - left - right) / n;
     const mx = Math.max(...o.rows.flatMap(r => r.flows.map(f => Math.abs(f.v))), 1e-9), maxL = rowH / 2 - 22;
     const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('class', 'dealsvg cfl'); svg.style.minWidth = Math.round(W * 0.72) + 'px'; svg.style.maxWidth = Math.round(W * 1.12) + 'px';

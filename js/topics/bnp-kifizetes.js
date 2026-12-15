@@ -7,6 +7,42 @@
   const C1 = 'var(--series-1)', C2 = 'var(--series-2)', C3 = 'var(--series-3)', MUTED = 'var(--text-secondary)';
   const p1 = pct(1), p2 = pct(2), p0 = pct(0), n0 = num(0), n2 = num(2), n3 = num(3);
 
+  // ---------- Ügyletábrák ----------
+  const party = (x, y, label, sub, kind, w) => ({ x, y, label, sub, kind, w });
+  const mini = (A, B, edges, note) => ({ w: 360, h: 175, minScale: 0.66, nodes: { A: party(66, 72, A[0], A[1], A[2], 104), B: party(294, 72, B[0], B[1], B[2], 104) }, edges, notes: [{ x: 180, y: 162, text: note }] });
+  const DEALS = {
+    'fwd-0': mini(['Exportőr', 'short forward', 'me'], ['Bank', 'long forward', 'bank'], [{ from: 'A', to: 'B', label: '365 Ft/$', color: 'muted', dash: '4 4', both: true, side: 1, off: 20 }], 'ma: nincs pénzmozgás'),
+    'fwd-T': mini(['Exportőr', '', 'me'], ['Bank', '', 'bank'], [{ from: 'A', to: 'B', label: '1 millió $', color: 'c4', lane: 1 }, { from: 'B', to: 'A', label: '365 millió Ft', color: 'c1', lane: 1 }], '6 hónap múlva: csere a rögzített áron'),
+    fut: { w: 820, h: 330, aria: 'Futures ügylet szereplői',
+      nodes: { L: party(90, 50, 'Vevő', 'long', 'me', 120), S: party(730, 50, 'Eladó', 'short', '', 120), A: party(190, 160, 'Klíringtag A', 'bróker', 'bank', 130),
+        X: party(410, 160, 'Tőzsde', 'ajánlati könyv', 'mkt', 130), B: party(630, 160, 'Klíringtag B', 'bróker', 'bank', 130), C: party(410, 285, 'Elszámolóház (CCP)', 'pl. KELER KSZF', 'ccp', 200) },
+      edges: [{ from: 'L', to: 'A', label: 'megbízás + letét', color: 'c4', side: -1 }, { from: 'S', to: 'B', label: 'megbízás + letét', color: 'c4', side: 1 },
+        { from: 'A', to: 'X', label: 'ajánlat', color: 'c3', side: -1 }, { from: 'B', to: 'X', label: 'ajánlat', color: 'c2', side: 1 },
+        { from: 'X', to: 'C', label: 'ügylet', color: 'muted', side: 1, at: 0.4 },
+        { from: 'A', to: 'C', label: 'letét', color: 'c4', dash: '6 4', side: 1, at: 0.62 }, { from: 'B', to: 'C', label: 'letét', color: 'c4', dash: '6 4', side: -1, at: 0.62 }],
+      caption: 'A párosított ügyletnek az elszámolóház lesz mindkét partnere. A letétet a klíringtagok a saját ügyfeleiktől szedik be, és naponta elszámolnak az elszámolóházzal.' },
+    'fut-cf': { type: 'cf', n: 4, w: 720, rowH: 135, rows: [
+      { name: 'Long', sub: 'vevő', flows: [2, -3, 2, 3].map((v, i) => ({ t: i + 1, v, text: (v > 0 ? '+' : '−') + Math.abs(v) })) },
+      { name: 'Short', sub: 'eladó', flows: [-2, 3, -2, -3].map((v, i) => ({ t: i + 1, v, text: (v > 0 ? '+' : '−') + Math.abs(v) })) }],
+      ticks: ['kötés: 100', '1. nap: 102', '2. nap: 99', '3. nap: 101', 'lejárat: 104'], caption: 'Egy kötésegységre, a napi elszámolóár változásával. A long összesen +4-et, a short −4-et kap: ugyanannyit, mint a forwardon, de naponta.' },
+    'arb-0': { w: 420, h: 335, minScale: 0.7, nodes: { A: party(210, 165, 'Arbitrázsőr', '', 'me', 120), H: party(75, 45, 'Ft-hitel', '8%', 'bank', 110), D: party(345, 45, 'Devizapiac', 'S = 190', 'mkt', 110), B: party(345, 285, '$-betét', '2%', 'bank', 110), W: party(80, 285, 'Forward-partner', '', '', 140) },
+      edges: [{ from: 'H', to: 'A', label: '188,13 Ft', color: 'c1', side: -1 }, { from: 'A', to: 'D', label: '188,13 Ft', color: 'c1', lane: 1 }, { from: 'D', to: 'A', label: '0,9901 $', color: 'c4', lane: 1 },
+        { from: 'A', to: 'B', label: '0,9901 $', color: 'c4', side: -1 }, { from: 'A', to: 'W', label: 'elad 1 $-t 200-on', color: 'muted', dash: '4 4', both: true, side: 1 }],
+      notes: [{ x: 210, y: 330, text: 'ma (nettó pénzmozgás: 0)' }] },
+    'arb-T': { w: 420, h: 335, minScale: 0.7, nodes: { A: party(210, 165, 'Arbitrázsőr', '', 'me', 120), H: party(75, 45, 'Ft-hitel', '', 'bank', 110), B: party(345, 285, '$-betét', '', 'bank', 110), W: party(80, 285, 'Forward-partner', '', '', 140) },
+      edges: [{ from: 'B', to: 'A', label: '1 $', color: 'c4', side: 1 }, { from: 'A', to: 'W', label: '1 $', color: 'c4', lane: 1 }, { from: 'W', to: 'A', label: '200 Ft', color: 'c1', lane: 1 },
+        { from: 'A', to: 'H', label: '195,51 Ft', color: 'c2', side: 1 }],
+      notes: [{ x: 210, y: 330, text: '6 hónap múlva: marad 4,49 Ft, kockázat nélkül' }] },
+    'call-0': mini(['Vevő', 'long call', 'me'], ['Kiíró', 'short call'], [{ from: 'A', to: 'B', label: 'díj: c = 8', color: 'c2', side: 1 }], 'call, ma: a vevő megveszi a jogot'),
+    'call-T': mini(['Vevő', 'lehív', 'me'], ['Kiíró', 'teljesít'], [{ from: 'A', to: 'B', label: 'K = 100 Ft', color: 'c1', lane: 1 }, { from: 'B', to: 'A', label: '1 részvény (ér 120)', color: 'c3', lane: 1 }], 'lejáratkor, ha S_T = 120 > K'),
+    'put-0': mini(['Vevő', 'long put', 'me'], ['Kiíró', 'short put'], [{ from: 'A', to: 'B', label: 'díj: p = 6', color: 'c2', side: 1 }], 'put, ma: a vevő megveszi a jogot'),
+    'put-T': mini(['Vevő', 'lehív', 'me'], ['Kiíró', 'teljesít'], [{ from: 'A', to: 'B', label: '1 részvény (ér 85)', color: 'c3', lane: 1 }, { from: 'B', to: 'A', label: 'K = 100 Ft', color: 'c1', lane: 1 }], 'lejáratkor, ha S_T = 85 < K'),
+    'call-cf': { type: 'cf', n: 1, w: 720, rowH: 120, left: 200, rows: [
+      { name: 'Ha S_T = 120', sub: 'lehív: +20', flows: [{ t: 0, v: -8, text: '−8 (díj)' }, { t: 1, v: 20, text: '+20' }] },
+      { name: 'Ha S_T = 90', sub: 'nem hív le', flows: [{ t: 0, v: -8, text: '−8 (díj)' }] }],
+      ticks: ['ma', 'lejárat'], caption: 'Long call, K = 100, díj 8 (a kamatot elhanyagolva). Az első esetben a profit 20 − 8 = 12, a másodikban −8: a vevő legfeljebb a díjat veszítheti el.' },
+  };
+
   const html = String.raw`
 <section class="hero">
   <p class="hero-kicker">Bevezetés a Numerikus Pénzügyekbe · Származtatott termékek</p>
@@ -80,6 +116,23 @@ $$c + \frac{K}{(1+r)^T} = p + S \quad\Longleftrightarrow\quad c - p = S - \frac{
   <div class="fcard"><span class="flabel">Short forward kifizetése</span>$$K - S_T$$<p class="small">Kötelező eladni $K$-ért, ami $S_T$-t ér.</p></div>
   <div class="fcard"><span class="flabel">Egy élő forward mai értéke (long)</span>$$f = S - \frac{K}{(1+r)^T}$$<p class="small">Delta: $+1$ (long), $-1$ (short). Kötéskor $K = F$, ezért $f = 0$.</p></div>
 </div>
+<h3>Ki kinek fizet? Egy devizaforward rajzban</h3>
+<p>Egy exportőr cég 6 hónap múlva 1 millió dollárt kap egy vevőjétől, és fél, hogy addigra a forint erősödik (kevesebb forintot kap a dollárjáért). Ma köt egy eladási forwardot a bankjával 365 Ft/$ árfolyamon. Kötéskor semmilyen pénz nem mozdul, csak a feltételekben állapodnak meg; lejáratkor a cég átadja a dollárt, és megkapja a rögzített forintösszeget, akármennyi is akkor az azonnali árfolyam.</p>
+<div class="deal-grid"><div class="deal" data-deal="fwd-0"></div><div class="deal" data-deal="fwd-T"></div></div>
+<p>Ha lejáratkor az azonnali árfolyam 350 Ft/$, a cég nyert a forwardon (piaci áron csak 350 millió forintot kapott volna), ha 380, akkor „veszített” (380 milliót kaphatott volna). A cég azonban nem nyerni akart, hanem biztosan tudni, mennyi forintja lesz: ez a <b>fedezés</b>. A bank a saját kockázatát a bankközi piacon zárja.</p>
+
+<h3>A futures: ugyanez tőzsdén, elszámolóházzal</h3>
+<p>A futures egy szabványosított forward, amelyet tőzsdén kötnek (Magyarországon a Budapesti Értéktőzsde származékos piacán, ahol a KELER KSZF a központi szerződő fél). A két fél nem is ismeri egymást: mindketten a saját brókerükön keresztül adnak ajánlatot, a tőzsde párosítja őket, és az elszámolóház lép be mindkettőjük partnereként.</p>
+<div class="deal" data-deal="fut"></div>
+<ol class="steps">
+  <li><b>Számlanyitás és kezdő letét</b><p>A befektető egy klíringtag brókernél számlát nyit, és a pozíció nyitása előtt kezdő letétet (initial margin) helyez el, jellemzően a kötésérték néhány százalékát. Ez fedezi az egynapi lehetséges veszteséget.</p></li>
+  <li><b>Ajánlat és párosítás</b><p>A vételi és eladási ajánlatok a tőzsde ajánlati könyvébe kerülnek, a kereskedési rendszer ár szerint párosítja őket. A kötés után az elszámolóház „novációval” mindkét fél partnere lesz: a vevőnek eladó, az eladónak vevő.</p></li>
+  <li><b>Napi elszámolás</b><p>Minden nap végén az elszámolóház a napi elszámolóárral átértékeli a pozíciókat. Akinek javára mozdult az ár, annak a számláján jóváírják a különbözetet, akinek kárára, annak terhelik (változó letét, variation margin). A futures értéke így minden este nullára áll vissza.</p></li>
+  <li><b>Letétpótlási felhívás</b><p>Ha a veszteségek miatt a letét egy határ (fenntartási letét) alá csökken, a bróker letétpótlásra szólít fel (margin call). Ha a befektető nem fizet, a pozícióját kényszerrel lezárják. Ez akadályozza meg, hogy bárki nagy, ki nem fizetett veszteséget halmozzon fel.</p></li>
+  <li><b>Lezárás</b><p>A legtöbb pozíciót lejárat előtt ellenügylettel zárják (aki vett, elad ugyanabból a sorozatból). Lejáratkor a termék vagy fizikailag leszállításra kerül, vagy (indexeknél, devizáknál gyakran) pénzügyileg számolják el a lejárati ár alapján.</p></li>
+</ol>
+<p>A napi elszámolás pénzáramlásai egy 4 napos példán (a futures ára 100-ról indul, majd 102, 99, 101 és végül 104). A long fél összesen $104 - 100 = 4$-et nyer, pontosan annyit, mint egy forwardon, csak nem egyszerre a végén, hanem naponta:</p>
+<div class="deal" data-deal="fut-cf"></div>
 <table class="t"><tr><th></th><th>Forward</th><th>Futures</th></tr>
 <tr><td>Hol kötik?</td><td>Tőzsdén kívül (OTC), két fél között</td><td>Tőzsdén</td></tr>
 <tr><td>Feltételek</td><td>Egyedi (összeg, dátum)</td><td>Szabványos lejáratok és kötésegységek</td></tr>
@@ -87,6 +140,10 @@ $$c + \frac{K}{(1+r)^T} = p + S \quad\Longleftrightarrow\quad c - p = S - \frac{
 <tr><td>Partnerkockázat</td><td>Jelentős</td><td>Minimális (az elszámolóház áll a felek között)</td></tr>
 </table>
 <div class="viz" id="viz-fwd"></div>
+<h3>Az arbitrázs lépései rajzban</h3>
+<p>Az alapbeállításban a piaci határidős árfolyam (200) magasabb a fedezett kamatparitás szerinti 195,51-nél: a határidős dollár drága. Az arbitrázsőr ezért ma forintot vesz fel hitelbe, dollárt vásárol, azt dollárbetétbe teszi, és határidőre eladja a dollárt 200-on. Egy dollárra számolva:</p>
+<div class="deal-grid"><div class="deal" data-deal="arb-0"></div><div class="deal" data-deal="arb-T"></div></div>
+<p>Ma a nettó pénzmozgás nulla (a hitelből mindent fedezett), lejáratkor pedig minden ügylet teljesül, és dolláronként 4,49 Ft marad, kockázat nélkül. Ha a piaci forward a fair érték <em>alatt</em> volna, minden nyíl megfordulna: dollárt vennénk fel hitelbe, forintra váltanánk, és határidőre dollárt vennénk.</p>
 </section>
 
 <section class="sec" id="kf-opcio">
@@ -97,6 +154,12 @@ $$c + \frac{K}{(1+r)^T} = p + S \quad\Longleftrightarrow\quad c - p = S - \frac{
   <div class="fcard"><span class="flabel">Short call / short put</span>$$-\max(S_T - K,0), \quad -\max(K - S_T,0)$$<p class="small">A kiíró kötelezettsége; cserébe ma megkapja a díjat.</p></div>
 </div>
 <p>A legfontosabb különbség a forwardhoz képest az <b>aszimmetria</b>: a long opció vevője sosem veszíthet többet a díjnál, mert ha a lehívás nem éri meg, egyszerűen nem él a jogával. A kiíró viszont a díjért cserébe korlátlan (short call) vagy nagy (short put) veszteséget vállalhat. A díj tehát az aszimmetria ára.</p>
+<h3>Ki kinek fizet? Az opció két időpontja</h3>
+<p>Egy opciónál a vevő (long) ma kifizeti a díjat a kiírónak (short), és cserébe jogot kap. Lejáratkor csak akkor történik bármi, ha a vevő lehív; ekkor a kiírónak teljesítenie kell. Tőzsdei opcióknál ugyanúgy elszámolóház áll a felek között, mint a futuresnél, és letétet csak a kiírónak kell elhelyeznie, hiszen a vevő a díjnál többet nem veszíthet.</p>
+<div class="deal-grid"><div class="deal" data-deal="call-0"></div><div class="deal" data-deal="call-T"></div></div>
+<div class="deal-grid"><div class="deal" data-deal="put-0"></div><div class="deal" data-deal="put-T"></div></div>
+<p>Sok opciót (például az indexopciókat) <b>pénzügyileg</b> számolnak el: a részvény és a kötési ár cseréje helyett a kiíró csak a különbözetet fizeti, callnál $S_T - K$-t, putnál $K - S_T$-t. A kifizetés értéke ugyanaz. Az idővonalon a long call teljes pénzáramlása: ma a díj kiáramlik, lejáratkor a kifizetés beáramlik, ha pozitív.</p>
+<div class="deal" data-deal="call-cf"></div>
 <div class="viz" id="viz-pay"></div>
 </section>
 
@@ -405,6 +468,7 @@ $$c + \frac{K}{(1+r)^T} = p + S \quad\Longleftrightarrow\quad c - p = S - \frac{
     },
     render(c) {
       c.innerHTML = html;
+      KTPlot.deals(c, DEALS);
       vizFwd(c.querySelector('#viz-fwd')); vizPay(c.querySelector('#viz-pay')); vizCombo(c.querySelector('#viz-combo'));
       vizParity(c.querySelector('#viz-parity')); vizDecomp(c.querySelector('#viz-decomp'));
       wireJumps(c);

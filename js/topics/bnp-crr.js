@@ -6,6 +6,19 @@
   const C1 = 'var(--series-1)', C2 = 'var(--series-2)', C3 = 'var(--series-3)', MUTED = 'var(--text-secondary)';
   const p1 = pct(1), p2 = pct(2), p0 = pct(0), n0 = num(0), n2 = num(2), n3 = num(3), n4 = num(4);
 
+  const party = (x, y, label, sub, kind, w) => ({ x, y, label, sub, kind, w });
+  const DEALS = {
+    repl: { w: 860, h: 200, nodes: { M: party(100, 90, 'Részvénypiac', '', 'mkt', 140), Y: party(430, 90, 'Te', 'a put „gyártója”', 'me', 150), B: party(760, 90, 'Bank', '9% kamat', 'bank', 130) },
+      edges: [{ from: 'M', to: 'Y', label: '33,33 (short eladás)', color: 'c3', lane: 1 }, { from: 'Y', to: 'M', label: '0,667 kölcsönvett részvény', color: 'muted', lane: 1 },
+        { from: 'Y', to: 'B', label: 'betét: 61,16', color: 'c2', lane: 1 }],
+      notes: [{ x: 430, y: 185, text: 'nettó költség ma: 61,16 − 33,33 = 27,83 = a put ára' }] },
+    'repl-cf': { type: 'cf', n: 2, w: 720, rowH: 150, left: 180, rows: [
+      { name: 'Short 0,667 részvény', flows: [{ t: 0, v: 33.33, text: '+33,33' }, { t: 1, v: -66.67, text: '−66,67' }, { t: 2, v: -16.67, text: '−16,67' }] },
+      { name: 'Betét 61,16', flows: [{ t: 0, v: -61.16, text: '−61,16' }, { t: 1, v: 66.67, text: '+66,67' }, { t: 2, v: 66.67, text: '+66,67' }] },
+      { name: 'Együtt', sub: '= a put', flows: [{ t: 0, v: -27.83, text: '−27,83', color: 'c4' }, { t: 2, v: 50, text: '+50', color: 'c4' }] }],
+      ticks: ['ma', 'fel: S = 100', 'le: S = 25'], caption: 'Felfelé a short pozíció zárása 0,667 · 100 = 66,67-be kerül, a betét éppen ennyit hoz: összesen 0, mint a put (75 − 100 &lt; 0). Lefelé 0,667 · 25 = 16,67 a visszavásárlás, a betét 66,67: összesen 50 = 75 − 25.' },
+  };
+
   const html = String.raw`
 <section class="hero">
   <p class="hero-kicker">Bevezetés a Numerikus Pénzügyekbe · Opcióárazás</p>
@@ -71,6 +84,10 @@ $$V_0 = \frac{1}{1+r}\Big[\underbrace{\frac{1 + r - d}{u - d}}_{q}\,V_u + \under
 <h2><span class="num">1</span>Egy lépés: a replikáló portfólió</h2>
 <p>Állítsd be a részvény két lehetséges jövőbeli árát és az opciót. Az ábra megkeresi azt a részvény+kötvény portfóliót, amely mindkét esetben pontosan az opció kifizetését adja. Figyeld meg, hogy a valódi $p$ valószínűség csúszkája az árat egyáltalán nem változtatja.</p>
 <div class="viz" id="viz-one"></div>
+<h3>A replikáció pénzáramlásai rajzban</h3>
+<p>Az alapbeállítás putját (S = 50, u = 2, d = 0,5, r = 9%, K = 75) így állítjuk elő: ma shortolunk 0,667 darab részvényt (ebből 33,33 bevétel), és 61,16-ot betétbe teszünk. A nettó költség 27,83, ez a put ára. Egy év múlva mindkét állapotban pontosan a put kifizetését kapjuk:</p>
+<div class="deal" data-deal="repl"></div>
+<div class="deal" data-deal="repl-cf"></div>
 </section>
 
 <section class="sec" id="crr-q">
@@ -335,6 +352,7 @@ $$V_0 = \frac{1}{1+r}\Big[\underbrace{\frac{1 + r - d}{u - d}}_{q}\,V_u + \under
     },
     render(c) {
       c.innerHTML = html;
+      KTPlot.deals(c, DEALS);
       vizOne(c.querySelector('#viz-one')); vizTree(c.querySelector('#viz-tree')); vizAD(c.querySelector('#viz-ad')); vizConv(c.querySelector('#viz-conv'));
       wireJumps(c);
     },

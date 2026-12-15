@@ -7,6 +7,32 @@
   const C1 = 'var(--series-1)', C2 = 'var(--series-2)', C3 = 'var(--series-3)', MUTED = 'var(--text-secondary)';
   const p1 = pct(1), p2 = pct(2), p0 = pct(0), n2 = num(2), n3 = num(3);
 
+  const party = (x, y, label, sub, kind, w) => ({ x, y, label, sub, kind, w });
+  const DEALS = {
+    bond: { w: 720, h: 170, nodes: { I: party(120, 80, 'Befektető', 'kötvényt vesz', 'me'), E: party(600, 80, 'Kibocsátó', 'állam vagy cég', 'bank') },
+      edges: [{ from: 'I', to: 'E', label: 'ma: a kötvény ára', color: 'c2', lane: 1 }, { from: 'E', to: 'I', label: 'kuponok, a végén a névérték', color: 'c3', lane: 1 },
+        { from: 'E', to: 'I', label: 'értékpapír (a hitel „igazolása”)', color: 'muted', dash: '4 4', lane: 3, gap: 8, side: -1, off: 0.1 }].slice(0, 2),
+      notes: [{ x: 360, y: 160, text: 'a befektető hitelez, a kibocsátó hitelt vesz fel' }] },
+    'bond-cf': { type: 'cf', n: 5, w: 720, rowH: 150, rows: [
+      { name: 'Kuponos kötvény', sub: '8%, névérték 100', flows: [{ t: 0, v: -100, text: '−100' }, 1, 2, 3, 4].map(f => typeof f === 'number' ? { t: f, v: 8, text: '+8' } : f).concat([{ t: 5, v: 108, text: '+108' }]) },
+      { name: 'Zérókupon', sub: 'névérték 100, 5%', flows: [{ t: 0, v: -78.35, text: '−78,35' }, { t: 5, v: 100, text: '+100' }] }],
+      ticks: ['vétel', '1. év', '2. év', '3. év', '4. év', '5. év'] },
+    auction: { w: 860, h: 200, nodes: { A: party(90, 90, 'ÁKK', 'kibocsátó', 'bank', 120), P: party(430, 90, 'Elsődleges forgalmazók', 'nagy bankok', '', 200), B: party(770, 90, 'Befektetők', 'alapok, lakosság', 'me', 150) },
+      edges: [{ from: 'P', to: 'A', label: 'ajánlat, majd pénz', color: 'c2', lane: 1 }, { from: 'A', to: 'P', label: 'kötvény (T+2)', color: 'c3', lane: 1 },
+        { from: 'B', to: 'P', label: 'pénz', color: 'c2', lane: 1 }, { from: 'P', to: 'B', label: 'kötvény', color: 'c3', lane: 1 }],
+      notes: [{ x: 260, y: 185, text: 'elsődleges piac (aukció)' }, { x: 600, y: 185, text: 'másodlagos piac' }] },
+    'arb-cf': { type: 'cf', n: 4, w: 720, rowH: 120, left: 150, rows: [
+      { name: 'Vesz 1 B-t', flows: [{ t: 0, v: -103, text: '−103' }, 1, 2, 3].map(f => typeof f === 'number' ? { t: f, v: 6, text: '+6' } : f).concat([{ t: 4, v: 106, text: '+106' }]) },
+      { name: 'Elad ½ A-t', flows: [{ t: 0, v: 50, text: '+50' }, 1, 2, 3].map(f => typeof f === 'number' ? { t: f, v: -2.5, text: '−2,5' } : f).concat([{ t: 4, v: -52.5, text: '−52,5' }]) },
+      { name: 'Elad ½ C-t', flows: [{ t: 0, v: 53.5, text: '+53,5' }, 1, 2, 3].map(f => typeof f === 'number' ? { t: f, v: -3.5, text: '−3,5' } : f).concat([{ t: 4, v: -53.5, text: '−53,5' }]) },
+      { name: 'Összesen', sub: 'arbitrázs', flows: [{ t: 0, v: 0.5, text: '+0,5', color: 'c4' }] }],
+      ticks: ['ma', '0,5 év', '1 év', '1,5 év', '2 év'], caption: 'Minden jövőbeli időpontban 6 − 2,5 − 3,5 = 0, a lejáratkor 106 − 52,5 − 53,5 = 0. Ma viszont 50 + 53,5 − 103 = +0,5 a bevétel.' },
+    dirty: { w: 760, h: 250, nodes: { S: party(110, 70, 'Eladó', 'eddig tartotta', '', 140), V: party(650, 70, 'Vevő', 'mostantól tartja', 'me', 140), E: party(650, 205, 'Kibocsátó', '', 'bank', 140) },
+      edges: [{ from: 'S', to: 'V', label: 'kötvény', color: 'muted', lane: 1 }, { from: 'V', to: 'S', label: 'nettó 120 + felhalmozott kamat 10 = 130', color: 'c2', lane: 1 },
+        { from: 'E', to: 'V', label: 'kuponnapon: a teljes kupon', color: 'c3', dash: '6 4', side: -1 }],
+      caption: 'Az eladó a kupon rá eső részét (a felhalmozott kamatot) a vevőtől kapja meg, a vevő a teljes kupont a kibocsátótól. Így mindketten pontosan annyi kamatot kapnak, ameddig a kötvényt tartották.' },
+  };
+
   const html = String.raw`
 <section class="hero">
   <p class="hero-kicker">Bevezetés a Numerikus Pénzügyekbe · Pénzáramlások árazása</p>
@@ -85,6 +111,21 @@ $$W_H(y) = P(y)\,(1+y)^{H} \quad\Rightarrow\quad \frac{d\ln W_H}{dy} = \frac{1}{
   <div class="mini"><b>Törlesztés módja</b><p>Lejáratkor egy összegben (bullet), egyenletesen (amortizáló) vagy annuitásként.</p></div>
 </div>
 <div class="viz" id="viz-cf"></div>
+<h3>Ki kinek fizet? A kötvény élete rajzban</h3>
+<p>A kötvény megvásárlásakor a befektető ma kifizeti az árat a kibocsátónak, cserébe a futamidő alatt kuponokat, a végén pedig a névértéket kapja. A kibocsátó szemszögéből ugyanez egy hitel: ma pénzt kap, később kamatot és tőkét fizet.</p>
+<div class="deal" data-deal="bond"></div>
+<p>Idővonalon egy 5 éves, évente 8%-ot fizető, névértéken (100-on) vett kötvény és egy 5 éves zérókupon-kötvény befektetői pénzáramlása. A zérókupon nem fizet kamatot: a hozamát az adja, hogy a névértéknél jóval olcsóbban (itt 5%-os hozam mellett 78,35-ért) lehet megvenni.</p>
+<div class="deal" data-deal="bond-cf"></div>
+<h3>Hogyan jut a kötvény a befektetőhöz? Az állampapír-aukció</h3>
+<p>A magyar állampapírokat az Államadósság Kezelő Központ (ÁKK) bocsátja ki, a nagy tételeket aukción. Az aukción csak az elsődleges forgalmazók (néhány nagy bank és befektetési szolgáltató) vehetnek részt közvetlenül, a többi befektető rajtuk keresztül, illetve a másodlagos piacon vásárol.</p>
+<ol class="steps">
+  <li><b>Kibocsátási naptár és felhívás</b><p>Az ÁKK előre közzéteszi, mikor milyen lejáratú papírból mennyit kíván eladni (meghirdetett mennyiség), és melyik az adott kötvénysorozat.</p></li>
+  <li><b>Ajánlattétel</b><p>Az aukció napján az elsődleges forgalmazók saját és ügyfeleik nevében ajánlatot tesznek: mennyit vennének és milyen árfolyamon (azaz milyen hozamon). Lehet versenyző (árat megadó) és nem versenyző (bármely átlagáron elfogadó) ajánlat.</p></li>
+  <li><b>Elfogadás</b><p>Az ÁKK a legmagasabb árú (legalacsonyabb hozamú) ajánlatoktól indulva fogadja el az ajánlatokat, amíg a kívánt mennyiség el nem fogy. Ha a piac túl magas hozamot kér, kevesebbet fogad el, vagy az aukciót is eredménytelennek nyilváníthatja.</p></li>
+  <li><b>Elszámolás (T+2)</b><p>Két munkanap múlva a KELER (a központi értéktár) teljesíti az ügyletet: a forgalmazók pénze az ÁKK-hoz, az értékpapír a forgalmazók számlájára kerül, „szállítás fizetés ellenében” (egyszerre, hogy egyik fél se kockáztasson).</p></li>
+  <li><b>Másodlagos piac</b><p>Ezután a kötvény szabadon forog: bankközi piacon, tőzsdén, vagy a bankfiókban a lakossági ügyfelek felé. Az árát ettől kezdve a piaci hozamok határozzák meg, a kibocsátó már nem kap belőle pénzt.</p></li>
+</ol>
+<div class="deal" data-deal="auction"></div>
 </section>
 
 <section class="sec" id="kv-ar">
@@ -107,6 +148,8 @@ $$W_H(y) = P(y)\,(1+y)^{H} \quad\Rightarrow\quad \frac{d\ln W_H}{dy} = \frac{1}{
   </div>
   <div class="viz" id="viz-arb"></div>
 </div>
+<p>Az arbitrázs pénzáramlásai idővonalon: a három pozíció jövőbeli kifizetései minden félévben pontosan kioltják egymást, csak a mai nyereség marad.</p>
+<div class="deal" data-deal="arb-cf"></div>
 </section>
 
 <section class="sec" id="kv-ytm">
@@ -131,6 +174,8 @@ $$W_H(y) = P(y)\,(1+y)^{H} \quad\Rightarrow\quad \frac{d\ln W_H}{dy} = \frac{1}{
   </div>
   <div class="viz" id="viz-dirty"></div>
 </div>
+<p>Miért kell a vevőnek a felhalmozott kamatot is kifizetnie? Mert a következő kuponnapon a kibocsátó a <em>teljes</em> kupont annak fizeti, aki akkor a kötvényt tartja, vagyis a vevőnek. Az eladó a kupon rá eső részét a vételárban kapja meg:</p>
+<div class="deal" data-deal="dirty"></div>
 </section>
 
 <section class="sec" id="kv-dur">
@@ -427,6 +472,7 @@ $$W_H(y) = P(y)\,(1+y)^{H} \quad\Rightarrow\quad \frac{d\ln W_H}{dy} = \frac{1}{
     },
     render(c) {
       c.innerHTML = html;
+      KTPlot.deals(c, DEALS);
       vizCF(c.querySelector('#viz-cf')); vizArb(c.querySelector('#viz-arb')); vizDirty(c.querySelector('#viz-dirty'));
       vizDur(c.querySelector('#viz-dur')); vizImm(c.querySelector('#viz-imm'));
       wireJumps(c);
