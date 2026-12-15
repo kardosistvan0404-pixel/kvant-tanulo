@@ -34,7 +34,7 @@ KT.subjects = [
       { id: 't08', title: '8. Bázel I–II, hitelkockázati tőke', file: true, keys: ['Cooke-ráta, nettósítás', 'Sztenderd módszer, kockázati súlyok', 'PD, LGD, EAD, M', 'IRB tőkefüggvény', 'Vasicek-modell', 'Bázel III, CRR3'] },
       { id: 't09', title: '9. Hitelkockázat, CDS', file: true, keys: ['Aktuáriusi szemlélet', 'PD-becslés: tábla, Altman Z, felár', 'Feltételes és feltétel nélküli PD, túlélés', 'CDS működése és árazása', 'Valós vs. kockázatsemleges PD', 'CDS–kötvény arbitrázs'] },
       { id: 't10', title: '10. Merton (KMV) modell', file: true, keys: ['Részvény = call, hitel = PV(D) − put', 'Kalibráció: V₀ és σ_V', 'Distance to default', 'EDF, csődpont', 'Felárgörbe, valós vs. kockázatsemleges PD', 'KMV a gyakorlatban'] },
-      { id: 't11', title: '11. CreditMetrics, átmenetmátrix', keys: ['Rating alapú megközelítés', 'Átmenetvalószínűségek'] },
+      { id: 't11', title: '11. CreditMetrics, átmenetmátrix', file: true, keys: ['Átmenetmátrix, Pⁿ', 'CreditMetrics: újraértékelés, VaR', 'Gauss-kopula korreláció', 'Portfólió hitel-VaR', 'CreditRisk+', 'Vasicek és Bázel II tőke'] },
       { id: 't12', title: '12. Partnerkockázat, CVA', keys: ['Központi és bilaterális elszámolás', 'CVA, DVA'] },
       { id: 't13', title: '13. Működési kockázat', keys: ['Bázel II módszerek', 'AMA modell'] },
       { id: 't14', title: '14. Rendszerkockázat', keys: ['Mag–periféria modell', 'Magsági mutató', 'Hálózatelméleti alapfogalmak'] },
