@@ -30,7 +30,7 @@ KT.subjects = [
       { id: 't04', file: true, title: '4. Kötvények VaR-ja', keys: ['Kockázati faktorok', 'Duration-VaR, konvexitás', 'Cash-flow leképezés', 'Főkomponensek'] },
       { id: 't05', file: true, title: '5. Opciók VaR-ja', keys: ['Teljes újraértékelés vs. görögök', 'Cornish–Fisher', 'Derivatívárazás modelljei', 'Delta-gamma közelítés', 'Lehívási valószínűség a BSM-ben: $N(d_2)$'] },
       { id: 't06', file: true, title: '6. Piaci kockázat szabályozása', keys: ['Bázel, CRR', 'Sztenderd és IRB módszer', 'FRTB'] },
-      { id: 't07', title: '7. Sztenderd módszer, pozíciókockázat', keys: ['Kockázati tényezőkre bontás', 'Kötvények, részvények pozíciókockázata', 'Opciók többlet tőkekövetelménye'] },
+      { id: 't07', title: '7. Sztenderd módszer, pozíciókockázat', file: true, keys: ['Kockázati tényezőkre bontás', 'Részvény: bruttó és nettó 8%', 'Kamatlétra: sávok, zónák, beszámítás', 'Futamidő-alapú módszer', 'Deviza 8% a 2% felett', 'Opciók: delta-plusz, forgatókönyv'] },
       { id: 't08', title: '8. Bázel I–II, hitelkockázati tőke', keys: ['PD, LGD, EAD', 'Kockázati súlyfüggvény'] },
       { id: 't09', title: '9. Hitelkockázat, CDS', keys: ['Aktuáriusi szemlélet', 'CDS árazása', 'Feltételes és feltétel nélküli csődvalószínűség'] },
       { id: 't10', title: '10. Merton (KMV) modell', keys: ['Distance to default', 'EDF'] },

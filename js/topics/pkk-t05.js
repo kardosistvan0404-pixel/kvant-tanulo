@@ -355,7 +355,7 @@ $$P(S_T > K) = P\Big(Z > \frac{\ln(K/S) - (\mu - \sigma^2/2)T}{\sigma\sqrt T}\Bi
       g3.innerHTML = `<div class="dbars">${dbar('Teljes újraértékelés (MC)', vFull, mx, ft(vFull), true)}${dbar('Delta–gamma MC (részleges szimuláció)', vDG, mx, ft(vDG))}${dbar('Delta–gamma + Cornish–Fisher', vCF, mx, ft(vCF))}${dbar('Delta–gamma normál (előadás képlete)', vDGN, mx, ft(vDGN))}${dbar('Delta-normál', vDN, mx, ft(vDN))}</div>`;
       f.out.innerHTML = `<span>Pozíció értéke: <b>${ft(V0)}</b></span><span>Delta: <b>${n1(dlt)}</b> db</span><span>Gamma: <b>${n2(gam)}</b></span><span>Ferdeség (δ–γ): <b>${n2(xi)}</b></span><span>A delta-normál ${vDN > vFull ? 'felül' : 'alá'}becsül: <b>${p0(Math.abs(vDN / vFull - 1))}</b></span>`;
       explain(f.calc, null, [
-        [`<b>1. A BSM-ár és a görögök ma</b> (K = ${n0(K)}, σ = ${p0(s)}, T = ${n2(T)} év). A pozíció (${POS[pi].name}) deltája és gammája a darabszámokkal súlyozva:`,
+        [`<b>A BSM-ár és a görögök ma</b> (K = ${n0(K)}, σ = ${p0(s)}, T = ${n2(T)} év). A pozíció (${POS[pi].name}) deltája és gammája a darabszámokkal súlyozva:`,
           String.raw`d_1 = ${F(b0.d1, 3)}, \; N(d_1) = ${F(b0.dc, 3)}, \; \Gamma_1 = \frac{N'(d_1)}{S\sigma\sqrt T} = ${F(b0.g, 4)} \;\Rightarrow\; \Delta_P = ${F(dlt, 1)}, \; \Gamma_P = ${F(gam, 2)}`],
         ['<b>Az alaptermék változásának szórása</b> a horizontra (évi volatilitás × gyök(napok/250)):',
           String.raw`\sigma_h = ${F(s, 2)}\sqrt{${h}/250} = ${Pc(sh, 3)}, \qquad \sigma(\Delta S) = 100\cdot ${F(sh, 4)} = ${F(sdS, 3)}`],
@@ -439,10 +439,10 @@ $$P(S_T > K) = P\Big(Z > \frac{\ln(K/S) - (\mu - \sigma^2/2)T}{\sigma\sqrt T}\Bi
       const a = d2(K0), b = dP(K0);
       f.out.innerHTML = `<span>K = ${n0(K0)}: N(d₂) = <b>${p1(normCdf(a))}</b></span><span>valódi: <b>${p1(normCdf(b))}</b></span><span>N(d₁) = <b>${p1(normCdf(a + sq))}</b></span><span>Put lehívása: <b>${p1(1 - normCdf(a))}</b></span><span>Digitális call ára: <b>${n3(Math.exp(-r * T) * normCdf(a))}</b></span>`;
       explain(f.calc, null, [
-        [`<b>1. A d₂ a kiemelt K = ${n0(K0)} kötési árra</b>: a lejárati log-árfolyam várható értéke (kockázatsemlegesen \\(r\\)-rel) és a kötési ár távolsága, szórásegységben:`,
+        [`<b>A d₂ a kiemelt K = ${n0(K0)} kötési árra</b>: a lejárati log-árfolyam várható értéke (kockázatsemlegesen \\(r\\)-rel) és a kötési ár távolsága, szórásegységben:`,
           String.raw`d_2 = \frac{\ln(100/${F(K0, 0)}) + (0{,}05 - ${F(s * s / 2, 4)})\cdot ${F(T, 1)}}{${F(s, 2)}\sqrt{${F(T, 1)}}} = \frac{${F(Math.log(S / K0), 4)} + ${F((r - s * s / 2) * T, 4)}}{${F(sq, 4)}} = ${F(a, 4)}`],
         ['<b>A kockázatsemleges lehívási valószínűség</b> a standard normális eloszlásfüggvény értéke:', String.raw`Q(S_T > ${F(K0, 0)}) = N(${F(a, 4)}) = ${Pc(normCdf(a), 2)}`],
-        [`<b>3. A valódi valószínűség</b> ugyanez, csak \\(r\\) helyett a várható hozam \\(\\mu = ${F(m, 3)}\\) áll a képletben:`,
+        [`<b>A valódi valószínűség</b> ugyanez, csak \\(r\\) helyett a várható hozam \\(\\mu = ${F(m, 3)}\\) áll a képletben:`,
           String.raw`P(S_T > ${F(K0, 0)}) = N\Big(\frac{${F(Math.log(S / K0), 4)} + (${F(m, 3)} - ${F(s * s / 2, 4)})\cdot ${F(T, 1)}}{${F(sq, 4)}}\Big) = N(${F(b, 4)}) = ${Pc(normCdf(b), 2)}`],
         ['<b>Az N(d₁)</b> a d₂-nél egy \\(\\sigma\\sqrt T\\)-vel nagyobb argumentumú: mindig nagyobb, mint N(d₂). Ez a call deltája, nem a lehívás valószínűsége:',
           String.raw`d_1 = d_2 + \sigma\sqrt T = ${F(a, 4)} + ${F(sq, 4)} = ${F(a + sq, 4)}, \qquad N(d_1) = ${Pc(normCdf(a + sq), 2)}`],

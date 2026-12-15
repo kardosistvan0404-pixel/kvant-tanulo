@@ -162,3 +162,30 @@ table.fof tr.tot td { color: var(--text-secondary); font-style: italic; }
 .tri .tri-ex { margin: 6px 0 2px; font-size: 14px; }
 /* két egymás melletti ábra */
 .twin { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+/* PKK 7: kamatlétra (long felfelé, short lefelé), csak pozitív sávok, forgatókönyvrács */
+.ladder { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; margin: 6px 0 2px; }
+.ladder.dur { max-width: 420px; margin-left: auto; margin-right: auto; gap: 18px; }
+.lcol { display: flex; flex-direction: column; min-width: 0; }
+.lcol .up, .lcol .dn { position: relative; height: 78px; }
+.lcol .up { border-bottom: 1px solid var(--text-secondary); }
+.lcol .up i, .lcol .dn i { position: absolute; left: 14%; right: 14%; display: block; }
+.lcol .up i { bottom: 0; background: var(--series-1); border-radius: 4px 4px 0 0; }
+.lcol .dn i { top: 0; background: var(--series-2); border-radius: 0 0 4px 4px; }
+.lcol .up i b { position: absolute; left: 0; right: 0; bottom: 0; background: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in srgb, var(--surface-1) 70%, transparent) 3px 6px); border-top: 1px dashed var(--text-primary); }
+.lcol .lz { height: 4px; border-radius: 2px; margin-top: 4px; }
+.lz.z1, .lad-leg i.z1 { background: var(--series-3); } .lz.z2, .lad-leg i.z2 { background: var(--neon-amber); } .lz.z3, .lad-leg i.z3 { background: var(--neon-violet); }
+.lcol .lb { font-size: 10.5px; text-align: center; color: var(--text-secondary); margin-top: 3px; white-space: nowrap; overflow: hidden; font-variant-numeric: tabular-nums; }
+.lad-leg { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--text-secondary); margin: 4px 0 10px; }
+.lad-leg i { display: inline-block; width: 14px; height: 6px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.lad-leg i.mt { height: 10px; background: repeating-linear-gradient(135deg, var(--series-1) 0 3px, transparent 3px 6px); border: 1px dashed var(--text-primary); }
+.dbars.pos .db-t::after { display: none; }
+.db-t i.mut { background: var(--text-secondary); opacity: .55; }
+.opt-ch { min-width: 0; }
+table.scg { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 13px; margin-top: 6px; }
+table.scg th, table.scg td { border: 1px solid var(--border); padding: 5px 4px; text-align: center; }
+table.scg th { color: var(--text-secondary); font-weight: 600; }
+table.scg td.worst { outline: 2px solid var(--neon-amber); outline-offset: -2px; font-weight: 700; }
+.scap { font-size: 12.5px; color: var(--text-secondary); margin: 4px 0 8px; }
+table.pel td:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .lcol .lb { font-size: 9px; } .ladder { gap: 1px; } table.scg { font-size: 11.5px; } }
+.scen { min-width: 0; } .scen .scgw { overflow-x: auto; }

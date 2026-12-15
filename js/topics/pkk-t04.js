@@ -359,7 +359,7 @@ $$\frac{\text{VaR}_{\text{új}}}{\text{VaR}} = \frac{1}{1{,}2} \;\Rightarrow\; \
       const fl = b.flows, show = fl.length <= 4 ? fl : [fl[0], fl[1], null, fl[fl.length - 1]];
       const dfTex = t => cm === 0 ? String.raw`e^{-${F(y0, 4)}\cdot ${F(t, 1)}}` : String.raw`(1 + ${F(y0 / b.fr, 4)})^{-${F(t * b.fr, 0)}}`;
       explain(f.calc, null, [
-        [`<b>1. Az ár</b> a pénzáramok jelenértékeinek összege (${b.fr === 2 ? 'féléves' : 'éves'} kuponfizetés, ${fl.length} kifizetés, ${cm === 0 ? 'folytonos' : cm === 1 ? 'éves' : 'féléves'} kamatozás):`,
+        [`<b>Az ár</b> a pénzáramok jelenértékeinek összege (${b.fr === 2 ? 'féléves' : 'éves'} kuponfizetés, ${fl.length} kifizetés, ${cm === 0 ? 'folytonos' : cm === 1 ? 'éves' : 'féléves'} kamatozás):`,
           String.raw`P = ${show.map(x => x ? `${F(x.cf, 2)}\\cdot ${dfTex(x.t)}` : '\\dots').join(' + ')} = ${F(P0, 3)}`],
         ['<b>A Macaulay-duration</b>: minden időpontot a jelenértékének a teljes árhoz viszonyított arányával (\\(w_t = PV_t/P\\)) súlyozunk:',
           String.raw`D = \sum_t t\,w_t = ${show.map(x => x ? `${F(x.t, 1)}\\cdot ${F(x.pv / P0, 3)}` : '\\dots').join(' + ')} = ${F(b.D, 3)} \text{ év}`],
@@ -367,7 +367,7 @@ $$\frac{\text{VaR}_{\text{új}}}{\text{VaR}} = \frac{1}{1{,}2} \;\Rightarrow\; \
           cm === 0 ? String.raw`D^{*} = D = ${F(b.Dm, 3)}` : String.raw`D^{*} = \frac{${F(b.D, 3)}}{1 + ${F(y0, 4)}/${b.fr}} = ${F(b.Dm, 3)}`],
         ['<b>A konvexitás</b>: az idő négyzetével (diszkrét esetben \\(t(t + 1/m)\\)-mel) súlyozott átlag, osztva a hozamtényező négyzetével:',
           cm === 0 ? String.raw`C = \sum_t t^2 w_t = ${F(b.C, 3)}` : String.raw`C = \frac{\sum_t t\,(t + 1/${b.fr})\,w_t}{(1 + ${F(y0, 4)}/${b.fr})^2} = ${F(b.C, 3)}`],
-        [`<b>5. Az árváltozás ${(d >= 0 ? '+' : '') + n0(d * 10000)} bp hozamváltozásra.</b> A duration a görbe érintője (lineáris), a konvexitás egy másodfokú korrekció:`,
+        [`<b>Az árváltozás ${(d >= 0 ? '+' : '') + n0(d * 10000)} bp hozamváltozásra.</b> A duration a görbe érintője (lineáris), a konvexitás egy másodfokú korrekció:`,
           String.raw`\frac{\Delta P}{P} \approx -${F(b.Dm, 3)}\cdot ${FP(d, 4)} + \tfrac12\cdot ${F(b.C, 2)}\cdot ${FP(d, 4)}^2 = ${Pc(-b.Dm * d, 3)} + ${Pc(0.5 * b.C * d * d, 3)} = ${Pc(ch(Pq), 3)}`],
         ['<b>Pontos újraárazás</b> a sokkolt hozammal, és a közelítések hibája:',
           String.raw`\frac{P(y + \Delta y) - P}{P} = \frac{${F(Pex, 3)} - ${F(P0, 3)}}{${F(P0, 3)}} = ${Pc(ch(Pex), 3)}; \quad \text{hiba: } ${Pc(ch(Pl) - ch(Pex), 3)} \text{ (duration)}, \; ${Pc(ch(Pq) - ch(Pex), 4)} \text{ (konvexitással)}`],
@@ -413,7 +413,7 @@ $$\frac{\text{VaR}_{\text{új}}}{\text{VaR}} = \frac{1}{1{,}2} \;\Rightarrow\; \
       explain(f.calc, null, [
         ['<b>A hozamváltozás VaR-ja</b>: a szorzó, a napi szórás és az idő gyöke. Ennyivel ' + (side > 0 ? 'emelkedik' : 'csökken') + ' legfeljebb a hozam a megadott valószínűséggel (' + (side > 0 ? 'long pozíció az emelkedéstől veszít' : 'short pozíció a csökkenéstől veszít') + '):',
           String.raw`\text{VaR}(\Delta y) = ${F(z, 3)}\cdot ${F(s * 10000, 0)}\text{ bp}\cdot\sqrt{${T}} = ${F(dY * 10000, 1)}\text{ bp}`],
-        [`<b>2. A ${n0(sel.value)} éves kötvény</b> (kupon ${p1(c)}, hozam ${p2(y)}) módosított durationje és konvexitása:`,
+        [`<b>A ${n0(sel.value)} éves kötvény</b> (kupon ${p1(c)}, hozam ${p2(y)}) módosított durationje és konvexitása:`,
           String.raw`D = ${F(K.b.D, 3)}, \quad D^{*} = \frac{${F(K.b.D, 3)}}{1 + ${F(y, 4)}} = ${F(K.b.Dm, 3)}, \quad C = ${F(K.b.C, 2)}`],
         ['<b>Duration alapú (delta-normál) VaR</b>, az előadás képlete szerint:',
           String.raw`\text{VaR} = D^{*}\cdot P\cdot\text{VaR}(\Delta y) = ${F(K.b.Dm, 3)}\cdot 100\,000\,000\cdot ${F(dY, 5)} = ${FT(K.dur * V)} \text{ Ft}`],
@@ -471,7 +471,7 @@ $$\frac{\text{VaR}_{\text{új}}}{\text{VaR}} = \frac{1}{1{,}2} \;\Rightarrow\; \
       f.out.innerHTML = isFinite(al) ? `<span>Interpolált hozam: <b>${p2(rt)}</b>, volatilitás: <b>${n3(st * 100)}%</b></span><span>PV = <b>${n0(PV)} $</b></span><span>α = <b>${n3(al)}</b>: ${a} évre <b>${n0(al * PV)} $</b>, ${b} évre <b>${n0((1 - al) * PV)} $</b></span><span>1 napos 99% VaR: <b>${n0(z * st * PV)} $</b></span><span>Lineáris (kulcsidőpont) felosztás: ${n0(linA * 100)}% / ${n0(100 - linA * 100)}%</span>`
         : `<span>Ezzel a korrelációval nincs 0 és 1 közötti megoldás: a két pont együtt nem tudja visszaadni a célvolatilitást. Válassz nagyobb ρ-t!</span>`;
       explain(f.calc, null, [
-        [`<b>1. A szomszédos sztenderd pontok</b> a ${n2(t)} éves pénzáramhoz: ${a} és ${b} év. A hozamot és az ár volatilitását lineárisan interpoláljuk (a súly \\(h = (t - ${a})/(${b} - ${a}) = ${F(h, 3)}\\)):`,
+        [`<b>A szomszédos sztenderd pontok</b> a ${n2(t)} éves pénzáramhoz: ${a} és ${b} év. A hozamot és az ár volatilitását lineárisan interpoláljuk (a súly \\(h = (t - ${a})/(${b} - ${a}) = ${F(h, 3)}\\)):`,
           String.raw`r_{t} = ${Pc(RT[i - 1], 2)} + ${F(h, 3)}\cdot(${Pc(RT[i], 2)} - ${Pc(RT[i - 1], 2)}) = ${Pc(rt, 3)}, \qquad \sigma_{t} = ${F(s1 * 100, 2)}\% + ${F(h, 3)}\cdot(${F(s2 * 100, 2)}\% - ${F(s1 * 100, 2)}\%) = ${F(st * 100, 3)}\%`],
         ['<b>A jelenérték</b> az interpolált hozammal:', String.raw`PV = \frac{10\,000}{(1 + ${F(rt, 4)})^{${F(t, 2)}}} = ${F(PV, 1)}`],
         ['<b>A variancia egyezése.</b> Ha \\(\\alpha\\) hányadot teszünk az alsó, \\(1 - \\alpha\\) hányadot a felső pontra, a leképezett pozíció varianciája egyenlő legyen az eredetiével:',

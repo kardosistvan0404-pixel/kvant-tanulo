@@ -300,7 +300,7 @@ $$\text{ES} = \sqrt{\text{ES}_T(P)^2 + \sum_{j \ge 2}\left(\text{ES}_T(P, j)\sqr
       });
       f.out.innerHTML = `<span>Túllépések: <b>${n}</b> (várható: 2,5) → <b>${zone}</b> zóna</span><span>m_c = <b>${n2(mc)}</b></span><span>Tőkekövetelmény: <b>${ft(K)} millió Ft</b></span><span>RWA: <b>${ft(12.5 * K)} millió Ft</b></span>`;
       explain(f.calc, null, [
-        [`<b>1. Visszatesztelés.</b> 250 napon megszámoljuk, hányszor volt a veszteség nagyobb az előző napi 1 napos 99%-os VaR-nál. Jó modellnél a várható szám \\(250\\cdot 1\\% = 2{,}5\\). Itt ${n} túllépés volt, ${zone} zóna:`,
+        [`<b>Visszatesztelés.</b> 250 napon megszámoljuk, hányszor volt a veszteség nagyobb az előző napi 1 napos 99%-os VaR-nál. Jó modellnél a várható szám \\(250\\cdot 1\\% = 2{,}5\\). Itt ${n} túllépés volt, ${zone} zóna:`,
           String.raw`n = ${n} \;\Rightarrow\; m_c = ${F(mc, 2)} \quad (0\text{–}4: 3;\ 5: 3{,}4;\ 6: 3{,}5;\ 7: 3{,}65;\ 8: 3{,}75;\ 9: 3{,}85;\ \ge 10: 4)`],
         ['<b>A 10 napos VaR</b> a szabályozó engedélyével az 1 napos \\(\\sqrt{10}\\)-szerese. A tegnapi és az utolsó 60 nap átlaga:',
           String.raw`\text{VaR}_{t-1} = ${F(v1[last], 1)}\cdot\sqrt{10} = ${F(v10(last), 1)}, \qquad \overline{\text{VaR}}_{60} = ${F(avg, 1)}`],
@@ -340,7 +340,7 @@ $$\text{ES} = \sqrt{\text{ES}_T(P)^2 + \sum_{j \ge 2}\left(\text{ES}_T(P, j)\sqr
       f.out.innerHTML = `<span>ν = ${n1(v)}: VaR 99% = <b>${n3(r.var99)} σ</b></span><span>ES 97,5% = <b>${n3(r.es975)} σ</b></span><span>Arány: <b>${n3(r.es975 / r.var99)}</b> (normálisnál ${n3(eN / zN)})</span><span>ES 99% = ${n3(r.es99)} σ</span>`;
       explain(f.calc, null, [
         ['<b>Normális eloszlás.</b> A 97,5%-os ES a 2,5%-os farok átlaga; a 99%-os VaR szinte ugyanakkora:', String.raw`\text{ES}_{97{,}5\%} = \frac{\varphi(1{,}960)}{0{,}025} = \frac{0{,}0584}{0{,}025} = ${F(eN, 3)}, \qquad \text{VaR}_{99\%} = 2{,}326`],
-        [`<b>2. Student-t eloszlás ν = ${n1(v)} szabadságfokkal.</b> A kvantilist és a farokátlagot a t-eloszlásra számoljuk, majd \\(\\sqrt{(\\nu - 2)/\\nu}\\)-vel skálázzuk, hogy a szórás 1 legyen:`,
+        [`<b>Student-t eloszlás ν = ${n1(v)} szabadságfokkal.</b> A kvantilist és a farokátlagot a t-eloszlásra számoljuk, majd \\(\\sqrt{(\\nu - 2)/\\nu}\\)-vel skálázzuk, hogy a szórás 1 legyen:`,
           String.raw`\text{VaR}_{99\%} = t_{0{,}99}\sqrt{\tfrac{\nu - 2}{\nu}} = ${F(r.var99, 3)}, \qquad \text{ES}_{97{,}5\%} = \frac{f_\nu(t_{0{,}975})}{0{,}025}\cdot\frac{\nu + t_{0{,}975}^2}{\nu - 1}\sqrt{\tfrac{\nu - 2}{\nu}} = ${F(r.es975, 3)}`],
         ['<b>Az eltérés.</b> Vastag faroknál a 97,5%-os ES-t a szélsőséges veszteségek felfelé húzzák, a 99%-os VaR viszont csak egy pont az eloszláson. Ezért az FRTB-ben a vastag farkú portfóliók tőkéje relatíve nő:',
           String.raw`\frac{\text{ES}_{97{,}5\%}}{\text{VaR}_{99\%}} = ${F(r.es975 / r.var99, 3)} \quad\text{vs.}\quad ${F(eN / zN, 3)} \text{ (normális)}`],
