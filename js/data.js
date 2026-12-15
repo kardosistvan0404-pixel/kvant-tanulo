@@ -39,7 +39,7 @@ KT.subjects = [
       { id: 't13', title: '13. Működési kockázat', file: true, keys: ['Definíció, eseménytípusok', 'BIA, TSA, AMA', 'Az AMA feltételei', 'Gyakoriság × súlyosság (LDA)', 'Forgatókönyvek, biztosítás', 'Új sztenderd módszer (BI, ILM)'] },
       { id: 't14', title: '14. Rendszerkockázat', file: true, keys: ['Fertőzési csatornák, mérés (CoVaR, SRISK)', 'Hálózatelméleti alapfogalmak', 'Mag–periféria modellek', 'Kalibráció, magsági mutató', 'Csődhullám-szimuláció', 'Bázel III: G-SIB, O-SII, pufferek'] },
       { id: 't15', title: '15. Stressztesztelés', file: true, keys: ['Vastag farok, a VaR korlátai', 'Forgatókönyvek, feltételes stresszteszt', 'Fordított stresszteszt', 'Stressz a VaR-ban (Berkowitz)', 'Elvek, ICAAP, EBA, stresszelt VaR', 'Makro-stresszteszt'] },
-      { id: 't16', title: '16. ERM, CFaR, EaR', keys: ['ERM koncepció', 'CFaR, EaR', 'Korrelált faktorok szimulációja'] },
+      { id: 't16', title: '16. ERM, CFaR, EaR', file: true, keys: ['A vállalati kockázatkezelés sajátosságai', 'ERM, kockázati étvágy, kockázati kultúra', 'Devizakockázat és fedezés', 'CFaR, EaR', 'Cholesky, korrelált faktorok', 'Monte Carlo és bootstrap szimuláció'] },
     ],
   },
   {
