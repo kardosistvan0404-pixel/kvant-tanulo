@@ -7,7 +7,7 @@
   const F = (v, d = 2) => fmtTex(v, d), Pc = (v, d = 2) => pTex(v, d);
   const FP = (v, d = 2) => v < 0 ? `(${F(v, d)})` : F(v, d);
   const Fd = v => F(v, Number.isInteger(v) ? 0 : 1), FPd = v => v < 0 ? `(${Fd(v)})` : Fd(v);
-  const C1 = 'var(--series-1)', C2 = 'var(--series-2)', C3 = 'var(--series-3)', C4 = 'var(--series-4)', MUTED = 'var(--text-secondary)';
+  const C1 = 'var(--series-1)', C2 = 'var(--series-2)', C3 = 'var(--series-3)', C4 = 'var(--neon-amber)', MUTED = 'var(--text-secondary)';
   const p1 = pct(1), p2 = pct(2), p0 = pct(0), n0 = num(0), n1 = num(1), n2 = num(2);
   const sg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + n1(Math.abs(v)).replace(/,0$/, '');
 

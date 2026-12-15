@@ -25,7 +25,7 @@ KT.subjects = [
     desc: 'A szóbeli vizsga 16 tétele: VaR, Bázel, hitelkockázat, Merton, CVA, működési és rendszerkockázat.',
     topics: [
       { id: 't01', file: true, title: '1. Árfolyam-modellezés, GBM, Cholesky', keys: ['Kockázat és bizonytalanság', 'Hozam mint sztochasztikus folyamat', 'GBM, elméleti és empirikus eloszlás', 'Cholesky-felbontás'] },
-      { id: 't02', title: '2. Kockázati mértékek, VaR', keys: ['Koherens kockázati mérték', 'VaR módszerei: historikus, parametrikus, MC'] },
+      { id: 't02', file: true, title: '2. Kockázati mértékek, VaR', keys: ['Koherens kockázati mérték', 'VaR módszerei: historikus, parametrikus, MC'] },
       { id: 't03', title: '3. Részvényportfólió VaR', keys: ['Portfólió VaR', 'Volatilitás skálázása: $\\sigma_T=\\sigma\\sqrt{T}$'] },
       { id: 't04', title: '4. Kötvények VaR-ja', keys: ['Kötvényárfolyamra ható faktorok', 'Hozamgörbe-elmozdulások modelljei'] },
       { id: 't05', title: '5. Opciók VaR-ja', keys: ['Derivatívárazás modelljei', 'Delta-gamma közelítés', 'Lehívási valószínűség a BSM-ben: $N(d_2)$'] },

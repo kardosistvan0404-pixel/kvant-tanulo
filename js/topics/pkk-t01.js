@@ -5,7 +5,7 @@
 (function () {
   const { draw, slider, pct, num, wireJumps, frame, explain, fmtTex, pTex, rng, normal, normInv, normCdf } = KTPlot;
   const F = (v, d = 2) => fmtTex(v, d), Pc = (v, d = 2) => pTex(v, d), FP = (v, d = 2) => v < 0 ? `(${F(v, d)})` : F(v, d);
-  const C1 = 'var(--series-1)', C2 = 'var(--series-2)', C3 = 'var(--series-3)', C4 = 'var(--series-4)', MUTED = 'var(--text-secondary)';
+  const C1 = 'var(--series-1)', C2 = 'var(--series-2)', C3 = 'var(--series-3)', C4 = 'var(--neon-amber)', MUTED = 'var(--text-secondary)';
   const p1 = pct(1), p2 = pct(2), p0 = pct(0), n0 = num(0), n1 = num(1), n2 = num(2), n3 = num(3);
   const ft = v => n0(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   const FT = v => F(Math.round(v), 0).replace(/\B(?=(\d{3})+(?!\d))/g, '\\,');
