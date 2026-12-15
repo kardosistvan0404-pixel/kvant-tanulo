@@ -7,6 +7,9 @@
     if (window.renderMathInElement) renderMathInElement(root, {
       delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
       throwOnError: false,
+      strict: false,
+      trust: ctx => ctx.command === '\\htmlData' || ctx.command === '\\htmlClass',
+      preProcess: KT.glossary ? KT.glossary.preprocess : undefined,
     });
   }
   KT.renderMath = renderMath;
@@ -59,6 +62,7 @@
     $('crumbs').textContent = [s && s.short, t && t.title].filter(Boolean).join(' › ');
     document.title = (t ? t.title + ' · ' : s ? s.title + ' · ' : '') + 'Kvant tanuló';
     renderMath(c);
+    if (t && KT.glossary) KT.glossary.decorateTerms(c);
     $('sidebar').classList.remove('open');
     window.scrollTo(0, 0);
   }

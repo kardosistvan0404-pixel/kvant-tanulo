@@ -13,6 +13,10 @@
     if (parent) parent.appendChild(e);
     return e;
   }
+  function niceStep(span, n) {
+    const raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    return [1, 2, 2.5, 5, 10].map(m => m * mag).find(st => span / st <= n) || 10 * mag;
+  }
   function niceTicks(min, max, n) {
     const span = max - min; if (span <= 0) return [min];
     const raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
@@ -24,9 +28,31 @@
   const num = (d = 2) => v => v.toFixed(d).replace('.', ',');
 
   function draw(container, o) {
-    const W = o.width || 760, H = o.height || 380;
+    // a rajz a tároló valódi szélességéhez igazodik, így a feliratok mindig olvasható méretűek
+    const baseW = o.width || 760, baseH = o.height || 380;
+    const W = Math.round(container.clientWidth || baseW), H = Math.round(Math.min(Math.max(W * baseH / baseW, 240), baseH * 1.15));
+    container._kt = o; container._ktW = W;
+    if (!container._ro && window.ResizeObserver) {
+      container._ro = new ResizeObserver(() => { if (Math.abs(container.clientWidth - container._ktW) > 4) draw(container, container._kt); });
+      container._ro.observe(container);
+    }
     const m = Object.assign({ top: 16, right: 24, bottom: 46, left: 62 }, o.margin || {});
-    const [x0, x1] = o.x.domain, [y0, y1] = o.y.domain;
+    // Tengelyek automatikus bővítése: minden pont és felirat a rajzterületen belül marad
+    let [x0, x1] = o.x.domain, [y0, y1] = o.y.domain;
+    if (o.autoFit !== false) {
+      const xs = [], ys = [];
+      (o.series || []).forEach(s => { if (s.type === 'points') s.data.forEach(p => { if (isFinite(p[0]) && isFinite(p[1])) { xs.push(p[0]); ys.push(p[1]); } }); });
+      (o.labels || []).forEach(l => { if (isFinite(l.x) && isFinite(l.y)) { xs.push(l.x); ys.push(l.y); } });
+      const grow = (lo, hi, vals) => {
+        if (!vals.length) return [lo, hi];
+        const mn = Math.min(...vals), mx = Math.max(...vals), pad = (hi - lo) * 0.06;
+        const step = niceStep(Math.max(hi, mx) - Math.min(lo, mn), 6);
+        if (mx > hi - pad) hi = Math.ceil((mx + pad) / step) * step;
+        if (mn < lo + pad && mn < lo) lo = Math.floor((mn - pad) / step) * step;
+        return [lo, hi];
+      };
+      [x0, x1] = grow(x0, x1, xs); [y0, y1] = grow(y0, y1, ys);
+    }
     const X = v => m.left + (v - x0) / (x1 - x0) * (W - m.left - m.right);
     const Y = v => H - m.bottom - (v - y0) / (y1 - y0) * (H - m.top - m.bottom);
     const xf = o.x.format || num(1), yf = o.y.format || num(1);
@@ -46,7 +72,7 @@
       el('line', { x1: m.left, x2: W - m.right, y1: Y(v), y2: Y(v) }, g);
       el('text', { x: m.left - 8, y: Y(v) + 4, 'text-anchor': 'end' }, svg).textContent = yf(v);
     });
-    niceTicks(x0, x1, o.x.ticks || 8).forEach(v => {
+    niceTicks(x0, x1, Math.min(o.x.ticks || 8, Math.max(3, Math.floor(W / 80)))).forEach(v => {
       el('line', { x1: X(v), x2: X(v), y1: m.top, y2: H - m.bottom, 'stroke-opacity': .6 }, g);
       el('text', { x: X(v), y: H - m.bottom + 18, 'text-anchor': 'middle' }, svg).textContent = xf(v);
     });
@@ -63,9 +89,10 @@
         const d = s.data.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('');
         el('path', { d, fill: 'none', stroke: s.color, 'stroke-width': s.width || 2, 'stroke-dasharray': s.dash || '',
           'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, plot);
-        if (s.hover !== false) s.data.forEach(p => hoverPts.push({ p, s, line: true }));
+        if (s.hover !== false) s.data.forEach(p => { if (p[0] >= x0 && p[0] <= x1 && p[1] >= y0 && p[1] <= y1) hoverPts.push({ p, s, line: true }); });
       } else if (s.type === 'points') {
         s.data.forEach(p => {
+          if (!(p[0] >= x0 && p[0] <= x1 && p[1] >= y0 && p[1] <= y1)) return;
           el('circle', { cx: X(p[0]), cy: Y(p[1]), r: s.r || 4.5, fill: s.color, stroke: 'var(--surface-1)', 'stroke-width': s.ring === false ? 0 : 2,
             'fill-opacity': s.opacity || 1 }, plot);
           if (s.hover !== false) hoverPts.push({ p, s });
@@ -79,8 +106,33 @@
           'stroke-dasharray': s.dash || '' }, plot);
       }
     });
+    // Feliratok elhelyezése ütközésfigyeléssel: a pontokat és a már elhelyezett feliratokat kerüli,
+    // és csak a rajzterületen belülre kerülhet.
+    const boxes = [];
+    (o.series || []).forEach(s => { if (s.type === 'points') s.data.forEach(p => { const r = (s.r || 4.5) + 2; boxes.push([X(p[0]) - r, Y(p[1]) - r, X(p[0]) + r, Y(p[1]) + r]); }); });
+    (o.series || []).forEach(s => { if (s.type === 'line') for (let k = 1; k < s.data.length; k++) {
+      const ax = X(s.data[k - 1][0]), ay = Y(s.data[k - 1][1]), bx = X(s.data[k][0]), by = Y(s.data[k][1]);
+      const n = Math.min(400, Math.ceil(Math.hypot(bx - ax, by - ay) / 8));
+      for (let j = 0; j <= n; j++) { const px = ax + (bx - ax) * j / (n || 1), py = ay + (by - ay) * j / (n || 1); boxes.push([px - 3, py - 3, px + 3, py + 3]); }
+    } });
+    const overlap = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+    const inside = b => b[0] >= m.left + 2 && b[2] <= W - m.right - 2 && b[1] >= m.top && b[3] <= H - m.bottom - 2;
     (o.labels || []).forEach(l => {
-      const t = el('text', { x: X(l.x) + (l.dx || 8), y: Y(l.y) + (l.dy || -8), 'text-anchor': l.anchor || 'start', class: 'lbl' }, svg);
+      if (!(l.x >= x0 && l.x <= x1 && l.y >= y0 && l.y <= y1)) return;
+      const px = X(l.x), py = Y(l.y), w = l.text.length * (l.bold ? 7.2 : 6.6) + 2, h = 14;
+      const cands = [];
+      if (l.dx !== undefined || l.dy !== undefined) cands.push([l.dx || 8, l.dy || -8, l.anchor || 'start']);
+      [[9, -9, 'start'], [9, 17, 'start'], [-9, -9, 'end'], [-9, 17, 'end'], [0, -13, 'middle'], [0, 23, 'middle'], [14, 4, 'start'], [-14, 4, 'end']]
+        .forEach(c => cands.push(c));
+      let best = null, bestCost = Infinity;
+      cands.forEach(([dx, dy, an], i) => {
+        const left = an === 'start' ? px + dx : an === 'end' ? px + dx - w : px + dx - w / 2;
+        const b = [left, py + dy - h + 3, left + w, py + dy + 3];
+        let cost = boxes.reduce((a, bx) => a + overlap(b, bx), 0) + (inside(b) ? 0 : 1e6) + i * 0.5;
+        if (cost < bestCost) { bestCost = cost; best = { dx, dy, an, b }; }
+      });
+      boxes.push(best.b);
+      const t = el('text', { x: px + best.dx, y: py + best.dy, 'text-anchor': best.an, class: 'lbl' }, svg);
       t.textContent = l.text; if (l.bold) t.setAttribute('font-weight', 600);
     });
 
