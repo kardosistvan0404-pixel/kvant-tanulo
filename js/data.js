@@ -74,7 +74,7 @@ KT.subjects = [
     desc: 'Stabilis eloszlások, extrémérték-elmélet, kopulák, bootstrap, VaR és CVaR.',
     topics: [
       { id: 'stabilis', file: true, title: 'Stabilis eloszlások', keys: ['Karakterisztikus függvény', 'Paraméterezés'] },
-      { id: 'evt', title: 'Extrémérték-elmélet', keys: ['GEV, blokkmaximumok', 'GPD, mean excess plot'] },
+      { id: 'evt', file: true, title: 'Extrémérték-elmélet', keys: ['GEV, blokkmaximumok', 'GPD, mean excess plot'] },
       { id: 'lasso', title: 'LASSO és Ridge', keys: ['Penalizált regresszió'] },
       { id: 'bootstrap', title: 'Bootstrap, keresztvalidáció', keys: ['i.i.d. és m-out-of-n bootstrap', 'Függő adatok bootstrapje'] },
       { id: 'kopula', title: 'Kopulák és vine kopulák', keys: ['Archimédeszi kopulák', 'Függőségi mutatók'] },
