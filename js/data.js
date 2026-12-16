@@ -87,7 +87,7 @@ KT.subjects = [
     desc: 'Kauzalitás, panel, többszörös tesztelés, Lasso, Granger-okság, bootstrap, Diebold–Yilmaz.',
     topics: [
       { id: 'kauzalitas', file: true, title: 'Kauzalitás-elemzés', keys: ['Potenciális kimenetek', 'ATE, ATET', 'Confounderek, rossz kontrollok', 'Kihagyott változó', 'Párosítás, propensity score'] },
-      { id: 'kiserlet', title: 'Kísérlettervezés', keys: ['Optimális mintanagyság', 'Spillover, hiányzó adat'] },
+      { id: 'kiserlet', file: true, title: 'Kísérlettervezés', keys: ['Mintaelemszám, erő', 'Optimális arány, rétegzés', 'Covariate balance', 'Spillover, adathiány', 'Hawthorne, placebo, John Henry'] },
       { id: 'panel', title: 'Panel adatok, fixed effect', keys: [] },
       { id: 'phacking', title: 'p-hacking, többszörös tesztelés', keys: [] },
       { id: 'lasso', title: 'Regularizáció: Lasso, adaptív Lasso', keys: [] },
