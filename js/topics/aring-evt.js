@@ -434,7 +434,7 @@
           { type: 'segment', from: [1.94, cl(wl)], to: [1.94, cl(wu)], color: C4, width: 4 }, { type: 'segment', from: [2.06, cl(pl)], to: [2.06, isNaN(pu) ? hi + pad : cl(pu)], color: C2, width: 4 }],
         tooltip: q => `T = ${n1(10 ** q[0])}: ${n2(q[1])}` });
       const zmin = pts[0][0], zmax = pts[pts.length - 1][0], par = []; for (let k = 0; k <= 80; k++) { const z = zmin + (zmax - zmin) * k / 80; par.push([z, ((z - zhat) / se) ** 2]); }
-      draw(Rp, { width: 380, height: 330, autoFit: false, x: { domain: [zmin, zmax], label: '100 éves szint z', format: zmax - zmin > 20 ? n0 : n1, ticks: 5 }, y: { domain: [0, 6.5], label: 'deviancia 2(ℓ̂ − ℓₚ(z))', format: n0 },
+      draw(Rp, { width: 380, height: 330, autoFit: false, x: { domain: [zmin, zmax], label: '100 éves szint z', format: zmax - zmin > 20 ? n0 : n1, ticks: 5 }, y: { domain: [0, 6.5], label: 'deviancia 2(ℓ_max − ℓₚ(z))', format: n0 },
         legend: [{ label: 'profil-deviancia', color: C2 }, { label: 'Wald-parabola', color: C4 }, { label: 'χ²₁ 95%: 3,84', color: MUTED }, { label: 'valódi szint', color: C1 }],
         series: [{ type: 'hline', value: 3.841, color: MUTED, dash: '4 4' }, { type: 'line', data: par.filter(q => q[1] <= 6.5), color: C4, width: 1.8, dash: '6 4', hover: false }, { type: 'line', data: pts, color: C2, width: 2.6 }, { type: 'vline', value: ztrue, color: C1, dash: '2 3' }],
         tooltip: q => `z = ${n2(q[0])}: D = ${n2(q[1])}` });
@@ -585,7 +585,7 @@
         ['GEV', 'Általánosított extrémérték-eloszlás (GEV)', 'exp{−(1 + ξ(z − μ)/σ)^(−1/ξ)}: a három típus egy családban.'], ['GPD', 'Általánosított Pareto-eloszlás (GPD)', 'A küszöbtúllépések határeloszlása: 1 − (1 + ξy/σ̃)^(−1/ξ).'],
         ['visszatérési szint', 'Visszatérési szint', 'Az a szint, amelyet a blokkmaximum átlagosan T blokkonként egyszer lép túl.'], ['visszatérési periódus', 'Visszatérési periódus', 'T = 1/p: átlagosan ennyi blokkonként egy túllépés.'],
         ['mean excess', 'Mean excess függvény', 'E(X − u | X > u); GPD esetén a küszöb lineáris függvénye.'], ['Hill-', 'Hill-becslő', 'A legnagyobb k elem log-túllépéseinek átlaga: a ξ = 1/α farokparaméter becslése.'],
-        ['profil-likelihood', 'Profil-likelihood', 'Egy paraméter rögzített értékeire a többi szerint maximalizált likelihood; ebből aszimmetrikus konfidenciaintervallum.'], ['deviancia', 'Deviancia', '2(ℓ(ϑ̂) − ℓₚ): aszimptotikusan χ²-eloszlású.'],
+        ['profil-likelihood', 'Profil-likelihood', 'Egy paraméter rögzített értékeire a többi szerint maximalizált likelihood; ebből aszimmetrikus konfidenciaintervallum.'], ['deviancia', 'Deviancia', '2(ℓ_max − ℓₚ): aszimptotikusan χ²-eloszlású.'],
         ['extrémindex', 'Extrémindex', 'θ ∈ (0, 1]: az átlagos klaszterméret reciproka függő sorozatokban.'], ['Pickands', 'Pickands-függvény', 'A(t): a kétdimenziós extrémérték-eloszlás függési szerkezete.'],
         ['farokösszefügg', 'Farokösszefüggés', 'Annak a határvalószínűsége, hogy az egyik változó szélsőséges, ha a másik az.'], ['aszimptotikusan független', 'Aszimptotikus függetlenség', 'χ = 0: a nagyon nagy értékek függetlenül jönnek (például normális eloszlás, ρ < 1).'],
         ['katasztrófakötvény', 'Katasztrófakötvény', 'Kötvény, amelynek tőkéje egy definiált katasztrófaesemény esetén a kibocsátó biztosítóé lesz.'], ['SPV', 'SPV', 'Különcélú társaság: csak az adott ügylet lebonyolítására jön létre, csődtávoli.'],
