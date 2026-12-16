@@ -49,7 +49,7 @@ KT.subjects = [
       { id: 'diszkret', file: true, title: 'Diszkrét idejű kötvény–részvény piac', keys: ['Befektetési stratégia, értékfolyamat', 'Önfinanszírozó stratégia', 'Fedezeti stratégia (hedge)'] },
       { id: 'martingal', file: true, title: 'Martingálmérték bináris piacon', keys: ['Martingál tulajdonság', 'Elégségességi lemma', 'Martingál reprezentáció'] },
       { id: 'amerikai', file: true, title: 'Amerikai opciók, optimális megállítás', keys: ['Snell-burkoló', 'Doob–Meyer-felbontás'] },
-      { id: 'alaptetel', title: 'Az eszközárazás I. és II. alaptétele', keys: ['Arbitrázsmentesség és martingálmérték', 'Piacok teljessége'] },
+      { id: 'alaptetel', file: true, title: 'Az eszközárazás I. és II. alaptétele', keys: ['Arbitrázsmentesség és martingálmérték', 'Piacok teljessége'] },
       { id: 'crr', title: 'Cox–Ross–Rubinstein modell', keys: ['Binomiális árazás', 'Put–call paritás'] },
       { id: 'wiener', title: 'Wiener-folyamat, Itô-formula', keys: ['Brown-mozgás tulajdonságai', 'Itô-integrál', 'Itô-formula'] },
       { id: 'girszanov', title: 'Girszanov-tétel, Black–Scholes piac', keys: ['Mértékcsere', 'BS-formula levezetése', 'Többrészvényes BS piac'] },
