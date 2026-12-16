@@ -289,7 +289,7 @@ $$\mathbb{E}\big(Y(t)\chi_A + Y(T)\chi_{\bar A}\big) = \mathbb{E}Y(\tau_A) = \ma
       if (mode === 0) serL.push({ type: 'line', data: lineAll, color: C1, width: 1.2, dash: '5 4', hover: false });
       if (seg.length > 1) serL.push({ type: 'line', data: seg, color: C1, width: 4 }, { type: 'points', data: [seg[0], seg[seg.length - 1]], color: C1, r: 6, opacity: 0.25 });
       else if (seg.length === 1) serL.push({ type: 'points', data: seg, color: C1, r: 7 });
-      draw(L, { width: 380, height: 360, autoFit: false, x: { domain: [-0.05, 1.05], label: 'q_u', format: n1, ticks: 6 }, y: { domain: [-0.05, 1.05], label: 'q_d', format: n1 },
+      draw(L, { width: 380, height: 360, autoFit: false, x: { domain: [-0.05, 1.05], label: 'q_u', format: n2, ticks: 6 }, y: { domain: [-0.05, 1.05], label: 'q_d', format: n1 },
         legend: [{ label: 'martingálmértékek', color: C1 }], series: serL, tooltip: pt => `q_u = ${n3(pt[0])}, q_d = ${n3(pt[1])}, q_m = ${n3(1 - pt[0] - pt[1])}` });
       let lo = null, hi = null;
       if (ok) {
