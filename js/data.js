@@ -86,7 +86,7 @@ KT.subjects = [
     id: 'oko', title: 'Pénzügyi Ökonometria', short: 'Ökon',
     desc: 'Kauzalitás, panel, többszörös tesztelés, Lasso, Granger-okság, bootstrap, Diebold–Yilmaz.',
     topics: [
-      { id: 'kauzalitas', title: 'Kauzalitás-elemzés', keys: ['Potential outcomes', 'Confounderek'] },
+      { id: 'kauzalitas', file: true, title: 'Kauzalitás-elemzés', keys: ['Potenciális kimenetek', 'ATE, ATET', 'Confounderek, rossz kontrollok', 'Kihagyott változó', 'Párosítás, propensity score'] },
       { id: 'kiserlet', title: 'Kísérlettervezés', keys: ['Optimális mintanagyság', 'Spillover, hiányzó adat'] },
       { id: 'panel', title: 'Panel adatok, fixed effect', keys: [] },
       { id: 'phacking', title: 'p-hacking, többszörös tesztelés', keys: [] },
