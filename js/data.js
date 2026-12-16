@@ -65,7 +65,7 @@ KT.subjects = [
       { id: 'vasicek', file: true, title: '2. Vasicek- és Hull–White-modell', keys: ['$dr=(k-\\theta r)dt+\\sigma dW$', 'Átlaghoz visszahúzás', 'Zárt kötvényár, hozamgörbe-illesztés'] },
       { id: 'cir', file: true, title: '3. CIR-modell', keys: ['$dr=(\\alpha-\\beta r)dt+\\sigma\\sqrt{r}\\,dW$', 'Feller-feltétel', 'Nemcentrális χ²'] },
       { id: 'tobbfaktor', file: true, title: '4. Többfaktoros modellek', keys: ['Többdimenziós CIR, Duffie–Kan', 'Kvadratikus Gauss-modell', 'Riccati-egyenletek'] },
-      { id: 'fa', title: '5. Trinomiális fa, bermudai swaption', keys: ['Fa építése, valószínűségek', 'Illesztés Arrow–Debreu-árakkal', 'Bermudai swaption árazása'] },
+      { id: 'fa', file: true, title: '5. Trinomiális fa, bermudai swaption', keys: ['Fa építése, valószínűségek', 'Illesztés Arrow–Debreu-árakkal', 'Bermudai swaption árazása'] },
       { id: 'kalibracio', title: '6. Kalibráció', keys: ['Paraméterbecslés idősorból', 'Illesztés piaci árakhoz'] },
     ],
   },
