@@ -79,7 +79,7 @@ KT.subjects = [
       { id: 'bootstrap', file: true, title: 'Bootstrap, keresztvalidáció', keys: ['i.i.d. és m-out-of-n bootstrap', 'Függő adatok bootstrapje'] },
       { id: 'kopula', file: true, title: 'Kopulák és vine kopulák', keys: ['Archimédeszi kopulák', 'Függőségi mutatók'] },
       { id: 'randommatrix', file: true, title: 'Véletlen mátrixok, portfólióoptimalizálás', keys: ['Wigner-félkör', 'Marchenko–Pastur', 'q0 és mintaméret', 'Spektrumszűrés'] },
-      { id: 'varcvar', title: 'VaR és CVaR', keys: ['Koherencia axiómák'] },
+      { id: 'varcvar', file: true, title: 'VaR és CVaR', keys: ['Koherencia', 'VaR-becslés', 'CVaR (Rockafellar–Uryasev)', 'GARCH', 'Minimum-CVaR portfólió'] },
     ],
   },
   {
