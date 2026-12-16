@@ -62,7 +62,7 @@ KT.subjects = [
     desc: 'Rövid kamatláb modellek: Vasicek, CIR, kalibráció, zérókupon-árazás.',
     topics: [
       { id: 'alapok', file: true, title: '1. Hozamgörbe, rövid kamat, kamatcsere', keys: ['Zérókupon-ár, hozam, határidős kamat', 'Kockázatsemleges árazás: $p(t,T)=E^*[e^{-\\int r}]$', 'Kamatcsere, swaption'] },
-      { id: 'vasicek', title: '2. Vasicek- és Hull–White-modell', keys: ['$dr=(k-\\theta r)dt+\\sigma dW$', 'Átlaghoz visszahúzás', 'Zárt kötvényár, hozamgörbe-illesztés'] },
+      { id: 'vasicek', file: true, title: '2. Vasicek- és Hull–White-modell', keys: ['$dr=(k-\\theta r)dt+\\sigma dW$', 'Átlaghoz visszahúzás', 'Zárt kötvényár, hozamgörbe-illesztés'] },
       { id: 'cir', title: '3. CIR-modell', keys: ['$dr=(\\alpha-\\beta r)dt+\\sigma\\sqrt{r}\\,dW$', 'Feller-feltétel', 'Nemcentrális χ²'] },
       { id: 'tobbfaktor', title: '4. Többfaktoros modellek', keys: ['Többdimenziós CIR, Duffie–Kan', 'Kvadratikus Gauss-modell', 'Riccati-egyenletek'] },
       { id: 'fa', title: '5. Trinomiális fa, bermudai swaption', keys: ['Fa építése, valószínűségek', 'Illesztés Arrow–Debreu-árakkal', 'Bermudai swaption árazása'] },
