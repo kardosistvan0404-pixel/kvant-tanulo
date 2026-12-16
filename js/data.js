@@ -54,7 +54,7 @@ KT.subjects = [
       { id: 'wiener', file: true, title: 'Wiener-folyamat, Itô-formula', keys: ['Brown-mozgás tulajdonságai', 'Itô-integrál', 'Itô-formula'] },
       { id: 'girszanov', file: true, title: 'Girszanov-tétel, Black–Scholes piac', keys: ['Mértékcsere', 'BS-formula levezetése', 'Többrészvényes BS piac'] },
       { id: 'numerikus', file: true, title: 'Numerikus módszerek', keys: ['Explicit véges differencia', 'Crank–Nicolson', 'Szóráscsökkentés', 'Gaver–Stehfest'] },
-      { id: 'orok', title: 'Öröklejáratú opciók, Merton-probléma', keys: ['Öröklejáratú amerikai és orosz opció', 'Merton-féle sztochasztikus kontroll'] },
+      { id: 'orok', file: true, title: 'Optimális megállás, öröklejáratú opciók, Merton-probléma', keys: ['Általános optimális megállás', 'Öröklejáratú amerikai opció', 'Orosz opció', 'Merton-féle sztochasztikus kontroll'] },
     ],
   },
   {
