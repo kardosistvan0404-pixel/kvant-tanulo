@@ -88,7 +88,7 @@ KT.subjects = [
     topics: [
       { id: 'kauzalitas', file: true, title: 'Kauzalitás-elemzés', keys: ['Potenciális kimenetek', 'ATE, ATET', 'Confounderek, rossz kontrollok', 'Kihagyott változó', 'Párosítás, propensity score'] },
       { id: 'kiserlet', file: true, title: 'Kísérlettervezés', keys: ['Mintaelemszám, erő', 'Optimális arány, rétegzés', 'Covariate balance', 'Spillover, adathiány', 'Hawthorne, placebo, John Henry'] },
-      { id: 'panel', title: 'Panel adatok, fixed effect', keys: [] },
+      { id: 'panel', file: true, title: 'Panel adatok, fixed effect', keys: ['Simpson-paradoxon', 'Within transzformáció, LSDV', 'Idődummyk, első differencia', 'Klaszterezett standard hiba'] },
       { id: 'phacking', title: 'p-hacking, többszörös tesztelés', keys: [] },
       { id: 'lasso', title: 'Regularizáció: Lasso, adaptív Lasso', keys: [] },
       { id: 'granger', title: 'Granger-okság, hálózatok', keys: [] },
