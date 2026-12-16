@@ -75,7 +75,7 @@ KT.subjects = [
     topics: [
       { id: 'stabilis', file: true, title: 'Stabilis eloszlások', keys: ['Karakterisztikus függvény', 'Paraméterezés'] },
       { id: 'evt', file: true, title: 'Extrémérték-elmélet', keys: ['GEV, blokkmaximumok', 'GPD, mean excess plot'] },
-      { id: 'lasso', title: 'LASSO és Ridge', keys: ['Penalizált regresszió'] },
+      { id: 'lasso', file: true, title: 'LASSO és Ridge', keys: ['Penalizált regresszió'] },
       { id: 'bootstrap', title: 'Bootstrap, keresztvalidáció', keys: ['i.i.d. és m-out-of-n bootstrap', 'Függő adatok bootstrapje'] },
       { id: 'kopula', title: 'Kopulák és vine kopulák', keys: ['Archimédeszi kopulák', 'Függőségi mutatók'] },
       { id: 'randommatrix', title: 'Random mátrixok, portfólióoptimalizálás', keys: [] },
