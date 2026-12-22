@@ -140,6 +140,23 @@ KT.subjects = [
     ],
   },
   {
+    id: 'cfa1fsa', lang: 'en', title: 'CFA Level I: Financial Statement Analysis', short: 'CFA I FSA',
+    desc: 'The accounting and analysis readings of CFA Level I: how the three statements are built, what choices hide in them, and how to read them with ratios and models. In English.',
+    topics: [
+      { id: 'process', file: true, title: '27. Introduction to Financial Statement Analysis', keys: ['Six steps', 'Notes and commentary', 'Audit opinions', 'Information sources'] },
+      { id: 'income', file: true, title: '28. Analyzing Income Statements', keys: ['Revenue recognition', 'Capitalizing or expensing', 'Basic and diluted EPS', 'Common-size'] },
+      { id: 'balance', file: true, title: '29. Analyzing Balance Sheets', keys: ['Intangibles and goodwill', 'Financial instruments', 'Common-size', 'Liquidity and solvency'] },
+      { id: 'cashflow', file: true, title: '30 + 31. Analyzing Statements of Cash Flows', keys: ['Direct and indirect method', 'IFRS and US GAAP', 'FCFF and FCFE', 'Coverage ratios'] },
+      { id: 'inventory', file: true, title: '32. Analysis of Inventories', keys: ['Net realizable value', 'FIFO, LIFO, average cost', 'Inflation and deflation'] },
+      { id: 'longlived', file: true, title: '33. Analysis of Long-Term Assets', keys: ['Intangible assets', 'Impairment', 'Derecognition', 'Average age'] },
+      { id: 'liabilities', file: true, title: '34. Topics in Long-Term Liabilities and Equity', keys: ['Leases', 'Pension plans', 'Share-based compensation'] },
+      { id: 'taxes', file: true, title: '35. Analysis of Income Taxes', keys: ['Temporary differences', 'Deferred tax', 'Effective tax rate'] },
+      { id: 'quality', title: '36. Financial Reporting Quality', keys: ['Quality spectrum', 'Conservative and aggressive', 'Warning signs'] },
+      { id: 'ratios', title: '37. Financial Analysis Techniques', keys: ['Activity ratios', 'DuPont analysis', 'Industry ratios'] },
+      { id: 'modeling', title: '38. Introduction to Financial Statement Modeling', keys: ['Sales-based pro forma', 'Biases of analysts', 'Five forces', 'Forecast horizon'] },
+    ],
+  },
+  {
     id: 'frm', title: 'FRM 1: Pénzügyi piacok és termékek', short: 'FRM',
     desc: 'Az FRM Part 1 vizsga 3. könyvének 20 fejezete: intézmények, határidős ügyletek, opciók, kamatok, swapok. Sok elmélet, mintaválaszokkal.',
     topics: [
