@@ -129,6 +129,17 @@ KT.subjects = [
     ],
   },
   {
+    id: 'cfa1corp', lang: 'en', title: 'CFA Level I: Corporate Issuers', short: 'CFA I Corp',
+    desc: 'The corporate finance readings of CFA Level I: forms of companies and business models, governance, working capital, capital investments and capital structure. In English.',
+    topics: [
+      { id: 'forms', file: true, title: '20 + 26. Organizational Forms and Business Models', keys: ['Forms of business', 'Going public', 'Business models', 'Pricing strategies'] },
+      { id: 'governance', file: true, title: '21 + 22. Stakeholders and Corporate Governance', keys: ['Lenders and shareholders', 'Principal-agent conflicts', 'Board and committees', 'ESG factors'] },
+      { id: 'working', file: true, title: '23. Working Capital and Liquidity', keys: ['Cash conversion cycle', 'Cost of supplier credit', 'Liquidity ratios'] },
+      { id: 'capex', file: true, title: '24. Capital Investments and Capital Allocation', keys: ['NPV and IRR', 'ROIC', 'Common pitfalls', 'Real options'] },
+      { id: 'structure', file: true, title: '25. Capital Structure', keys: ['WACC', 'Modigliani–Miller', 'Static tradeoff', 'Pecking order'] },
+    ],
+  },
+  {
     id: 'frm', title: 'FRM 1: Pénzügyi piacok és termékek', short: 'FRM',
     desc: 'Az FRM Part 1 vizsga 3. könyvének 20 fejezete: intézmények, határidős ügyletek, opciók, kamatok, swapok. Sok elmélet, mintaválaszokkal.',
     topics: [
