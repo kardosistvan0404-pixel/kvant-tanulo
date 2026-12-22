@@ -1,0 +1,89 @@
+/* Közös fejezetépítő az angol nyelvű vizsgafejezetekhez.
+   KT.chapter({...}) egy adatobjektumból állítja elő a teljes oldalt: hero, menü, elmélet, ábrák, mintaválaszok,
+   feladatok, teszt, összefoglaló. A témafájl csak a tartalmat írja le, a szerkezet minden fejezetben azonos.
+
+   Mezők: id, kicker, title, lead, tex (hero képlet), legend [[osztály, felirat]], story [[szakasz, svg, cím, alcím]] (4 db),
+   secs [[id, menüfelirat, cím, html]] (az első a 0. szakasz), qa [[kérdés, válasz, [kulcselemek]]],
+   probs [[cím, szöveg, [[lépés, html]]]], mcq [[kérdés, [a, b, c], jó, magyarázat]],
+   sum { formulas [[kérdés, képlet, figyelmeztetés]], mistakes [[hibás, helyes]], terms [[fogalom, mondat]], goals [[cél, hol]], note },
+   deals, viz { név: fn(elem, eszközök) }, defs, symbols [[TeX, kulcs]], terms [[minta, cím, magyarázat]].
+   A szövegben <viz name> ábrát, <deal name> ügyletábrát jelöl. */
+(function () {
+  const K = KTPlot, { num, pct, fmtTex, pTex } = K.en;
+  const p0 = pct(0), p1 = pct(1), p2 = pct(2), n0 = num(0), n1 = num(1), n2 = num(2), n3 = num(3), n4 = num(4);
+  const whole = v => Math.abs(v - Math.round(v)) < 1e-6;
+  const thousands = (s, sep) => { const [a, b] = s.split('.'); return a.replace(/\B(?=(\d{3})+(?!\d))/g, sep) + (b ? '.' + b : ''); };
+  // Segédek a fejezetek ábráihoz
+  KT.tools = {
+    ...K, num, pct, p0, p1, p2, n0, n1, n2, n3, n4, F: fmtTex, P: pTex, explain: K.en.explain,
+    FP: (v, d = 2) => v < 0 ? `(${fmtTex(v, d)})` : fmtTex(v, d), PP: (v, d = 2) => v < 0 ? `(${pTex(v, d)})` : pTex(v, d),
+    C1: 'var(--series-1)', C2: 'var(--series-2)', C3: 'var(--series-3)', C4: 'var(--neon-amber)', C5: 'var(--neon-violet)', MUTED: 'var(--text-secondary)',
+    // tengelyfeliratok: tizedes csak ott, ahol a beosztás igényli
+    an: v => (whole(v) ? n0 : whole(v * 10) ? n1 : n2)(v), ap: v => (whole(v * 100) ? p0 : whole(v * 1000) ? p1 : p2)(v),
+    // ezres tagolás kiíráshoz és képlethez
+    big: (v, d = 0) => thousands(num(d)(v), ','), bigTex: (v, d = 0) => thousands(fmtTex(v, d), '{,}'),
+    sp: f => v => (v > 0 ? '+' : '') + f(v),
+    linspace: (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n),
+    // egy előjelváltást feltételező gyökkeresés felezéssel
+    root(f, a, b) { const s = f(a) > 0; for (let i = 0; i < 100; i++) { const m = (a + b) / 2; if ((f(m) > 0) === s) a = m; else b = m; } return (a + b) / 2; },
+    // vízszintes sávok; off = a sáv kezdete, w = szélessége a teljes szélesség százalékában
+    bars: rows => `<div class="hbars">${rows.map(r => `<div class="hbar"><span>${r.label}</span><div class="hb-t"><i style="margin-left:${r.off || 0}%;width:${Math.max(0, r.w)}%;background:${r.color}"></i></div><span class="hb-v">${r.text}</span></div>`).join('')}</div>`,
+    // számtáblázat az ábra helyére; hot = a kiemelt sorok sorszáma
+    table: (head, rows, hot = []) => `<div style="overflow-x:auto"><table class="t"><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map((r, i) => `<tr${hot.includes(i) ? ' style="background:var(--surface-2);font-weight:600"' : ''}>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`,
+  };
+
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // TeX-darab -> szabályos kifejezés, hogy a szimbólum más név részeként ne illeszkedjen
+  const sym = ([t, k]) => t instanceof RegExp ? [t.source, k]
+    : [(/^[A-Za-z]/.test(t) ? '(?<![A-Za-z\\\\])' : '') + esc(t) + (/[A-Za-z]$/.test(t) ? '(?![A-Za-z])' : ''), k];
+  const table = (head, rows) => `<table class="t"><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
+  const TEST = {
+    I: 'CFA Level I questions have <b>three</b> options, and you have about a minute and a half for each.',
+    II: 'CFA Level II questions come in sets built around a short case (vignette), each with <b>three</b> options.',
+    III: 'CFA Level III combines case-based questions with <b>three</b> options and written answers.',
+  };
+
+  function build(o) {
+    const S = o.sum;
+    const sec = (id, i, h, body) => `<section class="sec" id="${id}"><h2><span class="num">${i}</span>${h}</h2>${body}</section>`;
+    const fill = h => h.replace(/<viz ([\w-]+)>/g, '<div class="viz" id="viz-$1"></div>').replace(/<deal ([\w-]+)>/g, '<div class="deal" data-deal="$1"></div>');
+    const para = h => /^\s*(<(p|ul|ol|table|div)|\$\$)/.test(h) ? h : `<p>${h}</p>`;
+    const steps = st => `<ol class="steps">${st.map(([t, h]) => `<li><b>${t}</b>${para(h)}</li>`).join('')}</ol>`;
+    const card = (tag, q, sum, body) => `<div class="qa"><div class="qa-q"><span class="qa-n">${tag}</span><div>${q}</div></div><details><summary>${sum}</summary>${body}</details></div>`;
+    const tail = [['qa', 'Sample answers'], ['calc', 'Worked problems'], ['test', 'Test'], ['sum', 'Summary']].filter(([k]) => k !== 'calc' || o.probs);
+    let i = o.secs.length;
+    return `<section class="hero"><p class="hero-kicker">${o.kicker}</p><h1>${o.title}</h1><p class="hero-lead">${o.lead}</p>
+      ${o.tex ? `<div class="hero-formula">$$${o.tex}$$${o.legend ? `<div class="hero-legend">${o.legend.map(([c, t]) => `<span><i class="${c}-bg"></i>${t}</span>`).join('')}</div>` : ''}</div>` : ''}
+      <ol class="story">${o.story.map(([id, svg, t, s], k) => `<li><a href="#${id}"><svg viewBox="0 0 120 64" aria-hidden="true">${svg}</svg><b>${k + 1}. ${t}</b><span>${s}</span></a></li>`).join('')}</ol></section>
+    <nav class="chips" aria-label="Sections">${o.secs.concat(tail).map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav>
+    <p class="hint">Tip: hover over a symbol in a formula or a term with a dotted underline to see its definition. On a phone, tap it.</p>
+    ${o.secs.map(([id, , h, body], k) => sec(id, k, h, fill(body))).join('\n')}
+    ${sec('qa', i++, 'Theory questions with sample answers', `<p>Answer in your own words first, then open the sample answer. A good answer has four parts: <b>definition, reason, example, limitation.</b></p>
+      <div class="qa-list">${o.qa.map(([q, a, k], j) => card('T' + (j + 1), q, 'Sample answer', para(a) + `<ul class="qa-k">${k.map(x => `<li>${x}</li>`).join('')}</ul>`)).join('')}</div>`)}
+    ${o.probs ? sec('calc', i++, o.probTitle || 'Worked problems', `<p>${o.probIntro || 'Solve each problem on paper first. The solution shows every step and ends with an interpretation.'}</p>
+      <div class="qa-list">${o.probs.map(([t, q, st], j) => card('P' + (j + 1), `<b>${t}.</b> ${q}`, 'Step-by-step solution', steps(st))).join('')}</div>`) : ''}
+    ${sec('test', i++, 'CFA-style test', `<p>${TEST[o.level || 'I']} Click the option you think is right, and the explanation appears at once. <span class="small">(These are original questions, not official exam questions.)</span></p>
+      <p class="mcq-score" aria-live="polite"></p>${o.vignette ? `<div class="box">${o.vignette}</div>` : ''}
+      <div class="mcq-list">${o.mcq.map(([q, a, ok, e]) => `<div class="mcq" data-ok="${ok}"><p>${q}</p>${a.map(x => `<button>${x}</button>`).join('')}<div class="ans">${e}</div></div>`).join('')}</div>`)}
+    ${sec('sum', i++, 'Summary before the exam', `${S.formulas ? `<h3>${S.formTitle || 'Which formula, and when?'}</h3>${table(S.formHead || ['The question mentions', 'Formula', 'Watch out for'], S.formulas)}` : ''}
+      <h3>Common mistakes</h3><div class="compare">${S.mistakes.map(([a, b]) => `<div><b>✗ ${a}</b><p class="ok">✓ ${b}</p></div>`).join('')}</div>
+      <h3>Key terms</h3>${table(['Term', 'In one sentence'], S.terms)}
+      <h3>What should you be able to do? <span class="small">(learning objectives covered)</span></h3>${table(['Objective', 'Where to find it'], S.goals)}
+      ${S.note ? `<div class="box"><p>${S.note}</p></div>` : ''}`)}`;
+  }
+
+  KT.chapter = o => {
+    // hover-magyarázatok: a hosszabb kifejezés elsőbbséget kap a benne lévő rövidebbel szemben
+    const terms = (o.terms || []).map(t => t.length === 2 ? [t[0], t[0][0].toUpperCase() + t[0].slice(1), t[1]] : t).sort((a, b) => b[0].length - a[0].length);
+    KT.topics[o.id] = {
+      lang: 'en',
+      glossary: { lang: 'en', defs: o.defs || {}, symbols: (o.symbols || []).map(sym), terms },
+      render(c) {
+        c.innerHTML = build(o);
+        K.deals(c, o.deals || {});
+        Object.keys(o.viz || {}).forEach(k => o.viz[k](c.querySelector('#viz-' + k), KT.tools));
+        K.wireMcq(c); K.wireJumps(c);
+      },
+    };
+  };
+})();

@@ -102,7 +102,7 @@ KT.subjects = [
     desc: 'The quantitative readings of CFA Level I: returns, time value of money, statistics, testing and regression. Theory first, with sample answers and worked problems. In English.',
     topics: [
       { id: 'rates', file: true, title: '1. Rates and Returns', keys: ['Interest rate components', 'Holding period return', 'Arithmetic, geometric and harmonic mean', 'Money- and time-weighted return', 'Annualized, log, real and leveraged return'] },
-      { id: 'tvm', title: '2. Time Value of Money in Finance', keys: ['Present value of bonds, equities and annuities', 'Implied return and growth', 'Cash flow additivity'] },
+      { id: 'tvm', file: true, title: '2. Time Value of Money in Finance', keys: ['Present value of bonds, equities and annuities', 'Implied return and growth', 'Cash flow additivity'] },
       { id: 'statistics', title: '3. Statistical Measures of Asset Returns', keys: ['Central tendency and dispersion', 'Downside deviation', 'Skewness, kurtosis', 'Correlation'] },
       { id: 'trees', title: '4. Probability Trees and Conditional Expectations', keys: ['Expected value and variance', 'Probability trees', 'Bayes’ formula'] },
       { id: 'portfolio', title: '5. Portfolio Mathematics', keys: ['Portfolio return and variance', 'Covariance matrix', 'Safety-first ratio, shortfall risk'] },
