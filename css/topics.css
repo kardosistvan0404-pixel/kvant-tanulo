@@ -219,3 +219,28 @@ table.pel td:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-n
 .gscale span.on { background: color-mix(in srgb, var(--neon-amber) 40%, transparent); color: var(--text-primary); font-weight: 700; }
 .gscale b { position: absolute; top: -26px; transform: translateX(-50%); white-space: nowrap; font-size: 13px; }
 .gscale b::after { content: ''; position: absolute; left: 50%; top: 100%; width: 2px; height: 34px; background: var(--neon-amber); }
+/* Mintaválaszok és kidolgozott feladatok (FRM) */
+.qa-list { display: grid; gap: 12px; margin: 12px 0; }
+.qa { min-width: 0; background: var(--surface-1); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 12px; padding: 12px 16px; }
+.qa-q { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; font-weight: 600; }
+.qa-q > div { font-weight: 400; }
+.qa-n { min-width: 34px; text-align: center; padding: 2px 6px; border-radius: 8px; font-size: 13px; font-weight: 700; color: var(--bg); background: var(--accent); }
+.qa details { margin-top: 8px; }
+.qa summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 14.5px; }
+.qa-k { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0 0; margin: 8px 0 0; border-top: 1px dashed var(--border); font-size: 13px; }
+.qa-k::before { content: 'Kulcselemek:'; font-weight: 700; padding: 3px 0; }
+.qa-k li { background: var(--surface-2); border-radius: 14px; padding: 3px 10px; margin: 0; }
+/* Feleletválasztós teszt */
+.mcq-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px; align-items: start; }
+.mcq { min-width: 0; background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; }
+.mcq > p { margin: 0 0 8px; font-weight: 600; }
+.mcq button { display: block; width: 100%; text-align: left; font: inherit; font-size: 15px; color: var(--text-primary); background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin: 6px 0; cursor: pointer; }
+.mcq button:hover:not(:disabled) { border-color: var(--accent); }
+.mcq button:disabled { cursor: default; }
+.mcq button.right { border-color: var(--good); background: color-mix(in srgb, var(--good) 18%, var(--surface-1)); }
+.mcq button.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 18%, var(--surface-1)); }
+.mcq .ans { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 15px; }
+.mcq.done .ans { display: block; }
+.mcq-score { font-weight: 600; color: var(--accent); }
+.qa ol.steps { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 640px) { .qa ol.steps > li { padding: 10px 12px 10px 48px; } }
