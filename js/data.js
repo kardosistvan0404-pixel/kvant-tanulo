@@ -94,7 +94,7 @@ KT.subjects = [
       { id: 'granger', file: true, title: 'Granger-okság, hálózatok', keys: ['Lead-lag kapcsolat, VAR', 'Granger-próba (LR, F)', 'Méret és erő', 'Közvetett hatás, közös ok', 'Granger-hálózat, Lasso-VAR'] },
       { id: 'ic', file: true, title: 'Információs kritériumok: AIC, BIC', keys: ['Validáció kontra AIC/BIC', 'A tanuló hiba optimizmusa', 'Konzisztencia', 'Hatékonyság', 'Minimax kockázat'] },
       { id: 'bootstrap', file: true, title: 'Bootstrap és bootstrap Granger-próba', keys: ['Bootstrap konfidenciaintervallum', 'Páros, reziduum- és vad bootstrap', 'Bootstrap hipotézisvizsgálat', 'Idősorok bootstrapja', 'Wilms–Gelper–Croux-próba, size-power'] },
-      { id: 'dy', title: 'Diebold–Yilmaz keretrendszer', keys: ['Connectedness', 'FEVD'] },
+      { id: 'dy', file: true, title: 'Diebold–Yilmaz összekapcsoltság', keys: ['VAR, VMA, variancia-dekompozíció', 'Összekapcsoltsági táblázat, nettó hálózat', 'A keret korlátai', 'Becslés: OLS és Lasso-VAR', 'Gördülő ablak, strukturális törés'] },
     ],
   },
 ];
