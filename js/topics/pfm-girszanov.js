@@ -339,7 +339,7 @@ $$dB = B\,r(t)\,dt, \qquad dS_i = S_i\Big[\mu_i(t)\,dt + \sum_{j=1}^d\sigma_{ij}
     const f = frame(root, 'Delta-fedezés: a replikáló portfólió követi az opció értékét, μ-től függetlenül', 'Eladott call (S₀ = K = 100, T = 1, r = 5%, árazási σ = 20%). Bal oldalon egy árpályán az opció BS-értéke (kék) és a replikáló portfólió értéke (rózsaszín, szaggatott), amelyet n-szer súlyozunk át. Jobb oldalon 1000 árpálya lejáratkori fedezési hibájának (portfólió − kifizetés) hisztogramja. Változtasd μ-t: az eloszlás nem változik. Változtasd a tényleges volatilitást: a hiba átlaga elmozdul.');
     const sK = slider(f.ctr, { label: 'Átsúlyozások száma: n = 2^k, k', min: 1, max: 9, step: 1, value: 5, format: n0 }, upd);
     const sM = slider(f.ctr, { label: 'Valóságos várható hozam μ', min: -0.2, max: 0.4, step: 0.02, value: 0.1, format: p0 }, upd);
-    const sV = slider(f.ctr, { label: 'Tényleges volatilitás σ̂', min: 0.05, max: 0.4, step: 0.01, value: 0.2, format: p0 }, upd);
+    const sV = slider(f.ctr, { label: 'Tényleges (becsült) volatilitás', min: 0.05, max: 0.4, step: 0.01, value: 0.2, format: p0 }, upd);
     let seed = 1; actionButton(f, 'Új árpálya', () => { seed++; upd(); });
     const [L, R] = twin(f);
     const S0 = 100, K = 100, T = 1, r = 0.05, sig = 0.2, P = 1000, MAXN = 512;

@@ -91,7 +91,7 @@ KT.subjects = [
       { id: 'panel', file: true, title: 'Panel adatok, fixed effect', keys: ['Simpson-paradoxon', 'Within transzformáció, LSDV', 'Idődummyk, első differencia', 'Klaszterezett standard hiba'] },
       { id: 'phacking', file: true, title: 'p-hacking, többszörös tesztelés', keys: ['p-érték', 'FWER, Bonferroni, Holm', 'Benjamini–Hochberg (FDR)', 'p-hacking', 'Látszólagos korreláció'] },
       { id: 'lasso', file: true, title: 'Regularizáció: Lasso, adaptív Lasso', keys: ['Túlillesztés, torzítás–variancia', 'Ridge, Lasso, elastic net', 'Keresztvalidáció', 'Adaptív Lasso, oracle', 'Post-double-selection'] },
-      { id: 'granger', title: 'Granger-okság, hálózatok', keys: [] },
+      { id: 'granger', file: true, title: 'Granger-okság, hálózatok', keys: ['Lead-lag kapcsolat, VAR', 'Granger-próba (LR, F)', 'Méret és erő', 'Közvetett hatás, közös ok', 'Granger-hálózat, Lasso-VAR'] },
       { id: 'ic', title: 'Információs kritériumok', keys: [] },
       { id: 'bootstrap', title: 'Bootstrap', keys: [] },
       { id: 'dy', title: 'Diebold–Yilmaz keretrendszer', keys: ['Connectedness', 'FEVD'] },

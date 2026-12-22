@@ -556,14 +556,14 @@ $w_E^* = 0{,}60$, $E(r_P) = 11\%$, $\sigma_P \approx 14{,}2\%$, Sharpe $\approx 
   function vizAdj(root) {
     const raw = [0.3, 0.7, 1.0, 1.4, 2.0], pos = v => (v / 2.2 * 100).toFixed(1) + '%';
     root.innerHTML = `<div class="viz-title">Becsült és korrigált béta</div>
-      <div class="legend"><span><i class="pt" style="background:var(--text-secondary)"></i>becsült β̂</span><span><i class="pt" style="background:var(--series-1)"></i>korrigált</span></div>
+      <div class="legend"><span><i class="pt" style="background:var(--text-secondary)"></i>becsült β</span><span><i class="pt" style="background:var(--series-1)"></i>korrigált</span></div>
       <div class="adj">${raw.map(r => { const a = 2 / 3 * r + 1 / 3, lo = Math.min(r, a), hi = Math.max(r, a);
-        return `<div class="adj-row" title="β̂ = ${n2(r)} → korrigált ${n2(a)}"><span class="adj-l">${n2(r)} → ${n2(a)}</span><div class="adj-t">
+        return `<div class="adj-row" title="becsült β = ${n2(r)} → korrigált ${n2(a)}"><span class="adj-l">${n2(r)} → ${n2(a)}</span><div class="adj-t">
           <i class="one" style="left:${pos(1)}"></i><i class="seg" style="left:${pos(lo)};width:calc(${pos(hi)} - ${pos(lo)})"></i>
           <i class="d raw" style="left:${pos(r)}"></i><i class="d new" style="left:${pos(a)}"></i></div></div>`; }).join('')}
       </div><div class="viz-note" style="margin-top:6px">A függőleges vonal a β = 1. Minden becslés harmadával közelebb kerül hozzá.</div><div class="calcbox"></div>`;
     explain(root.querySelector('.calcbox'), null, [
-      ['A korrigált béta a becslés és az 1 súlyozott átlaga, ⅔ és ⅓ súllyal. Például β̂ = 2,0 esetén:', String.raw`\beta_{\text{korr}} = \tfrac23\cdot 2{,}0 + \tfrac13\cdot 1 = 1{,}333 + 0{,}333 = 1{,}67`],
+      ['A korrigált béta a becslés és az 1 súlyozott átlaga, ⅔ és ⅓ súllyal. Például ha a becsült β = 2,0:', String.raw`\beta_{\text{korr}} = \tfrac23\cdot 2{,}0 + \tfrac13\cdot 1 = 1{,}333 + 0{,}333 = 1{,}67`],
       ['Az 1-től való távolság mindig a harmadával csökken, mert:', String.raw`\beta_{\text{korr}} - 1 = \tfrac23\,(\hat\beta - 1)`],
       ['Ezért a magas béták lefelé, az alacsonyak felfelé mozdulnak, az 1 pedig nem változik (0,3 → 0,53; 1,4 → 1,27).', null],
     ]);
@@ -620,7 +620,7 @@ $w_E^* = 0{,}60$, $E(r_P) = 11\%$, $\sigma_P \approx 14{,}2\%$, Sharpe $\approx 
         ['Az alfa a tengelymetszet: az egyenes átmegy az átlagok pontján.', String.raw`\hat\alpha = \bar y - \hat\beta\,\bar x = ${Pc(my, 3)} - ${F(bh)}\cdot ${PP(mx, 3)} = ${Pc(ah, 3)}`],
         ['Az R² azt méri, a részvény ingadozásának mekkora részét magyarázza a piac:', String.raw`R^2 = \frac{\big(\sum(x-\bar x)(y-\bar y)\big)^2}{\sum(x-\bar x)^2\,\sum(y-\bar y)^2} = ${F(r2)}`],
         ['A béta standard hibája a reziduumok szórásából jön (n − 2 = 58 szabadságfok). Minél nagyobb a zaj és kisebb a piac szóródása, annál bizonytalanabb a becslés:', String.raw`SE(\hat\beta) = \frac{\sqrt{\text{SSR}/58}}{\sqrt{\sum (x_t-\bar x)^2}} = ${F(se)}`],
-        [`Kb. 95%-os intervallum: β̂ ± 2·SE. A valódi β (${n2(b.value)}) ${Math.abs(b.value - bh) <= 2 * se ? 'benne van' : '<b>nincs</b> benne (ez kb. 20 mintából egyszer előfordul)'}.`, String.raw`${F(bh)} \pm 2\cdot ${F(se)} = [${F(bh - 2 * se)};\ ${F(bh + 2 * se)}]`],
+        [`Kb. 95%-os intervallum: \\(\\hat\\beta \\pm 2\\cdot\\text{SE}\\). A valódi β (${n2(b.value)}) ${Math.abs(b.value - bh) <= 2 * se ? 'benne van' : '<b>nincs</b> benne (ez kb. 20 mintából egyszer előfordul)'}.`, String.raw`${F(bh)} \pm 2\cdot ${F(se)} = [${F(bh - 2 * se)};\ ${F(bh + 2 * se)}]`],
       ]);
     }
     upd();

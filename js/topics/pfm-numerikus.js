@@ -523,7 +523,7 @@ $$\tfrac{1}{2}\sigma^2s^2\hat{v}'' + rs\hat{v}' - (r + \lambda)\hat{v} = -(s - K
         ABC: ['A, B, C', 'A tridiagonális mátrix al-, fő- és felső átlója.'], C: ['Ĉ', 'Monte Carlo-becslés.'], SE: ['SE', 'Standard hiba: s/√n.'], s: ['s', 'A minta szórása; a delta–gammánál az árfolyamváltozás szórása.'],
         rho: ['ρ', 'Korreláció (antitetikus párok, illetve kontrollváltozó és kifizetés között).'], b: ['b*', 'Az optimális kontrollváltozó-együttható: Cov(X, Y)/𝔻²X.'], X: ['X', 'Kontrollváltozó (ismert várható értékkel).'], Y: ['Y', 'Diszkontált kifizetés.'],
         D: ['Δ', 'Delta: ∂V/∂S (a delta–gammánál); Δx, Δτ, ΔS: növekmények.'], G: ['Γ', 'Gamma: ∂²V/∂S².'], Th: ['Θ', 'Théta: ∂V/∂t (évesítve).'], g1: ['γ₁', 'Ferdeség.'], z: ['z_α, z_CF', 'Normális, illetve Cornish–Fisher-korrigált kvantilis.'],
-        Vk: ['V_k', 'Stehfest-súlyok.'], fh: ['f̂(λ)', 'Laplace-transzformált: ∫₀^∞ e^{−λt} f(t) dt.'], vh: ['v̂(λ, s)', 'A call árának lejárat szerinti Laplace-transzformáltja.'], gam: ['γ±', 'A homogén egyenlet karakterisztikus gyökei.'],
+        Vk: ['V_k', 'Stehfest-súlyok.'], fh: ['f Laplace-transzformáltja, F(λ)', 'Laplace-transzformált: ∫₀^∞ e^{−λt} f(t) dt.'], vh: ['v Laplace-transzformáltja (λ, s)', 'A call árának lejárat szerinti Laplace-transzformáltja.'], gam: ['γ±', 'A homogén egyenlet karakterisztikus gyökei.'],
         sig: ['σ', 'Volatilitás.'], r: ['r', 'Kamatláb.'], K: ['K', 'Kötési ár.'], T: ['T', 'Lejárat.'], tau: ['τ', 'Hátralévő idő.'], E: ['𝔼', 'Várható érték.'], D2: ['𝔻²', 'Szórásnégyzet.'], Phi: ['Φ', 'Standard normális eloszlásfüggvény.'],
         VaR: ['VaR_α', 'Az értékváltozás α-kvantilise, előjelet váltva.'],
       },
