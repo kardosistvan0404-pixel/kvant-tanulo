@@ -13,6 +13,35 @@
   const p0 = pct(0), p1 = pct(1), p2 = pct(2), n0 = num(0), n1 = num(1), n2 = num(2), n3 = num(3), n4 = num(4);
   const whole = v => Math.abs(v - Math.round(v)) < 1e-6;
   const thousands = (s, sep) => { const [a, b] = s.split('.'); return a.replace(/\B(?=(\d{3})+(?!\d))/g, sep) + (b ? '.' + b : ''); };
+  // Eloszlások a próbákhoz: t, khi-négyzet, F (nem teljes béta- és gammafüggvényből)
+  const lg = x => { const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5]; let y = x, t = x + 5.5, s = 1.000000000190015; t -= (x + 0.5) * Math.log(t); for (const k of c) s += k / ++y; return -t + Math.log(2.5066282746310005 * s / x); };
+  const betaI = (x, a, b) => {
+    if (x <= 0) return 0; if (x >= 1) return 1;
+    if (x > (a + 1) / (a + b + 2)) return 1 - betaI(1 - x, b, a);
+    const S = 1e-300, fix = v => Math.abs(v) < S ? S : v; let c = 1, d = 1 / fix(1 - (a + b) * x / (a + 1)), h = d;
+    for (let m = 1; m < 400; m++) {
+      let e = m * (b - m) * x / ((a + 2 * m - 1) * (a + 2 * m)); d = 1 / fix(1 + e * d); c = fix(1 + e / c); h *= d * c;
+      e = -(a + m) * (a + b + m) * x / ((a + 2 * m) * (a + 2 * m + 1)); d = 1 / fix(1 + e * d); c = fix(1 + e / c); h *= d * c;
+      if (Math.abs(d * c - 1) < 1e-13) break;
+    }
+    return Math.exp(lg(a + b) - lg(a) - lg(b) + a * Math.log(x) + b * Math.log(1 - x)) * h / a;
+  };
+  const gammaP = (a, x) => {
+    if (x <= 0) return 0; const k = Math.exp(-x + a * Math.log(x) - lg(a));
+    if (x < a + 1) { let s = 1 / a, t = s; for (let n = 1; n < 2000; n++) { t *= x / (a + n); s += t; if (t < s * 1e-14) break; } return s * k; }
+    let b = x + 1 - a, c = 1e300, d = 1 / b, h = d;
+    for (let i = 1; i < 2000; i++) { const e = -i * (i - a); b += 2; d = 1 / (e * d + b || 1e-300); c = b + e / c || 1e-300; h *= d * c; if (Math.abs(d * c - 1) < 1e-14) break; }
+    return 1 - k * h;
+  };
+  const inv = (F, p, a, b) => { while (F(b) < p) b *= 2; while (F(a) > p) a *= 2; for (let i = 0; i < 90; i++) { const m = (a + b) / 2; if (F(m) < p) a = m; else b = m; } return (a + b) / 2; };
+  const tCdf = (t, v) => { const q = betaI(v / (v + t * t), v / 2, 0.5) / 2; return t > 0 ? 1 - q : q; }, chiCdf = (x, v) => gammaP(v / 2, x / 2), fCdf = (x, a, b) => x <= 0 ? 0 : betaI(a * x / (a * x + b), a / 2, b / 2);
+  const DIST = {
+    tCdf, chiCdf, fCdf,
+    tInv: (p, v) => inv(x => tCdf(x, v), p, -10, 10), chiInv: (p, v) => inv(x => chiCdf(x, v), p, 0, 10), fInv: (p, a, b) => inv(x => fCdf(x, a, b), p, 0, 10),
+    tPdf: (t, v) => Math.exp(lg((v + 1) / 2) - lg(v / 2) - 0.5 * Math.log(v * Math.PI) - (v + 1) / 2 * Math.log(1 + t * t / v)),
+    chiPdf: (x, v) => x <= 0 ? 0 : Math.exp((v / 2 - 1) * Math.log(x) - x / 2 - v / 2 * Math.LN2 - lg(v / 2)),
+    fPdf: (x, a, b) => x <= 0 ? 0 : Math.exp(lg((a + b) / 2) - lg(a / 2) - lg(b / 2) + a / 2 * Math.log(a / b) + (a / 2 - 1) * Math.log(x) - (a + b) / 2 * Math.log(1 + a * x / b)),
+  };
   // Segédek a fejezetek ábráihoz
   KT.tools = {
     ...K, num, pct, p0, p1, p2, n0, n1, n2, n3, n4, F: fmtTex, P: pTex, explain: K.en.explain,
@@ -23,6 +52,15 @@
     // ezres tagolás kiíráshoz és képlethez
     big: (v, d = 0) => thousands(num(d)(v), ','), bigTex: (v, d = 0) => thousands(fmtTex(v, d), '{,}'),
     sp: f => v => (v > 0 ? '+' : '') + f(v),
+    ...DIST,
+    mean: a => a.reduce((s, v) => s + v, 0) / a.length,
+    sdev(a) { const m = a.reduce((s, v) => s + v, 0) / a.length; return Math.sqrt(a.reduce((s, v) => s + (v - m) ** 2, 0) / (a.length - 1)); },
+    // gomb a csúszkák mellé (pl. új véletlen futás)
+    button(f, text, fn) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = text; b.style.cssText = 'font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--surface-2);color:var(--text-primary);cursor:pointer'; b.addEventListener('click', fn); f.ctr.appendChild(b); return b; },
+    // hisztogram lépcsős vonala: { pts, max, w }
+    hist(vals, lo, hi, k) { const w = (hi - lo) / k, c = Array(k).fill(0); vals.forEach(v => { const i = Math.floor((v - lo) / w); if (i >= 0 && i < k) c[i]++; }); const pts = [[lo, 0]]; c.forEach((x, i) => pts.push([lo + i * w, x / vals.length], [lo + (i + 1) * w, x / vals.length])); pts.push([hi, 0]); return { pts, max: Math.max(...c) / vals.length, w }; },
+    // kitöltött sáv két görbe között: band(xs, alsó, felső, szín, átlátszóság)
+    band: (xs, lo, hi, color, opacity = 0.2) => ({ type: 'area', data: [...xs.map(x => [x, hi(x)]), ...[...xs].reverse().map(x => [x, lo(x)])], base: lo(xs[0]), color, opacity }),
     linspace: (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n),
     // egy előjelváltást feltételező gyökkeresés felezéssel
     root(f, a, b) { const s = f(a) > 0; for (let i = 0; i < 100; i++) { const m = (a + b) / 2; if ((f(m) > 0) === s) a = m; else b = m; } return (a + b) / 2; },

@@ -68,11 +68,11 @@
     el('rect', { x: m.left, y: m.top, width: W - m.left - m.right, height: H - m.top - m.bottom },
       el('clipPath', { id: clipId }, el('defs', {}, svg)));
     const g = el('g', { class: 'grid' }, svg);
-    niceTicks(y0, y1, o.y.ticks || 6).forEach(v => {
+    (Array.isArray(o.y.ticks) ? o.y.ticks : niceTicks(y0, y1, o.y.ticks || 6)).forEach(v => {
       el('line', { x1: m.left, x2: W - m.right, y1: Y(v), y2: Y(v) }, g);
       el('text', { x: m.left - 8, y: Y(v) + 4, 'text-anchor': 'end' }, svg).textContent = yf(v);
     });
-    niceTicks(x0, x1, Math.min(o.x.ticks || 8, Math.max(3, Math.floor(W / 80)))).forEach(v => {
+    (Array.isArray(o.x.ticks) ? o.x.ticks : niceTicks(x0, x1, Math.min(o.x.ticks || 8, Math.max(3, Math.floor(W / 80))))).forEach(v => {
       el('line', { x1: X(v), x2: X(v), y1: m.top, y2: H - m.bottom, 'stroke-opacity': .6 }, g);
       el('text', { x: X(v), y: H - m.bottom + 18, 'text-anchor': 'middle' }, svg).textContent = xf(v);
     });
