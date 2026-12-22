@@ -151,9 +151,9 @@ KT.subjects = [
       { id: 'longlived', file: true, title: '33. Analysis of Long-Term Assets', keys: ['Intangible assets', 'Impairment', 'Derecognition', 'Average age'] },
       { id: 'liabilities', file: true, title: '34. Topics in Long-Term Liabilities and Equity', keys: ['Leases', 'Pension plans', 'Share-based compensation'] },
       { id: 'taxes', file: true, title: '35. Analysis of Income Taxes', keys: ['Temporary differences', 'Deferred tax', 'Effective tax rate'] },
-      { id: 'quality', title: '36. Financial Reporting Quality', keys: ['Quality spectrum', 'Conservative and aggressive', 'Warning signs'] },
-      { id: 'ratios', title: '37. Financial Analysis Techniques', keys: ['Activity ratios', 'DuPont analysis', 'Industry ratios'] },
-      { id: 'modeling', title: '38. Introduction to Financial Statement Modeling', keys: ['Sales-based pro forma', 'Biases of analysts', 'Five forces', 'Forecast horizon'] },
+      { id: 'quality', file: true, title: '36. Financial Reporting Quality', keys: ['Quality spectrum', 'Conservative and aggressive', 'Warning signs'] },
+      { id: 'ratios', file: true, title: '37. Financial Analysis Techniques', keys: ['Activity ratios', 'DuPont analysis', 'Industry ratios'] },
+      { id: 'modeling', file: true, title: '38. Introduction to Financial Statement Modeling', keys: ['Sales-based pro forma', 'Biases of analysts', 'Five forces', 'Forecast horizon'] },
     ],
   },
   {
