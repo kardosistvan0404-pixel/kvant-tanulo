@@ -109,9 +109,9 @@ KT.subjects = [
       { id: 'simulation', file: true, title: '6. Simulation Methods', keys: ['Lognormal distribution', 'Monte Carlo simulation', 'Bootstrap'] },
       { id: 'estimation', file: true, title: '7. Estimation and Inference', keys: ['Sampling methods', 'Central limit theorem', 'Standard error, resampling'] },
       { id: 'hypothesis', file: true, title: '8. Hypothesis Testing', keys: ['Type I and type II errors', 'p-value and power', 't, z, chi-square and F tests'] },
-      { id: 'independence', title: '9. Parametric and Non-Parametric Tests of Independence', keys: ['Testing a correlation', 'Rank correlation', 'Contingency tables'] },
-      { id: 'regression', title: '10. Simple Linear Regression', keys: ['Least squares', 'ANOVA and R²', 'Prediction intervals', 'Functional forms'] },
-      { id: 'bigdata', title: '11. Introduction to Big Data Techniques', keys: ['Fintech', 'Big data', 'Machine learning'] },
+      { id: 'independence', file: true, title: '9. Parametric and Non-Parametric Tests of Independence', keys: ['Testing a correlation', 'Rank correlation', 'Contingency tables'] },
+      { id: 'regression', file: true, title: '10. Simple Linear Regression', keys: ['Least squares', 'ANOVA and R²', 'Prediction intervals', 'Functional forms'] },
+      { id: 'bigdata', file: true, title: '11. Introduction to Big Data Techniques', keys: ['Fintech', 'Big data', 'Machine learning'] },
     ],
   },
   {
