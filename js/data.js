@@ -115,6 +115,20 @@ KT.subjects = [
     ],
   },
   {
+    id: 'cfa1econ', lang: 'en', title: 'CFA Level I: Economics', short: 'CFA I Econ',
+    desc: 'The economics readings of CFA Level I: market structures, business cycles, fiscal and monetary policy, geopolitics, trade and exchange rates. In English.',
+    topics: [
+      { id: 'markets', file: true, title: '12. The Firm and Market Structures', keys: ['Breakeven and shutdown', 'Economies of scale', 'Four market structures', 'Oligopoly models', 'Concentration measures'] },
+      { id: 'cycles', title: '13. Understanding Business Cycles', keys: ['Phases of the cycle', 'Credit cycle', 'Leading, coincident and lagging indicators'] },
+      { id: 'fiscal', title: '14. Fiscal Policy', keys: ['Tools of fiscal policy', 'Multiplier', 'Lags and national debt'] },
+      { id: 'monetary', title: '15. Monetary Policy', keys: ['Roles of central banks', 'Transmission mechanism', 'Inflation targeting', 'Interaction with fiscal policy'] },
+      { id: 'geopolitics', title: '16. Introduction to Geopolitics', keys: ['Cooperation and globalization', 'Tools of geopolitics', 'Geopolitical risk'] },
+      { id: 'trade', title: '17. International Trade', keys: ['Benefits and costs of trade', 'Tariffs, quotas, subsidies', 'Trading blocs'] },
+      { id: 'fx', title: '18. Capital Flows and the FX Market', keys: ['Foreign exchange market', 'Exchange rate regimes', 'Trade balance, capital restrictions'] },
+      { id: 'rates', title: '19. Exchange Rate Calculations', keys: ['Cross rates', 'Forward rates', 'Covered interest parity'] },
+    ],
+  },
+  {
     id: 'frm', title: 'FRM 1: Pénzügyi piacok és termékek', short: 'FRM',
     desc: 'Az FRM Part 1 vizsga 3. könyvének 20 fejezete: intézmények, határidős ügyletek, opciók, kamatok, swapok. Sok elmélet, mintaválaszokkal.',
     topics: [
