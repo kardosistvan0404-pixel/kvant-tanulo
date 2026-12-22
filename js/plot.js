@@ -343,5 +343,30 @@
     return { ctr: root.querySelector('.controls'), plot: root.querySelector('.plot'), out: root.querySelector('.readout'), calc: root.querySelector('.calcbox') };
   }
 
-  window.KTPlot = { draw, slider, pct, num, niceTicks, rng, normal, normPdf, normCdf, normInv, wireJumps, frame, explain, tex, fmtTex, pTex, deal, cfline, deals };
+  // Angol nyelvű fejezetek formázói: tizedespont, valódi mínuszjel, angol címsor a számolásoknál
+  const minus = t => t.replace('-', '−');
+  const enTex = (v, d = 2) => { const t = (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); return /^-[0.]+$/.test(t) ? t.slice(1) : t; };
+  const en = {
+    num: (d = 2) => v => minus(enTex(v, d)),
+    pct: (d = 0) => v => minus(enTex(v * 100, d)) + '%',
+    fmtTex: enTex,
+    pTex: (v, d = 2) => enTex(v * 100, d) + '\\%',
+    explain: (el, steps) => explain(el, 'Where do the numbers come from? Step by step', steps),
+  };
+
+  // Feleletválasztós teszt: .mcq (data-ok = a jó válasz sorszáma), az eredmény a .mcq-score elembe kerül
+  function wireMcq(c) {
+    const qs = [...c.querySelectorAll('.mcq')], score = c.querySelector('.mcq-score'); let done = 0, good = 0;
+    const show = () => { if (score) score.textContent = c.lang === 'en' ? `Answered: ${done} / ${qs.length}, correct: ${good}` : `Megválaszolva: ${done} / ${qs.length}, ebből helyes: ${good}`; };
+    qs.forEach(q => { const bs = [...q.querySelectorAll('button')], ok = +q.dataset.ok;
+      bs.forEach((b, i) => b.addEventListener('click', () => {
+        done++; if (i === ok) good++;
+        bs.forEach((x, j) => { x.disabled = true; if (j === ok) { x.classList.add('right'); x.insertAdjacentText('afterbegin', '✓ '); } });
+        if (i !== ok) { b.classList.add('wrong'); b.insertAdjacentText('afterbegin', '✗ '); }
+        q.classList.add('done'); show();
+      })); });
+    show();
+  }
+
+  window.KTPlot = { en, wireMcq, draw, slider, pct, num, niceTicks, rng, normal, normPdf, normCdf, normInv, wireJumps, frame, explain, tex, fmtTex, pTex, deal, cfline, deals };
 })();

@@ -39,14 +39,16 @@
   };
   // Témánkénti kiegészítés: egy téma saját jelöléseit (pl. G, P, y) és fogalmait itt adja meg.
   // KT.glossary.setLocal({ defs: { kulcs: [cím, magyarázat] }, symbols: [[regex-szöveg, kulcs]], terms: [[szótő, cím, magyarázat]] })
+  // lang: 'en' esetén csak a téma saját (angol) meghatározásai élnek, a közös magyar lista nem.
   let LOCAL = { defs: {}, rules: [], terms: [] };
   function setLocal(o) {
     o = o || {};
-    LOCAL = { defs: o.defs || {}, terms: o.terms || [],
+    LOCAL = { own: !!o.lang && o.lang !== 'hu', defs: o.defs || {}, terms: o.terms || [],
       rules: (o.symbols || []).map(([re, key]) => [new RegExp(re, 'g'), () => key]) };
   }
   function define(key) {
     if (LOCAL.defs[key]) return LOCAL.defs[key];
+    if (LOCAL.own) return null;
     if (SPECIAL[key]) return SPECIAL[key];
     const [base, sub] = key.split('-');
     const b = BASE[base]; if (!b) return null;
@@ -73,7 +75,7 @@
     let out = '', i = 0;
     while (i < tex.length) {
       let best = null;
-      for (const [re, key] of LOCAL.rules.concat(RULES)) {
+      for (const [re, key] of (LOCAL.own ? LOCAL.rules : LOCAL.rules.concat(RULES))) {
         re.lastIndex = i; const m = re.exec(tex);
         if (m && (!best || m.index < best.m.index || (m.index === best.m.index && m[0].length > best.m[0].length))) best = { m, key };
       }
@@ -114,7 +116,8 @@
   ];
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   function decorateTerms(root) {
-    const ALL = LOCAL.terms.concat(TERMS);
+    const ALL = LOCAL.own ? LOCAL.terms : LOCAL.terms.concat(TERMS);
+    if (!ALL.length) return;
     const termRe = new RegExp('(' + ALL.map(t => esc(t[0])).join('|') + ')[a-záéíóöőúüű]*', 'gi');
     root.querySelectorAll('p, li, td, .tile, .fcard p').forEach(el => {
       if (el.closest('.viz, .quiz summary, h1, h2, h3, .chips, .glossary')) return;

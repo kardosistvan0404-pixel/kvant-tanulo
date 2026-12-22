@@ -52,20 +52,27 @@
       }).join('')}</div>`;
   }
 
+  // Feliratok a tárgy nyelvén (alapból magyar; a tárgy lang: 'en' mezője angolra vált)
+  const STR = {
+    hu: { done: '✓ Kidolgozva', soon: 'Hamarosan', plan: 'Ez a téma még nincs kidolgozva. A tananyag alapján ezek lesznek benne:', none: 'A kulcsfogalmak listája a kidolgozáskor kerül ide.' },
+    en: { done: '✓ Ready', soon: 'Coming soon', plan: 'This topic is not written yet. It will cover:', none: 'The list of key concepts will be added when the chapter is written.' },
+  };
+  const str = s => STR[s.lang] || STR.hu;
+
   function subject(c, s) {
     c.innerHTML = `<h1>${s.title}</h1><p class="lead">${s.desc}</p>
       <div class="cards">${s.topics.map(t => `<a class="card" href="#/${s.id}/${t.id}"><h3>${t.title}</h3>
-        <div class="meta">${isDone(s, t) ? '✓ Kidolgozva' : 'Hamarosan'}</div></a>`).join('')}</div>`;
+        <div class="meta">${isDone(s, t) ? str(s).done : str(s).soon}</div></a>`).join('')}</div>`;
   }
 
   function topic(c, s, t) {
     const impl = KT.topics[s.id + '/' + t.id];
-    if (KT.glossary) KT.glossary.setLocal(impl && impl.glossary);
+    if (KT.glossary) KT.glossary.setLocal(impl ? impl.glossary : { lang: s.lang });
     if (impl) { impl.render(c); return; }
     c.innerHTML = `<p class="meta">${s.title}</p><h1>${t.title}</h1>
-      <p><span class="badge">Hamarosan</span></p>
-      <div class="box"><p>Ez a téma még nincs kidolgozva. A tananyag alapján ezek lesznek benne:</p>
-      <ul>${(t.keys.length ? t.keys : ['A kulcsfogalmak listája a kidolgozáskor kerül ide.']).map(k => `<li>${k}</li>`).join('')}</ul></div>`;
+      <p><span class="badge">${str(s).soon}</span></p>
+      <div class="box"><p>${str(s).plan}</p>
+      <ul>${(t.keys.length ? t.keys : [str(s).none]).map(k => `<li>${k}</li>`).join('')}</ul></div>`;
   }
 
   function route() {
@@ -74,6 +81,7 @@
     const s = KT.subjects.find(x => x.id === r[0]);
     const t = s && s.topics.find(x => x.id === r[1]);
     sidebar(r);
+    c.lang = (s && s.lang) || 'hu';
     if (t && t.file && !KT.topics[s.id + '/' + t.id]) {
       c.innerHTML = '<p class="meta">Betöltés…</p>';
       loadTopic(s, t).then(route, () => { c.innerHTML = '<p>A téma betöltése nem sikerült. Frissítsd az oldalt.</p>'; });

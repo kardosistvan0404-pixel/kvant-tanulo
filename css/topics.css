@@ -229,6 +229,7 @@ table.pel td:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-n
 .qa summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 14.5px; }
 .qa-k { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0 0; margin: 8px 0 0; border-top: 1px dashed var(--border); font-size: 13px; }
 .qa-k::before { content: 'Kulcselemek:'; font-weight: 700; padding: 3px 0; }
+.qa-k:lang(en)::before { content: 'Key points:'; }
 .qa-k li { background: var(--surface-2); border-radius: 14px; padding: 3px 10px; margin: 0; }
 /* Feleletválasztós teszt */
 .mcq-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 12px; align-items: start; }
@@ -242,5 +243,5 @@ table.pel td:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-n
 .mcq .ans { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 15px; }
 .mcq.done .ans { display: block; }
 .mcq-score { font-weight: 600; color: var(--accent); }
-.qa ol.steps { grid-template-columns: minmax(0, 1fr); }
-@media (max-width: 640px) { .qa ol.steps > li { padding: 10px 12px 10px 48px; } }
+ol.steps { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 640px) { ol.steps > li { padding: 10px 12px 10px 48px; } }
