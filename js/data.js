@@ -103,8 +103,8 @@ KT.subjects = [
     topics: [
       { id: 'rates', file: true, title: '1. Rates and Returns', keys: ['Interest rate components', 'Holding period return', 'Arithmetic, geometric and harmonic mean', 'Money- and time-weighted return', 'Annualized, log, real and leveraged return'] },
       { id: 'tvm', file: true, title: '2. Time Value of Money in Finance', keys: ['Present value of bonds, equities and annuities', 'Implied return and growth', 'Cash flow additivity'] },
-      { id: 'statistics', title: '3. Statistical Measures of Asset Returns', keys: ['Central tendency and dispersion', 'Downside deviation', 'Skewness, kurtosis', 'Correlation'] },
-      { id: 'trees', title: '4. Probability Trees and Conditional Expectations', keys: ['Expected value and variance', 'Probability trees', 'Bayes’ formula'] },
+      { id: 'statistics', file: true, title: '3. Statistical Measures of Asset Returns', keys: ['Central tendency and dispersion', 'Downside deviation', 'Skewness, kurtosis', 'Correlation'] },
+      { id: 'trees', file: true, title: '4. Probability Trees and Conditional Expectations', keys: ['Expected value and variance', 'Probability trees', 'Bayes’ formula'] },
       { id: 'portfolio', title: '5. Portfolio Mathematics', keys: ['Portfolio return and variance', 'Covariance matrix', 'Safety-first ratio, shortfall risk'] },
       { id: 'simulation', title: '6. Simulation Methods', keys: ['Lognormal distribution', 'Monte Carlo simulation', 'Bootstrap'] },
       { id: 'estimation', title: '7. Estimation and Inference', keys: ['Sampling methods', 'Central limit theorem', 'Standard error, resampling'] },
