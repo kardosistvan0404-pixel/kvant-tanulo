@@ -93,7 +93,7 @@ KT.subjects = [
       { id: 'lasso', file: true, title: 'Regularizáció: Lasso, adaptív Lasso', keys: ['Túlillesztés, torzítás–variancia', 'Ridge, Lasso, elastic net', 'Keresztvalidáció', 'Adaptív Lasso, oracle', 'Post-double-selection'] },
       { id: 'granger', file: true, title: 'Granger-okság, hálózatok', keys: ['Lead-lag kapcsolat, VAR', 'Granger-próba (LR, F)', 'Méret és erő', 'Közvetett hatás, közös ok', 'Granger-hálózat, Lasso-VAR'] },
       { id: 'ic', file: true, title: 'Információs kritériumok: AIC, BIC', keys: ['Validáció kontra AIC/BIC', 'A tanuló hiba optimizmusa', 'Konzisztencia', 'Hatékonyság', 'Minimax kockázat'] },
-      { id: 'bootstrap', title: 'Bootstrap', keys: [] },
+      { id: 'bootstrap', file: true, title: 'Bootstrap és bootstrap Granger-próba', keys: ['Bootstrap konfidenciaintervallum', 'Páros, reziduum- és vad bootstrap', 'Bootstrap hipotézisvizsgálat', 'Idősorok bootstrapja', 'Wilms–Gelper–Croux-próba, size-power'] },
       { id: 'dy', title: 'Diebold–Yilmaz keretrendszer', keys: ['Connectedness', 'FEVD'] },
     ],
   },
