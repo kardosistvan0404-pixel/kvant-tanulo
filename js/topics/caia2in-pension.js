@@ -269,8 +269,8 @@
         ['Life', T`$$\frac{\ln\frac{48}{48 - 20}}{\ln 1.025} = \frac{0.5390}{0.02469} = 21.8\ \text{years}$$`],
         ['For ever', T`$$48/800 = 6\%$$`]]],
       ['Level or growing? (3 points)', 'Choice: 50 a year level, or 38 at first growing by 3%. Interest 5%, 22 payments. Which is worth more? And if payments last for 30 years?', [
-        ['22 payments', T`$$50\cdot 13.163 = 658.2;\quad 38\cdot \frac{1-(1.03/1.05)^{22}}{0.02} = 38\cdot 17.26 = 655.8$$`],
-        ['30 payments', T`$$50\cdot 15.372 = 768.6;\quad 38\cdot 21.92 = 833.1$$`],
+        ['22 payments', T`$$50\cdot 13.163 = 658.2;\quad 38\cdot \frac{1-(1.03/1.05)^{22}}{0.02} = 38\cdot 17.25 = 655.5$$`],
+        ['30 payments', T`$$50\cdot 15.372 = 768.6;\quad 38\cdot 21.92 = 832.9$$`],
         ['Meaning', 'Roughly equal at first; for those who live long the growing one is clearly better.']]],
     ],
     vignette: '<p><b>Case.</b> Ferrand Shipyards has a defined benefit plan with assets of 1,140 million and liabilities of 1,200 million (duration 15). The portfolio: 65% global shares, 10% shares of shipping companies, 25% bonds with a duration of 5. The firm’s debts are high, its free cash flow is modest, and the average member is 56 years old.</p><p>Finance director Ines Valbrook proposes: “We should close the gap with more private equity.” Actuary Tomas Reddy asks what happens if rates fall by 1 point while the assets lose 8%. New employees enter a defined contribution plan, the default option of which is a money market fund.</p>',

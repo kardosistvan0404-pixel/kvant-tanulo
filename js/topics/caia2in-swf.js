@@ -257,6 +257,6 @@
       goals: [['Sources of wealth', '<a href="#sw-src">Part 1</a>, P1, P3'], ['Four types', '<a href="#sw-type">Part 2</a>, T1, P2, P4'], ['Dutch disease', '<a href="#sw-dutch">Part 3</a>, T2–T3'], ['Governance', '<a href="#sw-gov">Part 4</a>, T4–T5, P5']],
       note: 'See also: <a href="#/cfa3pc/swf">Sovereign Wealth Funds (CFA)</a>. Previous: <a href="#/caia2in/pension">Pension Fund Portfolio Management</a>. Next: <a href="#/caia2in/family">The Family Office Model</a>.',
     },
-    terms: [['guilder', 'Dutch currency before the euro.'], ['appreciation', 'Strengthening of a currency.'], ['opportunity cost', 'Return forgone by not choosing the better alternative.'], ['guano', 'Bird droppings, formerly a sought-after fertiliser.'], ['reserve requirements', 'Share of deposits banks must keep at the central bank.'], ['holding', 'Company whose business is owning stakes in others.'], ['tender', 'Public competition for a contract.']],
+    terms: [['guilder', 'Dutch currency before the euro.'], ['appreciation', 'Strengthening of a currency.'], ['opportunity cost', 'Return forgone by not choosing the better alternative.'], ['guano', 'Bird droppings, formerly a sought-after fertiliser.'], ['reserve requirements', 'Share of deposits banks must keep at the central bank.'], ['tender', 'Public competition for a contract.']],
   });
 })();
