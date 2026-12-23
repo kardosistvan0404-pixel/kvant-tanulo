@@ -348,11 +348,11 @@ KT.subjects = [
     id: 'cfa2fi', lang: 'en', title: 'CFA Level II: Fixed Income', short: 'CFA II Fixed Income',
     desc: 'The fixed income readings of CFA Level II: forward rates and the shape of the curve, valuation with an interest rate tree, bonds with options, credit models and credit default swaps. In English.',
     topics: [
-      { id: 'term', title: '25. The Term Structure and Interest Rate Dynamics', keys: ['Spot and forward rates', 'Riding the curve', 'Swap spreads', 'Term structure theories'] },
-      { id: 'trees', title: '26. The Arbitrage-Free Valuation Framework', keys: ['Binomial tree', 'Calibration', 'Pathwise valuation', 'Term structure models'] },
-      { id: 'embedded', title: '27. Bonds with Embedded Options', keys: ['Callable and putable', 'Option-adjusted spread', 'Effective duration', 'Convertibles'] },
-      { id: 'credit', title: '28. Credit Analysis Models', keys: ['Expected loss and CVA', 'Structural and reduced form', 'Credit spread', 'Securitised debt'] },
-      { id: 'cds', title: '29. Credit Default Swaps', keys: ['Credit events', 'Upfront payment', 'Curve trades', 'Basis trades'] },
+      { id: 'term', file: true, title: '25. The Term Structure and Interest Rate Dynamics', keys: ['Spot and forward rates', 'Riding the curve', 'Swap spreads', 'Term structure theories'] },
+      { id: 'trees', file: true, title: '26. The Arbitrage-Free Valuation Framework', keys: ['Binomial tree', 'Calibration', 'Pathwise valuation', 'Term structure models'] },
+      { id: 'embedded', file: true, title: '27. Bonds with Embedded Options', keys: ['Callable and putable', 'Option-adjusted spread', 'Effective duration', 'Convertibles'] },
+      { id: 'credit', file: true, title: '28. Credit Analysis Models', keys: ['Expected loss and CVA', 'Structural and reduced form', 'Credit spread', 'Securitised debt'] },
+      { id: 'cds', file: true, title: '29. Credit Default Swaps', keys: ['Credit events', 'Upfront payment', 'Curve trades', 'Basis trades'] },
     ],
   },
   {

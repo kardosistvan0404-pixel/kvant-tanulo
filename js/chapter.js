@@ -71,6 +71,35 @@
       const my = y.reduce((s, v) => s + v, 0) / n, sst = y.reduce((s, v) => s + (v - my) ** 2, 0), sse = e.reduce((s, v) => s + v * v, 0), k = m - 1, mse = sse / (n - k - 1), se = V.map((r, i) => Math.sqrt(mse * r[i])), r2 = 1 - sse / sst;
       return { n, k, b, V, e, sst, sse, ssr: sst - sse, mse, se, t: b.map((v, i) => v / se[i]), r2, adj: 1 - (n - 1) / (n - k - 1) * (1 - r2), F: (sst - sse) / k / mse, lev: Z.map(r => r.reduce((s, z, i) => s + z * V[i].reduce((u, v, j) => u + v * r[j], 0), 0)) };
     },
+    // binomiális fa rajza; cols[t][j] = { a: felső sor, b: kiemelt sor, ex: sárga csomópont }, j = 0 a legfelső
+    tree(cols, heads = []) {
+      const n = cols.length, X = 140, Y = 62, top = heads.length ? 24 : 4, H = top + n * Y, x = t => 58 + t * X, y = (t, j) => top + H / 2 - top / 2 + (j - t / 2) * Y;
+      let e = '', b = '';
+      cols.forEach((c, t) => c.forEach((v, j) => {
+        if (t < n - 1) [0, 1].forEach(d => { e += `<line class="tr-e" x1="${x(t) + 52}" y1="${y(t, j)}" x2="${x(t + 1) - 52}" y2="${y(t + 1, j + d)}"/>`; });
+        b += `<g class="tr-n${v.ex ? ' ex' : ''}"><rect x="${x(t) - 52}" y="${y(t, j) - 23}" width="104" height="46" rx="9"/><text class="tr-s" x="${x(t)}" y="${y(t, j) - 4}">${v.a}</text><text class="tr-v" x="${x(t)}" y="${y(t, j) + 14}">${v.b}</text></g>`;
+      }));
+      const W = 116 + (n - 1) * X;
+      return `<div class="treebox"><svg class="tree" viewBox="0 0 ${W} ${H + 4}" style="max-width:${W * 1.15}px">${heads.slice(0, n).map((h, t) => `<text class="tr-g" x="${x(t)}" y="14">${h}</text>`).join('')}${e}${b}</svg></div>`;
+    },
+    // lognormális kamatfa a diszkontfaktorokhoz (P[0] = 1 éves) kalibrálva; r[t][j], j = 0 a legmagasabb kamat
+    rateTree(P, vol) {
+      const r = [], find = (f, lo, hi) => { for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (f(m) > 0) lo = m; else hi = m; } return (lo + hi) / 2; }; let q = [1];
+      P.forEach((p, t) => {
+        const row = x => q.map((_, j) => x * Math.exp(2 * vol * (t - j))), x = find(z => row(z).reduce((s, v, j) => s + q[j] / (1 + v), 0) - p, 1e-7, 1), R = row(x); r.push(R);
+        const nx = Array(t + 2).fill(0); R.forEach((v, j) => { nx[j] += 0.5 * q[j] / (1 + v); nx[j + 1] += 0.5 * q[j] / (1 + v); }); q = nx;
+      });
+      return r;
+    },
+    // kötvény értéke a kamatfán (szelvény nélkül, csomópontonként); o = { s: felár, call: [ár, ettől az évtől], put: [ár, ettől], cpn: (t, j) => szelvény }
+    bondTree(r, c, o = {}) {
+      const n = r.length, V = [Array(n + 1).fill(o.face ?? 100)];
+      for (let t = n - 1; t >= 0; t--) V.unshift(r[t].map((x, j) => {
+        let v = (0.5 * (V[0][j] + V[0][j + 1]) + (o.cpn ? o.cpn(t, j) : c)) / (1 + x + (o.s || 0));
+        if (t > 0 && o.call && t >= o.call[1]) v = Math.min(v, o.call[0]); if (t > 0 && o.put && t >= o.put[1]) v = Math.max(v, o.put[0]); return v;
+      }));
+      return V;
+    },
     linspace: (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n),
     // egy előjelváltást feltételező gyökkeresés felezéssel
     root(f, a, b) { const s = f(a) > 0; for (let i = 0; i < 100; i++) { const m = (a + b) / 2; if ((f(m) > 0) === s) a = m; else b = m; } return (a + b) / 2; },
