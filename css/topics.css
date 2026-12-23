@@ -245,3 +245,17 @@ table.pel td:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-n
 .mcq-score { font-weight: 600; color: var(--accent); }
 ol.steps { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 640px) { ol.steps > li { padding: 10px 12px 10px 48px; } }
+
+/* esetgyakorló (caseLab) */
+.case { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin: 8px 0; }
+.case > p { margin: 0 0 12px; line-height: 1.6; min-height: 4.8em; }
+.case button { font: inherit; font-size: 15px; color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.case button:hover:not(:disabled) { border-color: var(--accent); }
+.case button:disabled { cursor: default; }
+.case-o { display: flex; flex-wrap: wrap; gap: 8px; }
+.case-o button.right { border-color: var(--good); background: color-mix(in srgb, var(--good) 18%, var(--surface-1)); }
+.case-o button.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 18%, var(--surface-1)); }
+.case-w { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); line-height: 1.55; }
+.case-n { display: flex; justify-content: space-between; margin-top: 14px; }
+.case-n button { font-size: 13.5px; padding: 5px 12px; color: var(--text-secondary); }
+.case-n button:disabled { opacity: .4; }

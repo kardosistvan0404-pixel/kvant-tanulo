@@ -66,6 +66,20 @@
     linspace: (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n),
     // egy előjelváltást feltételező gyökkeresés felezéssel
     root(f, a, b) { const s = f(a) > 0; for (let i = 0; i < 100; i++) { const m = (a + b) / 2; if ((f(m) > 0) === s) a = m; else b = m; } return (a + b) / 2; },
+    // esetgyakorló: lapozható rövid esetek, minden kattintás után magyarázattal; cases: [[szöveg, jó válasz sorszáma, 'norma', magyarázat, saját válaszok?]]
+    caseLab(root, title, note, cases, options = ['Violation', 'No violation']) {
+      const f = K.frame(root, title, note), got = Array(cases.length).fill(null);
+      const s = K.slider(f.ctr, { label: 'Case', min: 1, max: cases.length, step: 1, value: 1, format: v => `${v} / ${cases.length}` }, show);
+      const go = d => { s.value = Math.min(cases.length, Math.max(1, s.value + d)); show(); };
+      function show() {
+        const i = Math.round(s.value) - 1, [t, ok, std, why, own] = cases[i], g = got[i];
+        f.plot.innerHTML = `<div class="case"><p>${t}</p><div class="case-o">${(own || options).map((x, k) => `<button type="button" data-k="${k}"${g !== null ? ' disabled' : ''} class="${g === null ? '' : k === ok ? 'right' : k === g ? 'wrong' : ''}">${x}</button>`).join('')}</div>${g === null ? '' : `<div class="case-w"><b>${g === ok ? 'Correct.' : 'Not quite.'}${std ? ` ${std}` : ''}</b> ${why}</div>`}<div class="case-n"><button type="button" data-d="-1"${i ? '' : ' disabled'}>← Previous</button><button type="button" data-d="1"${i < cases.length - 1 ? '' : ' disabled'}>Next →</button></div></div>`;
+        const n = got.filter(x => x !== null).length, r = got.filter((x, k) => x === cases[k][1]).length;
+        f.out.innerHTML = `<span>Answered: <b>${n} of ${cases.length}</b></span><span>Correct: <b>${r}</b></span>`;
+      }
+      f.plot.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; if (b.dataset.d) go(+b.dataset.d); else { got[Math.round(s.value) - 1] = +b.dataset.k; show(); } });
+      show();
+    },
     // vízszintes sávok; off = a sáv kezdete, w = szélessége a teljes szélesség százalékában
     bars: rows => `<div class="hbars">${rows.map(r => `<div class="hbar"><span>${r.label}</span><div class="hb-t"><i style="margin-left:${r.off || 0}%;width:${Math.max(0, r.w)}%;background:${r.color}"></i></div><span class="hb-v">${r.text}</span></div>`).join('')}</div>`,
     // számtáblázat az ábra helyére; hot = a kiemelt sorok sorszáma

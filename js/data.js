@@ -228,6 +228,18 @@ KT.subjects = [
     ],
   },
   {
+    id: 'cfa1eth', lang: 'en', title: 'CFA Level I: Ethical and Professional Standards', short: 'CFA I Ethics',
+    desc: 'The ethics readings of CFA Level I: why trust is worth money, what the Code and the 23 rules of the Standards ask for, how performance is presented fairly, and how to judge a case in a minute and a half. In English.',
+    topics: [
+      { id: 'trust', file: true, title: '89. Ethics and Trust', keys: ['Ethics and law', 'What makes a profession', 'Situational influences', 'Decision framework'] },
+      { id: 'code', file: true, title: '90. Code of Ethics and Standards', keys: ['Six components', 'Seven Standards', 'Professional Conduct Program', 'The stricter rule'] },
+      { id: 'guide1', file: true, title: '91a. Guidance for Standards I to III', keys: ['Professionalism', 'Inside information', 'Duties to clients', 'Suitability'] },
+      { id: 'guide2', title: '91b. Guidance for Standards IV to VII', keys: ['Duties to employers', 'Reasonable basis', 'Conflicts of interest', 'Use of the designation'] },
+      { id: 'gips', title: '92. Introduction to GIPS', keys: ['Why it exists', 'Composites', 'Firm and discretion', 'Verification'] },
+      { id: 'apply', title: '93. Ethics Application', keys: ['How to read a case', 'Cases for every Standard', 'Confusable pairs', 'Exam traps'] },
+    ],
+  },
+  {
     id: 'frm', title: 'FRM 1: Pénzügyi piacok és termékek', short: 'FRM',
     desc: 'Az FRM Part 1 vizsga 3. könyvének 20 fejezete: intézmények, határidős ügyletek, opciók, kamatok, swapok. Sok elmélet, mintaválaszokkal.',
     topics: [
