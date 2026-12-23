@@ -187,7 +187,7 @@
 <p>Valuation of CDS: <a href="#/cfa2fi/cds">CDS (CFA)</a>. Counterparty risk: <a href="#/frm2cr/counterparty">Counterparty risk</a>.</p>`],
       ['cx-prac', 'In practice', 'Assessing a listed borrower with Merton', T`
 <ol class="steps">
-<li><b>Collect data</b><span class="who">analyst</span><p>Market capitalisation 72, share volatility 41%, debt 100.</p></li>
+<li><b>Collect data</b><span class="who">analyst</span><p>Market capitalisation 72, share volatility 47%, debt 100.</p></li>
 <li><b>Solve two equations</b><span class="who">system</span><p>V about 150, σ about 25%.</p></li>
 <li><b>Calculate the spread</b><span class="who">system</span><p>108 bp for five years.</p></li>
 <li><b>Compare with the market</b><span class="who">analyst</span><p>CDS at 140 bp: more, because of liquidity and risk premiums.</p></li>

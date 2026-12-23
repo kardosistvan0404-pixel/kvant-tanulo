@@ -173,7 +173,7 @@
 <viz vizSpr>
 <viz vizS01>`],
       ['sp-haz', '2. Hazard rates', 'Default at any moment', T`
-<div class="fgrid"><div class="fcard"><span class="flabel">Survival until t</span>$$1 - F(t) = e^{-\lambda t}$$</div><div class="fcard"><span class="flabel">Marginal probability (density)</span>$$F'(t) = \lambda e^{-\lambda t}$$</div><div class="fcard"><span class="flabel">Conditional</span>$$P(t\lt\tau\lt t+\Delta\,|\,\tau\gt t)\approx\lambda\Delta$$</div></div>
+<div class="fgrid"><div class="fcard"><span class="flabel">Survival until t</span>$$1 - F(t) = e^{-\lambda t}$$</div><div class="fcard"><span class="flabel">Marginal probability (density)</span>$$F'(t) = \lambda e^{-\lambda t}$$</div><div class="fcard" style="grid-column:1/-1"><span class="flabel">Conditional</span>$$P(t\lt\tau\lt t+\Delta\,|\,\tau\gt t)\approx\lambda\Delta$$</div></div>
 <viz vizHaz>
 <viz vizTri>`],
       ['sp-boot', '3. Curve bootstrapping', 'Year after year', T`
