@@ -370,9 +370,9 @@ KT.subjects = [
       { id: 'commodities', file: true, title: '32. Commodities and Commodity Derivatives', keys: ['Theories of returns', 'Roll return', 'Commodity swaps', 'Indexes'] },
       { id: 'realestate', file: true, title: '33. Real Estate Investments', keys: ['Cost, sales, income approach', 'Cap rate', 'Discounted cash flow', 'Due diligence'] },
       { id: 'reits', file: true, title: '33. Publicly Traded Real Estate Securities', keys: ['REIT types', 'NAVPS', 'FFO and AFFO', 'Valuation'] },
-      { id: 'retypes', title: 'New: Types of Real Estate Investment', keys: ['Four quadrants', 'Property types', 'Indexes', 'Due diligence'] },
-      { id: 'relisted', title: 'New: Listed Real Estate Securities', keys: ['Structures', 'NAV premium', 'AFFO multiple', 'Choosing a vehicle'] },
-      { id: 'hedge', title: '34. Hedge Fund Strategies', keys: ['Six strategy groups', 'Merger arbitrage', 'Factor model', 'Effect on a portfolio'] },
+      { id: 'retypes', file: true, title: 'New: Types of Real Estate Investment', keys: ['Four quadrants', 'Property types', 'Indexes', 'Due diligence'] },
+      { id: 'relisted', file: true, title: 'New: Listed Real Estate Securities', keys: ['Structures', 'NAV premium', 'AFFO multiple', 'Choosing a vehicle'] },
+      { id: 'hedge', file: true, title: '34. Hedge Fund Strategies', keys: ['Six strategy groups', 'Merger arbitrage', 'Factor model', 'Effect on a portfolio'] },
     ],
   },
   {
