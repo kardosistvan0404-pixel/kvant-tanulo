@@ -42,7 +42,7 @@
   }
 
   function vizGrover(root) {
-    const f = frame(root, 'Amplifying the right answer', 'Grover search: one correct entry among N. Every step raises its probability by interference.');
+    const f = frame(root, 'Amplifying the right answer', 'Grover search: one correct entry among N. Interference raises its probability step by step, up to a peak.');
     const n = slider(f.ctr, { label: 'Entries N', min: 4, max: 1000, step: 4, value: 100, format: n0 }, upd);
     const k = slider(f.ctr, { label: 'Steps', min: 0, max: 50, step: 1, value: 4, format: n0 }, upd);
     function upd() {

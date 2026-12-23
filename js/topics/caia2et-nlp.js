@@ -60,7 +60,7 @@
     function upd() {
       const V = { ...W, bank: [-0.75 + 1.55 * c.value, 0.55 - 0.15 * c.value] }, x = V[K[a.value]], y = V[K[b.value]], dot = x[0] * y[0] + x[1] * y[1], nx = Math.hypot(...x), ny = Math.hypot(...y), cs = dot / nx / ny;
       const pts = K.map(k => ({ type: 'points', data: [V[k]], color: k === K[a.value] ? C1 : k === K[b.value] ? C2 : k === 'bank' ? C4 : MUTED, r: k === K[a.value] || k === K[b.value] ? 8 : 5 }));
-      draw(f.plot, { height: 220, x: { domain: [-1.1, 1.1], label: 'Dimension 1 (nature … finance)', format: n1 }, y: { domain: [-0.7, 0.9], label: 'Dimension 2', format: n1 }, legend: [{ label: K[a.value], color: C1 }, { label: K[b.value], color: C2 }, { label: 'bank', color: C4 }], series: pts });
+      draw(f.plot, { height: 220, x: { domain: [-1.1, 1.1], label: 'Dimension 1 (nature … finance)', format: n1 }, y: { domain: [-0.7, 0.9], label: 'Dimension 2', format: n1 }, legend: [{ label: K[a.value], color: C1 }, { label: K[b.value], color: C2 }, { label: 'bank', color: C4 }], series: pts, labels: K.map(k => ({ x: V[k][0], y: V[k][1], text: k })) });
       f.out.innerHTML = `<span>Similarity ${K[a.value]} / ${K[b.value]}: <b>${s2(cs)}</b></span><span>${cs > 0.8 ? 'Closely related' : cs < 0 ? 'Different worlds' : 'Loosely related'}</span>`;
       explain(f.calc, [
         ['Cosine similarity:', T`\frac{${pr(x[0], 2)}\cdot ${pr(y[0], 2)} + ${pr(x[1], 2)}\cdot ${pr(y[1], 2)}}{${F(nx, 2)}\cdot ${F(ny, 2)}} = ${F(cs, 2)}`],
