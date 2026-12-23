@@ -48,9 +48,8 @@
       f.out.innerHTML = `<span>Average tiers compared with stocks only: surplus <b>${s1(X[2].ex - X[3].ex)}</b>, average gap <b>${X[3].es > 0 ? h0(X[2].es / X[3].es - 1) : 'n/a'}</b></span>`;
       explain(f.calc, [
         ['Average tiers: the first year’s calls in cash (28), years 2 and 3 in short bonds (47), the rest in stocks (25). Conservative tiers assume faster calls: 48, 42 and 10.', null],
-        ['The largest part of the risk lies in calls that are due soon: a fall in stocks can no longer be waited out. For money needed only in the fourth year, stocks have time to recover. Tiering thus gives up a little return for a large reduction in risk.', null],
-        ['Even cash is not entirely sufficient if everything is measured strictly; and all figures depend on the assumptions chosen here.', null],
-      ].slice(0, 2));
+        ['The largest part of the risk lies in calls that are due soon: a fall in stocks can no longer be waited out. For money needed only in the fourth year, stocks have time to recover. Tiering gives up part of the additional return and removes most of the gap. All figures depend on the assumptions chosen here; the surplus is the total over five years.', null],
+      ]);
     }
     upd();
   }
