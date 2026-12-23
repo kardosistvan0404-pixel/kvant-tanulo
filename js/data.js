@@ -234,9 +234,9 @@ KT.subjects = [
       { id: 'trust', file: true, title: '89. Ethics and Trust', keys: ['Ethics and law', 'What makes a profession', 'Situational influences', 'Decision framework'] },
       { id: 'code', file: true, title: '90. Code of Ethics and Standards', keys: ['Six components', 'Seven Standards', 'Professional Conduct Program', 'The stricter rule'] },
       { id: 'guide1', file: true, title: '91a. Guidance for Standards I to III', keys: ['Professionalism', 'Inside information', 'Duties to clients', 'Suitability'] },
-      { id: 'guide2', title: '91b. Guidance for Standards IV to VII', keys: ['Duties to employers', 'Reasonable basis', 'Conflicts of interest', 'Use of the designation'] },
-      { id: 'gips', title: '92. Introduction to GIPS', keys: ['Why it exists', 'Composites', 'Firm and discretion', 'Verification'] },
-      { id: 'apply', title: '93. Ethics Application', keys: ['How to read a case', 'Cases for every Standard', 'Confusable pairs', 'Exam traps'] },
+      { id: 'guide2', file: true, title: '91b. Guidance for Standards IV to VII', keys: ['Duties to employers', 'Reasonable basis', 'Conflicts of interest', 'Use of the designation'] },
+      { id: 'gips', file: true, title: '92. Introduction to GIPS', keys: ['Why it exists', 'Composites', 'Firm and discretion', 'Verification'] },
+      { id: 'apply', file: true, title: '93. Ethics Application', keys: ['How to read a case', 'Cases for every Standard', 'Confusable pairs', 'Exam traps'] },
     ],
   },
   {
