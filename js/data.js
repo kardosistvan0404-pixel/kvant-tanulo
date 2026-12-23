@@ -497,7 +497,7 @@ KT.subjects = [
     desc: 'What alternative investments are, who is involved, and the mathematics, statistics and economics needed to analyse them. In English.',
     topics: [
       { id: 'what', file: true, title: '1. What Is an Alternative Investment?', keys: ['Four categories', 'Structures', 'Return characteristics', 'Goals of investing'] },
-      { id: 'environment', title: '2. The Environment of Alternative Investments', keys: ['Participants', 'Fund structures', 'Regulation and liquid alternatives', 'Taxes and short selling'] },
+      { id: 'environment', file: true, title: '2. The Environment of Alternative Investments', keys: ['Participants', 'Fund structures', 'Regulation and liquid alternatives', 'Taxes and short selling'] },
       { id: 'quant', title: '3. Quantitative Foundations', keys: ['Compounding and log returns', 'Notional principal', 'IRR and its traps', 'Waterfalls and carried interest'] },
       { id: 'stats', title: '4. Statistical Foundations', keys: ['Moments and shape', 'Correlation and beta', 'Autocorrelation', 'Normality and volatility models'] },
       { id: 'econ', title: '5. Foundations of Financial Economics', keys: ['Efficiency', 'Term structure', 'Arbitrage-free models', 'One-factor models'] },
