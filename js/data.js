@@ -501,7 +501,7 @@ KT.subjects = [
       { id: 'quant', file: true, title: '3. Quantitative Foundations', keys: ['Compounding and log returns', 'Notional principal', 'IRR and its traps', 'Waterfalls and carried interest'] },
       { id: 'stats', file: true, title: '4. Statistical Foundations', keys: ['Moments and shape', 'Correlation and beta', 'Autocorrelation', 'Normality and volatility models'] },
       { id: 'econ', file: true, title: '5. Foundations of Financial Economics', keys: ['Efficiency', 'Term structure', 'Arbitrage-free models', 'One-factor models'] },
-      { id: 'derivatives', title: '6. Derivatives and Risk-Neutral Valuation', keys: ['Forwards and cost of carry', 'Futures mechanics', 'Option pricing', 'Sensitivities'] },
+      { id: 'derivatives', file: true, title: '6. Derivatives and Risk-Neutral Valuation', keys: ['Forwards and cost of carry', 'Futures mechanics', 'Option pricing', 'Sensitivities'] },
       { id: 'measures', title: '7. Measures of Risk and Performance', keys: ['Risk measures', 'Value at risk', 'Benchmarks', 'Performance ratios'] },
       { id: 'alpha', title: '8. Alpha, Beta and Hypothesis Testing', keys: ['Ex ante and ex post alpha', 'Return attribution', 'Testing', 'Errors and biases'] },
     ],
