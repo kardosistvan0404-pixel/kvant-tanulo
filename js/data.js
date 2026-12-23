@@ -367,9 +367,9 @@ KT.subjects = [
     id: 'cfa2alt', lang: 'en', title: 'CFA Level II: Alternative Investments', short: 'CFA II Alternatives',
     desc: 'The alternative investment readings of CFA Level II: commodities and their futures curves, the valuation of real estate and REITs, and hedge fund strategies. Two readings introduced for 2027 have separate chapters. In English.',
     topics: [
-      { id: 'commodities', title: '32. Commodities and Commodity Derivatives', keys: ['Theories of returns', 'Roll return', 'Commodity swaps', 'Indexes'] },
-      { id: 'realestate', title: '33. Real Estate Investments', keys: ['Cost, sales, income approach', 'Cap rate', 'Discounted cash flow', 'Due diligence'] },
-      { id: 'reits', title: '33. Publicly Traded Real Estate Securities', keys: ['REIT types', 'NAVPS', 'FFO and AFFO', 'Valuation'] },
+      { id: 'commodities', file: true, title: '32. Commodities and Commodity Derivatives', keys: ['Theories of returns', 'Roll return', 'Commodity swaps', 'Indexes'] },
+      { id: 'realestate', file: true, title: '33. Real Estate Investments', keys: ['Cost, sales, income approach', 'Cap rate', 'Discounted cash flow', 'Due diligence'] },
+      { id: 'reits', file: true, title: '33. Publicly Traded Real Estate Securities', keys: ['REIT types', 'NAVPS', 'FFO and AFFO', 'Valuation'] },
       { id: 'retypes', title: 'New: Types of Real Estate Investment', keys: ['Four quadrants', 'Property types', 'Indexes', 'Due diligence'] },
       { id: 'relisted', title: 'New: Listed Real Estate Securities', keys: ['Structures', 'NAV premium', 'AFFO multiple', 'Choosing a vehicle'] },
       { id: 'hedge', title: '34. Hedge Fund Strategies', keys: ['Six strategy groups', 'Merger arbitrage', 'Factor model', 'Effect on a portfolio'] },
