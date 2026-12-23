@@ -163,7 +163,7 @@
     const f = frame(root, 'How many rules did you try?', 'Useless rules: the true Sharpe ratio of each is zero. We keep the best one of the backtest.');
     const k = slider(f.ctr, { label: 'Number of rules tried', min: 1, max: 200, step: 1, value: 20, format: n0 }, upd);
     const y = slider(f.ctr, { label: 'Years of data', min: 2, max: 30, step: 1, value: 10, format: n0 }, upd);
-    let seed = 7; button(f, 'New experiment', () => { seed++; upd(); });
+    let seed = 11; button(f, 'New experiment', () => { seed++; upd(); });
     function upd() {
       const R = rng(seed), se = 1 / Math.sqrt(y.value), S = Array.from({ length: k.value }, () => se * normal(R)), O = S.map(() => se * normal(R)); let b = 0; S.forEach((s, i) => { if (s > S[b]) b = i; });
       const q = 1 - 0.95 ** k.value, ys = [...S, ...O];
