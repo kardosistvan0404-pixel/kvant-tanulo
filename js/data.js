@@ -432,7 +432,7 @@ KT.subjects = [
     desc: 'Derivatives at CFA Level III, used to change a portfolio: option strategies, swaps, forwards and futures, currency management. For every pathway. In English.',
     topics: [
       { id: 'options', file: true, title: '16. Options Strategies', keys: ['Synthetic positions', 'Covered call, protective put, collar', 'Spreads and straddles', 'Volatility skew'] },
-      { id: 'swaps', title: '17. Swaps, Forwards, and Futures Strategies', keys: ['Interest rate risk', 'Equity exposure', 'Volatility and variance', 'Implied probabilities'] },
+      { id: 'swaps', file: true, title: '17. Swaps, Forwards, and Futures Strategies', keys: ['Interest rate risk', 'Equity exposure', 'Volatility and variance', 'Implied probabilities'] },
       { id: 'fx', title: '18. Currency Management: An Introduction', keys: ['Domestic-currency return', 'Strategic decision', 'Active strategies', 'Hedging tools'] },
     ],
   },

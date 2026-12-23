@@ -12,7 +12,7 @@
   const V0 = 0.3, T0 = 0.25;
   const val = (legs, S, t, v) => legs.reduce((a, l) => a + l.n * (l.k === 's' ? S : bs(S, l.X, t, v)[l.k]), 0);
   const del = (legs, S, t, v) => legs.reduce((a, l) => a + l.n * (l.k === 's' ? 1 : bs(S, l.X, t, v)[l.k === 'c' ? 'dc' : 'dp']), 0);
-  const signed = (x, d = 2) => FP(x, d);
+  const signed = (x, d = 2) => FP(x, d), hs = KT.tools.sp(n2);
 
   const STR = [
     ['Synthetic forward', (a, b) => [{ n: 1, k: 'c', X: 100 }, { n: -1, k: 'p', X: 100 }], 'Long call + short put with the same strike: behaves like a forward.'],
@@ -38,7 +38,7 @@
       const q = STR[s.value], L = q[1](a.value, b.value), c0 = val(L, 100, T0, V0), prof = x => val(L, x, 0, V0) - c0, X = linspace(60, 140, 160), Y = X.map(prof), lo = Math.min(...Y), hi = Math.max(...Y), be = [];
       for (let i = 1; i < X.length; i++) if (Y[i - 1] * Y[i] < 0) be.push(X[i - 1] + (X[i] - X[i - 1]) * Y[i - 1] / (Y[i - 1] - Y[i]));
       draw(f.plot, { height: 240, x: { domain: [60, 140], label: 'Share price', format: n0 }, y: { domain: [Math.min(lo, -5) - 3, Math.max(hi, 5) + 3], label: 'Profit', format: n0 }, legend: [{ label: 'at expiry', color: C1 }, { label: 'before', color: C3 }], series: [{ type: 'hline', value: 0, color: MUTED }, { type: 'line', data: X.map((x, i) => [x, Y[i]]), color: C1, width: 3 }, { type: 'line', data: X.map(x => [x, val(L, x, t.value / 12, V0) - c0]), color: C3, width: 2, dash: '5 4' }, { type: 'points', data: [[e.value, prof(e.value)]], color: C2, r: 7 }] });
-      f.out.innerHTML = `<span><b>${q[0]}.</b> ${q[2]}</span><span>Profit at expiry: <b>${signed(prof(e.value))}</b></span><span>Break-even: <b>${be.map(x => F(x, 2)).join(' and ') || '–'}</b></span>`;
+      f.out.innerHTML = `<span><b>${q[0]}.</b> ${q[2]}</span><span>Profit at expiry: <b>${hs(prof(e.value))}</b></span><span>Break-even: <b>${be.map(x => F(x, 2)).join(' and ') || '–'}</b></span>`;
       explain(f.calc, [
         ['Legs: ' + L.map(l => legName(l) + (l.k === 's' ? '' : ' (premium ' + F(bs(100, l.X, T0, V0)[l.k], 2) + ')')).join(', ') + '. Net cost:', T`${L.map((l, i) => (l.n > 0 ? (i ? '+' : '') : '-') + F(l.k === 's' ? 100 : bs(100, l.X, T0, V0)[l.k], 2)).join(' ')} = ${F(c0, 2)}`],
         [`Value at expiry with ${e.value}:`, T`${L.map((l, i) => (l.n > 0 ? (i ? '+' : '') : '-') + F(l.k === 's' ? e.value : bs(e.value, l.X, 0, V0)[l.k], 0)).join(' ')} = ${F(val(L, e.value, 0, V0), 2)}`],
@@ -96,7 +96,7 @@
     function upd() {
       const n = bs(100, k.value, 1 / 12, V0).c, l = bs(100, k.value, 4 / 12, V0).c, c0 = l - n, g = x => bs(x, k.value, 3 / 12, v.value).c - Math.max(0, x - k.value) - c0, X = linspace(70, 130, 120);
       draw(f.plot, { height: 220, x: { domain: [70, 130], label: 'Share price a month later', format: n0 }, y: { domain: [Math.min(-5, ...X.map(g)), Math.max(5, ...X.map(g)) + 0.5], label: 'Profit', format: n0 }, series: [{ type: 'hline', value: 0, color: MUTED }, { type: 'line', data: X.map(x => [x, g(x)]), color: C1, width: 3 }, { type: 'points', data: [[s.value, g(s.value)]], color: C3, r: 7 }] });
-      f.out.innerHTML = `<span>Initial cost: <b>${F(c0, 2)}</b></span><span>Profit: <b>${signed(g(s.value))}</b></span>`;
+      f.out.innerHTML = `<span>Initial cost: <b>${F(c0, 2)}</b></span><span>Profit: <b>${hs(g(s.value))}</b></span>`;
       explain(f.calc, [
         ['Cost: long premium − short premium:', T`${F(l, 2)} - ${F(n, 2)} = ${F(c0, 2)}`],
         ['A month later the remaining call is worth, and we pay out on the expired one:', T`${F(bs(s.value, k.value, 0.25, v.value).c, 2)} - ${F(Math.max(0, s.value - k.value), 2)} - ${F(c0, 2)} = ${signed(g(s.value))}`],
@@ -114,7 +114,7 @@
     function upd() {
       const A = bs(100, 100, T0, v.value), B = bs(100, 100, T0, w.value), c = A.c + A.p, d = B.c + B.p, X = linspace(60, 140, 120);
       draw(f.plot, { height: 220, x: { domain: [60, 140], label: 'Share price at expiry', format: n0 }, y: { domain: [-26, 40], label: 'Profit', format: n0 }, legend: [{ label: 'bought before the news', color: C1 }, { label: 'after it', color: C2 }], series: [{ type: 'hline', value: 0, color: MUTED }, { type: 'line', data: X.map(x => [x, Math.abs(x - 100) - c]), color: C1, width: 3 }, { type: 'line', data: X.map(x => [x, Math.abs(x - 100) - d]), color: C2, width: 3 }, { type: 'vline', value: 100 * (1 + e.value), color: C3 }, { type: 'vline', value: 100 * (1 - e.value), color: C3 }] });
-      f.out.innerHTML = `<span>Price: <b>${F(c, 2)}</b> → <b>${F(d, 2)}</b></span><span>Profit with the expected move: <b>${signed(100 * e.value - c)}</b> → <b>${signed(100 * e.value - d)}</b></span>`;
+      f.out.innerHTML = `<span>Price: <b>${F(c, 2)}</b> → <b>${F(d, 2)}</b></span><span>Profit with the expected move: <b>${hs(100 * e.value - c)}</b> → <b>${hs(100 * e.value - d)}</b></span>`;
       explain(f.calc, [
         ['Break-even points before the news:', T`100 \pm ${F(c, 2)}:\quad ${F(100 - c, 2)}\ \text{and}\ ${F(100 + c, 2)}`],
         ['Vega estimates the price change (two options):', T`2\cdot ${F(A.ve, 3)}\cdot (${F(100 * (w.value - v.value), 0)}) = ${F(2 * A.ve * 100 * (w.value - v.value), 2)}\quad(\text{really: }${F(d - c, 2)})`],
