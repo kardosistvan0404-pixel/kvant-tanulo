@@ -585,8 +585,8 @@ KT.subjects = [
     id: 'caia2mod', lang: 'en', title: 'CAIA Level II: Models and Allocation', short: 'CAIA II Models',
     desc: 'Interest rate, credit and factor models, mean–variance and other approaches to allocation. In English.',
     topics: [
-      { id: 'rates', title: '6. Modeling Overview and Interest Rate Models', keys: ['Types of models', 'Vasicek and CIR', 'Ho–Lee and BDT', 'P and Q measures'] },
-      { id: 'credit', title: '7. Credit Risk Models', keys: ['Expected loss', 'Merton and KMV', 'Reduced form', 'Z-score'] },
+      { id: 'rates', file: true, title: '6. Modeling Overview and Interest Rate Models', keys: ['Types of models', 'Vasicek and CIR', 'Ho–Lee and BDT', 'P and Q measures'] },
+      { id: 'credit', file: true, title: '7. Credit Risk Models', keys: ['Expected loss', 'Merton and KMV', 'Reduced form', 'Z-score'] },
       { id: 'multifactor', title: '8. Multifactor Equity Pricing Models', keys: ['Fama–French', 'Traps of factor models', 'Factor investing', 'Adaptive markets and SDF'] },
       { id: 'mv', title: '9. Asset Allocation and Mean–Variance', keys: ['Utility', 'Optimisation', 'Estimation error', 'Illiquidity'] },
       { id: 'approaches', title: '10. Other Approaches to Allocation', keys: ['Core–satellite', 'Risk budgeting', 'Risk parity', 'Simple rules'] },
