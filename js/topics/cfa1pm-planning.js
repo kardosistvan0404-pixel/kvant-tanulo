@@ -204,7 +204,7 @@
       ['Which one is a mandatory element of an IPS?', ['A list of shares to buy', 'A benchmark for evaluation', 'A guaranteed return'], 1, 'Beside the circumstances and the strategy.'],
       ['“Inflation + 3% a year” is:', ['an absolute (real) return objective', 'a relative risk objective', 'a constraint'], 0, 'It is not tied to an investment benchmark.'],
       ['The main problem with peer group benchmarks:', ['they are too low', 'they are not investable in advance', 'they are illegal'], 1, 'We do not know what the others hold.'],
-      ['Which one increases the ability to take risk?', ['A love of adventure', 'A longer horizon', 'A large mortgage'], 1, 'The first one is willingness.'],
+      ['Which one increases the ability to take risk?', ['A love of adventure', 'A longer horizon', 'A large mortgage'], 1, 'A love of adventure is willingness, not ability.'],
       ['Willingness is high, ability is low. The right level of risk:', ['high', 'low', 'average of the two'], 1, 'The lower one prevails.'],
       ['Ability is high, willingness is low. The adviser should:', ['choose high risk', 'educate the client, but respect their decision', 'refuse the client'], 1, 'Not change the personality.'],
       ['For an investor who may need the money unexpectedly, the least suitable is:', ['a private equity fund', 'a government bill', 'a money market fund'], 0, 'It cannot be redeemed.'],

@@ -134,6 +134,22 @@
     III: 'CFA Level III combines case-based questions with <b>three</b> options and written answers.',
   };
 
+  // A jó válasz helye egyenletesen oszlik el a teszten belül (a fejezet azonosítójából számolva, tehát mindig ugyanúgy).
+  // Az „ezek egyike sem” jellegű utolsó válasz a helyén marad.
+  const LAST = /^(both|neither|none|all of|either|nothing|the same|equally|it does not matter)\b/i;
+  function mixOptions(id, mcq) {
+    let h = 7; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const rnd = () => (h = (h * 1664525 + 1013904223) >>> 0) / 4294967296, spots = mcq.map((_, i) => i % 3);
+    for (let i = spots.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [spots[i], spots[j]] = [spots[j], spots[i]]; }
+    return mcq.map(([q, a, ok, e], i) => {
+      const fixed = LAST.test(a[a.length - 1]);
+      if (fixed && ok === a.length - 1) return [q, a, ok, e];
+      const to = fixed ? spots[i] % (a.length - 1) : spots[i], b = a.filter((_, k) => k !== ok);
+      b.splice(to, 0, a[ok]);
+      return [q, b, to, e];
+    });
+  }
+
   function build(o) {
     const S = o.sum;
     const sec = (id, i, h, body) => `<section class="sec" id="${id}"><h2><span class="num">${i}</span>${h}</h2>${body}</section>`;
@@ -151,11 +167,11 @@
     ${o.secs.map(([id, , h, body], k) => sec(id, k, h, fill(body))).join('\n')}
     ${sec('qa', i++, 'Theory questions with sample answers', `<p>Answer in your own words first, then open the sample answer. A good answer has four parts: <b>definition, reason, example, limitation.</b></p>
       <div class="qa-list">${o.qa.map(([q, a, k], j) => card('T' + (j + 1), q, 'Sample answer', para(a) + `<ul class="qa-k">${k.map(x => `<li>${x}</li>`).join('')}</ul>`)).join('')}</div>`)}
-    ${o.probs ? sec('calc', i++, o.probTitle || 'Worked problems', `<p>${o.probIntro || 'Solve each problem on paper first. The solution shows every step and ends with an interpretation.'}</p>
+    ${o.probs ? sec('calc', i++, o.probTitle || (o.level === 'III' ? 'Constructed response problems' : 'Worked problems'), `<p>${o.probIntro || (o.level === 'III' ? 'At Level III about half of the points come from written answers. Write yours first: do exactly what the command word asks (calculate, determine, justify, discuss), show the calculation, and give one clear reason. The solution shows what earns the points.' : 'Solve each problem on paper first. The solution shows every step and ends with an interpretation.')}</p>
       <div class="qa-list">${o.probs.map(([t, q, st], j) => card('P' + (j + 1), `<b>${t}.</b> ${q}`, 'Step-by-step solution', steps(st))).join('')}</div>`) : ''}
     ${sec('test', i++, 'CFA-style test', `<p>${TEST[o.level || 'I']} Click the option you think is right, and the explanation appears at once. <span class="small">(These are original questions, not official exam questions.)</span></p>
       <p class="mcq-score" aria-live="polite"></p>${o.vignette ? `<div class="box">${o.vignette}</div>` : ''}
-      <div class="mcq-list">${o.mcq.map(([q, a, ok, e]) => `<div class="mcq" data-ok="${ok}"><p>${q}</p>${a.map(x => `<button>${x}</button>`).join('')}<div class="ans">${e}</div></div>`).join('')}</div>`)}
+      <div class="mcq-list">${mixOptions(o.id, o.mcq).map(([q, a, ok, e]) => `<div class="mcq" data-ok="${ok}"><p>${q}</p>${a.map(x => `<button>${x}</button>`).join('')}<div class="ans">${e}</div></div>`).join('')}</div>`)}
     ${sec('sum', i++, 'Summary before the exam', `${S.formulas ? `<h3>${S.formTitle || 'Which formula, and when?'}</h3>${table(S.formHead || ['The question mentions', 'Formula', 'Watch out for'], S.formulas)}` : ''}
       <h3>Common mistakes</h3><div class="compare">${S.mistakes.map(([a, b]) => `<div><b>✗ ${a}</b><p class="ok">✓ ${b}</p></div>`).join('')}</div>
       <h3>Key terms</h3>${table(['Term', 'In one sentence'], S.terms)}

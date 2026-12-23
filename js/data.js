@@ -395,6 +395,96 @@ KT.subjects = [
     ],
   },
   {
+    id: 'cfa3aa', lang: 'en', title: 'CFA Level III: Asset Allocation', short: 'CFA III Allocation',
+    desc: 'The first block of CFA Level III: what to expect from the markets, and how to divide wealth between asset classes. For every pathway. In English.',
+    topics: [
+      { id: 'cme1', file: true, title: '1. Capital Market Expectations, Part 1: Framework and Macro', keys: ['Framework and forecasting traps', 'Trend growth', 'Business cycle and inflation', 'Policy and the yield curve'] },
+      { id: 'cme2', title: '2. Capital Market Expectations, Part 2: Asset Class Returns', keys: ['Building blocks', 'Grinold and Kroner', 'Singer and Terhaar', 'Property and exchange rates'] },
+      { id: 'overview', title: '3. Overview of Asset Allocation', keys: ['Governance', 'Economic balance sheet', 'Three approaches', 'Strategic allocation'] },
+      { id: 'principles', title: '4. Principles of Asset Allocation', keys: ['Mean and variance', 'Reverse optimisation', 'Risk budgeting', 'Liabilities and goals'] },
+      { id: 'constraints', title: '5. Asset Allocation with Real-World Constraints', keys: ['Size, liquidity, horizon', 'Taxes', 'Short-term shifts', 'Behavioural biases'] },
+    ],
+  },
+  {
+    id: 'cfa3pc', lang: 'en', title: 'CFA Level III: Portfolio Construction', short: 'CFA III Construction',
+    desc: 'Building portfolios at CFA Level III: shares, bonds, alternatives, private clients, institutions, trading costs, and a case study. For every pathway. In English.',
+    topics: [
+      { id: 'equity', title: '6. Overview of Equity Portfolio Management', keys: ['Role of shares', 'Segmentation', 'Income and costs', 'Passive to active'] },
+      { id: 'fixed', title: '7. Overview of Fixed-Income Portfolio Management', keys: ['Role of bonds', 'Return decomposition', 'Leverage', 'Liability-based mandates'] },
+      { id: 'alts', title: '8. Asset Allocation to Alternative Investments', keys: ['Role and classification', 'Suitability', 'Mean, variance and CVaR', 'Liquidity planning'] },
+      { id: 'wealth', title: '9. An Overview of Private Wealth Management', keys: ['Client discovery', 'Human capital', 'Capital sufficiency', 'Policy statement'] },
+      { id: 'institutional', title: '10. Portfolio Management for Institutional Investors', keys: ['Pension funds', 'Endowments and sovereign funds', 'Banks and insurers', 'Policy statement'] },
+      { id: 'trading', title: '11. Trading Costs and Electronic Markets', keys: ['Effective spread', 'Implementation shortfall', 'High-frequency traders', 'Abusive practices'] },
+      { id: 'swf', title: '12. Case Study in Portfolio Management: Sovereign Wealth Fund', keys: ['Illiquid long-term investments', 'Enterprise risk management', 'Environmental and social risk', 'Case'] },
+    ],
+  },
+  {
+    id: 'cfa3perf', lang: 'en', title: 'CFA Level III: Performance Measurement', short: 'CFA III Performance',
+    desc: 'How to judge a portfolio and its manager at CFA Level III: attribution, appraisal, selection of managers, and the GIPS standards. For every pathway. In English.',
+    topics: [
+      { id: 'evaluation', title: '13. Portfolio Performance Evaluation', keys: ['Brinson attribution', 'Bond attribution', 'Benchmarks', 'Appraisal measures'] },
+      { id: 'manager', title: '14. Investment Manager Selection', keys: ['Type I and II errors', 'Style analysis', 'Due diligence', 'Fees'] },
+      { id: 'gips', title: '15. Overview of the Global Investment Performance Standards', keys: ['Firm and discretion', 'Time-weighted returns', 'Composites', 'Verification'] },
+    ],
+  },
+  {
+    id: 'cfa3der', lang: 'en', title: 'CFA Level III: Derivatives and Risk Management', short: 'CFA III Derivatives',
+    desc: 'Derivatives at CFA Level III, used to change a portfolio: option strategies, swaps, forwards and futures, currency management. For every pathway. In English.',
+    topics: [
+      { id: 'options', title: '16. Options Strategies', keys: ['Synthetic positions', 'Covered call, protective put, collar', 'Spreads and straddles', 'Volatility skew'] },
+      { id: 'swaps', title: '17. Swaps, Forwards, and Futures Strategies', keys: ['Interest rate risk', 'Equity exposure', 'Volatility and variance', 'Implied probabilities'] },
+      { id: 'fx', title: '18. Currency Management: An Introduction', keys: ['Domestic-currency return', 'Strategic decision', 'Active strategies', 'Hedging tools'] },
+    ],
+  },
+  {
+    id: 'cfa3eth', lang: 'en', title: 'CFA Level III: Ethical and Professional Standards', short: 'CFA III Ethics',
+    desc: 'Ethics at CFA Level III: the same Code and Standards, applied to written answers, and the code for asset management firms. In English.',
+    topics: [
+      { id: 'apply', title: '21. Application of the Code and Standards: Level III', keys: ['Written answers', 'Portfolio managers', 'Private clients', 'Full cases'] },
+      { id: 'amc', title: '22. Asset Manager Code of Professional Conduct', keys: ['Six principles', 'Trading and risk', 'Valuation and performance', 'Compliance'] },
+    ],
+  },
+  {
+    id: 'cfa3pm', lang: 'en', title: 'CFA Level III Pathway: Portfolio Management', short: 'CFA III Pathway PM',
+    desc: 'The Portfolio Management pathway of CFA Level III: shares and bonds in depth, trading, and an institutional case study. In English.',
+    topics: [
+      { id: 'index', title: 'P1. Index-Based Equity Strategies', keys: ['Factor-based indexes', 'Replication methods', 'Tracking error', 'Sources of return'] },
+      { id: 'active', title: 'P2. Active Equity Investing: Strategies', keys: ['Fundamental and quantitative', 'Bottom-up, top-down', 'Activist and statistical arbitrage', 'Style analysis'] },
+      { id: 'construct', title: 'P3. Active Equity Investing: Portfolio Construction', keys: ['Active share, active risk', 'Risk budget', 'Cost and capacity', 'Long, short, neutral'] },
+      { id: 'ldi', title: 'P4. Liability-Driven and Index-Based Strategies', keys: ['Immunisation', 'Several liabilities', 'Duration gap', 'Tracking a bond index'] },
+      { id: 'curve', title: 'P5. Yield Curve Strategies', keys: ['Static curve', 'Changing curve', 'Key rate duration', 'Across currencies'] },
+      { id: 'credit', title: 'P6. Fixed-Income Active Management: Credit Strategies', keys: ['Spread measures', 'Bottom-up, top-down', 'CDS strategies', 'Structured products'] },
+      { id: 'trade', title: 'P7. Trade Strategy and Execution', keys: ['Motives', 'Reference prices', 'Algorithms', 'Cost analysis'] },
+      { id: 'case', title: 'P8. Case Study in Portfolio Management: Institutional', keys: ['Liquidity budget', 'Illiquidity premium', 'Derivative overlay', 'ESG and ethics'] },
+    ],
+  },
+  {
+    id: 'cfa3mp', lang: 'en', title: 'CFA Level III Pathway: Private Markets', short: 'CFA III Pathway Private',
+    desc: 'The Private Markets pathway of CFA Level III: fund structures, private equity, debt, special situations, property and infrastructure. In English.',
+    topics: [
+      { id: 'structures', title: 'M1. Private Investments and Structures', keys: ['Private and public', 'Vehicles', 'DPI, RVPI, TVPI', 'Role in the portfolio'] },
+      { id: 'gp', title: 'M2. General Partner and Investor Perspectives and the Investment Process', keys: ['Fees and carry', 'Waterfall', 'Due diligence', 'Exit'] },
+      { id: 'equity', title: 'M3. Private Equity', keys: ['Venture and growth', 'Buyout', 'Valuation', 'Value creation'] },
+      { id: 'debt', title: 'M4. Private Debt', keys: ['Leveraged loans', 'Mezzanine and unitranche', 'Ratios', 'Valuation'] },
+      { id: 'special', title: 'M5. Private Special Situations', keys: ['Distressed debt', 'Financing alternatives', 'Dislocation', 'Valuation'] },
+      { id: 'realestate', title: 'M6. Private Real Estate Investments', keys: ['Value drivers', 'Due diligence', 'Timber and farmland', 'Risk and return'] },
+      { id: 'infra', title: 'M7. Infrastructure', keys: ['Forms of investment', 'Project life cycle', 'Debt and equity', 'Valuation'] },
+    ],
+  },
+  {
+    id: 'cfa3pw', lang: 'en', title: 'CFA Level III Pathway: Private Wealth', short: 'CFA III Pathway Wealth',
+    desc: 'The Private Wealth pathway of CFA Level III: working with wealthy families, planning, taxes, preserving and passing on wealth. In English.',
+    topics: [
+      { id: 'industry', title: 'W1. The Private Wealth Management Industry', keys: ['Business models', 'Fees and revenue', 'Specialists', 'Regulation'] },
+      { id: 'wealthy', title: 'W2. Working with the Wealthy', keys: ['Client profile', 'Family dynamics', 'Ultra-wealthy', 'Family governance'] },
+      { id: 'planning', title: 'W3. Wealth Planning', keys: ['Goals', 'Financial plan', 'Taxation', 'Liquidity and cash flow'] },
+      { id: 'investment', title: 'W4. Investment Planning', keys: ['Allocation', 'Tax efficiency', 'Retirement', 'Performance'] },
+      { id: 'preserving', title: 'W5. Preserving the Wealth', keys: ['Human capital risks', 'Insurance and annuities', 'Inflation', 'Currency risk'] },
+      { id: 'advising', title: 'W6. Advising the Wealthy', keys: ['Several jurisdictions', 'Complex families', 'Business owners', 'Executives'] },
+      { id: 'transfer', title: 'W7. Transferring the Wealth', keys: ['Lifetime gifts', 'Estate and inheritance', 'Tools of transfer', 'Philanthropy'] },
+    ],
+  },
+  {
     id: 'frm', title: 'FRM 1: Pénzügyi piacok és termékek', short: 'FRM',
     desc: 'Az FRM Part 1 vizsga 3. könyvének 20 fejezete: intézmények, határidős ügyletek, opciók, kamatok, swapok. Sok elmélet, mintaválaszokkal.',
     topics: [
