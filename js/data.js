@@ -464,8 +464,8 @@ KT.subjects = [
     topics: [
       { id: 'structures', file: true, title: 'M1. Private Investments and Structures', keys: ['Private and public', 'Vehicles', 'DPI, RVPI, TVPI', 'Role in the portfolio'] },
       { id: 'gp', file: true, title: 'M2. General Partner and Investor Perspectives and the Investment Process', keys: ['Fees and carry', 'Waterfall', 'Due diligence', 'Exit'] },
-      { id: 'equity', title: 'M3. Private Equity', keys: ['Venture and growth', 'Buyout', 'Valuation', 'Value creation'] },
-      { id: 'debt', title: 'M4. Private Debt', keys: ['Leveraged loans', 'Mezzanine and unitranche', 'Ratios', 'Valuation'] },
+      { id: 'equity', file: true, title: 'M3. Private Equity', keys: ['Venture and growth', 'Buyout', 'Valuation', 'Value creation'] },
+      { id: 'debt', file: true, title: 'M4. Private Debt', keys: ['Leveraged loans', 'Mezzanine and unitranche', 'Ratios', 'Valuation'] },
       { id: 'special', title: 'M5. Private Special Situations', keys: ['Distressed debt', 'Financing alternatives', 'Dislocation', 'Valuation'] },
       { id: 'realestate', title: 'M6. Private Real Estate Investments', keys: ['Value drivers', 'Due diligence', 'Timber and farmland', 'Risk and return'] },
       { id: 'infra', title: 'M7. Infrastructure', keys: ['Forms of investment', 'Project life cycle', 'Debt and equity', 'Valuation'] },
