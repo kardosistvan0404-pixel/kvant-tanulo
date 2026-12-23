@@ -270,8 +270,8 @@ KT.subjects = [
       { id: 'forecasting', file: true, title: '8. Forecasting for Valuation', keys: ['Revenue drivers', 'Margins', 'Working capital, capex', 'Scenarios'] },
       { id: 'industry', file: true, title: '9. Industry and Competitive Analysis', keys: ['Five forces', 'Concentration', 'Life cycle', 'Strategy'] },
       { id: 'company', file: true, title: '10. Company Analysis', keys: ['Business model', 'Unit economics', 'DuPont', 'Capital allocation'] },
-      { id: 'reports', title: '11. Equity Research Reports', keys: ['Structure of a report', 'Target price', 'Bias', 'Reading critically'] },
-      { id: 'factors', title: '12. CAPM, Market and Factor Models', keys: ['CAPM', 'Market model', 'Fama–French', 'Performance'] },
+      { id: 'reports', file: true, title: '11. Equity Research Reports', keys: ['Structure of a report', 'Target price', 'Bias', 'Reading critically'] },
+      { id: 'factors', file: true, title: '12. CAPM, Market and Factor Models', keys: ['CAPM', 'Market model', 'Fama–French', 'Performance'] },
     ],
   },
   {

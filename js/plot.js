@@ -17,12 +17,20 @@
     const raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
     return [1, 2, 2.5, 5, 10].map(m => m * mag).find(st => span / st <= n) || 10 * mag;
   }
-  function niceTicks(min, max, n) {
+  // 2,5-ös lépésnél a kerekítő számformátum egyenetlen feliratokat adna (3, 5, 8, 10): ilyenkor 5-ös lépés kell
+  function unevenLabels(ticks, fmt) {
+    const v = ticks.map(t => parseFloat(String(fmt(t)).replace(/\s/g, '').replace('−', '-').replace(/,(?=\d{3}(\D|$))/g, '').replace(',', '.')));
+    if (v.length < 3 || v.some(isNaN)) return false;
+    const d = v.slice(1).map((x, i) => x - v[i]), lo = Math.min(...d), hi = Math.max(...d);
+    return hi - lo > 0.05 * Math.abs(hi);
+  }
+  function niceTicks(min, max, n, fmt) {
     const span = max - min; if (span <= 0) return [min];
     const raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
     const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => span / s <= n) || 10 * mag;
-    const out = []; for (let v = Math.ceil(min / step - 1e-9) * step; v <= max + 1e-9; v += step) out.push(+v.toFixed(10));
-    return out;
+    const run = st => { const out = []; for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + 1e-9; v += st) out.push(+v.toFixed(10)); return out; };
+    const out = run(step);
+    return fmt && Math.abs(step / mag - 2.5) < 1e-9 && unevenLabels(out, fmt) ? run(5 * mag) : out;
   }
   const pct = (d = 0) => v => (v * 100).toFixed(d).replace('.', ',') + '%';
   const num = (d = 2) => v => v.toFixed(d).replace('.', ',');
@@ -55,7 +63,7 @@
     }
     // hosszú tengelyszámoknál (pl. 150,000) szélesebb bal margó, hogy ne érjenek a tengelyfelirathoz
     if (!(o.margin && o.margin.left !== undefined)) {
-      const f = o.y.format || num(1), len = Math.max(...(Array.isArray(o.y.ticks) ? o.y.ticks : niceTicks(y0, y1, o.y.ticks || 6)).map(v => String(f(v)).length));
+      const f = o.y.format || num(1), len = Math.max(...(Array.isArray(o.y.ticks) ? o.y.ticks : niceTicks(y0, y1, o.y.ticks || 6, f)).map(v => String(f(v)).length));
       m.left = Math.max(m.left, Math.round((o.y.label ? 28 : 12) + len * 7));
     }
     const X = v => m.left + (v - x0) / (x1 - x0) * (W - m.left - m.right);
@@ -73,11 +81,11 @@
     el('rect', { x: m.left, y: m.top, width: W - m.left - m.right, height: H - m.top - m.bottom },
       el('clipPath', { id: clipId }, el('defs', {}, svg)));
     const g = el('g', { class: 'grid' }, svg);
-    (Array.isArray(o.y.ticks) ? o.y.ticks : niceTicks(y0, y1, o.y.ticks || 6)).forEach(v => {
+    (Array.isArray(o.y.ticks) ? o.y.ticks : niceTicks(y0, y1, o.y.ticks || 6, yf)).forEach(v => {
       el('line', { x1: m.left, x2: W - m.right, y1: Y(v), y2: Y(v) }, g);
       el('text', { x: m.left - 8, y: Y(v) + 4, 'text-anchor': 'end' }, svg).textContent = yf(v);
     });
-    (Array.isArray(o.x.ticks) ? o.x.ticks : niceTicks(x0, x1, Math.min(o.x.ticks || 8, Math.max(3, Math.floor(W / 80))))).forEach(v => {
+    (Array.isArray(o.x.ticks) ? o.x.ticks : niceTicks(x0, x1, Math.min(o.x.ticks || 8, Math.max(3, Math.floor(W / 80))), xf)).forEach(v => {
       el('line', { x1: X(v), x2: X(v), y1: m.top, y2: H - m.bottom, 'stroke-opacity': .6 }, g);
       el('text', { x: X(v), y: H - m.bottom + 18, 'text-anchor': 'middle' }, svg).textContent = xf(v);
     });
