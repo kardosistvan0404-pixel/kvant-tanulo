@@ -381,8 +381,8 @@ KT.subjects = [
     topics: [
       { id: 'etf', file: true, title: '35. Exchange-Traded Funds: Mechanics and Applications', keys: ['Creation and redemption', 'Tracking error', 'Premium and discount', 'Total cost'] },
       { id: 'factors', file: true, title: '36. Using Multifactor Models', keys: ['Arbitrage pricing theory', 'Three kinds of factors', 'Active risk', 'Carhart model'] },
-      { id: 'var', title: '37. Measuring and Managing Market Risk', keys: ['Three VaR methods', 'CVaR and relatives', 'Stress and sensitivity', 'Risk budgets'] },
-      { id: 'backtest', title: '38. Backtesting and Simulation', keys: ['Rolling window', 'Biases', 'Historical and Monte Carlo', 'Fat tails, copulas'] },
+      { id: 'var', file: true, title: '37. Measuring and Managing Market Risk', keys: ['Three VaR methods', 'CVaR and relatives', 'Stress and sensitivity', 'Risk budgets'] },
+      { id: 'backtest', file: true, title: '38. Backtesting and Simulation', keys: ['Rolling window', 'Biases', 'Historical and Monte Carlo', 'Fat tails, copulas'] },
       { id: 'macro', title: '39. Economics and Investment Markets', keys: ['Real rates and utility', 'Yield curve and cycle', 'Risk premiums', 'Break-even inflation'] },
       { id: 'active', title: '40. Analysis of Active Portfolio Management', keys: ['Value added', 'Information ratio', 'Fundamental law', 'Optimal active risk'] },
     ],
