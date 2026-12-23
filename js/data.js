@@ -661,8 +661,8 @@ KT.subjects = [
     id: 'caia2vc', lang: 'en', title: 'CAIA Level II: Volatility and Complexity', short: 'CAIA II Volatility',
     desc: 'Volatility as a factor, correlation trades, structured and insurance products, foreign real estate, crypto. In English.',
     topics: [
-      { id: 'factor', title: '36. Volatility as a Factor Exposure', keys: ['Measures', 'Vega, gamma, theta', 'Models', 'Implied volatility structure'] },
-      { id: 'products', title: '37. Volatility, Correlation, Dispersion', keys: ['Option strategies', 'Variance swaps', 'VIX', 'Correlation and dispersion'] },
+      { id: 'factor', file: true, title: '36. Volatility as a Factor Exposure', keys: ['Measures', 'Vega, gamma, theta', 'Models', 'Implied volatility structure'] },
+      { id: 'products', file: true, title: '37. Volatility, Correlation, Dispersion', keys: ['Option strategies', 'Variance swaps', 'VIX', 'Correlation and dispersion'] },
       { id: 'structured', title: '38. Complexity and Structured Products', keys: ['Uncertainty', 'Complexity premium', 'CMO and RMBS cases', 'Asset-based lending and ABS'] },
       { id: 'insurance', title: '39. Insurance-Linked and Hybrid Securities', keys: ['Catastrophe bonds', 'Longevity and mortality', 'Life settlements', 'Mezzanine'] },
       { id: 'crossborder', title: '40. Cross-Border Real Estate', keys: ['Currency risk', 'Law of one price', 'Quanto futures', 'Taxes and obstacles'] },
