@@ -626,7 +626,7 @@ KT.subjects = [
     id: 'caia2me', lang: 'en', title: 'CAIA Level II: Methods for Alternatives', short: 'CAIA II Methods',
     desc: 'Binomial trees, directional and relative value methods, multivariate statistics, real estate valuation. In English.',
     topics: [
-      { id: 'trees', title: '21. Valuation and Hedging with Binomial Trees', keys: ['Risk-neutral tree', 'Several periods', 'Convertible bonds', 'Callable bonds'] },
+      { id: 'trees', file: true, title: '21. Valuation and Hedging with Binomial Trees', keys: ['Risk-neutral tree', 'Several periods', 'Convertible bonds', 'Callable bonds'] },
       { id: 'directional', title: '22. Directional Strategies and Methods', keys: ['Technical', 'Fundamental', 'Behavioural', 'Factors'] },
       { id: 'multivariate', title: '23. Multivariate Empirical Methods', keys: ['Principal components', 'Multifactor regression', 'Changing exposures', 'Persistence'] },
       { id: 'relative', title: '24. Relative Value Methods', keys: ['Pairs of shares', 'Commodity spreads', 'Rates and currencies', 'Neutral portfolios'] },

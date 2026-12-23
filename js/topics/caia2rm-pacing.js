@@ -170,7 +170,8 @@
 <div class="fgrid"><div class="fcard"><span class="flabel">Calls</span>$$C_t = RC_t\,(CC - PIC_{t-1})$$</div>
 <div class="fcard"><span class="flabel">Distribution rate</span>$$RD_t = \max\left[Y,\ \left(\tfrac{t}{L}\right)^B\right]$$</div>
 <div class="fcard"><span class="flabel">Distributions</span>$$D_t = RD_t\,NAV_{t-1}(1+G)$$</div>
-<div class="fcard"><span class="flabel">Net asset value</span>$$\footnotesize NAV_t = NAV_{t-1}(1+G) + C_t - D_t$$</div></div>
+</div>
+<div class="fcard"><span class="flabel">Net asset value</span>$$NAV_t = NAV_{t-1}(1+G) + C_t - D_t$$</div>
 <p>Six inputs: commitment, call rates, life, bow, growth, and minimum yield (for property or infrastructure with regular income; zero for venture).</p>
 <viz ta>
 <p><b>What one can see from the formulas:</b> calls are a share of the remainder, so they are high at the beginning and slowly die away. In the last year the distribution rate is 1, so everything is paid out. And the IRR is necessarily equal to the growth rate.</p>
