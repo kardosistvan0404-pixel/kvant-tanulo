@@ -409,8 +409,8 @@ KT.subjects = [
     id: 'cfa3pc', lang: 'en', title: 'CFA Level III: Portfolio Construction', short: 'CFA III Construction',
     desc: 'Building portfolios at CFA Level III: shares, bonds, alternatives, private clients, institutions, trading costs, and a case study. For every pathway. In English.',
     topics: [
-      { id: 'equity', title: '6. Overview of Equity Portfolio Management', keys: ['Role of shares', 'Segmentation', 'Income and costs', 'Passive to active'] },
-      { id: 'fixed', title: '7. Overview of Fixed-Income Portfolio Management', keys: ['Role of bonds', 'Return decomposition', 'Leverage', 'Liability-based mandates'] },
+      { id: 'equity', file: true, title: '6. Overview of Equity Portfolio Management', keys: ['Role of shares', 'Segmentation', 'Income and costs', 'Passive to active'] },
+      { id: 'fixed', file: true, title: '7. Overview of Fixed-Income Portfolio Management', keys: ['Role of bonds', 'Return decomposition', 'Leverage', 'Liability-based mandates'] },
       { id: 'alts', title: '8. Asset Allocation to Alternative Investments', keys: ['Role and classification', 'Suitability', 'Mean, variance and CVaR', 'Liquidity planning'] },
       { id: 'wealth', title: '9. An Overview of Private Wealth Management', keys: ['Client discovery', 'Human capital', 'Capital sufficiency', 'Policy statement'] },
       { id: 'institutional', title: '10. Portfolio Management for Institutional Investors', keys: ['Pension funds', 'Endowments and sovereign funds', 'Banks and insurers', 'Policy statement'] },
