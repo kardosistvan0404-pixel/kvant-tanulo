@@ -148,7 +148,7 @@
 <tr><td>Confidence</td><td>99.9%, one year for credit risk</td><td>according to the desired rating: AA corresponds to about 99.98%</td></tr>
 <tr><td>Diversification between risks</td><td>hardly recognised</td><td>considered</td></tr>
 </tbody></table>
-<div class="fgrid"><div class="fcard"><span class="flabel">Expected loss</span>$$EL = \sum_i L_i\,PD_i\,LGD_i$$</div><div class="fcard"><span class="flabel">Single loan</span>$$\sigma_i = L_i\,LGD_i\sqrt{PD_i(1-PD_i)}$$</div><div class="fcard"><span class="flabel">Portfolio</span>$$\sigma_P^2 = \sum_i\sum_j \rho_{ij}\sigma_i\sigma_j$$</div></div>
+<div class="fgrid"><div class="fcard"><span class="flabel">Expected loss</span>$$EL = \sum_i L_i\,PD_i\,LGD_i$$</div><div class="fcard" style="grid-column:1/-1"><span class="flabel">Single loan</span>$$\sigma_i = L_i\,LGD_i\sqrt{PD_i(1-PD_i)}$$</div><div class="fcard"><span class="flabel">Portfolio</span>$$\sigma_P^2 = \sum_i\sum_j \rho_{ij}\sigma_i\sigma_j$$</div></div>
 <viz vizSd>
 <p>Default rates of US companies rated by the agencies lay between about 0.1% and 5% in the years since 1970: independent defaults would never bring about such fluctuations.</p>`],
       ['cd-vas', '2. Vasicek model', 'One factor for all', T`
