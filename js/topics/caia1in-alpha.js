@@ -79,7 +79,7 @@
 
   function vizPers(root) {
     const f = frame(root, 'Does success repeat itself?', '200 funds in two consecutive periods of the same length. True alpha differs a little between funds; the rest is luck.');
-    const s = slider(f.ctr, { label: 'Dispersion of true skill (yearly)', min: 0, max: 0.05, step: 0.0025, value: 0.01, format: p2 }, upd);
+    const s = slider(f.ctr, { label: 'Dispersion of true skill (yearly)', min: 0, max: 0.05, step: 0.0025, value: 0.025, format: p2 }, upd);
     const e = slider(f.ctr, { label: 'Idiosyncratic volatility (yearly)', min: 0.02, max: 0.2, step: 0.01, value: 0.08, format: p0 }, upd);
     const n = slider(f.ctr, { label: 'Length of a period', min: 1, max: 10, step: 1, value: 3, format: yr }, upd);
     let seed = 9; button(f, 'New random run', () => { seed++; upd(); });
@@ -279,7 +279,7 @@
 </ol>`],
     ],
     deals: {
-      drivers: { w: 740, h: 230, aria: 'Beta drivers and alpha drivers', nodes: { A: { x: 110, y: 110, label: 'Beta drivers', sub: 'index fund, few bp', kind: 'mkt', w: 160 }, B: { x: 370, y: 110, label: 'Process drivers', sub: 'sector, factor funds', kind: 'bank', w: 160 }, C: { x: 630, y: 110, label: 'Alpha drivers', sub: 'hedge fund, 2 + 20', kind: 'me', w: 160 } }, edges: [{ from: 'A', to: 'B', label: 'finer beta', color: 'c1' }, { from: 'B', to: 'C', label: 'more skill', color: 'c4' }], caption: 'Investors increasingly buy the two ends separately: cheap beta and expensive but true alpha. The mixtures in the middle lose ground.' },
+      drivers: { w: 740, h: 150, aria: 'Beta drivers and alpha drivers', nodes: { A: { x: 110, y: 65, label: 'Beta drivers', sub: 'index fund, few bp', kind: 'mkt', w: 160 }, B: { x: 370, y: 65, label: 'Process drivers', sub: 'sector, factor funds', kind: 'bank', w: 160 }, C: { x: 630, y: 65, label: 'Alpha drivers', sub: 'hedge fund, 2 + 20', kind: 'me', w: 160 } }, edges: [{ from: 'A', to: 'B', label: 'finer beta', color: 'c1' }, { from: 'B', to: 'C', label: 'more skill', color: 'c4' }], caption: 'Investors increasingly buy the two ends separately: cheap beta and expensive but true alpha. The mixtures in the middle lose ground.' },
     },
     viz: { attr: vizAttr, reg: vizReg, miss: vizMiss, source: vizSrc, pers: vizPers, trick: vizTrick, tstat: vizT, bayes: vizBayes, dredge: vizDredge },
     qa: [

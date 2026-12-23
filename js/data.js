@@ -510,7 +510,7 @@ KT.subjects = [
     id: 'caia1ra', lang: 'en', title: 'CAIA Level I: Real Assets', short: 'CAIA I Real Assets',
     desc: 'Land, timber, commodities, infrastructure, intellectual property and real estate. In English.',
     topics: [
-      { id: 'natural', title: '9. Natural Resources and Land', keys: ['Exchange options', 'Undeveloped land', 'Timber', 'Farmland and price indices'] },
+      { id: 'natural', file: true, title: '9. Natural Resources and Land', keys: ['Exchange options', 'Undeveloped land', 'Timber', 'Farmland and price indices'] },
       { id: 'commodities', title: '10. Commodities', keys: ['Rolling and roll yield', 'Backwardation and contango', 'Three sources of return', 'Indices and risks'] },
       { id: 'other', title: '11. Other Real Assets', keys: ['Commodity producers', 'Infrastructure', 'Intellectual property', 'Art'] },
       { id: 'mortgages', title: '12. Real Estate Assets and Debt', keys: ['Real estate styles', 'Residential mortgages', 'Commercial mortgages', 'MBS and REITs'] },
