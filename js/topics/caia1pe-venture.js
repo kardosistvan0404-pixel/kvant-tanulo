@@ -256,7 +256,7 @@
 <viz growth>
 <p>The growth investor has a minority stake, so it protects itself in the contract: <b>protective provisions</b> (vetoes) and a <b>redemption right</b> (the company must buy it out after a time). The latter is worth only as much as the cash of the company.</p>
 <p><b>Why are there more private companies of large size?</b> Late-stage private money is abundant, listing is expensive, so companies stay private longer: much of the growth takes place before the exchange. This increases the significance of growth equity, but also competition and entry prices.</p>
-<p>Related: <a href="#/caia1pe/assets">Private Equity Assets</a>, <a href="#/cfa3pm/pe">Private Equity (CFA III)</a>.</p>`],
+<p>Related: <a href="#/caia1pe/assets">Private Equity Assets</a>, <a href="#/cfa3mp/equity">Private Equity (CFA III)</a>.</p>`],
       ['vg-prac', 'In practice', 'How is it done in practice? One investment from pitch to exit', T`
 <ol class="steps">
 <li><b>Deal flow</b><span class="who">associate</span><p>1,200 companies seen in a year, 60 examined in detail, 6 investments.</p></li>

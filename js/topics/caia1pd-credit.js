@@ -111,7 +111,7 @@
     function upd() {
       const y = irr(E.value), K = w.value * E.value, X = linspace(0, 300, 30).map(x => [x, irr(x)]);
       draw(f.plot, { height: 200, x: { domain: [0, 300], label: 'Equity value in year 5 (million)', format: n0 }, y: { domain: [0.04, 0.36], label: 'Yearly return', format: p0 }, series: [{ type: 'hline', value: c.value, color: MUTED, dash: true }, { type: 'line', data: X, color: C1, width: 3 }, { type: 'points', data: [[E.value, y]], color: C3, r: 7 }] });
-      f.out.innerHTML = `<span>Value of the kicker: <b>${n1(K)} million</b></span><span>Return: <b>${p1(y)}</b></span><span>From this the coupon: ${p1(c.value)}</span>`;
+      f.out.innerHTML = `<span>Value of the kicker: <b>${n1(K)} million</b></span><span>Return: <b>${p1(y)}</b></span><span>of which coupon: ${p1(c.value)}</span>`;
       explain(f.calc, [
         ['Coupon yearly:', T`20\cdot ${P(c.value, 0)} = ${F(20 * c.value, 2)}`],
         ['Year 5 (exercise price nearly zero):', T`20 + ${F(w.value, 2)}\cdot ${E.value} = ${F(20 + K, 1)}`],
@@ -234,8 +234,8 @@
 <tr><td>Active, for control</td><td>fulcrum security, conversion into shares, new management (<i>loan-to-own</i>)</td></tr>
 <tr><td>Active, without control</td><td>blocking position, better terms</td></tr>
 <tr><td>Passive</td><td>undervalued claim, patience, resale</td></tr></table>
-<p><b>Why can it be cheap?</b> Banks, insurers and bond funds may not or do not want to hold it: they sell under pressure; there are few analysts; legal expertise is required. New shares are also sold at first by those who are not allowed to hold them. <b>Main risk:</b> <i>business risk</i> of a single company, plus time and law. Returns therefore depend little on the shares market in the long run, but the flow of deals follows the credit cycle: buyouts of good years supply the distressed debt of bad ones.</p>
-<p>Related: <a href="#/caia1hf/event">Event-Driven Hedge Funds</a>, <a href="#/caia1pd/cash">Cash-Flow-Based Strategies</a>, <a href="#/cfa3pm/debt">Private Debt (CFA III)</a>.</p>`],
+<p><b>Why can it be cheap?</b> Banks, insurers and bond funds may not or do not want to hold it: they sell under pressure; there are few analysts; legal expertise is required. New shares are also sold at first by those who are not allowed to hold them. <b>Main risk:</b> <i>business risk</i> of a single company, plus time and law. Returns therefore depend little on the stock market in the long run, but the flow of deals follows the credit cycle: buyouts of good years supply the distressed debt of bad ones.</p>
+<p>Related: <a href="#/caia1hf/event">Event-Driven Hedge Funds</a>, <a href="#/caia1pd/cash">Cash-Flow-Based Strategies</a>, <a href="#/cfa3mp/debt">Private Debt (CFA III)</a>.</p>`],
       ['cr-prac', 'In practice', 'How is it done in practice? From loan to ownership', T`
 <ol class="steps">
 <li><b>Screening</b><span class="who">analyst</span><p>Shop fittings maker, EBITDA fell from 60 to 32 million; debt: 180 senior, 160 bonds.</p></li>
@@ -245,7 +245,7 @@
 <li><b>Negotiation</b><p>Committee of creditors; prepackaged plan: bonds → 92% of the new shares, 8% for management.</p></li>
 <li><b>Chapter 11</b><p>DIP loan of 25 million; out in five months.</p></li>
 <li><b>Operation</b><span class="who">new board</span><p>Closing of two plants, new CEO; EBITDA of 47 million in two years.</p></li>
-<li><b>Exit</b><p>Sale at 7×; claims bought for 21 million bring in about 48 million in three years.</p></li>
+<li><b>Exit</b><p>Sale at 7×; claims bought for 21 million bring in about 45 million in three years.</p></li>
 </ol>`],
     ],
     viz: { dur: vizDur, type: vizType, loss: vizLoss, rec: vizRec, vote: vizVote, wacc: vizWacc, kick: vizKick, dis: vizDis },

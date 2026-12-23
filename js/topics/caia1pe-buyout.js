@@ -248,7 +248,7 @@
 <ul><li><b>Revenue:</b> pricing, new markets, better sales organisation.</li><li><b>Costs:</b> purchasing, plants, digitalisation.</li><li><b>Capital:</b> inventories, receivables, sale of surplus property.</li><li><b>People:</b> replacing managers in the first hundred days, 5–15% stake for management.</li></ul>
 <viz build>
 <p>In the 1980s most of the value came from debt repayment and cheap purchases; today, with high entry prices, growth and margins matter more. But an increase in multiples was also considerable in the decade after 2010: with falling interest rates it was easy to look like a good manager.</p>
-<p>Related: <a href="#/caia1pe/assets">Private Equity Assets</a>, <a href="#/cfa3pm/pe">Private Equity (CFA III)</a>.</p>`],
+<p>Related: <a href="#/caia1pe/assets">Private Equity Assets</a>, <a href="#/cfa3mp/equity">Private Equity (CFA III)</a>.</p>`],
       ['bo-prac', 'In practice', 'How is it done in practice? The first hundred days and the four years after', T`
 <ol class="steps">
 <li><b>Investment thesis</b><span class="who">deal team</span><p>Packaging manufacturer, EBITDA of 45 million at 8.5×. Three levers: pricing, two plants instead of three, purchase of smaller firms.</p></li>

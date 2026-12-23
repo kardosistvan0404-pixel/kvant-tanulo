@@ -546,7 +546,7 @@ KT.subjects = [
     desc: 'Leveraged loans, direct lending, mezzanine, distressed and asset-based lending. In English.',
     topics: [
       { id: 'credit', file: true, title: '22. Private Credit and Distressed Debt', keys: ['Leveraged loans', 'Direct lending', 'Mezzanine', 'Bankruptcy and distressed'] },
-      { id: 'cash', title: 'Private Credit: Cash-Flow-Based Strategies (new)', keys: ['Senior and unitranche', 'Covenants', 'Yield and leverage', 'Loss'] },
+      { id: 'cash', file: true, title: 'Private Credit: Cash-Flow-Based Strategies (new)', keys: ['Senior and unitranche', 'Covenants', 'Yield and leverage', 'Loss'] },
       { id: 'asset', title: 'Private Credit: Asset-Based Strategies (new)', keys: ['Borrowing base', 'Collateral types', 'Speciality finance', 'Risks'] },
     ],
   },

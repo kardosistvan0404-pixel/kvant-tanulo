@@ -222,7 +222,7 @@
 <h3>Secondary market</h3>
 <p>The LP sells its stake to another investor before the end of the fund. <b>Seller’s motives:</b> liquidity need, rebalancing (<i>denominator effect</i>), regulation, fewer managers. <b>Buyer’s advantages:</b> discount, known portfolio (no <b>blind pool</b>), shorter time and a shallower J-curve. The price is given as a percentage of net asset value; with it, undrawn commitments are also taken over. The discount widens sharply in crises.</p>
 <viz sec>
-<p>Details at Level II: <a href="#/caia2ac/private">Access to Private Equity</a>. Related: <a href="#/cfa3pm/pe">Private Equity (CFA III)</a>.</p>`],
+<p>Details at Level II: <a href="#/caia2ac/private">Access to Private Equity</a>. Related: <a href="#/cfa3mp/equity">Private Equity (CFA III)</a>.</p>`],
       ['pf-prac', 'In practice', 'How is it done in practice? Ten years of an LP', T`
 <ol class="steps">
 <li><b>Year 0: due diligence</b><span class="who">insurer’s team</span><p>Third fund of a mid-market buyout manager; earlier multiples 2.4× and 2.1×. References from 11 former CEOs.</p></li>
