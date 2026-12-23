@@ -391,7 +391,7 @@ KT.subjects = [
     id: 'cfa2eth', lang: 'en', title: 'CFA Level II: Ethical and Professional Standards', short: 'CFA II Ethics',
     desc: 'Ethics at CFA Level II uses the same Code and Standards as Level I, so those chapters are shared. Here is what is different: applying them to long cases with several people and several problems at once. In English.',
     topics: [
-      { id: 'apply', title: '43. Application of the Code and Standards: Level II', keys: ['How to read a vignette', 'Research, trading, clients', 'Several violations at once', 'Practice sets'] },
+      { id: 'apply', file: true, title: '43. Application of the Code and Standards: Level II', keys: ['How to read a vignette', 'Research, trading, clients', 'Several violations at once', 'Practice sets'] },
     ],
   },
   {
