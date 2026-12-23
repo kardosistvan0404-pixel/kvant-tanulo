@@ -161,7 +161,7 @@
 <p>Example of the difference: returns of +50% and −50% average zero, but 100 becomes 75. The realised return over several years is a geometric average and lies about σ²/2 below the arithmetic one.</p>
 <viz vizHist>`],
       ['bs-form', '2. The formula', 'Five numbers, one price', T`
-<div class="fgrid"><div class="fcard"><span class="flabel">Call</span>$$c = S_0e^{-qT}N(d_1) - Ke^{-rT}N(d_2)$$</div><div class="fcard"><span class="flabel">Put</span>$$p = Ke^{-rT}N(-d_2) - S_0e^{-qT}N(-d_1)$$</div><div class="fcard" style="grid-column:1/-1"><span class="flabel">With</span>$$d_1 = \frac{\ln(S_0/K) + (r - q + \sigma^2/2)T}{\sigma\sqrt T},\quad d_2 = d_1 - \sigma\sqrt T$$</div></div>
+<div class="fgrid"><div class="fcard" style="grid-column:1/-1"><span class="flabel">Call</span>$$c = S_0e^{-qT}N(d_1) - Ke^{-rT}N(d_2)$$</div><div class="fcard" style="grid-column:1/-1"><span class="flabel">Put</span>$$p = Ke^{-rT}N(-d_2) - S_0e^{-qT}N(-d_1)$$</div><div class="fcard" style="grid-column:1/-1"><span class="flabel">With</span>$$d_1 = \frac{\ln(S_0/K) + (r - q + \sigma^2/2)T}{\sigma\sqrt T},\quad d_2 = d_1 - \sigma\sqrt T$$</div></div>
 <table class="t"><thead><tr><th>Underlying</th><th>Insert</th></tr></thead><tbody>
 <tr><td>Share without dividends</td><td>q = 0</td></tr>
 <tr><td>Share with known dividends</td><td>S₀ minus present value of dividends, q = 0</td></tr>
