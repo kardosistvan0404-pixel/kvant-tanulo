@@ -275,6 +275,20 @@ KT.subjects = [
     ],
   },
   {
+    id: 'cfa1eth27', lang: 'en', title: 'CFA 2027: New Ethics Modules', short: 'CFA 2027 Ethics',
+    desc: 'From 2027 ethics has one module per Standard at all three levels. Eight separate chapters: the Code and its 2023 revision, then each of the seven Standards with reasons, procedures, numbers and new cases. In English.',
+    topics: [
+      { id: 'code', file: true, title: '0. Ethics, the Code and Its Revision', keys: ['Information asymmetry', 'Situational influences', 'The 2023 revision', 'A compound case'] },
+      { id: 's1', file: true, title: '1. Standard I: Professionalism', keys: ['Knowledge of the law', 'Independence', 'Misrepresentation', 'Competence'] },
+      { id: 's2', file: true, title: '2. Standard II: Integrity of Capital Markets', keys: ['Material nonpublic information', 'Mosaic theory', 'Expert networks', 'Market manipulation'] },
+      { id: 's3', file: true, title: '3. Standard III: Duties to Clients', keys: ['Loyalty and care', 'Fair allocation', 'Suitability', 'Performance, confidentiality'] },
+      { id: 's4', file: true, title: '4. Standard IV: Duties to Employers', keys: ['Leaving a firm', 'Whistleblowing', 'Extra compensation', 'Supervisors'] },
+      { id: 's5', file: true, title: '5. Standard V: Analysis and Recommendations', keys: ['Reasonable basis', 'Costs of services', 'Fact and opinion', 'Record retention'] },
+      { id: 's6', file: true, title: '6. Standard VI: Conflicts of Interest', keys: ['Avoid or disclose', 'Front-running', 'Family accounts', 'Referral fees'] },
+      { id: 's7', file: true, title: '7. Standard VII: Members and Candidates', keys: ['Exam confidentiality', 'Using the designation', 'Volunteers', 'Value of a signal'] },
+    ],
+  },
+  {
     id: 'frm', title: 'FRM 1: Pénzügyi piacok és termékek', short: 'FRM',
     desc: 'Az FRM Part 1 vizsga 3. könyvének 20 fejezete: intézmények, határidős ügyletek, opciók, kamatok, swapok. Sok elmélet, mintaválaszokkal.',
     topics: [
