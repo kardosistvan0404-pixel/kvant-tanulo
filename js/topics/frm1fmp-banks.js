@@ -8,13 +8,13 @@
   function vizLoss(root) {
     const f = frame(root, 'How much loss can a small bank bear?', 'Balance sheet of 1,000 million. Net interest income, other income and costs before loan losses.');
     const m = slider(f.ctr, { label: 'Net interest margin', min: 0.01, max: 0.06, step: 0.0025, value: 0.03, format: p2 }, upd);
-    const c = slider(f.ctr, { label: 'Costs minus other income (share of assets)', min: 0.005, max: 0.04, step: 0.0025, value: 0.02, format: p2 }, upd);
+    const c = slider(f.ctr, { label: 'Costs minus other income (share of assets)', min: 0.005, max: 0.04, step: 0.0025, value: 0.015, format: p2 }, upd);
     const l = slider(f.ctr, { label: 'Loan losses (share of assets)', min: 0, max: 0.12, step: 0.0025, value: 0.01, format: p2 }, upd);
     const e = slider(f.ctr, { label: 'Equity', min: 20, max: 150, step: 5, value: 60, format: n0 }, upd);
     function upd() {
       const r = 1000 * (m.value - c.value - l.value), E = e.value + r, w = v => Math.min(100, Math.abs(v) / 1.6);
       f.plot.innerHTML = bars([{ label: 'Net interest income', w: w(1000 * m.value), color: C1, text: n0(1000 * m.value) }, { label: 'Net costs', w: w(1000 * c.value), color: MUTED, text: n0(-1000 * c.value) }, { label: 'Loan losses', w: w(1000 * l.value), color: C2, text: n0(-1000 * l.value) }, { label: 'Equity before', w: w(e.value), color: C4, text: n0(e.value) }, { label: 'Equity after', w: w(Math.max(0, E)), color: E > 0 ? C4 : C2, text: n0(E) }]);
-      f.out.innerHTML = `<span>Result before tax: <b>${s0(r)}</b> million</span><span>Loss rate that wipes out the equity: <b>${p1(m.value - c.value + e.value / 1000)}</b></span><span>${E <= 0 ? '<b>Insolvent: depositors depend on the deposit insurance</b>' : r < 0 ? 'Loss, but the equity absorbs it' : 'Profitable'}</span>`;
+      f.out.innerHTML = `<span>Result before tax: <b>${s0(r)}</b> million</span><span>Loss rate that wipes out the equity: <b>${p1(m.value - c.value + e.value / 1000)}</b></span><span>${E <= 0 ? '<b>Insolvent: depositors depend on the deposit insurance</b>' : r < -1e-9 ? 'Loss, but the equity absorbs it' : 'Profitable'}</span>`;
       explain(f.calc, [
         ['Result:', T`${F(1000 * m.value, 1)} - ${F(1000 * c.value, 1)} - ${F(1000 * l.value, 1)} = ${F(r, 1)}`],
         ['Critical loss rate:', T`${P(m.value, 2)} - ${P(c.value, 2)} + \frac{${n0(e.value)}}{1000} = ${P(m.value - c.value + e.value / 1000, 2)}`],
@@ -28,7 +28,7 @@
     const f = frame(root, 'Regulatory against economic capital', 'Portfolio of 100. The regulator prescribes a formula, the bank asks: how much do I need in order to survive with my target rating?');
     const w = slider(f.ctr, { label: 'Risk weight of the loans', min: 0.2, max: 1.5, step: 0.05, value: 1, format: p0 }, upd);
     const r = slider(f.ctr, { label: 'Required ratio (with buffers)', min: 0.08, max: 0.15, step: 0.005, value: 0.105, format: p1 }, upd);
-    const s = slider(f.ctr, { label: 'Loss volatility of the portfolio', min: 0.01, max: 0.06, step: 0.0025, value: 0.0275, format: p2 }, upd);
+    const s = slider(f.ctr, { label: 'Loss volatility of the portfolio', min: 0.003, max: 0.02, step: 0.0005, value: 0.011, format: p2 }, upd);
     const c = slider(f.ctr, { label: 'Survival probability', min: 0.99, max: 0.9998, step: 0.0002, value: 0.9996, format: p2 }, upd);
     function upd() {
       const R = 100 * w.value * r.value, mu = Math.log(0.01) - Math.log(1 + (s.value / 0.01) ** 2) / 2, sg = Math.sqrt(Math.log(1 + (s.value / 0.01) ** 2)), q = Math.min(100, 100 * Math.exp(mu + sg * normInv(c.value))), E = q - 1, X = linspace(0.01, 25, 140), g = x => normPdf((Math.log(x / 100) - mu) / sg) / (x * sg), top = Math.max(...X.map(g));

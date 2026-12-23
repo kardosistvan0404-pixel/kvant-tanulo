@@ -70,7 +70,7 @@
     const f = frame(root, 'Why catastrophes are different', '10,000 policies with an expected loss of 100 each. Independent (car) or partly common (hurricane).');
     const c = slider(f.ctr, { label: 'Share of loss from common events', min: 0, max: 1, step: 0.05, value: 0.4, format: p0 }, upd);
     const p = slider(f.ctr, { label: 'Annual probability of the event', min: 0.01, max: 0.2, step: 0.01, value: 0.04, format: p0 }, upd);
-    const r = slider(f.ctr, { label: 'Reinsurance covers losses above (million)', min: 1, max: 30, step: 0.5, value: 30, format: n1 }, upd);
+    const r = slider(f.ctr, { label: 'Reinsurance covers losses above (million)', min: 1, max: 30, step: 0.5, value: 5, format: n1 }, upd);
     function upd() {
       const R = rng(19), Y = Array.from({ length: 60 }, () => (1 - c.value) * (1 + 0.03 * normal(R)) + (R() < p.value ? c.value / p.value * (0.5 + R()) : 0)), top = Math.max(3, Math.min(30, Math.max(...Y) * 1.08)), net = Y.map(y => Math.min(y, r.value));
       draw(f.plot, { height: 220, x: { domain: [0, 61], label: 'Year', format: n0 }, y: { domain: [0, top], label: 'Total loss (million)', format: n0 }, legend: [{ label: 'loss', color: C1 }, { label: 'paid by the reinsurer', color: C2 }], series: Y.flatMap((y, i) => [{ type: 'line', data: [[i + 1, 0], [i + 1, Math.min(y, r.value, top)]], color: C1, width: 5 }].concat(y > r.value ? [{ type: 'line', data: [[i + 1, r.value], [i + 1, Math.min(top, y)]], color: C2, width: 5 }] : [])) });
