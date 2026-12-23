@@ -111,12 +111,12 @@
 
   function vizWater(root) {
     const f = frame(root, 'Who gets how much when the company fails?', 'First-lien loan 300, second-lien loan 80, high-yield bond 120, mezzanine 60 (million).');
-    const v = slider(f.ctr, { label: 'Value of the company', min: 0, max: 700, step: 10, value: 400, format: mln }, upd);
+    const v = slider(f.ctr, { label: 'Value of the company', min: 0, max: 700, step: 10, value: 450, format: mln }, upd);
     const c = slider(f.ctr, { label: 'Costs of the proceedings', min: 0, max: 0.15, step: 0.01, value: 0.05, format: p0 }, upd);
     const L = [['First lien', 300, C1], ['Second lien', 80, C4], ['High-yield bond', 120, C5], ['Mezzanine', 60, C2]];
     function upd() {
       let r = v.value * (1 - c.value); const N = r, R = L.map(([l, a, col]) => { const g = Math.min(a, r); r -= g; return [l, a, g, col]; });
-      f.plot.innerHTML = bars([...R.map(([l, a, g, col]) => ({ label: `${l} (${a})`, off: 0, w: g / a * 100, color: col, text: n0(g) + ' · ' + p0(g / a) })), { label: 'Equity', off: 0, w: Math.min(100, r / 2), color: C3, text: n0(r) }]);
+      f.plot.innerHTML = bars([...R.map(([l, a, g, col]) => ({ label: `${l}: ${n0(g)} of ${a}`, off: 0, w: g / a * 100, color: col, text: p0(g / a) })), { label: 'Equity', off: 0, w: Math.min(100, r / 2), color: C3, text: n0(r) }]);
       const h = R.find(x => x[2] < x[1] && x[2] > 0) || R.find(x => x[2] === 0);
       f.out.innerHTML = `<span>To distribute: <b>${n0(N)} million</b></span><span>Fulcrum class: <b>${h ? h[0] : 'none, everybody is repaid'}</b></span>`;
       explain(f.calc, [
@@ -238,7 +238,7 @@
       ['pd-inst', 'Loans, bonds, convertibles', 'Leveraged loans, high-yield bonds, convertible bonds', T`
 <viz ll>
 <viz call>
-<p><b>Early repayment</b> has three forms: at par (loans), by the issuer’s call at a declining premium (high-yield bond), and by a tender offer, which the holder may refuse. A make-whole clause calculates the price with a yield close to governments’, so it is expensive for the issuer.</p>
+<p><b>Early repayment</b> has three forms: at par (loans), by the issuer’s call at a declining premium (high-yield bond), and by a tender offer, which the holder may refuse. A make-whole clause calculates the price with a yield near that of governments’ bonds, so it is expensive for the issuer.</p>
 <viz conv>
 <p>Typical clauses: <b>change of control</b> (right to repayment if a new owner comes), and lowering of the conversion price at dilution.</p>`],
       ['pd-mezz', 'Mezzanine, unitranche', 'Mezzanine and unitranche debt', T`
@@ -272,7 +272,7 @@
 </ol>`],
     ],
     deals: {
-      sub: { w: 740, h: 270, aria: 'Structural subordination of mezzanine debt', nodes: { P: { x: 100, y: 55, label: 'Sponsor', sub: 'equity', kind: 'me', w: 130 }, M: { x: 100, y: 200, label: 'Mezzanine fund', kind: 'bank', w: 150 }, H: { x: 370, y: 125, label: 'Holding', sub: 'only owns shares', kind: 'me', w: 150 }, O: { x: 640, y: 55, label: 'Operating company', kind: 'mkt', w: 160 }, B: { x: 640, y: 200, label: 'Senior lenders', kind: 'bank', w: 150 } }, edges: [{ from: 'P', to: 'H', label: 'shares', color: 'c1' }, { from: 'M', to: 'H', label: 'loan', color: 'c4' }, { from: 'H', to: 'O', label: 'equity', color: 'c3' }, { from: 'B', to: 'O', label: 'first-lien loan', color: 'c2' }], caption: 'The mezzanine lender has a claim only against the holding, which receives money only when the operating company’s own creditors have been paid.' },
+      sub: { w: 740, h: 270, aria: 'Structural subordination of mezzanine debt', nodes: { P: { x: 100, y: 55, label: 'Sponsor', sub: 'equity', kind: 'me', w: 130 }, M: { x: 100, y: 200, label: 'Mezzanine fund', kind: 'bank', w: 150 }, H: { x: 370, y: 125, label: 'Holding', sub: 'only owns shares', kind: 'me', w: 150 }, O: { x: 640, y: 55, label: 'Operating company', kind: 'mkt', w: 160 }, B: { x: 640, y: 200, label: 'Senior lenders', kind: 'bank', w: 150 } }, edges: [{ from: 'P', to: 'H', label: 'shares', color: 'c1' }, { from: 'M', to: 'H', label: 'loan', color: 'c4' }, { from: 'H', to: 'O', label: 'equity', color: 'c3' }, { from: 'B', to: 'O', label: 'loan', color: 'c2' }], caption: 'The mezzanine lender has a claim only against the holding, which receives money only when the operating company’s own creditors have been paid.' },
     },
     viz: { which: vizWhich, ll: vizLl, call: vizCall, conv: vizConv, pik: vizPik, uni: vizUni, water: vizWater, rate: vizRate, exp: vizExp, dur: vizDur },
     qa: [

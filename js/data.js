@@ -466,7 +466,7 @@ KT.subjects = [
       { id: 'gp', file: true, title: 'M2. General Partner and Investor Perspectives and the Investment Process', keys: ['Fees and carry', 'Waterfall', 'Due diligence', 'Exit'] },
       { id: 'equity', file: true, title: 'M3. Private Equity', keys: ['Venture and growth', 'Buyout', 'Valuation', 'Value creation'] },
       { id: 'debt', file: true, title: 'M4. Private Debt', keys: ['Leveraged loans', 'Mezzanine and unitranche', 'Ratios', 'Valuation'] },
-      { id: 'special', title: 'M5. Private Special Situations', keys: ['Distressed debt', 'Financing alternatives', 'Dislocation', 'Valuation'] },
+      { id: 'special', file: true, title: 'M5. Private Special Situations', keys: ['Distressed debt', 'Financing alternatives', 'Dislocation', 'Valuation'] },
       { id: 'realestate', title: 'M6. Private Real Estate Investments', keys: ['Value drivers', 'Due diligence', 'Timber and farmland', 'Risk and return'] },
       { id: 'infra', title: 'M7. Infrastructure', keys: ['Forms of investment', 'Project life cycle', 'Debt and equity', 'Valuation'] },
     ],
