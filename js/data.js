@@ -564,7 +564,7 @@ KT.subjects = [
     id: 'caia1da', lang: 'en', title: 'CAIA Level I: Digital Assets', short: 'CAIA I Digital',
     desc: 'Distributed ledgers and an allocation to crypto assets. In English.',
     topics: [
-      { id: 'ledger', title: 'Distributed Ledger Technology (new)', keys: ['Blocks and hashes', 'Consensus', 'Smart contracts', 'Types of tokens'] },
+      { id: 'ledger', file: true, title: 'Distributed Ledger Technology (new)', keys: ['Blocks and hashes', 'Consensus', 'Smart contracts', 'Types of tokens'] },
       { id: 'crypto', title: 'Allocating to Crypto Assets (new)', keys: ['Role in a portfolio', 'Valuation', 'Ways of access', 'Custody and risk'] },
     ],
   },

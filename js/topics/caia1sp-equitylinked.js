@@ -77,7 +77,7 @@
   const path = (R, s, n = 120, mu = 0.03) => { const D = [100]; for (let i = 1; i <= n; i++) D.push(D[i - 1] * Math.exp((mu - s * s / 2) / n + s * Math.sqrt(1 / n) * normal(R))); return D; };
   function vizPath(root) {
     let seed = 12;
-    const f = frame(root, 'One path, several options', 'A year of daily prices, all options with a strike of 100. Path-dependent options pay differently from the simple call.');
+    const f = frame(root, 'One path, several options', 'One year in 120 trading periods, all options with a strike of 100. Path-dependent options pay differently from the simple call.');
     const s = slider(f.ctr, { label: 'Volatility', min: 0.1, max: 0.6, step: 0.01, value: 0.3, format: p0 }, upd);
     const h = slider(f.ctr, { label: 'Barrier', min: 105, max: 150, step: 1, value: 118, format: n0 }, upd);
     button(f, 'New path', () => { seed++; upd(); });
@@ -237,7 +237,7 @@
 <li><b>Bond part</b><p>Yield of the issuer’s five-year bond 3.4%: 100/1.034⁵ = 84.6.</p></li>
 <li><b>Option part</b><p>Call at 100: 13.4; call at the cap (100 + 45/0.7 = 164): 1.6. Value: 0.7 · (13.4 − 1.6) = 8.3.</p></li>
 <li><b>Fair value</b><p>84.6 + 8.3 = 92.9: the margin is 7.1%, 1.4% a year.</p></li>
-<li><b>Alternative</b><p>Bond of 84.6 and options bought on the exchange for 15.4: participation of 115% up to the exchange strike of 160.</p></li>
+<li><b>Alternative</b><p>Bond of 84.6 and exchange-traded calls bought for 15.4 (13.4 each): participation of 115%, without a cap.</p></li>
 <li><b>Tax</b><p>In the client’s case the certificate is taxed at 15%, the bond’s interest at 28%: this is worth 1.5% over the term.</p></li>
 <li><b>Decision</b><p>Not bought; the client learns that protection can be made at home from two purchases.</p></li>
 </ol>`],
