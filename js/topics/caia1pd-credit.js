@@ -130,7 +130,7 @@
     const t = slider(f.ctr, { label: 'Years until the sale', min: 0.5, max: 6, step: 0.5, value: 2, format: n1 }, upd);
     function upd() {
       const e = 0.7 * r.value, W = r.value - e + e * (1 + g.value), y = (W / p.value) ** (1 / t.value) - 1, X = linspace(0.5, 6, 45), Y = X.map(x => (W / p.value) ** (1 / x) - 1), c = v => Math.max(-1, Math.min(3, v));
-      draw(f.plot, { height: 200, x: { domain: [0.5, 6], label: 'Years until the sale', format: n0 }, y: { domain: [Math.min(0, ...Y.map(c)) - 0.05, Math.max(0.1, ...Y.map(c)) + 0.05], label: 'Yearly return', format: h0 }, series: [{ type: 'hline', value: 0, color: MUTED, dash: true }, { type: 'line', data: X.map((x, i) => [x, c(Y[i])]), color: C1, width: 3 }, { type: 'points', data: [[t.value, c(y)]], color: C3, r: 7 }] });
+      draw(f.plot, { height: 200, x: { domain: [0.5, 6], label: 'Years until the sale', format: n0 }, y: { domain: [Math.min(0, ...Y.map(c)) - 0.05, Math.max(0.1, ...Y.map(c)) + 0.05], label: 'Yearly return', format: p0 }, series: [{ type: 'hline', value: 0, color: MUTED, dash: true }, { type: 'line', data: X.map((x, i) => [x, c(Y[i])]), color: C1, width: 3 }, { type: 'points', data: [[t.value, c(y)]], color: C3, r: 7 }] });
       f.out.innerHTML = `<span>Received: <b>${n1(W)}</b> for ${n0(p.value)}</span><span>Yearly return: <b>${h1(y)}</b></span>`;
       explain(f.calc, [
         ['30% of the recovery is cash, 70% new shares:', T`${F(r.value - e, 1)} + ${F(e, 1)}\cdot ${F(1 + g.value, 2)} = ${F(W, 1)}`],
