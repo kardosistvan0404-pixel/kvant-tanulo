@@ -512,7 +512,7 @@ KT.subjects = [
     topics: [
       { id: 'natural', file: true, title: '9. Natural Resources and Land', keys: ['Exchange options', 'Undeveloped land', 'Timber', 'Farmland and price indices'] },
       { id: 'commodities', file: true, title: '10. Commodities', keys: ['Rolling and roll yield', 'Backwardation and contango', 'Three sources of return', 'Indices and risks'] },
-      { id: 'other', title: '11. Other Real Assets', keys: ['Commodity producers', 'Infrastructure', 'Intellectual property', 'Art'] },
+      { id: 'other', file: true, title: '11. Other Real Assets', keys: ['Commodity producers', 'Infrastructure', 'Intellectual property', 'Art'] },
       { id: 'mortgages', title: '12. Real Estate Assets and Debt', keys: ['Real estate styles', 'Residential mortgages', 'Commercial mortgages', 'MBS and REITs'] },
       { id: 'property', title: '13. Real Estate Equity', keys: ['Development as options', 'Income approach', 'Vehicles', 'Equity REIT returns'] },
       { id: 'infra', title: 'Infrastructure and Infrastructure Debt (new)', keys: ['Defensive features', 'Life cycle and styles', 'Project finance', 'Infrastructure debt'] },
