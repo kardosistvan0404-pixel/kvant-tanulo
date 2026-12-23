@@ -134,6 +134,8 @@
     III: 'CFA Level III combines case-based questions with <b>three</b> options and written answers.',
     C1: 'CAIA Level I consists of multiple-choice questions, each with <b>four</b> options, and you have a little more than a minute for each.',
     C2: 'CAIA Level II combines multiple-choice questions with <b>four</b> options and written answers.',
+    F1: 'FRM Part I consists of 100 multiple-choice questions in four hours, each with <b>four</b> options, so you have a little more than two minutes for each.',
+    F2: 'FRM Part II consists of 80 multiple-choice questions in four hours, each with <b>four</b> options, often built around a short case, so you have three minutes for each.',
   };
 
   // A jó válasz helye egyenletesen oszlik el a teszten belül (a fejezet azonosítójából számolva, tehát mindig ugyanúgy).
@@ -171,7 +173,7 @@
       <div class="qa-list">${o.qa.map(([q, a, k], j) => card('T' + (j + 1), q, 'Sample answer', para(a) + `<ul class="qa-k">${k.map(x => `<li>${x}</li>`).join('')}</ul>`)).join('')}</div>`)}
     ${o.probs ? sec('calc', i++, o.probTitle || (o.level === 'III' ? 'Constructed response problems' : 'Worked problems'), `<p>${o.probIntro || (o.level === 'III' ? 'At Level III about half of the points come from written answers. Write yours first: do exactly what the command word asks (calculate, determine, justify, discuss), show the calculation, and give one clear reason. The solution shows what earns the points.' : 'Solve each problem on paper first. The solution shows every step and ends with an interpretation.')}</p>
       <div class="qa-list">${o.probs.map(([t, q, st], j) => card('P' + (j + 1), `<b>${t}.</b> ${q}`, 'Step-by-step solution', steps(st))).join('')}</div>`) : ''}
-    ${sec('test', i++, (/^C/.test(o.level) ? 'CAIA' : 'CFA') + '-style test', `<p>${TEST[o.level || 'I']} Click the option you think is right, and the explanation appears at once. <span class="small">(These are original questions, not official exam questions.)</span></p>
+    ${sec('test', i++, (/^C/.test(o.level) ? 'CAIA' : /^F/.test(o.level) ? 'FRM' : 'CFA') + '-style test', `<p>${TEST[o.level || 'I']} Click the option you think is right, and the explanation appears at once. <span class="small">(These are original questions, not official exam questions.)</span></p>
       <p class="mcq-score" aria-live="polite"></p>${o.vignette ? `<div class="box">${o.vignette}</div>` : ''}
       <div class="mcq-list">${mixOptions(o.id, o.mcq).map(([q, a, ok, e]) => `<div class="mcq" data-ok="${ok}"><p>${q}</p>${a.map(x => `<button>${x}</button>`).join('')}<div class="ans">${e}</div></div>`).join('')}</div>`)}
     ${sec('sum', i++, 'Summary before the exam', `${S.formulas ? `<h3>${S.formTitle || 'Which formula, and when?'}</h3>${table(S.formHead || ['The question mentions', 'Formula', 'Watch out for'], S.formulas)}` : ''}
