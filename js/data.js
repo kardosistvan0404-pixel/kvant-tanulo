@@ -600,8 +600,8 @@ KT.subjects = [
     topics: [
       { id: 'ips', file: true, title: '11. Types of Owners and Investment Policy', keys: ['Asset owners', 'Strategic allocation', 'Constraints', 'Policy statement'] },
       { id: 'endowment', file: true, title: '12. Foundations and the Endowment Model', keys: ['Spending rule', 'Outperformance', 'Liquidity', 'Tail risk'] },
-      { id: 'pension', title: '13. Pension Fund Portfolio Management', keys: ['DB and DC', 'Obligations', 'LDI', 'Annuities'] },
-      { id: 'swf', title: '14. Sovereign Wealth Funds', keys: ['Sources of wealth', 'Four types', 'Dutch disease', 'Governance'] },
+      { id: 'pension', file: true, title: '13. Pension Fund Portfolio Management', keys: ['DB and DC', 'Obligations', 'LDI', 'Annuities'] },
+      { id: 'swf', file: true, title: '14. Sovereign Wealth Funds', keys: ['Sources of wealth', 'Four types', 'Dutch disease', 'Governance'] },
       { id: 'family', title: '15. Family Offices', keys: ['Goals and models', 'Generations and tax', 'Lifestyle assets', 'Governance'] },
     ],
   },

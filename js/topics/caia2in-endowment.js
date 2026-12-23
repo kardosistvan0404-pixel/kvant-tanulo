@@ -122,7 +122,7 @@
 
   function vizTail(root) {
     const f = frame(root, 'Tail hedges compared', 'Shares worth 100; one year. Premiums (assumed): put 90: 4.0; put 75: 1.4; call 112: 3.0.');
-    let k = 0; const N = ['no hedge', 'put', 'put spread', 'collar', '10% into bills'], g = [x => 0, x => Math.max(90 - x, 0) - 4, x => Math.max(90 - x, 0) - Math.max(75 - x, 0) - 2.6, x => Math.max(90 - x, 0) - Math.max(x - 112, 0) - 1, x => -(x - 100) * 0.1 + 0.3];
+    let k = 1; const N = ['no hedge', 'put', 'put spread', 'collar', '10% into bills'], g = [x => 0, x => Math.max(90 - x, 0) - 4, x => Math.max(90 - x, 0) - Math.max(75 - x, 0) - 2.6, x => Math.max(90 - x, 0) - Math.max(x - 112, 0) - 1, x => -(x - 100) * 0.1 + 0.3];
     const m = slider(f.ctr, { label: 'Shares at the end of the year', min: 40, max: 140, step: 1, value: 65, format: n0 }, upd);
     N.forEach((n, i) => button(f, n[0].toUpperCase() + n.slice(1), () => { k = i; upd(); }));
     function upd() {
