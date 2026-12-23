@@ -171,7 +171,7 @@
       ['Beta and residual (3 points)', 'σ_A = 5.1 bp, σ_B = 5.6 bp, ρ = 0.93. β? Residual with the regression and the DV01 hedge? Reverse slope?', [
         ['β', T`$$0.93\cdot 5.1/5.6 = 0.847$$`],
         ['Regression', T`$$5.1\sqrt{1 - 0.8649} = 1.87\ \text{bp}$$`],
-        ['DV01', T`$$\sqrt{5.1^2 - 2\cdot 26.56 + 5.6^2} = 2.07\ \text{bp}$$`],
+        ['DV01', T`$$\sqrt{5.1^2 - 2\cdot 26.56 + 5.6^2} = 2.06\ \text{bp}$$`],
         ['Reverse', T`$$0.93\cdot 5.6/5.1 = 1.021;\quad 0.847\cdot 1.021 = 0.865 = R^2$$`]]],
       ['Hedge amount (3 points)', '50 million corporate bond, DV01 0.150; government bond DV01 0.180; β = 0.88, σ = 2.2 bp. DV01 and regression hedge, daily residual risk?', [
         ['DV01', T`$$50\cdot\tfrac{0.150}{0.180} = 41.7$$`],

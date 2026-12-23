@@ -823,9 +823,9 @@ KT.subjects = [
       { id: 'pit', file: true, title: 'N2. Beyond Exceedance-Based Backtesting (new)', keys: ['PIT values', 'Uniformity', 'Independence', 'Tail tests'] },
       { id: 'reghedge4', file: true, title: 'N3. Regression Hedging and PCA (new edition)', keys: ['Regression hedge', 'Reverse regression', 'Principal components', 'Stability'] },
       { id: 'arbtrees', file: true, title: 'N4. Arbitrage Pricing With Term Structure Models (new edition)', keys: ['Rate tree', 'Replication', 'Risk-neutral probabilities', 'Fixed income versus equity'] },
-      { id: 'shape', title: 'N5. Expectations, Risk Premium, Convexity and the Shape of the Curve (new edition)', keys: ['Expectations', 'Convexity', 'Risk premium', 'Combined effect'] },
-      { id: 'gaussplus', title: 'N6. The Vasicek and Gauss+ Models (new)', keys: ['Mean reversion', 'Cascade', 'Estimation', 'Hedging'] },
-      { id: 'frtbfinal', title: 'N7. FRTB: The Final Rules (new)', keys: ['Standardised approach', 'Internal models', 'P&L attribution', 'Default risk'] },
+      { id: 'shape', file: true, title: 'N5. Expectations, Risk Premium, Convexity and the Shape of the Curve (new edition)', keys: ['Expectations', 'Convexity', 'Risk premium', 'Combined effect'] },
+      { id: 'gaussplus', file: true, title: 'N6. The Vasicek and Gauss+ Models (new)', keys: ['Mean reversion', 'Cascade', 'Estimation', 'Hedging'] },
+      { id: 'frtbfinal', file: true, title: 'N7. FRTB: The Final Rules (new)', keys: ['Standardised approach', 'Internal models', 'P&L attribution', 'Default risk'] },
     ],
   },
   {

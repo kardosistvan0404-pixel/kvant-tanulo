@@ -66,7 +66,7 @@
   function vizOas(root) {
     const f = frame(root, 'OAS depends on the volatility assumed', 'Callable bond with 5% coupon and 5 years to maturity, callable at 100 each half year from year 1; tree with equal probabilities around a flat 4.5%.');
     const s = slider(f.ctr, { label: 'Volatility a year (bp)', min: 20, max: 200, step: 10, value: 90, format: n0 }, upd);
-    const m = slider(f.ctr, { label: 'Market price', min: 96, max: 102, step: 0.1, value: 99.5, format: n1 }, upd);
+    const m = slider(f.ctr, { label: 'Market price', min: 96, max: 102, step: 0.1, value: 98.5, format: n1 }, upd);
     const pr = (o, v, call) => { const u = v * Math.SQRT1_2; let V = Array(11).fill(100); for (let i = 9; i >= 0; i--) { V = Array.from({ length: i + 1 }, (_, j) => { const r = Math.max(0, 0.045 + (i - 2 * j) * u + v * v * i * i * 0.125); return ((V[j] + V[j + 1]) / 2 + 2.5) * d(r, o); }); if (call && i >= 2) V = V.map(x => Math.min(x, 100)); } return V[0]; };
     const oas = v => { let a = -0.05, b = 0.08; for (let i = 0; i < 45; i++) { const x = (a + b) / 2; if (pr(x, v, true) > m.value) a = x; else b = x; } return (a + b) / 2; };
     function upd() {
@@ -155,12 +155,12 @@
 <p>CFA view of callable bonds: <a href="#/cfa2fi/embedded">Embedded options</a>. Share trees: <a href="#/frm1vrm/binomial">Binomial trees</a>.</p>`],
       ['a4-prac', 'In practice', 'Buying a callable agency bond', T`
 <ol class="steps">
-<li><b>Obtain the offer</b><span class="who">portfolio manager</span><p>5 years, coupon 5%, callable after one year, 99.5.</p></li>
+<li><b>Obtain the offer</b><span class="who">portfolio manager</span><p>5 years, coupon 5%, callable after one year, 98.5.</p></li>
 <li><b>Calibrate the curve</b><span class="who">quant</span><p>Government curve; tree with monthly steps.</p></li>
 <li><b>Take volatility from swaptions</b><span class="who">quant</span><p>90 bp.</p></li>
-<li><b>Calculate the OAS</b><span class="who">system</span><p>About 35 bp.</p></li>
-<li><b>Vary volatility</b><span class="who">quant</span><p>120 bp: considerably less spread remains.</p></li>
-<li><b>Calculate effective duration</b><span class="who">system</span><p>2.4 years, negative convexity.</p></li>
+<li><b>Calculate the OAS</b><span class="who">system</span><p>About 41 bp.</p></li>
+<li><b>Vary volatility</b><span class="who">quant</span><p>120 bp: only 18 bp remain.</p></li>
+<li><b>Calculate effective duration</b><span class="who">system</span><p>2.3 years, negative convexity.</p></li>
 <li><b>Compare</b><span class="who">portfolio manager</span><p>Bullet bond of the same issuer: 20 bp.</p></li>
 <li><b>Buy and hedge</b><span class="who">trader</span><p>Sell futures, buy a small amount of receiver swaptions.</p></li>
 </ol>`],
