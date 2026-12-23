@@ -609,8 +609,8 @@ KT.subjects = [
     id: 'caia2rm', lang: 'en', title: 'CAIA Level II: Risk and Risk Management', short: 'CAIA II Risk',
     desc: 'Famous losses, benchmarks, liquidity, hedging, rebalancing and private equity risk. In English.',
     topics: [
-      { id: 'tail', title: '16. Cases in Tail Risk', keys: ['Market losses', 'Trading technology', 'Fraud', 'Lessons'] },
-      { id: 'benchmark', title: '17. Benchmarking and Attribution', keys: ['One factor and many', 'Futures and commodities', 'Private equity', 'Real estate'] },
+      { id: 'tail', file: true, title: '16. Cases in Tail Risk', keys: ['Market losses', 'Trading technology', 'Fraud', 'Lessons'] },
+      { id: 'benchmark', file: true, title: '17. Benchmarking and Attribution', keys: ['One factor and many', 'Futures and commodities', 'Private equity', 'Real estate'] },
       { id: 'liquidity', title: '18. Liquidity and Funding Risks', keys: ['Margin', 'VaR for futures', 'Capital calls', 'Smoothing'] },
       { id: 'hedging', title: '19. Hedging, Rebalancing, Monitoring', keys: ['Alpha and beta risk', 'Options and delta', 'Diversification return', 'Governance'] },
       { id: 'systems', title: '20. Risk Measurement and Systems', keys: ['Aggregation', 'Daily to yearly data', 'Cyber risk', 'Organisation'] },

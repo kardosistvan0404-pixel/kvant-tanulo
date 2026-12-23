@@ -214,7 +214,7 @@
 <tr><td>Collar</td><td>cheap or free</td><td>contractual, but gains are capped</td></tr>
 <tr><td>Managed futures, macro, long volatility funds</td><td>even positive on average</td><td>not guaranteed</td></tr>
 <tr><td>High-quality instead of corporate bonds</td><td>lower yield</td><td>mostly works (not in an inflation crisis)</td></tr></table>
-<p>More in <a href="#/caia2rm/tail">Tail Risk Mitigation</a>.</p>`],
+<p>What happens when nobody has protected themselves: <a href="#/caia2rm/tail">Cases in Tail Risk</a>.</p>`],
       ['en-prac', 'In practice', 'How is it done in practice? A college reconsiders the model', T`
 <ol class="steps">
 <li><b>Starting point</b><span class="who">college, 320 million</span><p>Copying the big ones: 48% alternatives through 31 funds, of which 9 are top half.</p></li>

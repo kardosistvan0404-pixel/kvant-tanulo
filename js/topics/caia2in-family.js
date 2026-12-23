@@ -264,7 +264,7 @@
       mistakes: [['Comparing returns before tax.', 'For a family what counts is after tax.'], ['Private equity for the founder too.', 'The company is already one.'], ['Art as a diversifier by index data.', 'Biased, smoothed, expensive.'], ['The inheritance solves itself.', 'Without rules a third generation seldom has anything left.']],
       terms: [['patriarch, matriarch', 'head of the family who decides alone'], ['free port', 'customs-free warehouse'], ['co-investment', 'direct stake beside a fund'], ['estate plan', 'plan for the distribution of an estate'], ['K-1', 'American tax statement of partnerships'], ['legacy wealth', 'inherited wealth']],
       goals: [['Goals and models', '<a href="#fo-model">Part 1</a>, T1, P1'], ['Generations and tax', '<a href="#fo-gen">Part 2</a>, T2, P3, P5'], ['Lifestyle assets', '<a href="#fo-life">Part 3</a>, T3, P4'], ['Governance', '<a href="#fo-gov">Part 4</a>, T4–T5, P2']],
-      note: 'Tax rates are examples; actual rules differ by country and change often. Previous: <a href="#/caia2in/swf">Sovereign Wealth Funds</a>. Next: <a href="#/caia2rm/tail">Tail Risk Mitigation</a>.',
+      note: 'Tax rates are examples; actual rules differ by country and change often. Previous: <a href="#/caia2in/swf">Sovereign Wealth Funds</a>. Next: <a href="#/caia2rm/tail">Cases in Tail Risk</a>.',
     },
     defs: { T: ['Blended tax rate', ''], Ts: ['Tax rate on short-term gains', ''], Tl: ['Tax rate on long-term gains', ''], R: ['Return before tax', ''], T0: ['Tax rate', ''] },
     symbols: [['T_{60/40}', 'T'], ['T_{short}', 'Ts'], ['T_{long}', 'Tl'], ['R', 'R'], ['T', 'T0']],
