@@ -304,9 +304,9 @@ KT.subjects = [
     id: 'cfa2econ', lang: 'en', title: 'CFA Level II: Economics', short: 'CFA II Economics',
     desc: 'The economics readings of CFA Level II: what drives exchange rates, why some countries grow faster, and why regulation exists. In English.',
     topics: [
-      { id: 'fx', title: '5. Currency Exchange Rates: Equilibrium Value', keys: ['Triangular arbitrage', 'Parity conditions', 'Carry trade', 'Balance of payments, crises'] },
-      { id: 'growth', title: '6. Economic Growth', keys: ['Growth accounting', 'Three growth theories', 'Convergence', 'Growth and share prices'] },
-      { id: 'regulation', title: '7. Economics of Regulation', keys: ['Why regulate?', 'Regulatory capture', 'Costs and benefits', 'Antitrust'] },
+      { id: 'fx', file: true, title: '5. Currency Exchange Rates: Equilibrium Value', keys: ['Triangular arbitrage', 'Parity conditions', 'Carry trade', 'Balance of payments, crises'] },
+      { id: 'growth', file: true, title: '6. Economic Growth', keys: ['Growth accounting', 'Three growth theories', 'Convergence', 'Growth and share prices'] },
+      { id: 'regulation', file: true, title: '7. Economics of Regulation', keys: ['Why regulate?', 'Regulatory capture', 'Costs and benefits', 'Antitrust'] },
     ],
   },
   {
