@@ -480,8 +480,8 @@ KT.subjects = [
       { id: 'planning', file: true, title: 'W3. Wealth Planning', keys: ['Goals', 'Financial plan', 'Taxation', 'Liquidity and cash flow'] },
       { id: 'investment', file: true, title: 'W4. Investment Planning', keys: ['Allocation', 'Tax efficiency', 'Retirement', 'Performance'] },
       { id: 'preserving', file: true, title: 'W5. Preserving the Wealth', keys: ['Human capital risks', 'Insurance and annuities', 'Inflation', 'Currency risk'] },
-      { id: 'advising', title: 'W6. Advising the Wealthy', keys: ['Several jurisdictions', 'Complex families', 'Business owners', 'Executives'] },
-      { id: 'transfer', title: 'W7. Transferring the Wealth', keys: ['Lifetime gifts', 'Estate and inheritance', 'Tools of transfer', 'Philanthropy'] },
+      { id: 'advising', file: true, title: 'W6. Advising the Wealthy', keys: ['Several jurisdictions', 'Complex families', 'Business owners', 'Executives'] },
+      { id: 'transfer', file: true, title: 'W7. Transferring the Wealth', keys: ['Lifetime gifts', 'Estate and inheritance', 'Tools of transfer', 'Philanthropy'] },
     ],
   },
   {
