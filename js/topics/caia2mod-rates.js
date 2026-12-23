@@ -186,22 +186,22 @@
 <p><b>Which when?</b> Where securities can be compared exactly (options, bonds), theoretical models work well. Where there are few prices and complex behaviour (hedge funds, private equity, real estate), analysts rely rather on empirical ones: with more danger of mistaking coincidence for a rule.</p>
 <p>A widely used time-series tool is <b>ARCH/GARCH</b>: volatility depends on recent shocks, so calm and stormy periods cluster (more: <a href="#/cfa2q/timeseries">Time-Series Analysis</a>).</p>`],
       ['ir-eq', 'Equilibrium', 'Equilibrium models: Vasicek and CIR', T`
-<div class="fgrid"><div class="fcard"><span class="flabel">Vasicek</span>$$r_{t+1} = r_t + \kappa(\mu - r_t) + \sigma\varepsilon_{t+1}$$</div><div class="fcard"><span class="flabel">Cox–Ingersoll–Ross (CIR)</span>$$r_{t+1} = r_t + \kappa(\mu - r_t) + \sqrt{r_t}\,\sigma\varepsilon_{t+1}$$</div><div class="fcard"><span class="flabel">Expected value (both)</span>$$E[r_{t+1}] = r_t + \kappa(\mu - r_t)$$</div><div class="fcard"><span class="flabel">Variance of the change</span>$$\text{Vasicek: }\sigma^2\qquad \text{CIR: }\sigma^2 r_t$$</div></div>
+<div class="fgrid"><div class="fcard"><span class="flabel">Vasicek</span>$$r_{t+1} = r_t + \kappa(\mu - r_t) + \sigma\varepsilon_{t+1}$$</div><div class="fcard"><span class="flabel">Cox–Ingersoll–Ross (CIR)</span>$$\small r_{t+1} = r_t + \kappa(\mu - r_t) + \sqrt{r_t}\,\sigma\varepsilon_{t+1}$$</div><div class="fcard"><span class="flabel">Expected value (both)</span>$$E[r_{t+1}] = r_t + \kappa(\mu - r_t)$$</div><div class="fcard"><span class="flabel">Variance of the change</span>$$\text{Vasicek: }\sigma^2\qquad \text{CIR: }\sigma^2 r_t$$</div></div>
 <viz vas>
 <viz neg>
 <viz term>`],
       ['ir-arb', 'Arbitrage-free', 'Arbitrage-free models: Ho–Lee and Black–Derman–Toy', T`
-<div class="fgrid"><div class="fcard"><span class="flabel">Ho–Lee</span>$$r_{t+1} = r_t + \theta_t + \sigma\varepsilon_{t+1}$$</div><div class="fcard"><span class="flabel">BDT, distance of the two rates</span>$$r_u = r_d\,e^{2\sigma}$$</div><div class="fcard"><span class="flabel">BDT, level (two periods)</span>$$\tfrac12(1 + r_0)\left[(1 + r_u) + (1 + r_d)\right] = (1 + y_2)^2$$</div><div class="fcard"><span class="flabel">Two-period average yield</span>$$y_2 = \sqrt{(1 + r_0)\left(1 + \tfrac{r_u + r_d}{2}\right)} - 1$$</div></div>
-<p>In Ho–Lee \(\varepsilon\) is +1 or −1 with equal probability. The drift \(\theta_t\) carries the index <i>t</i>: each period has its own.</p>
+<div class="fgrid"><div class="fcard"><span class="flabel">Ho–Lee</span>$$r_{t+1} = r_t + \theta_t + \sigma\varepsilon_{t+1}$$</div><div class="fcard"><span class="flabel">BDT, distance of the two rates</span>$$r_u = r_d\,e^{2\sigma}$$</div><div class="fcard"><span class="flabel">BDT, level (two periods)</span>$$\small (1 + r_0)\left(1 + \tfrac{r_u + r_d}{2}\right) = (1 + y_2)^2$$</div><div class="fcard"><span class="flabel">Two-period average yield</span>$$\small y_2 = \sqrt{(1 + r_0)\left(1 + \tfrac{r_u + r_d}{2}\right)} - 1$$</div></div>
+<p>In Ho–Lee $\varepsilon$ is +1 or −1 with equal probability. The drift $\theta_t$ carries the index <i>t</i>: each period has its own.</p>
 <viz hl>
 <viz bdt>
 <p class="small">The level condition averages future values, as in the CAIA reading. Many textbooks average the prices of the bond (discount factors) instead; for these numbers the difference in the bond price is less than 0.01%.</p>
 <table class="t"><tr><th>Model</th><th>Mean reversion</th><th>Volatility</th><th>Negative rate?</th><th>Fits today’s curve?</th></tr>
 <tr><td>Vasicek</td><td>yes</td><td>constant</td><td>yes</td><td>no</td></tr>
-<tr><td>CIR</td><td>yes</td><td>grows with \(\sqrt{r}\)</td><td>no</td><td>no</td></tr>
+<tr><td>CIR</td><td>yes</td><td>grows with $\sqrt{r}$</td><td>no</td><td>no</td></tr>
 <tr><td>Ho–Lee</td><td>no</td><td>constant</td><td>yes</td><td>yes</td></tr>
 <tr><td>BDT</td><td>only through changing volatility</td><td>proportional (lognormal)</td><td>no</td><td>yes, and caplet volatilities too</td></tr></table>
-<p>A real tree has 30 or more steps and is built by a program going forward step by step: each new column has one new yield and one new volatility. Valuing bonds with options on such trees: <a href="#/cfa2fi/trees">Binomial Trees</a>, <a href="#/cfa2fi/options">Bonds with Embedded Options</a>.</p>`],
+<p>A real tree has 30 or more steps and is built by a program going forward step by step: each new column has one new yield and one new volatility. Valuing bonds with options on such trees: <a href="#/cfa2fi/trees">Binomial Trees</a>, <a href="#/cfa2fi/embedded">Bonds with Embedded Options</a>.</p>`],
       ['ir-pq', 'P and Q', 'P and Q measures', T`
 <viz pq>
 <table class="t"><tr><th></th><th>P measure</th><th>Q measure</th></tr>

@@ -208,13 +208,13 @@
 <p><b>4. Empirical: the future resembles the sample.</b> New industry, new accounting, new results.</p>
 </div>`],
       ['cr-el', 'Expected loss', 'Expected loss and the borrower’s knowledge', T`
-<div class="fgrid"><div class="fcard"><span class="flabel">Recovery rate</span>$$RR = \frac{PV(\text{recovered amount})}{EAD}$$</div><div class="fcard"><span class="flabel">Loss given default (amount)</span>$$LGD = EAD\,(1 - RR)$$</div><div class="fcard"><span class="flabel">Expected loss</span>$$E[L] = LGD\cdot PD$$</div><div class="fcard"><span class="flabel">PD from an observed spread (approximately)</span>$$PD \approx \frac{s}{1 - RR}$$</div></div>
+<div class="fgrid"><div class="fcard"><span class="flabel">Recovery rate</span>$$RR = \frac{PV(\text{recovered})}{EAD}$$</div><div class="fcard"><span class="flabel">Loss given default (amount)</span>$$LGD = EAD\,(1 - RR)$$</div><div class="fcard"><span class="flabel">Expected loss</span>$$E[L] = LGD\cdot PD$$</div><div class="fcard"><span class="flabel">PD from an observed spread (approximately)</span>$$PD \approx \frac{s}{1 - RR}$$</div></div>
 <viz el>
 <h3>Asymmetric information</h3>
 <p><b>Adverse selection</b> comes before the contract: the borrower knows its quality better, and higher interest attracts the worse ones. Remedies: credit history, collateral, limits on size. <b>Moral hazard</b> comes after it: the borrower takes more risk with other people’s money. Remedies: covenants, monitoring, own contribution.</p>
 <viz asym>`],
       ['cr-st', 'Structural', 'Structural models: Merton and KMV', T`
-<div class="fgrid"><div class="fcard"><span class="flabel">At maturity</span>$$E_T = \max(A_T - K, 0),\quad D_T = \min(A_T, K)$$</div><div class="fcard"><span class="flabel">Equity today</span>$$\small E = A\,N(d) - K e^{-r\tau}N(d - \sigma_A\sqrt\tau)$$</div><div class="fcard"><span class="flabel">Risky debt</span>$$D = K e^{-r\tau} - Put = K e^{-(r + s)\tau}$$</div><div class="fcard"><span class="flabel">Probability of default (Q)</span>$$1 - N(d - \sigma_A\sqrt\tau)$$</div></div>
+<div class="fgrid"><div class="fcard"><span class="flabel">At maturity</span>$$\small E_T = \max(A_T - K, 0),\ D_T = \min(A_T, K)$$</div><div class="fcard"><span class="flabel">Equity today</span>$$\footnotesize E = A\,N(d) - K e^{-r\tau}N(d - \sigma_A\sqrt\tau)$$</div><div class="fcard"><span class="flabel">Risky debt</span>$$\small D = K e^{-r\tau} - Put = K e^{-(r + s)\tau}$$</div><div class="fcard"><span class="flabel">Probability of default (Q)</span>$$1 - N(d - \sigma_A\sqrt\tau)$$</div></div>
 <viz mer>
 <viz ts>
 <table class="t"><tr><th>If this rises …</th><th>cumulative PD</th><th>credit spread</th></tr>
