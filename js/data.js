@@ -719,8 +719,8 @@ KT.subjects = [
     topics: [
       { id: 'blocks', file: true, title: '1. The Building Blocks of Risk Management', keys: ['Risk process', 'Expected and unexpected loss', 'Types of risk', 'Conflicts of interest'] },
       { id: 'firms', file: true, title: '2. How Do Firms Manage Financial Risk?', keys: ['Risk appetite', 'Strategies', 'Hedging choices', 'Pros and cons'] },
-      { id: 'governance', title: '3. The Governance of Risk Management', keys: ['Lessons of the crisis', 'The board', 'Committees', 'Incentives'] },
-      { id: 'transfer', title: '4. Credit Risk Transfer Mechanisms', keys: ['Credit derivatives', 'Traditional tools', 'Securitisation', 'Role in the crisis'] },
+      { id: 'governance', file: true, title: '3. The Governance of Risk Management', keys: ['Lessons of the crisis', 'The board', 'Committees', 'Incentives'] },
+      { id: 'transfer', file: true, title: '4. Credit Risk Transfer Mechanisms', keys: ['Credit derivatives', 'Traditional tools', 'Securitisation', 'Role in the crisis'] },
       { id: 'mpt', title: '5. Modern Portfolio Theory and the CAPM', keys: ['Diversification', 'CAPM', 'Beta', 'Performance measures'] },
       { id: 'apt', title: '6. Arbitrage Pricing Theory and Multifactor Models', keys: ['APT', 'Factor betas', 'Factor hedging', 'Fama–French'] },
       { id: 'data', title: '7. Risk Data Aggregation and Reporting', keys: ['BCBS 239', 'Governance', 'Data architecture', 'Reporting'] },

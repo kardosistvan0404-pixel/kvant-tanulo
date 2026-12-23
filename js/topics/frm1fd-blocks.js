@@ -47,7 +47,7 @@
     const f = frame(root, 'When risk factors move together', 'Commercial property loans of 500 million. In a downturn defaults rise and collateral falls at the same time.');
     const pd = slider(f.ctr, { label: 'Default probability in normal times', min: 0.005, max: 0.05, step: 0.005, value: 0.02, format: p1 }, upd);
     const k = slider(f.ctr, { label: 'Downturn: default probability times', min: 1, max: 8, step: 0.5, value: 4, format: n1 }, upd);
-    const c = slider(f.ctr, { label: 'Loan-to-value ratio', min: 0.4, max: 1, step: 0.05, value: 0.75, format: p0 }, upd);
+    const c = slider(f.ctr, { label: 'Loan-to-value ratio', min: 0.4, max: 1, step: 0.05, value: 0.9, format: p0 }, upd);
     const d = slider(f.ctr, { label: 'Fall in property prices', min: 0, max: 0.6, step: 0.05, value: 0.35, format: p0 }, upd);
     function upd() {
       const lgd = x => Math.max(0, 1 - 0.9 * (1 - x) / c.value), A = [pd.value, lgd(0.1)], B = [Math.min(1, pd.value * k.value), lgd(d.value)], el = z => 500 * z[0] * z[1], naive = 500 * B[0] * A[1], m = Math.max(el(A), el(B), naive, 0.5);
@@ -229,7 +229,7 @@
 <h3>Risks turn into each other</h3>
 <p>In 2007 and 2008 the chain ran like this: mortgages default (credit), securities based on them cannot be sold (market liquidity), short-term lenders withdraw (funding liquidity), assets must be sold at any price (market), other holders lose too, and trust disappears (reputation). Whoever measures each type in its own department sees none of this coming.</p>
 <viz vizCycle>
-<p>The capital market instruments behind the individual types are treated later: market risk in <a href="#/frm1vrm/measures">Measures of Financial Risk</a>, credit risk in <a href="#/frm1vrm/credit">Measuring Credit Risk</a>, operational risk in <a href="#/frm1vrm/operational">Operational Risk</a>.</p>`],
+<p>The individual types are treated in detail later: market risk in <a href="#/frm1vrm/measures">Measures of Financial Risk</a>, credit risk in <a href="#/frm1vrm/credit">Measuring Credit Risk</a>, operational risk in <a href="#/frm1vrm/operational">Operational Risk</a>.</p>`],
       ['bl-loss', '3. Expected and unexpected loss', 'Cost, danger and disaster', T`
 <div class="fgrid"><div class="fcard"><span class="flabel">Expected loss</span>$$EL = PD\cdot LGD\cdot EAD$$</div><div class="fcard"><span class="flabel">Unexpected loss</span>$$UL = q_\alpha - EL$$</div></div>
 <p>PD: probability of default; LGD: share lost in a default; EAD: amount outstanding at default.</p>
