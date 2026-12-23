@@ -651,8 +651,8 @@ KT.subjects = [
     topics: [
       { id: 'active', file: true, title: '31. Active Management and New Investments', keys: ['Tactical allocation', 'Fundamental law', 'Costs of change', 'Efficient steps'] },
       { id: 'manager', file: true, title: '32. Selection of a Fund Manager', keys: ['Life cycle', 'Persistence', 'Moral hazard and holdup', 'Screening'] },
-      { id: 'process', title: '33. Investment Process Due Diligence', keys: ['Strategy', 'Implementation', 'Portfolio risk', 'Warning signs'] },
-      { id: 'operations', title: '34. Operational Due Diligence', keys: ['Four areas', 'Cash and valuation', 'Third parties', 'Technology'] },
+      { id: 'process', file: true, title: '33. Investment Process Due Diligence', keys: ['Strategy', 'Implementation', 'Portfolio risk', 'Warning signs'] },
+      { id: 'operations', file: true, title: '34. Operational Due Diligence', keys: ['Four areas', 'Cash and valuation', 'Third parties', 'Technology'] },
       { id: 'terms', title: '35. Due Diligence of Terms and Business', keys: ['Governance', 'Liquid and illiquid terms', 'Documents', 'Continuity'] },
       { id: 'standards', title: 'Operational Due Diligence and Standards (new)', keys: ['Alternative Investment Standards', 'Questionnaire', 'Weighing findings', 'Decision'] },
     ],
