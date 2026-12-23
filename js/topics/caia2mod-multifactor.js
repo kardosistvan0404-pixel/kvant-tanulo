@@ -255,7 +255,7 @@
         ['Expected return', T`$$93/88.08 - 1 = 5.6\%$$`],
         ['Riskless rate', T`$$1/(0.736 + 0.24) - 1 = 2.5\%$$`]]],
       ['Judge (3 points)', 'A researcher finds that companies whose name begins with “V” outperformed, t = 2.4. Judge the result.', [
-        ['Number of trials', 'With 26 letters at least one such result is to be expected: 26 · 1.6% ≈ 0.4 even at this strength.'],
+        ['Number of trials', 'A t of 2.4 occurs by chance in 1.6% of tests; with 26 letters the probability of at least one is 1 − 0.984^26 = 34%.'],
         ['Theory', 'No economic reason why it should be a risk or a mistake.'],
         ['Decision', 'Reject unless it holds out of sample.']]],
     ],

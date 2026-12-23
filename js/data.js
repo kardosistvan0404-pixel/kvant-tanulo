@@ -589,9 +589,9 @@ KT.subjects = [
       { id: 'credit', file: true, title: '7. Credit Risk Models', keys: ['Expected loss', 'Merton and KMV', 'Reduced form', 'Z-score'] },
       { id: 'multifactor', file: true, title: '8. Multifactor Equity Pricing Models', keys: ['Fama–French', 'Traps of factor models', 'Factor investing', 'Adaptive markets and SDF'] },
       { id: 'mv', file: true, title: '9. Asset Allocation and Mean–Variance', keys: ['Utility', 'Optimisation', 'Estimation error', 'Illiquidity'] },
-      { id: 'approaches', title: '10. Other Approaches to Allocation', keys: ['Core–satellite', 'Risk budgeting', 'Risk parity', 'Simple rules'] },
-      { id: 'tpa', title: 'Total Portfolio Approach (new)', keys: ['From buckets to one portfolio', 'Reference portfolio', 'Competition for capital', 'Governance'] },
-      { id: 'bl', title: 'Black–Litterman with Private Markets (new)', keys: ['Implied returns', 'Views', 'Private assets', 'Results'] },
+      { id: 'approaches', file: true, title: '10. Other Approaches to Allocation', keys: ['Core–satellite', 'Risk budgeting', 'Risk parity', 'Simple rules'] },
+      { id: 'tpa', file: true, title: 'Total Portfolio Approach (new)', keys: ['From buckets to one portfolio', 'Reference portfolio', 'Competition for capital', 'Governance'] },
+      { id: 'bl', file: true, title: 'Black–Litterman with Private Markets (new)', keys: ['Implied returns', 'Views', 'Private assets', 'Results'] },
     ],
   },
   {

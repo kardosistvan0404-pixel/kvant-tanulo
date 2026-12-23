@@ -223,7 +223,7 @@
 <div class="fcard"><span class="flabel">Implied risk aversion</span>$$\lambda = \frac{E[R_P] - R_f}{\sigma_P^2}$$</div>
 <p>In practice advisers show several model portfolios with their λ and ask the board to choose, instead of asking “what is your λ?”.</p>`],
       ['mv-opt', 'Optimisation', 'Optimisation: from one asset to many', T`
-<div class="fgrid"><div class="fcard"><span class="flabel">One risky asset</span>$$w = \frac{1}{\lambda}\cdot\frac{E[R] - R_0}{\sigma^2}$$</div><div class="fcard"><span class="flabel">With liabilities</span>$$w = \frac{1}{\lambda}\cdot\frac{E[R] - R_0}{\sigma^2} + L\,\frac{\delta}{\sigma^2}$$</div><div class="fcard"><span class="flabel">Many risky assets</span>$$w = \frac{1}{\lambda}\,\Sigma^{-1}\,(\mu - R_0)$$</div><div class="fcard"><span class="flabel">Hurdle for a new asset</span>$$\small E[R_{New}] - R_f \gt \beta_{New}\left(E[R_P] - R_f\right)$$</div></div>
+<div class="fgrid"><div class="fcard"><span class="flabel">One risky asset</span>$$w = \frac{1}{\lambda}\cdot\frac{E[R] - R_0}{\sigma^2}$$</div><div class="fcard"><span class="flabel">With liabilities</span>$$w = \frac{1}{\lambda}\cdot\frac{E[R] - R_0}{\sigma^2} + L\,\frac{\delta}{\sigma^2}$$</div><div class="fcard"><span class="flabel">Many risky assets</span>$$w = \frac{1}{\lambda}\,\Sigma^{-1}\,(\mu - R_0)$$</div><div class="fcard"><span class="flabel">Hurdle for a new asset</span>$$\footnotesize E[R_{New}] - R_f \gt \beta_{New}\left(E[R_P] - R_f\right)$$</div></div>
 <viz w>
 <viz opt>
 <viz hur>
