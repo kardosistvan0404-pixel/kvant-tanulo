@@ -223,10 +223,10 @@
       ['sw-ir', 'Interest rates', 'Changing interest rate risk', T`
 <deal pay>
 <viz dur>
-<div class="fcard">
-<div><b>Swap notional</b>$$\scriptsize \frac{D_T - D_P}{D_S}\cdot MV$$</div>
-<div><b>Bond futures</b>$$\scriptsize \frac{BPV_T - BPV_P}{BPV_{CTD}}\cdot CF$$</div>
-<div><b>Full hedge</b>$$\scriptsize -\frac{BPV_P}{BPV_{CTD}}\cdot CF$$</div>
+<div class="fgrid">
+<div class="fcard"><span class="flabel">Notional of a swap</span>$$\small \frac{D_T - D_P}{D_S}\cdot MV$$</div>
+<div class="fcard"><span class="flabel">Bond futures</span>$$\small \frac{BPV_T - BPV_P}{BPV_{CTD}}\cdot CF$$</div>
+<div class="fcard"><span class="flabel">Full hedge</span>$$\small -\frac{BPV_P}{BPV_{CTD}}\cdot CF$$</div>
 </div>
 <viz ctd>
 <viz lock>
