@@ -653,8 +653,8 @@ KT.subjects = [
       { id: 'manager', file: true, title: '32. Selection of a Fund Manager', keys: ['Life cycle', 'Persistence', 'Moral hazard and holdup', 'Screening'] },
       { id: 'process', file: true, title: '33. Investment Process Due Diligence', keys: ['Strategy', 'Implementation', 'Portfolio risk', 'Warning signs'] },
       { id: 'operations', file: true, title: '34. Operational Due Diligence', keys: ['Four areas', 'Cash and valuation', 'Third parties', 'Technology'] },
-      { id: 'terms', title: '35. Due Diligence of Terms and Business', keys: ['Governance', 'Liquid and illiquid terms', 'Documents', 'Continuity'] },
-      { id: 'standards', title: 'Operational Due Diligence and Standards (new)', keys: ['Alternative Investment Standards', 'Questionnaire', 'Weighing findings', 'Decision'] },
+      { id: 'terms', file: true, title: '35. Due Diligence of Terms and Business', keys: ['Governance', 'Liquid and illiquid terms', 'Documents', 'Continuity'] },
+      { id: 'standards', file: true, title: 'Operational Due Diligence and Standards (new)', keys: ['Alternative Investment Standards', 'Questionnaire', 'Weighing findings', 'Decision'] },
     ],
   },
   {

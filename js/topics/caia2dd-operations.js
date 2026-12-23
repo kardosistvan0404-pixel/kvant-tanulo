@@ -106,7 +106,7 @@
       explain(f.calc, [
         ['Units for the new money (million units):', T`${s.value}/${F(p, 2)} = ${F(uS, 4)}`],
         ['Unit price after correction:', T`\frac{200 + ${s.value} - ${r.value}}{2 + ${F(uS, 4)} - ${F(uR, 4)}} = ${F(q, 2)}`],
-        ['The error creates no money, it redistributes it. Too high a value harms those who enter and those who stay, and favours those who leave. This is why the administrator, not the manager, should calculate the value.', null],
+        ['The error creates no money, it redistributes it. Too high a value harms those who enter and favours those who leave; those who stay gain from the entries and pay for the exits. With too low a value everything is reversed. This is why the administrator, not the manager, should calculate the value.', null],
       ]);
     }
     upd();
@@ -206,7 +206,7 @@
 <h3>Assumptions, and why they matter</h3>
 <div class="assume">
 <p><b>1. Operational failures are largely independent of the market and of each other.</b> Only then does spreading help. In a crisis they accumulate, because falling prices bring to light what was hidden before.</p>
-<p><b>2. Procedures on paper are lived.</b> A manual proves nothing. We therefore assume that only the visit and the tracing of actual trades show whether it is followed.</p>
+<p><b>2. What is written is not necessarily what is done.</b> A manual proves nothing. Only the visit and the tracing of actual trades show whether it is followed, so an examination based on documents alone rests on an untested assumption.</p>
 <p><b>3. Third parties are truly independent.</b> The entire system of cross-checks rests on this. An administrator who belongs to the manager’s brother-in-law is no second source.</p>
 <p><b>4. The past is an incomplete guide.</b> Most frauds began in firms that had been honest for years. A one-off examination is therefore only a snapshot and must be repeated.</p>
 </div>`],

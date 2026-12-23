@@ -256,7 +256,7 @@
 <tr><td>Typical failure</td><td>overconfidence, clinging to losses</td><td>overfitting, change of regime, programming error</td></tr>
 <tr><td>Questions</td><td>Who may contradict? When is a position closed?</td><td>Who may change the model? How is it tested? Who switches it off?</td></tr>
 </tbody></table>
-<p>With a <b>black box</b> no manager reveals the source code. That is legitimate. But the investor must understand its <b>structure</b>: what data go in, which inefficiency it exploits, over what horizon, how many models run, how a change is approved and documented, and what happens in case of losses. Whoever does not get answers to these questions is not protecting a secret; he has none, or he does not want to be asked. More about testing in <a href="#/cfa2pm/backtest">Backtesting</a>.</p>
+<p>With a <b>black box</b> no manager reveals the source code. That is legitimate. But the investor must understand its <b>structure</b>: what data go in, which inefficiency it exploits, over what horizon, how many models run, how a change is approved and documented, and what happens in case of losses. These questions can be answered without giving away the secret. A manager who refuses them has something else to hide, or does not know the answers. More about testing in <a href="#/cfa2pm/backtest">Backtesting</a>.</p>
 <h3>Where are the assets?</h3>
 <deal custody>
 <p>The most important question of all is simple: <b>do the assets exist, and who holds them?</b> In a fund they belong to the fund and lie with a custodian or prime broker. In a <b>managed account</b> they belong to the investor, who gives the manager only the right to trade. This brings:</p>
