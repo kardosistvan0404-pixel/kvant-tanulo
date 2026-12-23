@@ -440,8 +440,8 @@ KT.subjects = [
     id: 'cfa3eth', lang: 'en', title: 'CFA Level III: Ethical and Professional Standards', short: 'CFA III Ethics',
     desc: 'Ethics at CFA Level III: the same Code and Standards, applied to written answers, and the code for asset management firms. In English.',
     topics: [
-      { id: 'apply', title: '21. Application of the Code and Standards: Level III', keys: ['Written answers', 'Portfolio managers', 'Private clients', 'Full cases'] },
-      { id: 'amc', title: '22. Asset Manager Code of Professional Conduct', keys: ['Six principles', 'Trading and risk', 'Valuation and performance', 'Compliance'] },
+      { id: 'apply', file: true, title: '21. Application of the Code and Standards: Level III', keys: ['Written answers', 'Portfolio managers', 'Private clients', 'Full cases'] },
+      { id: 'amc', file: true, title: '22. Asset Manager Code of Professional Conduct', keys: ['Six principles', 'Trading and risk', 'Valuation and performance', 'Compliance'] },
     ],
   },
   {
