@@ -203,8 +203,8 @@
       ['How does the smile affect the Greeks?', 'Black–Scholes delta assumes unchanged volatility. If the smile moves with the price, vega times the change in volatility must be added. With the sticky strike rule nothing is added; with sticky delta and a negative skew the delta is higher. In practice equity volatility falls when prices rise, so the delta with minimum variance is lower than the Black–Scholes one.', ['Δ + vega·∂σ/∂S', 'sticky rules', 'lower delta for equities']],
     ],
     probs: [
-      ['Parity (2 points)', 'S = 100, K = 90, one year, r = 4%. The call costs 16.97 with an implied volatility of 24%. Put price and its volatility?', [
-        ['Put', T`$$16.97 + 90e^{-0.04} - 100 = 3.44$$`],
+      ['Parity (2 points)', 'S = 100, K = 90, one year, r = 4%. The call costs 17.24 with an implied volatility of 24%. Put price and its volatility?', [
+        ['Put', T`$$17.24 + 90e^{-0.04} - 100 = 3.71$$`],
         ['Volatility', T`$$24\%$$`]]],
       ['Interpolation (3 points)', 'Volatilities: 6 months: K/S 1.00: 12.6%, 1.05: 13.3%. 1 year: 13.6%, 14.1%. Volatility for 9 months, K/S = 1.04?', [
         ['6 months', T`$$12.6 + 0.8\cdot 0.7 = 13.16\%$$`],
