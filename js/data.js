@@ -453,7 +453,7 @@ KT.subjects = [
       { id: 'construct', file: true, title: 'P3. Active Equity Investing: Portfolio Construction', keys: ['Active share, active risk', 'Risk budget', 'Cost and capacity', 'Long, short, neutral'] },
       { id: 'ldi', file: true, title: 'P4. Liability-Driven and Index-Based Strategies', keys: ['Immunisation', 'Several liabilities', 'Duration gap', 'Tracking a bond index'] },
       { id: 'curve', file: true, title: 'P5. Yield Curve Strategies', keys: ['Static curve', 'Changing curve', 'Key rate duration', 'Across currencies'] },
-      { id: 'credit', title: 'P6. Fixed-Income Active Management: Credit Strategies', keys: ['Spread measures', 'Bottom-up, top-down', 'CDS strategies', 'Structured products'] },
+      { id: 'credit', file: true, title: 'P6. Fixed-Income Active Management: Credit Strategies', keys: ['Spread measures', 'Bottom-up, top-down', 'CDS strategies', 'Structured products'] },
       { id: 'trade', title: 'P7. Trade Strategy and Execution', keys: ['Motives', 'Reference prices', 'Algorithms', 'Cost analysis'] },
       { id: 'case', title: 'P8. Case Study in Portfolio Management: Institutional', keys: ['Liquidity budget', 'Illiquidity premium', 'Derivative overlay', 'ESG and ethics'] },
     ],
