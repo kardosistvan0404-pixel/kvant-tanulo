@@ -144,7 +144,7 @@
     function upd() {
       const R = N => { const e = 100 * (1 + g.value) ** N; return irr([-100 * (1 + c.value / 2), ...Array.from({ length: N }, (_, i) => 100 * y.value * (1 + g.value) ** i * (1 - t.value) + (i === N - 1 ? e * (1 - c.value / 2) - k.value * Math.max(0, e - 100) : 0))]); }, X = Array.from({ length: 20 }, (_, i) => i + 1), G = y.value + g.value, Y = X.map(R);
       draw(f.plot, { height: 210, x: { domain: [1, 20], label: 'Holding period (years)', format: n0 }, y: { domain: [Math.min(-0.02, ...Y) * 1.05, Math.max(G, ...Y) + 0.01], label: 'Return a year', format: p0 }, legend: [{ label: 'before costs and taxes', color: MUTED }, { label: 'after', color: C1 }], series: [{ type: 'hline', value: G, color: MUTED }, { type: 'line', data: X.map((x, i) => [x, Y[i]]), color: C1, width: 3 }, { type: 'points', data: [[n.value, R(n.value)]], color: C2, r: 7 }] });
-      f.out.innerHTML = `<span>Before: <b>${p1(G)}</b></span><span>After: <b>${p1(R(n.value))}</b></span><span>Lost: <b>${p1(G - R(n.value))}</b> points a year</span>`;
+      f.out.innerHTML = `<span>Before: <b>${p1(G)}</b></span><span>After: <b>${p1(R(n.value))}</b></span><span>Lost: <b>${n1(100 * (G - R(n.value)))}</b> points a year</span>`;
       explain(f.calc, [
         ['Before:', T`${P(y.value, 2)} + ${P(g.value, 1)} = ${P(G, 1)}`],
         ['Costs spread over the years, roughly:', T`\frac{${P(c.value, 0)}}{${n.value}} = ${P(c.value / n.value, 1)}\ \text{a year}`],

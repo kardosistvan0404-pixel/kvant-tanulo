@@ -673,8 +673,8 @@ KT.subjects = [
     id: 'caia2et', lang: 'en', title: 'CAIA Level II: Emerging Topics', short: 'CAIA II Emerging',
     desc: 'The current articles of the essay part, in our own words, with theory, calculations and sample answers. In English.',
     topics: [
-      { id: 'web3', title: 'E1. Web 3.0, Tokenisation and DeFi', keys: ['Web 3.0', 'Tokens', 'Automated market makers', 'Lending'] },
-      { id: 'tarevisited', title: 'E2. Takahashi–Alexander Revisited', keys: ['Original model', 'Fitting to data', 'Uncertainty', 'Use'] },
+      { id: 'web3', file: true, title: 'E1. Web 3.0, Tokenisation and DeFi', keys: ['Web 3.0', 'Tokens', 'Automated market makers', 'Lending'] },
+      { id: 'tarevisited', file: true, title: 'E2. Takahashi–Alexander Revisited', keys: ['Original model', 'Fitting to data', 'Uncertainty', 'Use'] },
       { id: 'longterm', title: 'E3. Performance of Long-Term Investors', keys: ['Horizon', 'Measures', 'Realistic comparison', 'Reporting'] },
       { id: 'cashcalls', title: 'E4. Cash for Calls', keys: ['Unfunded commitments', 'Where to keep it', 'Cost of cash', 'Stress'] },
       { id: 'direct', title: 'E5. Direct Value Creation by Pension Funds', keys: ['Direct and co-investment', 'Costs', 'Capabilities', 'Evidence'] },
