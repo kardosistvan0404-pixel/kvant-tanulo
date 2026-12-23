@@ -448,7 +448,7 @@ KT.subjects = [
     id: 'cfa3pm', lang: 'en', title: 'CFA Level III Pathway: Portfolio Management', short: 'CFA III Pathway PM',
     desc: 'The Portfolio Management pathway of CFA Level III: shares and bonds in depth, trading, and an institutional case study. In English.',
     topics: [
-      { id: 'index', title: 'P1. Index-Based Equity Strategies', keys: ['Factor-based indexes', 'Replication methods', 'Tracking error', 'Sources of return'] },
+      { id: 'index', file: true, title: 'P1. Index-Based Equity Strategies', keys: ['Factor-based indexes', 'Replication methods', 'Tracking error', 'Sources of return'] },
       { id: 'active', title: 'P2. Active Equity Investing: Strategies', keys: ['Fundamental and quantitative', 'Bottom-up, top-down', 'Activist and statistical arbitrage', 'Style analysis'] },
       { id: 'construct', title: 'P3. Active Equity Investing: Portfolio Construction', keys: ['Active share, active risk', 'Risk budget', 'Cost and capacity', 'Long, short, neutral'] },
       { id: 'ldi', title: 'P4. Liability-Driven and Index-Based Strategies', keys: ['Immunisation', 'Several liabilities', 'Duration gap', 'Tracking a bond index'] },
