@@ -488,7 +488,7 @@ KT.subjects = [
     id: 'caia1eth', lang: 'en', title: 'CAIA Level I: Ethical Principles', short: 'CAIA I Ethics',
     desc: 'Professionalism, fiduciary duty and the eight CAIA principles, with practice cases. In English.',
     topics: [
-      { id: 'trust', title: '1. Professionalism and Fiduciary Duty', keys: ['Duty of loyalty and care', 'Conflicts of interest', 'Codes and standards', 'Practice cases'] },
+      { id: 'trust', file: true, title: '1. Professionalism and Fiduciary Duty', keys: ['Duty of loyalty and care', 'Conflicts of interest', 'Codes and standards', 'Practice cases'] },
       { id: 'principles', title: '2. The Eight CAIA Principles', keys: ['Integrity and competence', 'Clients first', 'Disclosure and confidentiality', 'Judging a case'] },
     ],
   },

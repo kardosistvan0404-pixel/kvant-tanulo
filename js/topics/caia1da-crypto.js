@@ -243,9 +243,11 @@
     ],
     probs: [
       ['Risk contribution', 'Portfolio volatility 10% before the purchase; crypto volatility 70%, correlation with the portfolio 0.35. Weight 3%. Portfolio volatility and share of risk after a proportional purchase?', [
-        ['Variance', T`$$(0.97\cdot 0.1)^2 + (0.03\cdot 0.7)^2 + 2\cdot 0.97\cdot 0.03\cdot 0.35\cdot 0.1\cdot 0.7 = 0.009409 + 0.000441 + 0.001426 = 0.011276$$`],
+        ['Own variances', T`$$(0.97\cdot 0.1)^2 = 0.009409;\quad (0.03\cdot 0.7)^2 = 0.000441$$`],
+        ['Common part', T`$$2\cdot 0.97\cdot 0.03\cdot 0.35\cdot 0.1\cdot 0.7 = 0.001426$$`],
+        ['Variance', T`$$0.009409 + 0.000441 + 0.001426 = 0.011276$$`],
         ['Volatility', T`$$\sqrt{0.011276} = 10.6\%$$`],
-        ['Share of risk', T`$$\frac{0.000441 + 0.000713}{0.011276} = 10.2\%$$`]]],
+        ['Share of risk', T`$$\frac{0.000441 + 0.001426/2}{0.011276} = 10.2\%$$`]]],
       ['Required return', 'Correlation of the coin with the portfolio 0.4, volatilities 60% and 12%, excess return of the portfolio 4%, riskless rate 3%. Smallest expected return at which a small position is worth it?', [
         ['Beta', T`$$0.4\cdot 60/12 = 2.0$$`],
         ['Excess return', T`$$2.0\cdot 4\% = 8\%$$`],
