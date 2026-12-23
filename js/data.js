@@ -547,7 +547,7 @@ KT.subjects = [
     topics: [
       { id: 'credit', file: true, title: '22. Private Credit and Distressed Debt', keys: ['Leveraged loans', 'Direct lending', 'Mezzanine', 'Bankruptcy and distressed'] },
       { id: 'cash', file: true, title: 'Private Credit: Cash-Flow-Based Strategies (new)', keys: ['Senior and unitranche', 'Covenants', 'Yield and leverage', 'Loss'] },
-      { id: 'asset', title: 'Private Credit: Asset-Based Strategies (new)', keys: ['Borrowing base', 'Collateral types', 'Speciality finance', 'Risks'] },
+      { id: 'asset', file: true, title: 'Private Credit: Asset-Based Strategies (new)', keys: ['Borrowing base', 'Collateral types', 'Speciality finance', 'Risks'] },
     ],
   },
   {
