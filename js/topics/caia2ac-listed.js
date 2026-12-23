@@ -6,7 +6,7 @@
   const h1 = sp(p1), h0 = sp(p0), h2 = sp(p2), s1 = sp(n1), s2 = sp(n2), s0 = sp(n0);
   const br = (x, d = 1) => (x < 0 ? `(${P(x, d)})` : P(x, d)), pr = (x, d = 1) => (x < 0 ? `(${F(x, d)})` : F(x, d));
   const npv = (c, r) => c.reduce((s, x, i) => s + x / (1 + r) ** i, 0);
-  const irrs = (c, lo = -0.9, hi = 2) => { const R = []; let a = lo, u = npv(c, lo); for (let i = 1; i <= 1200; i++) { const b = lo + (hi - lo) * i / 1200, v = npv(c, b); if (u * v < 0) { let x = a, y = b, fx = u; for (let k = 0; k < 50; k++) { const m = (x + y) / 2, q = npv(c, m); if (fx * q <= 0) y = m; else { x = m; fx = q; } } R.push((x + y) / 2); } a = b; u = v; } return R; };
+  const irrs = (c, lo = -0.9, hi = 2) => { const R = []; let a = lo, u = npv(c, lo); for (let i = 1; i <= 1200; i++) { const b = lo + (hi - lo) * i / 1200, v = npv(c, b); if (v === 0) R.push(b); else if (u * v < 0) { let x = a, y = b, fx = u; for (let k = 0; k < 50; k++) { const m = (x + y) / 2, q = npv(c, m); if (fx * q <= 0) y = m; else { x = m; fx = q; } } R.push((x + y) / 2); } a = b; u = v; } return R; };
   const irr1 = c => { const r = irrs(c); return r.length ? r[r.length - 1] : NaN; }, pt = x => (isNaN(x) ? 'none' : p1(x));
 
   function vizClient(root) {

@@ -163,7 +163,7 @@
 <div><b>Stablecoin</b><p>Token tied to a currency.</p></div>
 </div>
 <h3>Where does the idea come from?</h3>
-<p>Dividing up buildings is old. In 1819 a Berlin bank offered shares in rental houses, and Swiss and Dutch property funds have existed since the 1930s. The digital variant made headlines in 2018, when 18 million dollars’ worth of interests in the St. Regis hotel in Aspen, Colorado, were sold as “Aspen Coin”, reportedly after the owner had considered a conventional listing. In 2020 a Swiss company bought an office building in Zurich’s main shopping street, paying partly in tokens. <span class="small">(Extra background, not exam material.)</span></p>
+<p>Dividing up buildings is old: in the 19th century business trusts in Massachusetts already pooled the money of many savers for office blocks, and REITs have done so on the exchange since the 1960s. The digital variant made headlines in 2018, when 18 million dollars’ worth of interests in the St. Regis hotel in Aspen, Colorado, were sold as “Aspen Coin”, reportedly after the owner had considered a conventional listing. In 2020 a Swiss company bought an office building in Zurich’s main shopping street, paying partly in tokens. <span class="small">(Extra background, not exam material.)</span></p>
 <h3>The key idea: three causes of illiquidity, one of them cured</h3>
 <table class="t"><tr><th>Why is property illiquid?</th><th>Does the token help?</th></tr>
 <tr><td>Pieces are large</td><td>yes</td></tr>
