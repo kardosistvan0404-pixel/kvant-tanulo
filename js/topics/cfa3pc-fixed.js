@@ -266,7 +266,7 @@
 </ol>`],
     ],
     deals: {
-      repo: { type: 'cf', n: 2, ticks: ['start', '', 'after 7 days'], rowH: 74, left: 150, right: 60, aria: 'Cash and bond flows of a repo', rows: [{ name: 'Fund', sub: 'borrows', flows: [{ t: 0, v: 1, text: '19.60 million cash', color: C3 }, { t: 2, v: -1, text: '19.60 m + interest', color: C2 }] }, { name: 'Bank', sub: 'lends', flows: [{ t: 0, v: 1, text: 'bond worth 20 m', color: C1 }, { t: 2, v: -1, text: 'returns the bond', color: C4 }] }], caption: 'Upward arrow: the party receives. Economically a loan, legally a sale and a repurchase.' },
+      repo: { type: 'cf', n: 2, ticks: ['start', '', 'after 7 days'], rowH: 74, left: 150, right: 60, aria: 'Cash and bond flows of a repo', rows: [{ name: 'Fund', sub: 'borrows', flows: [{ t: 0, v: 1, text: '19.60 million cash', color: 'c3' }, { t: 2, v: -1, text: '19.60 m + interest', color: 'c2' }] }, { name: 'Bank', sub: 'lends', flows: [{ t: 0, v: 1, text: 'bond worth 20 m', color: 'c1' }, { t: 2, v: -1, text: 'returns the bond', color: 'c4' }] }], caption: 'Upward arrow: the party receives. Economically a loan, legally a sale and a repurchase.' },
     },
     viz: { man: vizMan, dec: vizDec, liq: vizLiq, lev: vizLev, fut: vizFut, repo: vizRepo, typ: vizTyp, cfm: vizCfm, lad: vizLad },
     qa: [

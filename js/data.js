@@ -411,8 +411,8 @@ KT.subjects = [
     topics: [
       { id: 'equity', file: true, title: '6. Overview of Equity Portfolio Management', keys: ['Role of shares', 'Segmentation', 'Income and costs', 'Passive to active'] },
       { id: 'fixed', file: true, title: '7. Overview of Fixed-Income Portfolio Management', keys: ['Role of bonds', 'Return decomposition', 'Leverage', 'Liability-based mandates'] },
-      { id: 'alts', title: '8. Asset Allocation to Alternative Investments', keys: ['Role and classification', 'Suitability', 'Mean, variance and CVaR', 'Liquidity planning'] },
-      { id: 'wealth', title: '9. An Overview of Private Wealth Management', keys: ['Client discovery', 'Human capital', 'Capital sufficiency', 'Policy statement'] },
+      { id: 'alts', file: true, title: '8. Asset Allocation to Alternative Investments', keys: ['Role and classification', 'Suitability', 'Mean, variance and CVaR', 'Liquidity planning'] },
+      { id: 'wealth', file: true, title: '9. An Overview of Private Wealth Management', keys: ['Client discovery', 'Human capital', 'Capital sufficiency', 'Policy statement'] },
       { id: 'institutional', title: '10. Portfolio Management for Institutional Investors', keys: ['Pension funds', 'Endowments and sovereign funds', 'Banks and insurers', 'Policy statement'] },
       { id: 'trading', title: '11. Trading Costs and Electronic Markets', keys: ['Effective spread', 'Implementation shortfall', 'High-frequency traders', 'Abusive practices'] },
       { id: 'swf', title: '12. Case Study in Portfolio Management: Sovereign Wealth Fund', keys: ['Illiquid long-term investments', 'Enterprise risk management', 'Environmental and social risk', 'Case'] },
