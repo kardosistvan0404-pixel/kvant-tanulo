@@ -165,10 +165,10 @@
       ['Mapping (2 points)', 'Cumulative default probabilities after two years: A 10%, B 25%. Mapped values?', [
         ['A', T`$$N^{-1}(0.10) = -1.282$$`],
         ['B', T`$$N^{-1}(0.25) = -0.674$$`]]],
-      ['Joint default (3 points)', 'M₂(−1.282; −0.674; 0.4) = 5.0%. Compare with independence. Probability that A defaults if B has defaulted? Implied default correlation?', [
-        ['Independent', T`$$2.5\%:\ \text{half as much}$$`],
-        ['Conditional', T`$$5.0/25 = 20\%$$`],
-        ['Default correlation', T`$$\frac{0.050 - 0.025}{\sqrt{0.09\cdot 0.1875}} = 0.19$$`]]],
+      ['Joint default (3 points)', 'M₂(−1.282; −0.674; 0.4) = 5.1%. Compare with independence. Probability that A defaults if B has defaulted? Implied default correlation?', [
+        ['Independent', T`$$2.5\%:\ \text{about half}$$`],
+        ['Conditional', T`$$5.1/25 = 20.4\%$$`],
+        ['Default correlation', T`$$\frac{0.051 - 0.025}{\sqrt{0.09\cdot 0.1875}} = 0.20$$`]]],
       ['Default time (3 points)', 'Correlated draw x = −0.80; constant intensity 7% a year. Default time? With x = +0.5?', [
         ['N(−0.80)', T`$$0.2119$$`],
         ['τ', T`$$-\frac{\ln(0.7881)}{0.07} = 3.4\ \text{years}$$`],
@@ -186,7 +186,7 @@
       ['Case: the criticism of the data 2002–2006 is that:', ['they come from a calm phase and understate default correlation', 'they are too old', 'they contain too many defaults', 'they were not normally distributed'], 0, 'No model can correct input that lacks a crisis.'],
       ['Case: the mapped value of the five-year default probability of 5% is:', ['−1.645', '−2.326', '1.645', '0.05'], 0, 'N(−1.645) = 5%. Defaults occur when the variable falls below it.'],
       ['A copula function connects:', ['marginal distributions to a joint distribution', 'means to variances', 'time series to forecasts', 'prices to returns'], 0, 'This is the content of Sklar’s theorem.'],
-      ['In the Gaussian copula, correlation refers to:', ['the transformed standard normal variables', 'the default events themselves', 'the share prices only', 'the recovery rates'], 0, 'The correlation of the default events is considerably lower: in the exercise 0.19 instead of 0.4.'],
+      ['In the Gaussian copula, correlation refers to:', ['the transformed standard normal variables', 'the default events themselves', 'the share prices only', 'the recovery rates'], 0, 'The correlation of the default events is considerably lower: in the exercise 0.20 instead of 0.4.'],
       ['Draw x = 0 for a company with an intensity of 10%. Default time:', ['6.9 years', '10 years', '5 years', '0 years'], 0, '−ln(0.5) / 0.10 = 6.93.'],
       ['Which copula has dependence only in the lower tail?', ['Clayton', 'Gaussian', 'Gumbel', 'Frank'], 0, 'It is suitable for joint falls. Gumbel has dependence in the upper tail.'],
       ['The joint default probability of two companies can at most be:', ['the smaller of the two single probabilities', 'the larger one', 'their sum', 'their product'], 0, 'Both together cannot default more often than the safer one alone.'],
