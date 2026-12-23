@@ -462,7 +462,7 @@ KT.subjects = [
     id: 'cfa3mp', lang: 'en', title: 'CFA Level III Pathway: Private Markets', short: 'CFA III Pathway Private',
     desc: 'The Private Markets pathway of CFA Level III: fund structures, private equity, debt, special situations, property and infrastructure. In English.',
     topics: [
-      { id: 'structures', title: 'M1. Private Investments and Structures', keys: ['Private and public', 'Vehicles', 'DPI, RVPI, TVPI', 'Role in the portfolio'] },
+      { id: 'structures', file: true, title: 'M1. Private Investments and Structures', keys: ['Private and public', 'Vehicles', 'DPI, RVPI, TVPI', 'Role in the portfolio'] },
       { id: 'gp', title: 'M2. General Partner and Investor Perspectives and the Investment Process', keys: ['Fees and carry', 'Waterfall', 'Due diligence', 'Exit'] },
       { id: 'equity', title: 'M3. Private Equity', keys: ['Venture and growth', 'Buyout', 'Valuation', 'Value creation'] },
       { id: 'debt', title: 'M4. Private Debt', keys: ['Leveraged loans', 'Mezzanine and unitranche', 'Ratios', 'Valuation'] },
