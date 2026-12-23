@@ -86,7 +86,7 @@
     const f = frame(root, 'Positive vega, and yet “short volatility”?', 'Correlation of a long call’s value with market volatility if prices and volatility move together.');
     const r = slider(f.ctr, { label: 'Correlation between index and volatility', min: -0.95, max: 0.5, step: 0.05, value: -0.75, format: s2 }, upd);
     const v = slider(f.ctr, { label: 'Daily change in volatility (points)', min: 0.2, max: 4, step: 0.1, value: 1.2, format: n1 }, upd);
-    const k = slider(f.ctr, { label: 'Strike in % of the price', min: 0.6, max: 1.3, step: 0.01, value: 0.8, format: p0 }, upd);
+    const k = slider(f.ctr, { label: 'Strike in % of the price', min: 0.6, max: 1.3, step: 0.01, value: 0.9, format: p0 }, upd);
     const t = slider(f.ctr, { label: 'Time to expiration (months)', min: 0.5, max: 12, step: 0.5, value: 2, format: n1 }, upd);
     function upd() {
       const sg = 0.2, sd = 100 * sg / Math.sqrt(252), cor = (K, put) => { const o = bs(100, 100 * K, sg, t.value / 12, put), a = o.d * sd, b = o.ve * v.value / 100; return (a * r.value + b) / Math.sqrt(Math.max(1e-12, a * a + b * b + 2 * a * b * r.value)); }, X = linspace(0.6, 1.3, 90), o = bs(100, 100 * k.value, sg, t.value / 12);

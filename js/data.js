@@ -663,8 +663,8 @@ KT.subjects = [
     topics: [
       { id: 'factor', file: true, title: '36. Volatility as a Factor Exposure', keys: ['Measures', 'Vega, gamma, theta', 'Models', 'Implied volatility structure'] },
       { id: 'products', file: true, title: '37. Volatility, Correlation, Dispersion', keys: ['Option strategies', 'Variance swaps', 'VIX', 'Correlation and dispersion'] },
-      { id: 'structured', title: '38. Complexity and Structured Products', keys: ['Uncertainty', 'Complexity premium', 'CMO and RMBS cases', 'Asset-based lending and ABS'] },
-      { id: 'insurance', title: '39. Insurance-Linked and Hybrid Securities', keys: ['Catastrophe bonds', 'Longevity and mortality', 'Life settlements', 'Mezzanine'] },
+      { id: 'structured', file: true, title: '38. Complexity and Structured Products', keys: ['Uncertainty', 'Complexity premium', 'CMO and RMBS cases', 'Asset-based lending and ABS'] },
+      { id: 'insurance', file: true, title: '39. Insurance-Linked and Hybrid Securities', keys: ['Catastrophe bonds', 'Longevity and mortality', 'Life settlements', 'Mezzanine'] },
       { id: 'crossborder', title: '40. Cross-Border Real Estate', keys: ['Currency risk', 'Law of one price', 'Quanto futures', 'Taxes and obstacles'] },
       { id: 'crypto', title: 'Crypto Assets: Investing and Trading (new)', keys: ['Spot, futures, basis', 'DeFi yields', 'Trading strategies', 'Risk'] },
     ],
