@@ -537,7 +537,7 @@ KT.subjects = [
       { id: 'assets', file: true, title: '20. Private Equity Assets', keys: ['Terminology', 'Venture and growth', 'Buyouts', 'Merchant banking'] },
       { id: 'funds', file: true, title: '21. Private Equity Funds', keys: ['Partners and stages', 'Fees and terms', 'Private equity in public vehicles', 'Secondary market'] },
       { id: 'venture', file: true, title: 'Venture and Growth Capital (new)', keys: ['Rounds and valuation', 'Dilution', 'Term sheet', 'Power law'] },
-      { id: 'buyout', title: 'Buyouts: Fees, Long Holds, Value Creation (new)', keys: ['Returns of a buyout', 'Fees', 'Long-hold funds', 'Value creation'] },
+      { id: 'buyout', file: true, title: 'Buyouts: Fees, Long Holds, Value Creation (new)', keys: ['Returns of a buyout', 'Fees', 'Long-hold funds', 'Value creation'] },
       { id: 'exit', title: 'Exits: IPO, Direct Listing, SPAC (new)', keys: ['Exit routes', 'IPO', 'Direct listing', 'SPAC and pre-IPO'] },
     ],
   },

@@ -132,13 +132,13 @@
 
   function vizPow(root) {
     let seed = 5;
-    const f = frame(root, 'Power law: a few winners carry the fund', 'Each company returns a random multiple: a given share fails completely, the rest follow a Pareto distribution from 0.5×.');
+    const f = frame(root, 'Power law: a few winners carry the fund', 'Each company returns a random multiple: a given share fails completely, the rest follow a Pareto distribution starting at 1×.');
     const n = slider(f.ctr, { label: 'Number of companies', min: 5, max: 100, step: 5, value: 25, format: n0 }, upd);
     const z = slider(f.ctr, { label: 'Share of total failures', min: 0.2, max: 0.7, step: 0.05, value: 0.4, format: p0 }, upd);
     const a = slider(f.ctr, { label: 'Tail exponent (smaller: more extreme)', min: 1.1, max: 3, step: 0.1, value: 1.5, format: n1 }, upd);
     button(f, 'New fund', () => { seed++; upd(); });
     function upd() {
-      const R = rng(seed * 97), one = (q) => q() < z.value ? 0 : Math.min(200, 0.5 * (1 - q()) ** (-1 / a.value)), M = Array.from({ length: n.value }, () => one(R)).sort((x, y) => y - x), tot = M.reduce((s, x) => s + x, 0), k = tot / n.value;
+      const R = rng(seed * 97), one = (q) => q() < z.value ? 0 : Math.min(200, (1 - q()) ** (-1 / a.value)), M = Array.from({ length: n.value }, () => one(R)).sort((x, y) => y - x), tot = M.reduce((s, x) => s + x, 0), k = tot / n.value;
       const Q = rng(4242), funds = Array.from({ length: 600 }, () => { let s = 0; for (let i = 0; i < n.value; i++) s += one(Q); return s / n.value; }), good = funds.filter(x => x >= 2.5).length / 600, lose = funds.filter(x => x < 1).length / 600, half = mean(funds);
       f.plot.innerHTML = bars(M.slice(0, 8).map((x, i) => ({ label: '#' + (i + 1), off: 0, w: 100 * x / Math.max(M[0], 1), color: i === 0 ? C3 : C1, text: n1(x) + '×' })));
       f.out.innerHTML = `<span>Multiple of the fund: <b>${n2(k)}×</b></span><span>Share of the best company: <b>${tot > 0 ? p0(M[0] / tot) : '–'}</b></span><span>Chance of ≥ 2.5×: <b>${p0(good)}</b></span><span>Chance of &lt; 1×: <b>${p0(lose)}</b></span>`;
