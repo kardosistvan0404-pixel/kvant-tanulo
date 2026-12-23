@@ -415,7 +415,7 @@ KT.subjects = [
       { id: 'wealth', file: true, title: '9. An Overview of Private Wealth Management', keys: ['Client discovery', 'Human capital', 'Capital sufficiency', 'Policy statement'] },
       { id: 'institutional', file: true, title: '10. Portfolio Management for Institutional Investors', keys: ['Pension funds', 'Endowments and sovereign funds', 'Banks and insurers', 'Policy statement'] },
       { id: 'trading', file: true, title: '11. Trading Costs and Electronic Markets', keys: ['Effective spread', 'Implementation shortfall', 'High-frequency traders', 'Abusive practices'] },
-      { id: 'swf', title: '12. Case Study in Portfolio Management: Sovereign Wealth Fund', keys: ['Illiquid long-term investments', 'Enterprise risk management', 'Environmental and social risk', 'Case'] },
+      { id: 'swf', file: true, title: '12. Case Study in Portfolio Management: Sovereign Wealth Fund', keys: ['Illiquid long-term investments', 'Enterprise risk management', 'Environmental and social risk', 'Case'] },
     ],
   },
   {
