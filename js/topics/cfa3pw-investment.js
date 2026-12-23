@@ -358,8 +358,8 @@
       ['Allocation effect of the adviser:', ['+1.0%', '+0.5%', '0.0%'], 0, '0.1·12% − 0.1·2%.'],
       ['Selection effect:', ['0.0%', '−1.0%', '+1.0%'], 0, '0.5·(−1%) + 0.5·1%.'],
       ['Interaction effect:', ['−0.2%', '+0.2%', '0.0%'], 0, '0.1·(−1%) − 0.1·1%.'],
-      ['The best first step for the concentrated position:', ['a complementary portfolio and gradual sale, with harvested losses', 'immediate sale of everything regardless of tax', 'purchase of further shares'], 0, ''],
-      ['Lifelong income from 85 for a small premium is provided by:', ['a deferred annuity', 'a two-year bond', 'direct indexing'], 0, ''],
+      ['The best first step for the concentrated position:', ['a complementary portfolio and gradual sale, with harvested losses', 'immediate sale of everything regardless of tax', 'purchase of further shares'], 0, 'A complementary portfolio reduces the risk without tax, and gradual sales are offset by harvested losses. An immediate sale would trigger the full tax.'],
+      ['Lifelong income from 85 for a small premium is provided by:', ['a deferred annuity', 'a two-year bond', 'direct indexing'], 0, 'It only pays from a high age and thus insures precisely the danger of living longer than the money lasts. Since many never receive it, it is cheap.'],
       ['If the adviser’s active return is 1% with 4% volatility, how many years are needed for t = 2?', ['64', '8', '16'], 0, '(2·4/1)².'],
     ],
     sum: {

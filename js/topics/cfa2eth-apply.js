@@ -229,9 +229,9 @@
       ['The holiday home:', ['is allowed with verbal consent', 'requires written consent of all parties involved', 'only has to be disclosed to the client'], 1, 'IV(B): additional compensation dependent on performance.'],
       ['Lux’s act violates first of all:', ['I(C) misrepresentation', 'III(E) confidentiality', 'II(B) market manipulation'], 0, 'Plagiarism.'],
       ['Petronella’s reaction to Lux:', ['is sufficient', 'violates IV(C)', 'is only a matter for the employer'], 1, 'She should have investigated and restricted.'],
-      ['Jory may write on his card:', ['“CFA Level II”', '“CFA (candidate)”', 'nothing with CFA as a title; candidacy only as a fact in a text'], 2, ''],
+      ['Jory may write on his card:', ['“CFA Level II”', '“CFA (candidate)”', 'nothing with CFA as a title; candidacy only as a fact in a text'], 2, 'Candidate status is not a designation and may not stand behind the name like a title. In a text one may state truthfully that one is a registered candidate.'],
       ['If local law were laxer than the Standards, Petronella must follow:', ['the law', 'the Standards', 'the custom of the firm'], 1, 'The stricter.'],
-      ['For Petronella’s 8.30 sale the clients lost nothing. This:', ['does not matter for the violation', 'cancels the violation', 'makes disclosure sufficient'], 0, ''],
+      ['For Petronella’s 8.30 sale the clients lost nothing. This:', ['does not matter for the violation', 'cancels the violation', 'makes disclosure sufficient'], 0, 'Standard VI(B) requires clients to have an adequate opportunity to act first. Whether they actually suffered harm plays no role.'],
     ],
     sum: {
       formTitle: 'The most frequent decisions',

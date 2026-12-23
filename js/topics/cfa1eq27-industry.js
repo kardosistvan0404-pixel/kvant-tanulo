@@ -232,10 +232,10 @@
       ['High exit barriers:', ['increase rivalry', 'reduce rivalry', 'do not affect it'], 0, 'Loss-makers stay.'],
       ['Shares of 15% and 20% merge. HHI grows by:', ['35', '300', '600'], 2, '2 · 15 · 20.'],
       ['A universal charger standard appears. The switching cost:', ['falls', 'rises', 'does not change'], 0, 'The threat of customers and entrants grows.'],
-      ['Basis of statistical classification:', ['main revenue', 'returns moving together', 'number of employees'], 1, ''],
+      ['Basis of statistical classification:', ['main revenue', 'returns moving together', 'number of employees'], 1, 'Statistical grouping looks only at which shares have moved together in the past, not at what the companies sell. Grouping by main revenue is the approach of commercial systems such as GICS.'],
       ['Our revenue grew by 3%, the market by 6%. Our share:', ['grew', 'fell', 'did not change'], 1, '1.03/1.06.'],
       ['Food retail is typically:', ['cyclical', 'defensive', 'embryonic'], 1, 'Demand hardly swings.'],
-      ['The product is worth more the more people use it:', ['economies of scale', 'network effect', 'switching cost'], 1, ''],
+      ['The product is worth more the more people use it:', ['economies of scale', 'network effect', 'switching cost'], 1, 'With a network effect every additional user raises the value for all others. Economies of scale lower the cost per unit, which is something different.'],
       ['Threat of new entrants is weak if:', ['little capital is needed', 'a licence and large capital are needed', 'the product is uniform'], 1, 'High barrier.'],
     ],
     sum: {

@@ -329,9 +329,9 @@
       ['Stake in the class with which Ravnsborg can surely block a plan:', ['more than one third', '10%', 'exactly 25%'], 0, 'Two thirds are needed by amount.'],
       ['Value of the offer per Oriel share:', ['50', '30', '110'], 0, '30 + 0.25·80.'],
       ['Implied probability of the merger:', ['80%', '94%', '20%'], 0, '12/15.'],
-      ['To hedge the arbitrage in Oriel, for every share bought:', ['0.25 of the acquirer’s share is sold short', '1 acquirer share is bought', '0.25 of the target’s share is sold'], 0, ''],
-      ['Financing with top rank during court proceedings is:', ['DIP financing', 'mezzanine debt', 'a dividend recapitalisation'], 0, ''],
-      ['In Merton’s model higher asset volatility:', ['raises the value of equity and lowers that of debt', 'lowers both', 'raises both'], 0, ''],
+      ['To hedge the arbitrage in Oriel, for every share bought:', ['0.25 of the acquirer’s share is sold short', '1 acquirer share is bought', '0.25 of the target’s share is sold'], 0, 'Each share brings 0.25 of the acquirer’s shares. Selling them now fixes their value, so only the risk of the deal failing remains.'],
+      ['Financing with top rank during court proceedings is:', ['DIP financing', 'mezzanine debt', 'a dividend recapitalisation'], 0, 'Debtor-in-possession financing is ranked first by the court, since without fresh money the company could not continue.'],
+      ['In Merton’s model higher asset volatility:', ['raises the value of equity and lowers that of debt', 'lowers both', 'raises both'], 0, 'Equity is a call on the assets and gains from volatility. Creditors have sold a put, so their claim loses the same amount.'],
     ],
     sum: {
       formulas: [['CVA', T`$\sum PV(EE_t\cdot PD_t\cdot LGD)$`, ''], ['equity (Merton)', T`$E = V\cdot N(d_1) - De^{-rT}N(d_2)$`, 'call'], ['debt', T`$D_0 = V - E = De^{-rT} - \text{put}$`, ''], ['hedge ratio', T`$\frac{1 - N(d_1)}{N(d_1)}$`, 'bond / equity'], ['implied probability of a merger', T`$\frac{P - P_{fail}}{P_{offer} - P_{fail}}$`, ''], ['CDS basis', T`$s_{CDS} - s_{bond}$`, 'negative: buy bond + protection']],

@@ -304,9 +304,9 @@
       ['Fjordgate’s amount if Brindle’s equity is worth 120 million at exit:', ['45 million', '36 million', '30 million'], 0, 'No conversion: the preference.'],
       ['Equity invested in Corvane:', ['192 million', '288 million', '480 million'], 0, '40% of 480.'],
       ['Planned IRR of Corvane:', ['20%', '29%', '12%'], 0, '478.1/192 = 2.49×.'],
-      ['Part of Corvane’s value gain which depends mostly on the market:', ['the higher multiple', 'debt repayment', 'EBITDA growth'], 0, ''],
+      ['Part of Corvane’s value gain which depends mostly on the market:', ['the higher multiple', 'debt repayment', 'EBITDA growth'], 0, 'Earnings growth and debt repayment are achieved by the company itself. What multiple the next buyer pays depends largely on market sentiment.'],
       ['The strongest solution to the conflict of owners and managers is offered by:', ['the buyout', 'venture capital', 'growth equity'], 0, 'Control.'],
-      ['If a later round of Aerlo takes place at a lower price, it is a:', ['down round', 'dividend recapitalisation', 'bridge loan'], 0, ''],
+      ['If a later round of Aerlo takes place at a lower price, it is a:', ['down round', 'dividend recapitalisation', 'bridge loan'], 0, 'New shares are issued below the price of the previous round. Existing holders are diluted, unless anti-dilution clauses protect them.'],
     ],
     sum: {
       formulas: [['post-money', T`$V_{post} = \frac{V_{exit}}{ROI}$`, 'ROI as a multiple'], ['pre-money', T`$V_{pre} = V_{post} - I$`, ''], ['ownership', T`$\frac{I}{V_{post}}$`, ''], ['conversion point', T`$\frac{L}{n_c}$`, 'per common share'], ['equity at exit', T`$EBITDA_n\cdot m_n - D_n$`, ''], ['IRR', T`$\left(\frac{Q_n}{Q_0}\right)^{1/n} - 1$`, 'without interim payments']],

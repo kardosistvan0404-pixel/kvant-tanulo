@@ -246,9 +246,9 @@
       ['Number of dilutive shares:', ['0.19 million', '0.75 million', '3 million'], 0, '3 − (54 + 13.5)/24 = 0.1875.'],
       ['Because of the grant total equity (before tax) in the year:', ['falls', 'does not change', 'grows'], 1, 'Reserve against retained earnings.'],
       ['If a lower volatility had been used for the options:', ['net income would be higher', 'net income would be lower', 'no effect'], 0, 'Smaller expense.'],
-      ['An increase in the assumed salary growth:', ['raises the PBO', 'reduces the PBO', 'only affects assets'], 0, ''],
-      ['Past service cost under IFRS is:', ['amortised', 'shown in OCI', 'recognised in profit immediately'], 2, ''],
-      ['In valuation the pension deficit should be:', ['ignored, it is not cash', 'deducted from enterprise value', 'added to equity'], 1, ''],
+      ['An increase in the assumed salary growth:', ['raises the PBO', 'reduces the PBO', 'only affects assets'], 0, 'Later pensions depend on the final salary. Higher assumed salaries mean higher expected payments and so a larger obligation.'],
+      ['Past service cost under IFRS is:', ['amortised', 'shown in OCI', 'recognised in profit immediately'], 2, 'IFRS shows past service cost at once in the income statement. Under US GAAP it goes first to OCI and is then amortised.'],
+      ['In valuation the pension deficit should be:', ['ignored, it is not cash', 'deducted from enterprise value', 'added to equity'], 1, 'The deficit is owed to employees like a loan. It therefore reduces what belongs to shareholders.'],
     ],
     sum: {
       formulas: [['funded status', 'plan assets − PBO', 'in the balance sheet'], ['cost, US GAAP', T`service + $r\cdot$PBO − expected return + amortisations`, 'corridor: 10%'], ['cost, IFRS', T`service + past service − $r\cdot$(funded status)`, 'net interest'], ['economic cost', 'contributions − change in funded status', 'the same in both'], ['yearly option expense', 'number · fair value / vesting period', 'fixed at grant'], ['dilutive shares', T`$N - \dfrac{\text{proceeds + unrecognised expense}}{\text{average price}}$`, 'at least 0']],

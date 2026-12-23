@@ -254,7 +254,7 @@
       ['If Brisa were translated with the temporal method, the result would be:', ['a loss', 'a gain', 'zero'], 1, 'Net monetary liability with a weakening currency.'],
       ['Brisa’s net margin after translation compared with the local one is:', ['the same', 'higher', 'lower'], 0, 'Pure ratio.'],
       ['Brisa’s asset turnover (closing assets) after translation is:', ['1.20', '1.35', '1.07'], 1, '1.2·0.45/0.40.'],
-      ['Tekno has more monetary liabilities than monetary assets. The remeasurement result is:', ['a gain in the profit', 'a loss in the profit', 'a gain in equity'], 0, ''],
+      ['Tekno has more monetary liabilities than monetary assets. The remeasurement result is:', ['a gain in the profit', 'a loss in the profit', 'a gain in equity'], 0, 'The euro is Tekno’s functional currency, so remeasurement goes through profit. Debts in a currency that has lost value have become smaller.'],
       ['Under the temporal method with a weakening currency and FIFO, the gross margin compared with the current rate method is:', ['higher', 'lower', 'the same'], 1, 'Cost at older, higher rates.'],
       ['If inflation in Brisa’s country exceeded 100% in three years, Halden would:', ['use the temporal method', 'restate for inflation, then use the closing rate', 'deconsolidate Brisa'], 1, 'IFRS.'],
     ],

@@ -268,11 +268,11 @@
       ['The colleague’s model has a recall of:', ['0%', '5%', '95%'], 0, 'It finds nothing.'],
       ['Reducing “restated” to “restat” is:', ['lemmatisation', 'stemming', 'tokenisation'], 1, 'Not a real word: stemming.'],
       ['If missing a restatement is much more expensive than a false alarm, the threshold should be:', ['lowered', 'raised', 'left alone'], 0, 'More alarms, higher recall.'],
-      ['In the document term matrix a row is:', ['a document', 'a token', 'a sentence'], 0, ''],
+      ['In the document term matrix a row is:', ['a document', 'a token', 'a sentence'], 0, 'Each row belongs to a text, each column to a token; the cell contains the number of occurrences.'],
       ['A token has a mutual information of 0. This token:', ['appears similarly in every class', 'appears only in one class', 'does not appear'], 0, 'Does not distinguish.'],
       ['Which scaling is more sensitive to outliers?', ['normalisation', 'standardisation', 'equally'], 0, 'Uses the extremes.'],
       ['Creating a 0–1 column for each sector is:', ['feature selection', 'one-hot encoding', 'winsorisation'], 1, 'Feature engineering.'],
-      ['AUC of model A is 0.86, of B 0.50. Model B:', ['is better', 'is like a coin toss', 'always errs'], 1, ''],
+      ['AUC of model A is 0.86, of B 0.50. Model B:', ['is better', 'is like a coin toss', 'always errs'], 1, 'The curve then lies on the diagonal: true and false alarms increase equally, as if one were guessing.'],
     ],
     sum: {
       formulas: [['scale from 0 to 1', T`$\dfrac{x - x_{min}}{x_{max} - x_{min}}$`, 'outliers'], ['in standard deviations', T`$\dfrac{x - \bar x}{s}$`, 'normal distribution'], ['characteristic word', T`$TF\cdot\ln(1/DF)$`, 'zero if it is everywhere'], ['justified alarms', T`$P = \dfrac{TP}{TP + FP}$`, 'false alarm expensive'], ['found cases', T`$R = \dfrac{TP}{TP + FN}$`, 'miss expensive'], ['both', T`$F1 = \dfrac{2PR}{P + R}$`, 'rare class'], ['continuous target', T`$RMSE$`, 'punishes large errors']],

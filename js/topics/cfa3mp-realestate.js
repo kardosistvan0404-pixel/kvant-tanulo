@@ -329,9 +329,9 @@
       ['Value of the finished centre:', ['40.0 million', '45.7 million', '29.0 million'], 0, '2.8/7%.'],
       ['LTV after completion, on this value:', ['52%', '72%', '65%'], 0, '20.74/40.'],
       ['Style of the investment:', ['opportunistic', 'core', 'value-add'], 0, 'New development.'],
-      ['The phase with the highest risk is typically:', ['completion before letting', 'stable operation', 'after refinancing with a mortgage'], 0, ''],
+      ['The phase with the highest risk is typically:', ['completion before letting', 'stable operation', 'after refinancing with a mortgage'], 0, 'All the money has been spent and debt is at its maximum, but there is no rent yet and nobody knows whether tenants will be found.'],
       ['Land expectation value of the forest per hectare:', ['about 2,400', 'about 1,660', 'about 5,400'], 0, '5,400/(1.04³⁰ − 1).'],
-      ['If half of the centre is built only after the first half has been let, Halvard uses a:', ['sequencing option', 'switching option', 'delay option for the entire project'], 0, ''],
+      ['If half of the centre is built only after the first half has been let, Halvard uses a:', ['sequencing option', 'switching option', 'delay option for the entire project'], 0, 'The second phase is started only if the first is a success. A delay option would postpone the entire project.'],
       ['Valuation of the empty plot is best based on:', ['comparable sales', 'direct capitalisation', 'rent multiples'], 0, 'It has no income.'],
     ],
     sum: {

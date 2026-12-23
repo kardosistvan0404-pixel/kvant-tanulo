@@ -319,8 +319,8 @@
       ['The colleague’s view of the level:', ['slightly bearish', 'strongly bullish', 'neutral'], 0, 'Sum −0.3.'],
       ['Result of the carry trade if B falls by 3%:', ['+1.4%', '+4.6%', '−3.0%'], 0, '1.058·0.97 − 1.012.'],
       ['At what change of B does the trade break even?', ['−4.3%', '−4.6%', '−1.2%'], 0, '1.012/1.058 − 1.'],
-      ['If she hedged B with a forward, the result would be about:', ['zero', '+4.6%', '+1.2%'], 0, ''],
-      ['If volatility is expected to grow, the relatively best bond is:', ['the putable', 'the callable', 'the option-free bullet'], 0, ''],
+      ['If she hedged B with a forward, the result would be about:', ['zero', '+4.6%', '+1.2%'], 0, 'Covered interest parity sets the forward price such that it takes away exactly the interest rate difference. The gain arises only by bearing currency risk.'],
+      ['If volatility is expected to grow, the relatively best bond is:', ['the putable', 'the callable', 'the option-free bullet'], 0, 'The investor owns the option, whose value grows with volatility. In the callable bond the option belongs to the issuer.'],
     ],
     sum: {
       formulas: [['price change', T`$-D\Delta y + \frac{1}{2}C(\Delta y)^2$`, ''], ['money duration', T`$BPV = MV\cdot D\cdot 0.0001$`, ''], ['butterfly spread', T`$-y_s + 2y_m - y_l$`, ''], ['effective duration', T`$\frac{PV_- - PV_+}{2\,\Delta y\,PV_0}$`, ''], ['key rate duration', T`$-\frac{1}{PV}\frac{\Delta PV}{\Delta r_k}$`, ''], ['foreign return', T`$(1+R_{FC})(1+R_{FX}) - 1$`, '']],

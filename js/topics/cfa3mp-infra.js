@@ -322,8 +322,8 @@
       ['The income of the motorway is:', ['commercial', 'availability-based', 'regulation-based'], 0, 'Drivers pay for use.'],
       ['At the end of the operating period the terminal value for Solenta is most probably:', ['zero', '550 million', 'equal to the cost'], 0, 'The asset is transferred.'],
       ['The leverage premium in the discount rate over the life of the project:', ['falls', 'rises', 'stays the same by definition'], 0, 'Debt is repaid.'],
-      ['Which would reduce demand risk for the investor?', ['availability payments instead of tolls', 'higher tolls', 'more leverage'], 0, ''],
-      ['The debt service reserve account primarily serves:', ['lenders’ security in weaker years', 'a higher early dividend', 'reduction of construction costs'], 0, ''],
+      ['Which would reduce demand risk for the investor?', ['availability payments instead of tolls', 'higher tolls', 'more leverage'], 0, 'With availability payments the state pays for a road ready for use, however many cars drive on it. Higher tolls might even reduce demand.'],
+      ['The debt service reserve account primarily serves:', ['lenders’ security in weaker years', 'a higher early dividend', 'reduction of construction costs'], 0, 'It holds several months of interest and repayment, so that debt can still be served if income temporarily fails.'],
     ],
     sum: {
       formulas: [['coverage', T`$DSCR = \frac{CFO}{DS}$`, ''], ['loan-to-value', T`$LTV = \frac{D}{V}$`, 'with accrued interest'], ['equity dividend rate', T`$\frac{CFO - DS}{E}$`, ''], ['performance fee', T`$k\cdot\max(0;\ CFO - DS - h\cdot E)$`, ''], ['wind farm revenue', T`$MW\cdot 1000\cdot 8760\cdot u\cdot(1 - d)\cdot p$`, 'price per kWh'], ['discount rate', T`$r_f + \sum \text{premiums}$`, 'for each year']],

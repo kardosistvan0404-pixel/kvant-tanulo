@@ -249,9 +249,9 @@
       ['Noncontrolling interest with partial goodwill:', ['80 million', '90 million', '100 million'], 1, '0.2·450.'],
       ['If Orla used full goodwill, its return on assets would be:', ['higher', 'lower', 'the same'], 1, 'More assets.'],
       ['How much of Tessa’s revenue appears in Orla’s consolidated revenue (no internal sales)?', ['0', '240', '300'], 2, '100%.'],
-      ['If Tessa were accounted for by the equity method, Orla’s net income would be:', ['the same', 'lower', 'higher'], 0, ''],
+      ['If Tessa were accounted for by the equity method, Orla’s net income would be:', ['the same', 'lower', 'higher'], 0, 'In both methods the group’s share of the subsidiary’s profit remains. Full consolidation shows all revenue and expenses, but deducts the minority share again.'],
       ['Shares classified as fair value through OCI at purchase:', ['may be reclassified any time', 'may not be reclassified', 'may be reclassified if the business model changes'], 1, 'Only for debt.'],
-      ['A bond was reclassified from amortised cost to fair value through profit or loss. The unrecognised gain goes to:', ['OCI', 'the income statement', 'nowhere'], 1, ''],
+      ['A bond was reclassified from amortised cost to fair value through profit or loss. The unrecognised gain goes to:', ['OCI', 'the income statement', 'nowhere'], 1, 'From now on, all value changes are to appear in profit or loss, so the difference between fair value and amortised cost at the date of reclassification goes there as well.'],
       ['An entity in which the sponsor holds 1% but absorbs most losses:', ['is shown at fair value', 'is consolidated', 'is not shown'], 1, 'Primary beneficiary.'],
     ],
     sum: {

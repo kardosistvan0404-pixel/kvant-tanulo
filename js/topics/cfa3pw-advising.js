@@ -378,9 +378,9 @@
       ['Relative value of a tax-free gift:', ['1.82', '1.00', '1.27'], 0, '1/(1 − 0.45).'],
       ['Relative value if Ingrid pays the gift tax:', ['1.52', '1.27', '0.70'], 0, '(1 − 0.3 + 0.135)/0.55.'],
       ['Tor wants to protect himself without cost. Suitable:', ['a zero-cost collar', 'buying further shares', 'a covered call alone'], 0, 'The call premium finances the put.'],
-      ['What restricts Tor above all?', ['insider rules and blackout periods', 'property regime', 'treaty shopping'], 0, ''],
+      ['What restricts Tor above all?', ['insider rules and blackout periods', 'property regime', 'treaty shopping'], 0, 'As an executive he may know material nonpublic information and may sell only in certain windows or according to a plan fixed in advance.'],
       ['The tool most likely considered a constructive sale:', ['short sale against the box', 'line of credit without a hedge', 'exchange fund'], 0, 'All risk is removed.'],
-      ['Which goes first in the tiebreaker of the model treaty?', ['permanent home', 'citizenship', 'location of bank accounts'], 0, ''],
+      ['Which goes first in the tiebreaker of the model treaty?', ['permanent home', 'citizenship', 'location of bank accounts'], 0, 'The OECD model examines in turn permanent home, centre of vital interests, habitual abode and citizenship.'],
     ],
     sum: {
       formulas: [['credit method', T`$\max(t_s;\ t_r)$`, ''], ['deduction method', T`$t_s + t_r - t_s t_r$`, ''], ['exit tax', T`$x\cdot(V - B)$`, 'deemed sale'], ['gift, tax-free', T`$\frac{(1 + r_g)^n}{(1 + r_e)^n(1 - T_e)}$`, 'after-tax returns'], ['recipient / giver pays', T`$\times(1 - T_g)\ /\ \times(1 - T_g + T_g T_e)$`, ''], ['saving for an equal living standard', T`$s = \frac{b}{a + b}$`, 'a: accumulation, b: price of later spending']],

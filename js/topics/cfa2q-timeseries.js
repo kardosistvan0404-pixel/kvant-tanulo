@@ -276,9 +276,9 @@
       ['ARCH effect:', ['there is none that is significant', 'there is one', 'cannot be judged without DW'], 0, 't = 0.6.'],
       ['Testing the residuals of the AR model with Durbin–Watson:', ['is suitable', 'is not suitable', 'is only suitable for monthly data'], 1, 'Lagged dependent variable.'],
       ['Two models: A has an in-sample RMSE of 1.2 and out-of-sample 1.9; B has 1.4 and 1.6. For forecasting:', ['A', 'B', 'equal'], 1, 'Out of sample counts.'],
-      ['Best forecast of a random walk without drift for next year:', ['its long-term average', 'its present value', 'zero'], 1, ''],
-      ['X has a unit root, Y does not. Regressing Y on X:', ['is allowed', 'is not reliable', 'is allowed if R² is high'], 1, ''],
-      ['Sales curve upwards on the chart, their growth rate is steady. Suitable:', ['linear trend', 'log-linear trend', 'ARCH(1)'], 1, ''],
+      ['Best forecast of a random walk without drift for next year:', ['its long-term average', 'its present value', 'zero'], 1, 'All future changes have an expected value of zero, so the last value is the best forecast for every horizon.'],
+      ['X has a unit root, Y does not. Regressing Y on X:', ['is allowed', 'is not reliable', 'is allowed if R² is high'], 1, 'If only one of the two series has a unit root, the error term cannot be stationary. The t-statistics are then misleading.'],
+      ['Sales curve upwards on the chart, their growth rate is steady. Suitable:', ['linear trend', 'log-linear trend', 'ARCH(1)'], 1, 'Constant percentage growth gives an exponential curve, whose logarithm is a straight line.'],
     ],
     sum: {
       formulas: [['constant rate of growth', T`$\ln y_t = b_0 + b_1t$`, 'convert back with e'], ['long-term level', T`$b_0/(1 - b_1)$`, 'only if |b₁| < 1'], ['is a lag missing?', T`$t = r_k\sqrt T$`, 'not Durbin–Watson'], ['unit root', T`$\Delta x_t = b_0 + g\,x_{t-1}$, H₀: g = 0`, 'special critical value'], ['which one forecasts better', T`$RMSE$`, 'out of sample'], ['volatility for tomorrow', T`$\hat a_0 + \hat a_1\hat\varepsilon_t^2$`, 'square root at the end']],

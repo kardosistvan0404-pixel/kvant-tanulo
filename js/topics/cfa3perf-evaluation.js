@@ -325,7 +325,7 @@
       ['Sigma’s sector effect was:', ['positive', 'negative', 'cannot be judged at all'], 0, 'More corporate bonds, narrowing spreads.'],
       ['Omega’s information ratio and t-statistic:', ['0.30 and 0.9', '0.30 and 2.7', '3.3 and 9.9'], 0, '0.3·√9.'],
       ['The conclusion about Omega’s skill:', ['not proven statistically', 'proven at 5%', 'proven that there is none'], 0, '0.9 < 1.645.'],
-      ['The median of similar managers as a benchmark is not:', ['investable and specified in advance', 'measurable at all', 'widespread'], 0, ''],
+      ['The median of similar managers as a benchmark is not:', ['investable and specified in advance', 'measurable at all', 'widespread'], 0, 'Who the median manager is only becomes known afterwards, so nobody could have invested in them. In addition, failed managers disappear from the group.'],
       ['After Omega’s largest drawdown, the gain needed to reach the peak again was:', ['67%', '40%', '60%'], 0, '1/0.6 − 1.'],
     ],
     sum: {
