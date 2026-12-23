@@ -572,7 +572,7 @@ KT.subjects = [
     id: 'caia2reg', lang: 'en', title: 'CAIA Level II: Ethics, Regulation, ESG', short: 'CAIA II Ethics, ESG',
     desc: 'Asset Manager Code, regulation around the world, sustainability and geopolitics. In English.',
     topics: [
-      { id: 'amc', title: '1–2. Asset Manager Code and Guidance', keys: ['Principles', 'Investment process', 'Trading', 'Valuation and disclosure'] },
+      { id: 'amc', file: true, title: '1–2. Asset Manager Code and Guidance', keys: ['Principles', 'Investment process', 'Trading', 'Valuation and disclosure'] },
       { id: 'regulation', title: '3. Global Regulation', keys: ['Why regulate?', 'United States', 'Europe', 'Asia'] },
       { id: 'esgalts', title: '4. ESG and Alternative Investments', keys: ['Natural resources', 'Commodities and property', 'Hedge funds', 'Private equity'] },
       { id: 'esg', title: '5. ESG Analysis and Application', keys: ['Ratings and materiality', 'Fiduciary duty', 'Screening and impact', 'Externalities'] },
