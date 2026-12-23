@@ -336,12 +336,12 @@ KT.subjects = [
     id: 'cfa2eq', lang: 'en', title: 'CFA Level II: Equity Valuation', short: 'CFA II Equities',
     desc: 'The equity readings of CFA Level II: four ways to value a share (dividends, free cash flow, multiples, residual income) and the valuation of companies without a market price. In English.',
     topics: [
-      { id: 'process', title: '19. Equity Valuation: Applications and Processes', keys: ['Value and price', 'Sources of mispricing', 'Absolute and relative models', 'Sum of the parts'] },
-      { id: 'ddm', title: '20. Discounted Dividend Valuation', keys: ['Gordon model', 'H-model', 'Three-stage model', 'PVGO'] },
-      { id: 'fcf', title: '21. Free Cash Flow Valuation', keys: ['FCFF and FCFE', 'From net income, EBIT, CFO', 'Multistage models', 'Sensitivity'] },
-      { id: 'multiples', title: '22. Market-Based Valuation: Price and EV Multiples', keys: ['Justified P/E and P/B', 'Normalised earnings', 'EV/EBITDA', 'PEG and yields'] },
-      { id: 'residual', title: '23. Residual Income Valuation', keys: ['Economic profit', 'Clean surplus', 'Persistence factor', 'When to use it'] },
-      { id: 'private', title: '24. Private Company Valuation', keys: ['Normalised earnings', 'Three approaches', 'Control premium', 'Discount for illiquidity'] },
+      { id: 'process', file: true, title: '19. Equity Valuation: Applications and Processes', keys: ['Value and price', 'Sources of mispricing', 'Absolute and relative models', 'Sum of the parts'] },
+      { id: 'ddm', file: true, title: '20. Discounted Dividend Valuation', keys: ['Gordon model', 'H-model', 'Three-stage model', 'PVGO'] },
+      { id: 'fcf', file: true, title: '21. Free Cash Flow Valuation', keys: ['FCFF and FCFE', 'From net income, EBIT, CFO', 'Multistage models', 'Sensitivity'] },
+      { id: 'multiples', file: true, title: '22. Market-Based Valuation: Price and EV Multiples', keys: ['Justified P/E and P/B', 'Normalised earnings', 'EV/EBITDA', 'PEG and yields'] },
+      { id: 'residual', file: true, title: '23. Residual Income Valuation', keys: ['Economic profit', 'Clean surplus', 'Persistence factor', 'When to use it'] },
+      { id: 'private', file: true, title: '24. Private Company Valuation', keys: ['Normalised earnings', 'Three approaches', 'Control premium', 'Discount for illiquidity'] },
     ],
   },
   {
