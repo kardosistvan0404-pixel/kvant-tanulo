@@ -525,7 +525,7 @@ KT.subjects = [
       { id: 'industry', file: true, title: '14. Structure of the Hedge Fund Industry', keys: ['What makes a hedge fund', 'Fees as options', 'Classification and appraisal', 'Indices and biases'] },
       { id: 'macro', file: true, title: '15. Macro and Managed Futures Funds', keys: ['Global macro', 'Trend following', 'Other systematic systems', 'Evidence and risks'] },
       { id: 'event', file: true, title: '16. Event-Driven Hedge Funds', keys: ['Selling insurance', 'Activists', 'Merger arbitrage', 'Distressed securities'] },
-      { id: 'relval', title: '17. Relative Value Hedge Funds', keys: ['Convertible arbitrage', 'Volatility arbitrage', 'Fixed-income arbitrage', 'Multistrategy'] },
+      { id: 'relval', file: true, title: '17. Relative Value Hedge Funds', keys: ['Convertible arbitrage', 'Volatility arbitrage', 'Fixed-income arbitrage', 'Multistrategy'] },
       { id: 'equity', title: '18. Equity Hedge Funds', keys: ['Sources of return', 'Anomalies', 'Short bias, long/short, neutral', 'Risks'] },
       { id: 'funds', title: '19. Funds of Hedge Funds', keys: ['Diversification and fees', 'Funds of funds', 'Multistrategy funds', 'Liquid alternatives'] },
     ],
