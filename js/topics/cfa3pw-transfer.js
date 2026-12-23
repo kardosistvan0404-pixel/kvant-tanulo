@@ -84,13 +84,13 @@
     function upd() {
       const q = 1 + r.value * (1 - t.value), K = q ** n.value; let W = 20, D = 10; for (let i = 0; i < n.value; i++) { const tax = D * r.value * t.value; W = W * q - tax; D *= 1 + r.value; }
       const R = [['No trust', 0, 30 * K * (1 - e.value)], ['Trust pays its own tax', 10 * K, 20 * K * (1 - e.value)], ['The founder pays the tax', D, W * (1 - e.value)]], M = Math.max(...R.map(x => x[1] + x[2]));
-      f.plot.innerHTML = bars(R.flatMap(([l, a, b]) => [{ label: l, off: 0, w: 100 * a / M, color: C1, text: a ? n1(a) + ' trust' : '–' }, { label: '', off: 100 * a / M, w: 100 * Math.max(0, b) / M, color: C4, text: n1(b) + ' estate' }]));
+      f.plot.innerHTML = bars(R.flatMap(([l, a, b]) => [{ label: l + ': in trust', off: 0, w: 100 * a / M, color: C1, text: n1(a) }, { label: 'from the estate', off: 100 * a / M, w: 100 * Math.max(0, b) / M, color: C4, text: n1(b) }]));
       f.out.innerHTML = `<span>Together: <b>${R.map(x => n1(x[1] + x[2])).join('</b> / <b>')}</b> million</span>`;
       explain(f.calc, [
         ['Without a trust:', T`30\cdot ${F(q, 4)}^{${n.value}}\cdot(1 - ${F(e.value, 2)}) = ${F(R[0][2], 1)}`],
         ['The trust pays: 10 million grows outside the estate, after tax:', T`10\cdot ${F(q, 4)}^{${n.value}} = ${F(10 * K, 1)}`],
         ['The founder pays: the trust grows without tax, while the estate decreases by the tax paid:', T`10\cdot ${F(1 + r.value, 3)}^{${n.value}} = ${F(D, 1)}`],
-        ['The tax paid is in fact a gift which is not subject to gift tax. This is why the structure is called “intentionally defective”.', null],
+        ['The tax paid is in fact a gift which is not subject to gift tax. The structure is called “intentionally defective” because for income tax the trust still counts as the founder’s, on purpose.', null],
       ]);
     }
     upd();
@@ -323,7 +323,7 @@
 </ol>`],
     ],
     deals: {
-      trust: { w: 740, h: 270, aria: 'Parties of a trust', nodes: { S: { x: 100, y: 130, label: 'Founder', sub: 'settlor', kind: 'me', w: 120 }, T: { x: 375, y: 130, label: 'Trustee', sub: 'legal owner', kind: 'bank', w: 130 }, B: { x: 640, y: 130, label: 'Beneficiaries', sub: 'enjoy the benefit', kind: 'me', w: 150 }, D: { x: 375, y: 225, label: 'Trust document', kind: 'mkt', w: 150 } }, edges: [{ from: 'S', to: 'T', label: 'assets', color: 'c1' }, { from: 'T', to: 'B', label: 'income', color: 'c3' }, { from: 'D', to: 'T', label: 'rules', color: 'muted', dash: true }], caption: 'Ownership is divided: the trustee decides, the beneficiaries enjoy. With a discretionary trust they have no right to a given amount.' },
+      trust: { w: 740, h: 230, aria: 'Parties of a trust', nodes: { S: { x: 100, y: 55, label: 'Founder', sub: 'settlor', kind: 'me', w: 120 }, T: { x: 375, y: 55, label: 'Trustee', sub: 'legal owner', kind: 'bank', w: 130 }, B: { x: 640, y: 55, label: 'Beneficiaries', sub: 'enjoy the benefit', kind: 'me', w: 150 }, D: { x: 375, y: 165, label: 'Trust document', kind: 'mkt', w: 150 } }, edges: [{ from: 'S', to: 'T', label: 'assets', color: 'c1' }, { from: 'T', to: 'B', label: 'income', color: 'c3' }, { from: 'D', to: 'T', label: 'rules', color: 'muted', dash: true }], caption: 'Ownership is divided: the trustee decides, the beneficiaries enjoy. With a discretionary trust they have no right to a given amount.' },
       flow: { type: 'cf', n: 5, ticks: ['now', 'years 1–5', 'years 6–15', '1st death', '2nd death', 'later'], rowH: 74, left: 150, right: 60, aria: 'Timing of transfers in an estate plan', rows: [{ name: 'To the heirs', sub: 'tax-free', flows: [{ t: 1, v: 1, text: 'yearly gifts', color: 'c3' }, { t: 2, v: 1, text: 'annuity trust', color: 'c3' }, { t: 3, v: 1, text: 'exemption trust', color: 'c3' }, { t: 5, v: 1, text: 'trust remainder', color: 'c3' }] }, { name: 'To the state', sub: 'estate tax', flows: [{ t: 4, v: -1, text: 'on the rest', color: 'c2' }] }, { name: 'To charity', sub: 'fund, foundation', flows: [{ t: 0, v: 1, text: 'fund', color: 'c1' }, { t: 4, v: 1, text: 'by will', color: 'c1' }] }], caption: 'A good plan does not wait for the last moment: every arrow before the second death reduces tax.' },
     },
     viz: { excl: vizExcl, disc: vizDisc, skip: vizSkip, trust: vizTrust, idgt: vizIdgt, couple: vizCouple, forced: vizForced, grat: vizGrat, char: vizChar, split: vizSplit, found: vizFound, veh: vizVeh },
