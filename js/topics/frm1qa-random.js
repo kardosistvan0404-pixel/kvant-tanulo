@@ -157,7 +157,7 @@
 <div class="fgrid"><div class="fcard"><span class="flabel">Discrete</span>$$E[g(X)] = \sum_x g(x)f(x)$$</div><div class="fcard"><span class="flabel">Continuous</span>$$E[g(X)] = \int g(x)f(x)\,dx$$</div></div>
 <viz vizJen>`],
       ['rv-mom', '3. Moments', 'Location, width, skewness, tails', T`
-<div class="fgrid"><div class="fcard"><span class="flabel">Mean</span>$$\mu = E[X]$$</div><div class="fcard"><span class="flabel">Variance</span>$$\sigma^2 = E[(X-\mu)^2] = E[X^2] - \mu^2$$</div><div class="fcard"><span class="flabel">Skewness</span>$$\frac{E[(X-\mu)^3]}{\sigma^3}$$</div><div class="fcard"><span class="flabel">Kurtosis</span>$$\frac{E[(X-\mu)^4]}{\sigma^4}$$</div></div>
+<div class="fgrid"><div class="fcard"><span class="flabel">Mean</span>$$\mu = E[X]$$</div><div class="fcard" style="grid-column:1/-1"><span class="flabel">Variance</span>$$\sigma^2 = E[(X-\mu)^2] = E[X^2] - \mu^2$$</div><div class="fcard"><span class="flabel">Skewness</span>$$\frac{E[(X-\mu)^3]}{\sigma^3}$$</div><div class="fcard"><span class="flabel">Kurtosis</span>$$\frac{E[(X-\mu)^4]}{\sigma^4}$$</div></div>
 <viz vizMom>
 <p>The kurtosis of the normal distribution is 3; what exceeds it is called excess kurtosis. Equity returns typically have negative skewness and kurtosis well above 3.</p>
 <viz vizLin>`],
