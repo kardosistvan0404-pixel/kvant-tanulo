@@ -522,7 +522,7 @@ KT.subjects = [
     id: 'caia1hf', lang: 'en', title: 'CAIA Level I: Hedge Funds', short: 'CAIA I Hedge Funds',
     desc: 'The hedge fund industry, its fees, and how each strategy earns and loses money. In English.',
     topics: [
-      { id: 'industry', title: '14. Structure of the Hedge Fund Industry', keys: ['What makes a hedge fund', 'Fees as options', 'Classification and appraisal', 'Indices and biases'] },
+      { id: 'industry', file: true, title: '14. Structure of the Hedge Fund Industry', keys: ['What makes a hedge fund', 'Fees as options', 'Classification and appraisal', 'Indices and biases'] },
       { id: 'macro', title: '15. Macro and Managed Futures Funds', keys: ['Global macro', 'Trend following', 'Other systematic systems', 'Evidence and risks'] },
       { id: 'event', title: '16. Event-Driven Hedge Funds', keys: ['Selling insurance', 'Activists', 'Merger arbitrage', 'Distressed securities'] },
       { id: 'relval', title: '17. Relative Value Hedge Funds', keys: ['Convertible arbitrage', 'Volatility arbitrage', 'Fixed-income arbitrage', 'Multistrategy'] },
