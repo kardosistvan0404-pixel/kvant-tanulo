@@ -257,6 +257,24 @@ KT.subjects = [
     ],
   },
   {
+    id: 'cfa1eq27', lang: 'en', title: 'CFA Level I 2027: New Equity Modules', short: 'CFA I 2027 Equities',
+    desc: 'The twelve rebuilt Equities modules of the 2027 curriculum, as separate chapters beside the 2026 readings: from share classes and voting through valuation and forecasting to research reports and factor models. In English.',
+    topics: [
+      { id: 'features', file: true, title: '1. Equity Instrument Features', keys: ['Residual claim', 'Preference shares', 'Convertible shares', 'Private equity'] },
+      { id: 'voting', file: true, title: '2. Jurisdictions, Classes, Voting', keys: ['Depository receipts', 'Dual-class shares', 'Pyramids', 'The voting process'] },
+      { id: 'issuance', file: true, title: '3. Equity Issuance and Trading', keys: ['IPO and its price', 'Rights issue', 'Order book', 'Liquidity'] },
+      { id: 'sources', file: true, title: '4. Sources of Equity Returns', keys: ['Dividend, growth, multiple', 'Buybacks and EPS', 'Splits', 'Ex-dividend date'] },
+      { id: 'valintro', file: true, title: '5. Introduction to Equity Valuation', keys: ['Price and value', 'Enterprise value', 'Asset-based value', 'Choosing a model'] },
+      { id: 'dcf', file: true, title: '6. DCF and Growth Models', keys: ['Dividend models', 'FCFF and FCFE', 'Residual income', 'Terminal value'] },
+      { id: 'multiples', file: true, title: '7. Relative Valuation', keys: ['Justified multiples', 'Comparables', 'EV multiples', 'Pitfalls'] },
+      { id: 'forecasting', file: true, title: '8. Forecasting for Valuation', keys: ['Revenue drivers', 'Margins', 'Working capital, capex', 'Scenarios'] },
+      { id: 'industry', file: true, title: '9. Industry and Competitive Analysis', keys: ['Five forces', 'Concentration', 'Life cycle', 'Strategy'] },
+      { id: 'company', file: true, title: '10. Company Analysis', keys: ['Business model', 'Unit economics', 'DuPont', 'Capital allocation'] },
+      { id: 'reports', title: '11. Equity Research Reports', keys: ['Structure of a report', 'Target price', 'Bias', 'Reading critically'] },
+      { id: 'factors', title: '12. CAPM, Market and Factor Models', keys: ['CAPM', 'Market model', 'Fama–French', 'Performance'] },
+    ],
+  },
+  {
     id: 'frm', title: 'FRM 1: Pénzügyi piacok és termékek', short: 'FRM',
     desc: 'Az FRM Part 1 vizsga 3. könyvének 20 fejezete: intézmények, határidős ügyletek, opciók, kamatok, swapok. Sok elmélet, mintaválaszokkal.',
     topics: [
