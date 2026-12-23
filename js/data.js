@@ -639,8 +639,8 @@ KT.subjects = [
     topics: [
       { id: 'replication', file: true, title: '26. Hedge Fund Replication', keys: ['Why replicate?', 'Factor based', 'Payoff distribution', 'Algorithmic'] },
       { id: 'diversified', file: true, title: '27. Diversified Access to Hedge Funds', keys: ['Funds of funds', 'Portfolio building', 'Investable indices', 'Alternative mutual funds'] },
-      { id: 'recom', title: '28. Access to Real Estate and Commodities', keys: ['Unlisted funds', 'Listed real estate', 'Commodity finance', 'Leveraged and option products'] },
-      { id: 'private', title: '29. Access through Private Structures', keys: ['Partnership terms', 'Side letters', 'Illiquidity', 'Secondary market'] },
+      { id: 'recom', file: true, title: '28. Access to Real Estate and Commodities', keys: ['Unlisted funds', 'Listed real estate', 'Commodity finance', 'Leveraged and option products'] },
+      { id: 'private', file: true, title: '29. Access through Private Structures', keys: ['Partnership terms', 'Side letters', 'Illiquidity', 'Secondary market'] },
       { id: 'listed', title: '30. Private versus Listed Assets', keys: ['Illiquidity premium', 'Real estate comparison', 'IRR and PME', 'Case against private equity'] },
       { id: 'token', title: 'Tokenisation of Real Assets (new)', keys: ['Structure', 'Benefits', 'Obstacles', 'Valuation'] },
     ],
