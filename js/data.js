@@ -399,7 +399,7 @@ KT.subjects = [
     desc: 'The first block of CFA Level III: what to expect from the markets, and how to divide wealth between asset classes. For every pathway. In English.',
     topics: [
       { id: 'cme1', file: true, title: '1. Capital Market Expectations, Part 1: Framework and Macro', keys: ['Framework and forecasting traps', 'Trend growth', 'Business cycle and inflation', 'Policy and the yield curve'] },
-      { id: 'cme2', title: '2. Capital Market Expectations, Part 2: Asset Class Returns', keys: ['Building blocks', 'Grinold and Kroner', 'Singer and Terhaar', 'Property and exchange rates'] },
+      { id: 'cme2', file: true, title: '2. Capital Market Expectations, Part 2: Asset Class Returns', keys: ['Building blocks', 'Grinold and Kroner', 'Singer and Terhaar', 'Property and exchange rates'] },
       { id: 'overview', title: '3. Overview of Asset Allocation', keys: ['Governance', 'Economic balance sheet', 'Three approaches', 'Strategic allocation'] },
       { id: 'principles', title: '4. Principles of Asset Allocation', keys: ['Mean and variance', 'Reverse optimisation', 'Risk budgeting', 'Liabilities and goals'] },
       { id: 'constraints', title: '5. Asset Allocation with Real-World Constraints', keys: ['Size, liquidity, horizon', 'Taxes', 'Short-term shifts', 'Behavioural biases'] },
