@@ -477,7 +477,7 @@ KT.subjects = [
     topics: [
       { id: 'industry', file: true, title: 'W1. The Private Wealth Management Industry', keys: ['Business models', 'Fees and revenue', 'Specialists', 'Regulation'] },
       { id: 'wealthy', file: true, title: 'W2. Working with the Wealthy', keys: ['Client profile', 'Family dynamics', 'Ultra-wealthy', 'Family governance'] },
-      { id: 'planning', title: 'W3. Wealth Planning', keys: ['Goals', 'Financial plan', 'Taxation', 'Liquidity and cash flow'] },
+      { id: 'planning', file: true, title: 'W3. Wealth Planning', keys: ['Goals', 'Financial plan', 'Taxation', 'Liquidity and cash flow'] },
       { id: 'investment', title: 'W4. Investment Planning', keys: ['Allocation', 'Tax efficiency', 'Retirement', 'Performance'] },
       { id: 'preserving', title: 'W5. Preserving the Wealth', keys: ['Human capital risks', 'Insurance and annuities', 'Inflation', 'Currency risk'] },
       { id: 'advising', title: 'W6. Advising the Wealthy', keys: ['Several jurisdictions', 'Complex families', 'Business owners', 'Executives'] },
