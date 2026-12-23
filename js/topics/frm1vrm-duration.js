@@ -47,7 +47,7 @@
     const f = frame(root, 'Convexity: with and without an embedded option', 'Ten-year bond; the callable one may be called at 100 (stylised).');
     const y = slider(f.ctr, { label: 'Yield', min: 0.02, max: 0.09, step: 0.0025, value: 0.045, format: p2 }, upd);
     const h = slider(f.ctr, { label: 'Yield change', min: -0.03, max: 0.03, step: 0.0025, value: 0.02, format: p2 }, upd);
-    const pc = u => { const p = pv(0.05, 10, u), k = 4; return p - k * Math.log(1 + Math.exp((p - 100) / k)); }, D = (g, u) => (g(u - 1e-4) - g(u + 1e-4)) / 2e-4 / g(u), C = (g, u) => (g(u + 1e-3) + g(u - 1e-3) - 2 * g(u)) / 1e-6 / g(u), p = u => pv(0.05, 10, u);
+    const pc = u => { const p = pv(0.05, 10, u), k = 7; return p - k * Math.log(1 + Math.exp((p - 100) / k)); }, D = (g, u) => (g(u - 1e-4) - g(u + 1e-4)) / 2e-4 / g(u), C = (g, u) => (g(u + 1e-3) + g(u - 1e-3) - 2 * g(u)) / 1e-6 / g(u), p = u => pv(0.05, 10, u);
     function upd() {
       const X = linspace(0.005, 0.1, 60), u = y.value + h.value < 0.002 ? 0.002 : y.value + h.value, d = u - y.value, L = [p, pc].map(g => [g(y.value), D(g, y.value), C(g, y.value), g(u) / g(y.value) - 1]);
       draw(f.plot, { height: 210, x: { domain: [0, 0.1], label: 'Yield', format: p0 }, y: { domain: [55, 140], label: 'Price', format: n0 }, legend: [{ label: 'ordinary', color: C1 }, { label: 'callable', color: C2 }], series: [{ type: 'line', data: X.map(x => [x, p(x)]).filter(z => z[1] < 140), color: C1, width: 3 }, { type: 'line', data: X.map(x => [x, pc(x)]), color: C2, width: 3 }, { type: 'vline', value: y.value, color: MUTED }] });
@@ -177,9 +177,9 @@
       ['Describe the assumptions behind a one-factor approach and name examples of factors.', 'One assumes that a single variable determines all rate changes, so that one number describes the risk. Common factors are a parallel shift of the yield of the bond, of all spot rates, all forward rates, or all par or swap rates. In reality the curve also changes its slope and curvature, for which several factors are needed.', ['one variable', 'yield, spot, forward, par', 'slope ignored']],
     ],
     probs: [
-      ['DV01 and duration (3 points)', 'Prices of a bond: yield 4.99%: 92.284; 5.01%: 92.127; 5.00%: 92.205. DV01, duration?', [
-        ['DV01', T`$$\frac{92.284 - 92.127}{2} = 0.0785$$`],
-        ['Duration', T`$$\frac{0.0785\cdot 10{,}000}{92.205} = 8.51$$`]]],
+      ['DV01 and duration (3 points)', 'Prices of a bond: yield 4.99%: 92.280; 5.01%: 92.131; 5.00%: 92.205. DV01, duration?', [
+        ['DV01', T`$$\frac{92.280 - 92.131}{2} = 0.0745$$`],
+        ['Duration', T`$$\frac{0.0745\cdot 10{,}000}{92.205} = 8.08$$`]]],
       ['Hedge (3 points)', 'You own 20 million of a bond with DV01 0.080 per 100. Hedging bond: DV01 0.0445. Amount? Profit of the hedging bond if yields rise by 5 bp?', [
         ['Amount', T`$$20\cdot\tfrac{0.080}{0.0445} = 35.96\ \text{million short}$$`],
         ['Profit', T`$$16{,}000\cdot 5 = 80{,}000$$`]]],

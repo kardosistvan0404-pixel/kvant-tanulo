@@ -132,7 +132,7 @@
       ['sr-comp', '1. Compounding', 'How frequently is interest added?', T`
 <viz vizComp>`],
       ['sr-sfp', '2. Spot, forward and par', 'Three languages', T`
-<div class="fgrid"><div class="fcard"><span class="flabel">Spot rate from the discount factor</span>$$r(t) = 2\left[d(t)^{-\frac{1}{2t}} - 1\right]$$</div><div class="fcard"><span class="flabel">Forward from spot rates</span>$$\left(1+\tfrac{r(t)}{2}\right)^{2t}\!\!\left(1+\tfrac f2\right) = \left(1+\tfrac{r(t+0.5)}{2}\right)^{2t+1}$$</div><div class="fcard"><span class="flabel">Par rate</span>$$p(T) = \frac{2\,[1 - d(T)]}{A(T)}$$</div></div>
+<div class="fgrid"><div class="fcard"><span class="flabel">Spot rate from the discount factor</span>$$r(t) = 2\left[d(t)^{-\frac{1}{2t}} - 1\right]$$</div><div class="fcard" style="grid-column:1/-1"><span class="flabel">Forward from spot rates</span>$$\left(1+\tfrac{r(t)}{2}\right)^{2t}\!\!\left(1+\tfrac f2\right) = \left(1+\tfrac{r(t+0.5)}{2}\right)^{2t+1}$$</div><div class="fcard"><span class="flabel">Par rate</span>$$p(T) = \frac{2\,[1 - d(T)]}{A(T)}$$</div></div>
 <viz vizCur>
 <table class="t"><thead><tr><th>Curve</th><th>Order</th></tr></thead><tbody>
 <tr><td>Rising</td><td>forward &gt; spot &gt; par</td></tr>
@@ -190,14 +190,14 @@
     ],
     mcq: [
       ['The spot curve is rising. Which order is right?', ['forward > spot > par', 'par > spot > forward', 'spot > forward > par', 'all equal'], 0, 'The marginal rate is above the average, and the par rate also gives weight to the lower short rates.'],
-      ['r(1) = 4%, r(1.5) = 4.4%, semiannual. Forward rate from 1 to 1.5 is about:', ['5.2%', '4.2%', '4.4%', '4.8%'], 0, 'Approximately 3 · 4.4 − 2 · 4.0 = 5.2 half-year units. The exact result is 5.20%.'],
+      ['r(1) = 4%, r(1.5) = 4.4%, semiannual. Forward rate from 1 to 1.5 is about:', ['5.2%', '4.2%', '4.4%', '4.8%'], 0, 'Approximately 3 · 4.4 − 2 · 4.0 = 5.2, since three half-years consist of two at 4.0% and one at the forward rate.'],
       ['A bond with a coupon equal to the par rate costs:', ['100', 'more than 100', 'less than 100', 'depends on the forward rate only'], 0, 'This is the definition of the par rate.'],
       ['5% continuous compared with 5% semiannual compounding, invested for ten years:', ['gives a higher final value', 'gives a lower one', 'the same', 'depends on principal'], 0, 'Interest is added to capital at every moment, so interest on interest begins earlier.'],
       ['Which development is a bear flattener?', ['short rates rise more than long ones', 'long rates rise more than short ones', 'short rates fall more', 'long rates fall more'], 0, 'Bear: prices fall because yields rise. Flattener: the difference shrinks.'],
       ['Whoever expects a steepening of the curve:', ['buys short and sells long bonds, DV01-neutral', 'buys long and sells short bonds', 'buys only long bonds', 'sells only short bonds'], 0, 'If long yields rise relative to short ones, the sold long bonds lose more value.'],
       ['Swap rates can be interpreted as:', ['par rates', 'spot rates', 'forward rates', 'dividend yields'], 0, 'The fixed rate is chosen in such a way that the fixed side is worth par.'],
       ['Extending the maturity of a bond by half a year increases its price if:', ['the coupon is above the forward rate of this period', 'the coupon is below it', 'the curve rises', 'the price is below 100'], 0, 'For this half-year one receives more than the market demands.'],
-      ['d(2) = 0.90. Two-year spot rate, semiannual:', ['5.34%', '5.26%', '5.00%', '10.00%'], 0, '2 · (0.90^(−1/4) − 1) = 5.338%. The figure 5.26% is the continuous rate −ln(0.9)/2 = 5.27%, rounded.'],
+      ['d(2) = 0.90. Two-year spot rate, semiannual:', ['5.34%', '5.27%', '5.00%', '10.00%'], 0, '2 · (0.90^(−1/4) − 1) = 5.338%. The figure 5.27% is the continuously compounded rate, −ln(0.9)/2.'],
       ['Flat curve at 5%. A 7% bond compared with one of the same coupon and shorter maturity is:', ['dearer', 'cheaper', 'equal', 'worthless'], 0, 'Each additional period brings a coupon two percentage points above the market.'],
       ['The forward rate from year 1 to 2 is:', ['the rate that makes rolling over one-year loans break even with a two-year loan', 'a reliable forecast', 'the average of the one-year and two-year spot rates', 'the two-year swap rate'], 0, 'If the future one-year rate is exactly that high, both ways lead to the same final value.'],
       ['Swap rates are often preferred to government yields as a curve because they:', ['exist for many maturities without distortion by single issues', 'are always lower', 'contain no conventions', 'are set by the state'], 0, 'With bonds scarcity, taxes and futures deliverability influence individual prices.'],

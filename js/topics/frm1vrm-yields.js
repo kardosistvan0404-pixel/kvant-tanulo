@@ -135,7 +135,7 @@
 <p><b>3. The order of steps</b> slightly influences the components.</p>
 </div>`],
       ['yl-real', '1. Realised return', 'Gross and net', T`
-<div class="fgrid"><div class="fcard"><span class="flabel">One period</span>$$R = \frac{P_1 + c/2 - P_0}{P_0}$$</div><div class="fcard"><span class="flabel">Several periods</span>$$P_0\left(1+\tfrac{h}{2}\right)^{n} = \text{final value incl. reinvested coupons}$$</div></div>
+<div class="fgrid"><div class="fcard"><span class="flabel">One period</span>$$R = \frac{P_1 + c/2 - P_0}{P_0}$$</div><div class="fcard" style="grid-column:1/-1"><span class="flabel">Several periods</span>$$P_0\left(1+\tfrac{h}{2}\right)^{n} = \text{final value incl. reinvested coupons}$$</div></div>
 <viz vizReal>`],
       ['yl-spr', '2. Spreads', 'The surcharge', T`
 <viz vizSpr>`],
