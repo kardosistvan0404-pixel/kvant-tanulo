@@ -288,8 +288,8 @@
         ['Per period', T`$$1/0.982 - 1 = 1.833\%$$`],
         ['Yearly', T`$$1.01833^{365/45} - 1 = 15.9\%$$`]]],
       ['Leasing', 'Aircraft engine: price 10 million, rent 1.6 million a year for 6 years, sold for 4 million at the end. Return? What if only 1 million is received?', [
-        ['4 million', T`$$10 = \sum_{t=1}^{6}\frac{1.6}{(1+y)^t} + \frac{4}{(1+y)^6}\ \Rightarrow\ y = 7.5\%$$`],
-        ['1 million', T`$$y = 1.7\%$$`]]],
+        ['4 million', T`$$10 = \sum_{t=1}^{6}\frac{1.6}{(1+y)^t} + \frac{4}{(1+y)^6}\ \Rightarrow\ y = 7.8\%$$`],
+        ['1 million', T`$$y = 1.6\%$$`]]],
       ['Monthly prepayment rate', 'CPR 18%. SMM? How much is prepaid from 250 million in a month (scheduled repayment 3 million)?', [
         ['SMM', T`$$1 - 0.82^{1/12} = 1.64\%$$`],
         ['Amount', T`$$1.64\%\cdot(250 - 3) = 4.05\text{ million}$$`]]],

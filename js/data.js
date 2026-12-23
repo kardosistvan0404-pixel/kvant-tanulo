@@ -554,7 +554,7 @@ KT.subjects = [
     id: 'caia1sp', lang: 'en', title: 'CAIA Level I: Structured Products', short: 'CAIA I Structured',
     desc: 'Tranches, credit derivatives, CDOs and equity-linked products. In English.',
     topics: [
-      { id: 'structuring', title: '23. Introduction to Structuring', keys: ['Why structure?', 'CMO tranches', 'Structural credit model', 'CDO overview'] },
+      { id: 'structuring', file: true, title: '23. Introduction to Structuring', keys: ['Why structure?', 'CMO tranches', 'Structural credit model', 'CDO overview'] },
       { id: 'credit', title: '24. Credit Risk and Credit Derivatives', keys: ['Reduced-form model', 'Interest rate swaps', 'CDS', 'Risks'] },
       { id: 'cdo', title: '25. CDO Structuring of Credit Risk', keys: ['Balance sheet and arbitrage', 'Cash and synthetic', 'Credit enhancement', 'Risks'] },
       { id: 'equitylinked', title: '26. Equity-Linked Structured Products', keys: ['Wrappers and tax', 'Exotic options', 'Products around the world', 'Pricing'] },

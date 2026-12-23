@@ -231,7 +231,7 @@
 <tr><td>Pure expectations</td><td>expected return is the same at every maturity</td><td>choose according to need</td></tr>
 <tr><td>Liquidity preference</td><td>longer = riskier = higher expected return</td><td>lend long if you can bear it, borrow short</td></tr>
 <tr><td>Market segmentation (preferred habitat)</td><td>premium depends on the borrowers and lenders of that range</td><td>look for the maturity with the highest premium</td></tr></table>
-<p>More detail: <a href="#/cfa1fi/term">The Term Structure of Interest Rates</a>.</p>`],
+<p>More detail: <a href="#/cfa1fi/curves">The Term Structure of Interest Rates</a>.</p>`],
       ['fe-arb', 'Arbitrage, duration', 'Arbitrage-free models and duration', T`
 <deal replicate>
 <p>An <b>arbitrage-free model</b> values an asset from the prices of others. <b>Relative pricing</b>: it does not ask whether the share is worth 50, only what follows from it.</p>
