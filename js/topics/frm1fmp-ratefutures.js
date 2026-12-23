@@ -61,7 +61,7 @@
 
   function vizTb(root) {
     const f = frame(root, 'Theoretical price of a Treasury bond futures', 'The cheapest bond pays 6 every half-year; the last coupon was 60 days ago, the next follows in 122 days, delivery in 270 days, i.e. 148 days after that coupon (183-day period).');
-    const q = slider(f.ctr, { label: 'Quoted price of the bond', min: 90, max: 130, step: 0.5, value: 115, format: n1 }, upd);
+    const q = slider(f.ctr, { label: 'Quoted price of the bond', min: 90, max: 200, step: 0.5, value: 165, format: n1 }, upd);
     const r = slider(f.ctr, { label: 'Interest rate (continuous)', min: 0, max: 0.12, step: 0.005, value: 0.05, format: p1 }, upd);
     const k = slider(f.ctr, { label: 'Conversion factor', min: 0.8, max: 1.7, step: 0.01, value: 1.6, format: n2 }, upd);
     function upd() {
@@ -156,7 +156,7 @@
 <viz vizBill>
 <p>Treasury bonds are quoted in dollars and thirty-seconds: 98-16 means 98.50.</p>`],
       ['rf-tbond', '2. Treasury futures', 'The cheapest is delivered', T`
-<div class="fgrid"><div class="fcard"><span class="flabel">Seller receives</span>$$\text{futures}\cdot CF + \text{accrued}$$</div><div class="fcard"><span class="flabel">Cheapest to deliver</span>$$\min\,(\text{quoted price} - \text{futures}\cdot CF)$$</div><div class="fcard"><span class="flabel">Cost of carry (cash prices)</span>$$F_0 = (S_0 - I)\,e^{rT}$$</div></div>
+<div class="fgrid"><div class="fcard"><span class="flabel">Seller receives</span>$$\text{futures}\cdot CF + \text{accrued}$$</div><div class="fcard" style="grid-column:1/-1"><span class="flabel">Cheapest to deliver</span>$$\min\,(\text{quoted price} - \text{futures}\cdot CF)$$</div><div class="fcard"><span class="flabel">Cost of carry (cash prices)</span>$$F_0 = (S_0 - I)\,e^{rT}$$</div></div>
 <table class="t"><thead><tr><th>Contract</th><th>Deliverable</th></tr></thead><tbody>
 <tr><td>Bond</td><td>remaining maturity 15 to 25 years</td></tr>
 <tr><td>Ultra bond</td><td>above 25 years</td></tr>

@@ -155,7 +155,7 @@
 <viz vizFra>
 <p>Payment at the beginning of the period instead of the end: the same amount, discounted at the realised rate.</p>`],
       ['rt-dur', '3. Duration and convexity', 'Line and curve', T`
-<div class="fgrid"><div class="fcard"><span class="flabel">Macaulay duration</span>$$D = \sum_i t_i\,\frac{c_ie^{-yt_i}}{B}$$</div><div class="fcard"><span class="flabel">Modified (m times compounded)</span>$$D^* = \frac{D}{1 + y/m}$$</div><div class="fcard"><span class="flabel">Dollar duration</span>$$D_{abs} = D^*B,\quad \Delta B = -D_{abs}\,\Delta y$$</div><div class="fcard"><span class="flabel">Convexity (continuous)</span>$$C = \frac{1}{B}\sum_i c_i\,t_i^2\,e^{-yt_i}$$</div></div>
+<div class="fgrid"><div class="fcard"><span class="flabel">Macaulay duration</span>$$D = \sum_i t_i\,\frac{c_ie^{-yt_i}}{B}$$</div><div class="fcard"><span class="flabel">Modified (m times compounded)</span>$$D^* = \frac{D}{1 + y/m}$$</div><div class="fcard" style="grid-column:1/-1"><span class="flabel">Dollar duration</span>$$D_{abs} = D^*B,\quad \Delta B = -D_{abs}\,\Delta y$$</div><div class="fcard"><span class="flabel">Convexity (continuous)</span>$$C = \frac{1}{B}\sum_i c_i\,t_i^2\,e^{-yt_i}$$</div></div>
 <viz vizDur>
 <p>With continuous compounding Macaulay and modified duration coincide. The duration of a portfolio is the average weighted with market values.</p>`],
       ['rt-term', '4. Term structure theories', 'Why the curve rises', T`
