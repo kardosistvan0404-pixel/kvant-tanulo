@@ -503,7 +503,7 @@ KT.subjects = [
       { id: 'econ', file: true, title: '5. Foundations of Financial Economics', keys: ['Efficiency', 'Term structure', 'Arbitrage-free models', 'One-factor models'] },
       { id: 'derivatives', file: true, title: '6. Derivatives and Risk-Neutral Valuation', keys: ['Forwards and cost of carry', 'Futures mechanics', 'Option pricing', 'Sensitivities'] },
       { id: 'measures', file: true, title: '7. Measures of Risk and Performance', keys: ['Risk measures', 'Value at risk', 'Benchmarks', 'Performance ratios'] },
-      { id: 'alpha', title: '8. Alpha, Beta and Hypothesis Testing', keys: ['Ex ante and ex post alpha', 'Return attribution', 'Testing', 'Errors and biases'] },
+      { id: 'alpha', file: true, title: '8. Alpha, Beta and Hypothesis Testing', keys: ['Ex ante and ex post alpha', 'Return attribution', 'Testing', 'Errors and biases'] },
     ],
   },
   {
