@@ -169,7 +169,7 @@
 <li><b>Margin to equity:</b> margin deposited / equity of the account. For typical CTAs 5–20%; close to 100% means maximum leverage with no reserve.</li>
 <li><b>Single-currency margining:</b> the clearing member converts money into the currency required by each exchange, which saves the manager many small currency positions.</li>
 <li><b>Daily settlement:</b> gains can be invested, losses have to be financed; if interest is high, this also affects the result.</li></ul>
-<p>Details of contracts: <a href="#/caia1ra/futures">Commodity Futures</a>.</p>`],
+<p>Details of contracts: <a href="#/caia1ra/commodities">Commodities</a>.</p>`],
       ['lq-var', 'VaR', 'Measuring potential cash needs', T`
 <table class="t"><tr><th>Measure</th><th>What does it say?</th><th>What does it conceal?</th></tr>
 <tr><td><b>Capital at risk (CaR)</b></td><td>loss if every stop-loss is reached on the same day</td><td>gaps beyond the stop; offsetting positions (so it may also overstate)</td></tr>

@@ -617,9 +617,9 @@ KT.subjects = [
       { id: 'pepf', file: true, title: 'Private Equity Portfolio Design (earlier edition)', keys: ['Bottom-up and top-down', 'Core–satellite', 'Diversification', 'Risk and return'] },
       { id: 'perisk', file: true, title: 'Measuring Private Equity Risk (earlier edition)', keys: ['Types of risk', 'Value and cash flow', 'VaR', 'Cash flow at risk'] },
       { id: 'peliq', file: true, title: 'Private Equity Liquidity Management (earlier edition)', keys: ['Commitments', 'Sources of liquidity', 'Forecasting', 'Overcommitment'] },
-      { id: 'rebalance', title: 'Rebalancing Strategies (new)', keys: ['Calendar and range', 'Cost and drift', 'Return effect', 'Illiquid assets'] },
-      { id: 'benchapp', title: 'Choosing a Benchmark in Practice (new)', keys: ['Good benchmark', 'Policy and reference', 'Private assets', 'Traps'] },
-      { id: 'pacing', title: 'Commitment Pacing and Cash Flows (new)', keys: ['Takahashi–Alexander', 'Steady state', 'Stress', 'Overcommitment'] },
+      { id: 'rebalance', file: true, title: 'Rebalancing Strategies (new)', keys: ['Calendar and range', 'Cost and drift', 'Return effect', 'Illiquid assets'] },
+      { id: 'benchapp', file: true, title: 'Choosing a Benchmark in Practice (new)', keys: ['Good benchmark', 'Policy and reference', 'Private assets', 'Traps'] },
+      { id: 'pacing', file: true, title: 'Commitment Pacing and Cash Flows (new)', keys: ['Takahashi–Alexander', 'Steady state', 'Stress', 'Overcommitment'] },
     ],
   },
   {
