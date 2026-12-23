@@ -50,7 +50,7 @@
     const r = slider(f.ctr, { label: 'Correlation of share and bond', min: -0.3, max: 0.35, step: 0.05, value: 0.2, format: n2 }, upd);
     function upd() {
       const W = x => tan(x - RF, RB - RF, r.value), lo = Math.max(0.03, e.value - d.value), hi = e.value + d.value;
-      draw(f.plot, { height: 280, autoFit: false, x: { domain: [0.03, 0.16], label: 'Expected return of the share', format: p0 }, y: { domain: [0, 1], label: 'Weight of the share in the tangency portfolio', format: p0 }, series: [{ type: 'area', data: linspace(lo, hi, 30).map(x => [x, 0, W(x)]), color: C2, opacity: 0.18 }, { type: 'line', data: linspace(0.03, 0.16, 120).map(x => [x, W(x)]), color: C1, width: 3 }, { type: 'points', data: [[e.value, W(e.value)]], color: C1, r: 7 }, { type: 'points', data: [[lo, W(lo)], [hi, W(hi)]], color: C2, r: 5 }] });
+      draw(f.plot, { height: 280, autoFit: false, x: { domain: [0.03, 0.16], label: 'Expected return of the share', format: p0 }, y: { domain: [0, 1], label: 'Weight of the share in the tangency portfolio', format: p0 }, series: [{ type: 'area', data: linspace(lo, hi, 30).map(x => [x, W(x)]), color: C2, opacity: 0.18 }, { type: 'line', data: linspace(0.03, 0.16, 120).map(x => [x, W(x)]), color: C1, width: 3 }, { type: 'points', data: [[e.value, W(e.value)]], color: C1, r: 7 }, { type: 'points', data: [[lo, W(lo)], [hi, W(hi)]], color: C2, r: 5 }] });
       f.out.innerHTML = `<span>“Optimal” weight: <b>${p0(W(e.value))}</b></span><span>If we are wrong: anything between <b>${p0(W(lo))}</b> and <b>${p0(W(hi))}</b></span>`;
       explain(f.calc, [
         ['Excess returns:', T`e_A = ${P(e.value, 2)} - 2.5\% = ${P(e.value - RF, 2)},\qquad e_B = 1.5\%`],

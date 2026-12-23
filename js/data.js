@@ -252,8 +252,8 @@ KT.subjects = [
       { id: 'inference', file: true, title: '7. Estimation and Hypothesis Testing', keys: ['Central limit theorem', 'Confidence interval', 'Errors and power', 'Which test?'] },
       { id: 'portfolio', file: true, title: '8. Return and Risk of a Portfolio', keys: ['Two assets', 'Minimum variance', 'Tangency portfolio', 'Optimal choice'] },
       { id: 'simulation', file: true, title: '9. Simulation', keys: ['Historical', 'Bootstrap', 'Monte Carlo', 'How many paths?'] },
-      { id: 'regression', title: '10. Regression in Finance', keys: ['Least squares', 'ANOVA', 'Prediction', 'Estimating beta'] },
-      { id: 'datascience', title: '11. Financial Data Science', keys: ['Big data', 'Machine learning', 'Overfitting', 'Language models'] },
+      { id: 'regression', file: true, title: '10. Regression in Finance', keys: ['Least squares', 'ANOVA', 'Prediction', 'Estimating beta'] },
+      { id: 'datascience', file: true, title: '11. Financial Data Science', keys: ['Big data', 'Machine learning', 'Overfitting', 'Language models'] },
     ],
   },
   {
