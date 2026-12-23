@@ -54,7 +54,7 @@
       f.out.innerHTML = `<span>Against the median (19.0): <b>${p0(q.value / med - 1)}</b></span><span>Against the line: <b>${p0(q.value / h - 1)}</b></span><span>PEG: <b>${g.value > 0 ? n2(peg) : 'no meaning'}</b></span>`;
       explain(f.calc, [
         ['P/E predicted by the regression:', T`${F(b0, 1)} + ${F(b1, 0)}\cdot ${F(g.value, 3)} = ${F(h, 1)}`],
-        ['Difference from the predicted value:', T`\frac{${F(q.value, 1)}}{${F(h, 1)}} - 1 = ${PP(q.value / h - 1, 0)}`],
+        ['Difference from the predicted value:', T`\frac{${F(q.value, 1)}}{${F(h, 1)}} - 1 = ${P(q.value / h - 1, 0)}`],
         ['PEG: P/E for one percentage point of growth. Lower is more attractive.', g.value > 0 ? T`\frac{${F(q.value, 1)}}{${F(g.value * 100, 1)}} = ${F(peg, 2)}` : null],
         ['A regression says what the market pays, not what is right. If the whole industry is overpriced, so is the line. It is also unstable in time and between samples.', null],
       ]);

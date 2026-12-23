@@ -160,7 +160,7 @@
       f.out.innerHTML = `<span>Premium for illiquidity and uncertainty: <b>${h2(e)}</b></span><span>Break-even default rate: <b>${p1(Math.max(0, be))}</b></span>`;
       explain(f.calc, [
         ['Expected loss:', T`${P(q.value, 2)}\cdot(1 - ${F(r.value, 2)}) = ${P(l, 2)}`],
-        ['What remains:', T`${P(s.value, 2)} - ${P(l, 2)} - ${P(c.value, 2)} = ${PP(e, 2)}`],
+        ['What remains:', T`${P(s.value, 2)} - ${P(l, 2)} - ${P(c.value, 2)} = ${P(e, 2)}`],
         ['Break-even default rate:', T`\frac{${P(s.value, 2)} - ${P(c.value, 2)}}{1 - ${F(r.value, 2)}} = ${P(be, 1)}`],
         ['In a recession defaults rise and recovery falls at the same time, so expected loss may triple.', null],
       ]);
@@ -178,8 +178,8 @@
       f.plot.innerHTML = table(['', 'Effective duration', 'Spread duration', 'From rates', 'From spreads', 'Together'], R.map(r => [r[0], n2(r[1]), n2(r[2]), h1(r[3]), h1(r[4]), h1(r[3] + r[4])]), [1]);
       f.out.innerHTML = `<span>High-yield bond: <b>${h1(h[3] + h[4])}</b></span><span>Leveraged loan: <b>${h1(R[0][3] + R[0][4])}</b></span>`;
       explain(f.calc, [
-        ['High-yield bond:', T`-3.6\cdot(${F(a.value / 100, 2)}\%) - 3.9\cdot(${F(b.value / 100, 2)}\%) = ${PP(h[3] + h[4], 1)}`],
-        ['Leveraged loan:', T`-0.25\cdot(${F(a.value / 100, 2)}\%) - 3.2\cdot(${F(b.value / 100, 2)}\%) = ${PP(R[0][3] + R[0][4], 1)}`],
+        ['High-yield bond:', T`-3.6\cdot(${F(a.value / 100, 2)}\%) - 3.9\cdot(${F(b.value / 100, 2)}\%) = ${P(h[3] + h[4], 1)}`],
+        ['Leveraged loan:', T`-0.25\cdot(${F(a.value / 100, 2)}\%) - 3.2\cdot(${F(b.value / 100, 2)}\%) = ${P(R[0][3] + R[0][4], 1)}`],
         ['In a crisis falling safe yields soften the loss of fixed-rate bonds, but not of floating-rate loans, whose income falls, too.', null],
       ]);
     }

@@ -17,8 +17,8 @@
       f.plot.innerHTML = bars([{ label: 'Reported EBIT', w: z(900), color: MUTED, text: '900' }, st('Pay', a), st('Rent', b), st('Personal expenses', p.value), st('One-off', o.value), { label: 'Normalised EBIT (financial buyer)', w: z(N), color: C1, text: n0(N) }, st('Synergies', y.value), { label: 'For a strategic buyer', w: z(S), color: C4, text: n0(S) }]);
       f.out.innerHTML = `<span>Normalised EBIT: <b>${n0(N)}</b> (${p0(N / 900 - 1)})</span><span>At 7 times EBIT: <b>${n0(N * 7)}</b>, for the strategic buyer at most <b>${n0(S * 7)}</b></span>`;
       explain(f.calc, [
-        ['Pay above the market rate is really profit:', T`${s.value} - 150 = ${FP(a, 0)}`],
-        ['Rent below the market rate makes profit look too good:', T`${r.value} - 200 = ${FP(b, 0)}`],
+        ['Pay above the market rate is really profit:', T`${s.value} - 150 = ${F(a, 0)}`],
+        ['Rent below the market rate makes profit look too good:', T`${r.value} - 200 = ${F(b, 0)}`],
         ['Together:', T`900 + ${FP(a, 0)} + ${FP(b, 0)} + ${p.value} + ${o.value} = ${F(N, 0)}`],
         ['If the property is not needed for operation, or is leased from the owner, it is better valued separately.', null],
       ]);

@@ -111,7 +111,7 @@
       explain(f.calc, [
         ['Purchase of the class:', T`300\cdot ${F(p.value / 100, 2)} = ${F(I, 0)}`],
         ['Value of new shares:', T`\max(0;\ ${v.value} - 400 - ${c.value}) = ${F(W, 0)}`],
-        M > 0 ? ['Return:', T`\left(\frac{${F(W, 0)}}{${F(I, 0)}}\right)^{1/${F(t.value, 1)}} - 1 = ${PP(r, 1)}`] : ['Nothing remains for the class: value broke in the senior loan.', null],
+        M > 0 ? ['Return:', T`\left(\frac{${F(W, 0)}}{${F(I, 0)}}\right)^{1/${F(t.value, 1)}} - 1 = ${P(r, 1)}`] : ['Nothing remains for the class: value broke in the senior loan.', null],
         ['As a bond, gain ends at face value; as an owner it does not. This is why long-term investors choose the class where the value breaks. Voting needs a stake: above one third it can block a plan, above two thirds it can carry it in its class.', null],
       ]);
     }

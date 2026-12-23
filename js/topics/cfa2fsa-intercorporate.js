@@ -95,7 +95,7 @@
         ['Full goodwill: value of the whole company calculated from the price, minus net assets at fair value.', T`\frac{${p.value}}{${F(a, 2)}} - 400 = ${F(full, 1)}`],
         ['Partial goodwill: only our part.', T`${p.value} - ${F(a, 2)}\cdot 400 = ${F(part, 1)}`],
         ['Test in one step: carrying value above the value of the unit, but at most the goodwill.', T`\min\left(${F(Math.max(0, full), 1)};\ \max(0;\ ${F(car, 1)} - ${v.value})\right) = ${F(l1, 1)}`],
-        ['Two steps: if there is an impairment, implied goodwill has to be recalculated from the present values.', T`${v.value} - ${n.value} = ${FP(v.value - n.value, 0)},\qquad \text{loss} = ${F(l2, 1)}`],
+        ['Two steps: if there is an impairment, implied goodwill has to be recalculated from the present values.', T`${v.value} - ${n.value} = ${F(v.value - n.value, 0)},\qquad \text{loss} = ${F(l2, 1)}`],
         ['The impairment does not touch cash and cannot be reversed. But it is a confession: we paid too much.', null],
       ]);
     }

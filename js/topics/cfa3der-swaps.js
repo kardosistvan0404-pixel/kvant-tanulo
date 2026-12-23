@@ -58,7 +58,7 @@
       f.plot.innerHTML = table(['Bond', 'Price', 'Conversion factor', 'Amount received', 'Gain or loss'], b.map((x, i) => ['ABC'[i], F(x.value, 2), F(cf[i], 4), F(q.value * cf[i], 2), h2(L[i])]), [m]);
       f.out.innerHTML = `<span>Cheapest to deliver: <b>bond ${'ABC'[m]}</b></span>`;
       explain(f.calc, [
-        ...b.map((x, i) => ['Bond ' + 'ABC'[i] + ':', T`${F(q.value, 2)}\cdot ${cf[i]} - ${F(x.value, 2)} = ${FP(L[i], 2)}`]),
+        ...b.map((x, i) => ['Bond ' + 'ABC'[i] + ':', T`${F(q.value, 2)}\cdot ${cf[i]} - ${F(x.value, 2)} = ${F(L[i], 2)}`]),
         ['The seller chooses the smallest loss. If yields are above the notional coupon, long-duration bonds tend to be cheapest; if below, short-duration ones.', null],
         ['If the cheapest bond changes, the duration of the futures changes as well: this is a risk of the hedge.', null],
       ]);
@@ -141,8 +141,8 @@
       f.out.innerHTML = `<span><b>${s.value === l.value ? 'Flat curve' : c ? 'Contango' : 'Backwardation'}</b></span><span>3-month futures: <b>${F(F3, 2)}</b></span><span>Buyer’s result: <b>${h2(x.value - F3)} points</b></span><span>If the index stays: <b>${h2(s.value - F3)}</b></span>`;
       explain(f.calc, [
         ['The price of the futures is an expectation, not a cost of carry: the index itself cannot be bought.', null],
-        ['Result at expiry:', T`${F(x.value, 1)} - ${F(F3, 2)} = ${FP(x.value - F3, 2)}`],
-        ['Roll yield if nothing happens:', T`${F(s.value, 1)} - ${F(F3, 2)} = ${FP(s.value - F3, 2)}`],
+        ['Result at expiry:', T`${F(x.value, 1)} - ${F(F3, 2)} = ${F(x.value - F3, 2)}`],
+        ['Roll yield if nothing happens:', T`${F(s.value, 1)} - ${F(F3, 2)} = ${F(s.value - F3, 2)}`],
         ['In contango the buyer of insurance loses month by month, the seller earns, until one bad week takes it all.', null],
       ]);
     }
