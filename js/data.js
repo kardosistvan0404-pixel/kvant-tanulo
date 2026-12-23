@@ -379,8 +379,8 @@ KT.subjects = [
     id: 'cfa2pm', lang: 'en', title: 'CFA Level II: Portfolio Management', short: 'CFA II Portfolio',
     desc: 'The portfolio readings of CFA Level II: exchange-traded funds, factor models, value at risk, testing strategies on the past, the economy behind asset prices, and what makes a manager worth the fee. In English.',
     topics: [
-      { id: 'etf', title: '35. Exchange-Traded Funds: Mechanics and Applications', keys: ['Creation and redemption', 'Tracking error', 'Premium and discount', 'Total cost'] },
-      { id: 'factors', title: '36. Using Multifactor Models', keys: ['Arbitrage pricing theory', 'Three kinds of factors', 'Active risk', 'Carhart model'] },
+      { id: 'etf', file: true, title: '35. Exchange-Traded Funds: Mechanics and Applications', keys: ['Creation and redemption', 'Tracking error', 'Premium and discount', 'Total cost'] },
+      { id: 'factors', file: true, title: '36. Using Multifactor Models', keys: ['Arbitrage pricing theory', 'Three kinds of factors', 'Active risk', 'Carhart model'] },
       { id: 'var', title: '37. Measuring and Managing Market Risk', keys: ['Three VaR methods', 'CVaR and relatives', 'Stress and sensitivity', 'Risk budgets'] },
       { id: 'backtest', title: '38. Backtesting and Simulation', keys: ['Rolling window', 'Biases', 'Historical and Monte Carlo', 'Fat tails, copulas'] },
       { id: 'macro', title: '39. Economics and Investment Markets', keys: ['Real rates and utility', 'Yield curve and cycle', 'Risk premiums', 'Break-even inflation'] },
