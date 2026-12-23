@@ -288,8 +288,8 @@
         ['Decision', 'The stricter one: 56 million. If the rate rose to 7%, coverage would allow only 49.5 million.']]],
       ['Value of a mortgage', 'Remaining 180 monthly payments of 1,000. The contractual rate is 6%, the market rate 4.2%. Balance and market value? Is it worth refinancing for 5,000?', [
         ['Balance', T`$$1000\cdot\frac{1 - 1.005^{-180}}{0.005} = 118\,504$$`],
-        ['Market value', T`$$1000\cdot\frac{1 - 1.0035^{-180}}{0.0035} = 133\,377$$`],
-        ['Gain', T`$$133\,377 - 118\,504 - 5\,000 = 9\,873 \gt 0$$`]]],
+        ['Market value', T`$$1000\cdot\frac{1 - 1.0035^{-180}}{0.0035} = 133\,378$$`],
+        ['Gain', T`$$133\,378 - 118\,504 - 5\,000 = 9\,874 \gt 0$$`]]],
     ],
     mcq: [
       ['Which one is most characteristic of core real estate?', ['a large part of return comes from income', 'high leverage', 'development risk', 'high vacancy'], 0, ''],
