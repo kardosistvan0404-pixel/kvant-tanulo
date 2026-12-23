@@ -515,7 +515,7 @@ KT.subjects = [
       { id: 'other', file: true, title: '11. Other Real Assets', keys: ['Commodity producers', 'Infrastructure', 'Intellectual property', 'Art'] },
       { id: 'mortgages', file: true, title: '12. Real Estate Assets and Debt', keys: ['Real estate styles', 'Residential mortgages', 'Commercial mortgages', 'MBS and REITs'] },
       { id: 'property', file: true, title: '13. Real Estate Equity', keys: ['Development as options', 'Income approach', 'Vehicles', 'Equity REIT returns'] },
-      { id: 'infra', title: 'Infrastructure and Infrastructure Debt (new)', keys: ['Defensive features', 'Life cycle and styles', 'Project finance', 'Infrastructure debt'] },
+      { id: 'infra', file: true, title: 'Infrastructure and Infrastructure Debt (new)', keys: ['Defensive features', 'Life cycle and styles', 'Project finance', 'Infrastructure debt'] },
     ],
   },
   {
