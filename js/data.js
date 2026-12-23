@@ -326,10 +326,10 @@ KT.subjects = [
     id: 'cfa2corp', lang: 'en', title: 'CFA Level II: Corporate Issuers', short: 'CFA II Corporate',
     desc: 'The corporate readings of CFA Level II: paying out cash, environmental and social factors, a deeper look at the cost of capital, and restructuring. In English.',
     topics: [
-      { id: 'payout', title: '15. Dividends and Share Repurchases', keys: ['Dividend theories', 'Effective tax rate', 'Payout policies', 'Buybacks and EPS'] },
-      { id: 'esg', title: '16. ESG in Investment Analysis', keys: ['Ownership structures', 'Materiality', 'Climate risk', 'Adjusting valuations'] },
-      { id: 'costcapital', title: '17. Cost of Capital: Advanced Topics', keys: ['Top-down and bottom-up', 'Equity risk premium', 'Build-up method', 'Private and foreign companies'] },
-      { id: 'restructuring', title: '18. Corporate Restructuring', keys: ['Investment and divestment', 'Three-step evaluation', 'Merger pro forma', 'Leveraged buyout'] },
+      { id: 'payout', file: true, title: '15. Dividends and Share Repurchases', keys: ['Dividend theories', 'Effective tax rate', 'Payout policies', 'Buybacks and EPS'] },
+      { id: 'esg', file: true, title: '16. ESG in Investment Analysis', keys: ['Ownership structures', 'Materiality', 'Climate risk', 'Adjusting valuations'] },
+      { id: 'costcapital', file: true, title: '17. Cost of Capital: Advanced Topics', keys: ['Top-down and bottom-up', 'Equity risk premium', 'Build-up method', 'Private and foreign companies'] },
+      { id: 'restructuring', file: true, title: '18. Corporate Restructuring', keys: ['Investment and divestment', 'Three-step evaluation', 'Merger pro forma', 'Leveraged buyout'] },
     ],
   },
   {
