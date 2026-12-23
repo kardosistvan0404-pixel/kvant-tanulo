@@ -188,6 +188,21 @@ KT.subjects = [
     ],
   },
   {
+    id: 'cfa1der', lang: 'en', title: 'CFA Level I: Derivatives', short: 'CFA I Derivatives',
+    desc: 'The derivatives readings of CFA Level I: what is agreed today about the future, who uses it and why, and how arbitrage alone tells the price of a forward, a swap and an option. In English.',
+    topics: [
+      { id: 'markets', file: true, title: '66. Derivative Instruments and Markets', keys: ['Underlying', 'Long and short', 'Exchange and OTC', 'Central clearing'] },
+      { id: 'instruments', file: true, title: '67. Forwards, Futures, Swaps, Options, Credit Derivatives', keys: ['Margin and daily settlement', 'Payoff and profit', 'CDS', 'Commitment or claim'] },
+      { id: 'uses', file: true, title: '68. Benefits, Risks and Uses of Derivatives', keys: ['Leverage', 'Basis risk', 'Hedge accounting', 'Issuers and investors'] },
+      { id: 'carry', file: true, title: '69. Arbitrage, Replication and Cost of Carry', keys: ['Cash and carry', 'Replication', 'Costs and benefits', 'Currency forwards'] },
+      { id: 'forwards', file: true, title: '70–71. Pricing and Valuation of Forwards and Futures', keys: ['Value during the life', 'Implied forward rates', 'FRA', 'Convexity bias'] },
+      { id: 'swaps', file: true, title: '72. Pricing and Valuation of Swaps', keys: ['Series of forwards', 'Par swap rate', 'Value of a swap', 'Fixed and floating side'] },
+      { id: 'options', file: true, title: '73. Pricing and Valuation of Options', keys: ['Moneyness', 'Time value', 'Price bounds', 'Six factors'] },
+      { id: 'parity', file: true, title: '74. Put–Call Parity', keys: ['Protective put', 'Fiduciary call', 'Synthetic positions', 'Equity as a call option'] },
+      { id: 'binomial', file: true, title: '75. One-Period Binomial Model', keys: ['Hedge ratio', 'Riskless portfolio', 'Risk-neutral probability', 'Call and put'] },
+    ],
+  },
+  {
     id: 'frm', title: 'FRM 1: Pénzügyi piacok és termékek', short: 'FRM',
     desc: 'Az FRM Part 1 vizsga 3. könyvének 20 fejezete: intézmények, határidős ügyletek, opciók, kamatok, swapok. Sok elmélet, mintaválaszokkal.',
     topics: [

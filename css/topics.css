@@ -2,7 +2,7 @@
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; max-width: 100%; }
 .hero-formula, .fcard, .formula, .derive, .ans { max-width: 100%; overflow-x: auto; }
 .viz { overflow: hidden; }
-table.t { display: block; max-width: 100%; overflow-x: auto; }
+table.t { display: block; max-width: 100%; overflow-x: auto; position: relative; }
 /* vízszintes sávdiagram (HTML) */
 .hbars { display: grid; gap: 6px; margin: 8px 0 4px; }
 .hbar { display: grid; grid-template-columns: minmax(80px, 130px) minmax(0, 1fr) 70px; align-items: center; gap: 10px; font-size: 13.5px; }

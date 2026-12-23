@@ -42,10 +42,12 @@
     chiPdf: (x, v) => x <= 0 ? 0 : Math.exp((v / 2 - 1) * Math.log(x) - x / 2 - v / 2 * Math.LN2 - lg(v / 2)),
     fPdf: (x, a, b) => x <= 0 ? 0 : Math.exp(lg((a + b) / 2) - lg(a / 2) - lg(b / 2) + a / 2 * Math.log(a / b) + (a / 2 - 1) * Math.log(x) - (a + b) / 2 * Math.log(1 + a * x / b)),
   };
+  // tízezertől ezres tagolás
+  const grp = d => v => Math.abs(v) >= 9999.5 ? thousands(num(d)(v), ',') : num(d)(v), grpTex = (v, d = 2) => Math.abs(v) >= 9999.5 ? thousands(fmtTex(v, d), '{,}') : fmtTex(v, d);
   // Segédek a fejezetek ábráihoz
   KT.tools = {
-    ...K, num, pct, p0, p1, p2, n0, n1, n2, n3, n4, F: fmtTex, P: pTex, explain: K.en.explain,
-    FP: (v, d = 2) => v < 0 ? `(${fmtTex(v, d)})` : fmtTex(v, d), PP: (v, d = 2) => v < 0 ? `(${pTex(v, d)})` : pTex(v, d),
+    ...K, num, pct, p0, p1, p2, n0: grp(0), n1: grp(1), n2: grp(2), n3: grp(3), n4: grp(4), F: grpTex, P: pTex, explain: K.en.explain,
+    FP: (v, d = 2) => v < 0 ? `(${grpTex(v, d)})` : grpTex(v, d), PP: (v, d = 2) => v < 0 ? `(${pTex(v, d)})` : pTex(v, d),
     C1: 'var(--series-1)', C2: 'var(--series-2)', C3: 'var(--series-3)', C4: 'var(--neon-amber)', C5: 'var(--neon-violet)', MUTED: 'var(--text-secondary)',
     // tengelyfeliratok: tizedes csak ott, ahol a beosztás igényli
     an: v => (whole(v) ? n0 : whole(v * 10) ? n1 : n2)(v), ap: v => (whole(v * 100) ? p0 : whole(v * 1000) ? p1 : p2)(v),
