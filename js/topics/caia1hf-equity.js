@@ -117,7 +117,7 @@
     const s = slider(f.ctr, { label: 'Tracking error', min: 0.01, max: 0.15, step: 0.005, value: 0.05, format: p1 }, upd);
     function upd() {
       const g = n => i.value * Math.sqrt(n), I = g(b.value), J = g(b.value * x.value), X = linspace(0, 500, 60);
-      draw(f.plot, { height: 210, x: { domain: [0, 500], label: 'Breadth', format: n0 }, y: { domain: [0, Math.max(0.2, g(500) * 1.1, J * 1.05)], label: 'Information ratio', format: n1 }, legend: [{ label: 'long only', color: C1 }, { label: 'with short selling', color: C3 }], series: [{ type: 'line', data: X.map(n => [n, g(n)]), color: C1, width: 3 }, { type: 'line', data: X.map(n => [n, g(n * x.value)]), color: C3, width: 3 }, { type: 'points', data: [[b.value, I]], color: C1, r: 7 }, { type: 'points', data: [[b.value, J]], color: C3, r: 7 }] });
+      draw(f.plot, { height: 210, x: { domain: [0, 500], label: 'Breadth', format: n0 }, y: { domain: [0, Math.max(0.2, g(500 * x.value) * 1.05)], label: 'Information ratio', format: n1 }, legend: [{ label: 'long only', color: C1 }, { label: 'with short selling', color: C3 }], series: [{ type: 'line', data: X.map(n => [n, g(n)]), color: C1, width: 3 }, { type: 'line', data: X.map(n => [n, g(n * x.value)]), color: C3, width: 3 }, { type: 'points', data: [[b.value, I]], color: C1, r: 7 }, { type: 'points', data: [[b.value, J]], color: C3, r: 7 }] });
       f.out.innerHTML = `<span>Long only: <b>${n2(I)}</b></span><span>With short selling: <b>${n2(J)}</b></span><span>Expected alpha: <b>${p1(I * s.value)}</b> and <b>${p1(J * s.value)}</b></span>`;
       explain(f.calc, [
         ['Long only:', T`${F(i.value, 3)}\cdot\sqrt{${b.value}} = ${F(I, 2)}`],
