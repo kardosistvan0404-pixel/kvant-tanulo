@@ -240,6 +240,23 @@ KT.subjects = [
     ],
   },
   {
+    id: 'cfa1q27', lang: 'en', title: 'CFA Level I 2027: New Quantitative Modules', short: 'CFA I 2027 Quant',
+    desc: 'The eleven rebuilt Quantitative Methods modules of the 2027 curriculum, as separate chapters beside the 2026 readings: from returns to portfolio mathematics, simulation, regression and data science. In English.',
+    topics: [
+      { id: 'returns', file: true, title: '1. Returns of Financial Assets', keys: ['Holding period return', 'Three averages', 'Log return', 'From gross to real'] },
+      { id: 'types', file: true, title: '2. Types of Financial Returns', keys: ['Income and price', 'Foreign investments', 'Return of an option', 'Relative growth'] },
+      { id: 'benchmark', file: true, title: '3. Benchmarking Returns', keys: ['Time-weighted', 'Money-weighted', 'Index weighting', 'Divisor and rebalancing'] },
+      { id: 'tvm', title: '4. Time Value of Money in Finance', keys: ['One formula, many shapes', 'What does the price assume?', 'Forward rates', 'Replication'] },
+      { id: 'stats', title: '5. Statistical Characteristics', keys: ['Location', 'Downside risk', 'Skewness and kurtosis', 'Covariance'] },
+      { id: 'distributions', title: '6. Statistical Distributions', keys: ['Binomial and Poisson', 'Normal', 'Lognormal prices', 'Bayes'] },
+      { id: 'inference', title: '7. Estimation and Hypothesis Testing', keys: ['Central limit theorem', 'Confidence interval', 'Errors and power', 'Which test?'] },
+      { id: 'portfolio', title: '8. Return and Risk of a Portfolio', keys: ['Two assets', 'Minimum variance', 'Tangency portfolio', 'Optimal choice'] },
+      { id: 'simulation', title: '9. Simulation', keys: ['Historical', 'Bootstrap', 'Monte Carlo', 'How many paths?'] },
+      { id: 'regression', title: '10. Regression in Finance', keys: ['Least squares', 'ANOVA', 'Prediction', 'Estimating beta'] },
+      { id: 'datascience', title: '11. Financial Data Science', keys: ['Big data', 'Machine learning', 'Overfitting', 'Language models'] },
+    ],
+  },
+  {
     id: 'frm', title: 'FRM 1: Pénzügyi piacok és termékek', short: 'FRM',
     desc: 'Az FRM Part 1 vizsga 3. könyvének 20 fejezete: intézmények, határidős ügyletek, opciók, kamatok, swapok. Sok elmélet, mintaválaszokkal.',
     topics: [
