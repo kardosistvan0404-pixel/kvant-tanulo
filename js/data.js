@@ -468,7 +468,7 @@ KT.subjects = [
       { id: 'debt', file: true, title: 'M4. Private Debt', keys: ['Leveraged loans', 'Mezzanine and unitranche', 'Ratios', 'Valuation'] },
       { id: 'special', file: true, title: 'M5. Private Special Situations', keys: ['Distressed debt', 'Financing alternatives', 'Dislocation', 'Valuation'] },
       { id: 'realestate', file: true, title: 'M6. Private Real Estate Investments', keys: ['Value drivers', 'Due diligence', 'Timber and farmland', 'Risk and return'] },
-      { id: 'infra', title: 'M7. Infrastructure', keys: ['Forms of investment', 'Project life cycle', 'Debt and equity', 'Valuation'] },
+      { id: 'infra', file: true, title: 'M7. Infrastructure', keys: ['Forms of investment', 'Project life cycle', 'Debt and equity', 'Valuation'] },
     ],
   },
   {
