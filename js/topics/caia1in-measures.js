@@ -34,7 +34,7 @@
     function upd() {
       const R = rng(seed), V = [100]; for (let i = 1; i <= 756; i++) V.push(V[i - 1] * Math.exp((0.06 - v.value ** 2 / 2) / 252 + v.value / Math.sqrt(252) * normal(R)));
       const dd = a => { let h = -1, H = 0, w = [0, 0, 0]; a.forEach(([i, x]) => { if (x > h) { h = x; H = i; } if (1 - x / h > w[0]) w = [1 - x / h, H, i]; }); return w; }, all = V.map((x, i) => [i, x]), ob = all.filter(q => q[0] % k.value === 0), A = dd(all), B = dd(ob), ys = V;
-      draw(f.plot, { height: 210, x: { domain: [0, 756], label: 'Trading days', format: n0 }, y: { domain: [Math.min(...ys) * 0.95, Math.max(...ys) * 1.03], label: 'Value', format: n0 }, legend: [{ label: 'daily', color: C1 }, { label: 'observed', color: C4 }], series: [{ type: 'line', data: all, color: C1, width: 1.5 }, { type: 'line', data: ob, color: C4, width: 2.5 }, ...(A[0] ? [{ type: 'segment', data: [[A[1], V[A[1]]], [A[2], V[A[2]]]], color: C2, width: 2 }] : [])] });
+      draw(f.plot, { height: 210, x: { domain: [0, 756], label: 'Trading days', format: n0 }, y: { domain: [Math.min(...ys) * 0.95, Math.max(...ys) * 1.03], label: 'Value', format: n0 }, legend: [{ label: 'daily', color: C1 }, { label: 'observed', color: C4 }], series: [{ type: 'line', data: all, color: C1, width: 1.5 }, { type: 'line', data: ob, color: C4, width: 2.5 }, ...(A[0] ? [{ type: 'line', data: [[A[1], V[A[1]]], [A[2], V[A[2]]]], color: C2, width: 2 }] : [])] });
       f.out.innerHTML = `<span>Maximum drawdown, daily: <b>${p1(A[0])}</b></span><span>With rarer observation: <b>${p1(B[0])}</b></span><span>Recovery requires <b>${h1(1 / (1 - A[0]) - 1)}</b></span>`;
       explain(f.calc, [
         ['Peak and later lowest point:', T`${F(V[A[1]], 1)}\to ${F(V[A[2]], 1)}`],
