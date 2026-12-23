@@ -498,7 +498,7 @@ KT.subjects = [
     topics: [
       { id: 'what', file: true, title: '1. What Is an Alternative Investment?', keys: ['Four categories', 'Structures', 'Return characteristics', 'Goals of investing'] },
       { id: 'environment', file: true, title: '2. The Environment of Alternative Investments', keys: ['Participants', 'Fund structures', 'Regulation and liquid alternatives', 'Taxes and short selling'] },
-      { id: 'quant', title: '3. Quantitative Foundations', keys: ['Compounding and log returns', 'Notional principal', 'IRR and its traps', 'Waterfalls and carried interest'] },
+      { id: 'quant', file: true, title: '3. Quantitative Foundations', keys: ['Compounding and log returns', 'Notional principal', 'IRR and its traps', 'Waterfalls and carried interest'] },
       { id: 'stats', title: '4. Statistical Foundations', keys: ['Moments and shape', 'Correlation and beta', 'Autocorrelation', 'Normality and volatility models'] },
       { id: 'econ', title: '5. Foundations of Financial Economics', keys: ['Efficiency', 'Term structure', 'Arbitrage-free models', 'One-factor models'] },
       { id: 'derivatives', title: '6. Derivatives and Risk-Neutral Valuation', keys: ['Forwards and cost of carry', 'Futures mechanics', 'Option pricing', 'Sensitivities'] },
