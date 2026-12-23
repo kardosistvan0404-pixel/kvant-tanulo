@@ -725,9 +725,9 @@ KT.subjects = [
       { id: 'apt', file: true, title: '6. Arbitrage Pricing Theory and Multifactor Models', keys: ['APT', 'Factor betas', 'Factor hedging', 'Fama–French'] },
       { id: 'data', file: true, title: '7. Risk Data Aggregation and Reporting', keys: ['BCBS 239', 'Governance', 'Data architecture', 'Reporting'] },
       { id: 'erm', file: true, title: '8. Enterprise Risk Management', keys: ['Silos', 'ERM framework', 'Risk culture', 'Scenario analysis'] },
-      { id: 'disasters', title: '9. Learning From Financial Disasters', keys: ['Funding liquidity', 'Hedging gone wrong', 'Rogue trading', 'Governance and cyber'] },
-      { id: 'crisis', title: '10. Anatomy of the Great Financial Crisis', keys: ['Subprime', 'Short-term funding', 'Systemic risk', 'Central banks'] },
-      { id: 'ethics', title: '11. GARP Code of Conduct', keys: ['Principles', 'Professional standards', 'Conflicts of interest', 'Sanctions'] },
+      { id: 'disasters', file: true, title: '9. Learning From Financial Disasters', keys: ['Funding liquidity', 'Hedging gone wrong', 'Rogue trading', 'Governance and cyber'] },
+      { id: 'crisis', file: true, title: '10. Anatomy of the Great Financial Crisis', keys: ['Subprime', 'Short-term funding', 'Systemic risk', 'Central banks'] },
+      { id: 'ethics', file: true, title: '11. GARP Code of Conduct', keys: ['Principles', 'Professional standards', 'Conflicts of interest', 'Sanctions'] },
     ],
   },
   {
