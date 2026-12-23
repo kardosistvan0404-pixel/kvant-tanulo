@@ -182,9 +182,9 @@ KT.subjects = [
       { id: 'duration', file: true, title: '56–58. Interest Rate Risk, Duration and Convexity', keys: ['Sources of return', 'Macaulay and modified duration', 'PVBP', 'Convexity'] },
       { id: 'curverisk', file: true, title: '59. Curve-Based and Empirical Risk Measures', keys: ['Effective duration', 'Negative convexity', 'Key rate duration', 'Empirical duration'] },
       { id: 'credit', file: true, title: '60. Credit Risk', keys: ['Default probability and loss', 'Ratings', 'Credit spreads', 'Effect on price'] },
-      { id: 'issuers', title: '61–62. Credit Analysis of Governments and Corporations', keys: ['Sovereign factors', 'Credit ratios', 'Priority of claims', 'Notching'] },
-      { id: 'abs', title: '63–64. Securitization and Asset-Backed Securities', keys: ['Parties and process', 'Covered bonds', 'Credit enhancement', 'CDO and CLO'] },
-      { id: 'mbs', title: '65. Mortgage-Backed Securities', keys: ['Prepayment risk', 'Pass-throughs', 'CMO tranches', 'Commercial mortgages'] },
+      { id: 'issuers', file: true, title: '61–62. Credit Analysis of Governments and Corporations', keys: ['Sovereign factors', 'Credit ratios', 'Priority of claims', 'Notching'] },
+      { id: 'abs', file: true, title: '63–64. Securitization and Asset-Backed Securities', keys: ['Parties and process', 'Covered bonds', 'Credit enhancement', 'CDO and CLO'] },
+      { id: 'mbs', file: true, title: '65. Mortgage-Backed Securities', keys: ['Prepayment risk', 'Pass-throughs', 'CMO tranches', 'Commercial mortgages'] },
     ],
   },
   {
