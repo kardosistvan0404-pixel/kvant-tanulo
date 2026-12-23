@@ -167,7 +167,11 @@
 <p><b>4. Our own trading would not have changed prices.</b> Many follow well-known factors, and their premium shrinks.</p>
 </div>`],
       ['bt-roll', 'Three steps', 'The three steps of backtesting', T`
-<div class="compare"><div><h4>1. Strategy design</h4><p>Hypothesis with an economic reason; goals; rules. Parameters: universe, definition of return and currency, benchmark, frequency of rebalancing (usually monthly), start and end.</p></div><div><h4>2. Historical simulation</h4><p>At every date, portfolio according to the rules, with data known then; rolling window. <b>3. Evaluation:</b> return, volatility, Sharpe, Sortino, drawdown, turnover, concentration.</p></div></div>
+<ol class="steps">
+<li><b>Strategy design</b><p>Hypothesis with an economic reason; goals; rules. Parameters: universe, definition of return and currency, benchmark, frequency of rebalancing (usually monthly), start and end.</p></li>
+<li><b>Historical investment simulation</b><p>At every date a portfolio according to the rules, using only data known then, with a rolling window.</p></li>
+<li><b>Analysis of output</b><p>Return, volatility, Sharpe, Sortino, drawdown, turnover, concentration.</p></li>
+</ol>
 <viz roll>
 <viz met>
 <h3>Several factors together</h3>
