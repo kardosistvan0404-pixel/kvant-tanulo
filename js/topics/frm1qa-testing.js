@@ -2,7 +2,7 @@
    All explanations, examples and questions are original. */
 (function () {
   const T = String.raw;
-  const { draw, slider, button, frame, explain, bars, table, caseLab, F, P, p0, p1, p2, n0, n1, n2, n3, n4, C1, C2, C3, C4, C5, MUTED, linspace, rng, normal, normPdf, normCdf, normInv, mean, sdev, hist, band, mols, tree, sp } = KT.tools;
+  const { draw, slider, button, frame, explain, bars, table, caseLab, F, P, p0, p1, p2, n0, n1, n2, n3, n4, C1, C2, C3, C4, C5, MUTED, linspace, rng, normal, normPdf, normCdf, normInv, mean, sdev, hist, band, mols, tree, sp, FP, PP, tCdf, tInv, tPdf, chiCdf, chiInv, chiPdf, fCdf, fInv, fPdf } = KT.tools;
   const h1 = sp(p1), h0 = sp(p0), h2 = sp(p2), s1 = sp(n1), s2 = sp(n2), s0 = sp(n0);
 
   function vizTest(root) {
@@ -85,7 +85,7 @@
     const f = frame(root, 'What does 95% confidence mean?', 'Forty analysts each draw their own sample. True mean: 5.');
     const c = slider(f.ctr, { label: 'Critical value (1.96 = 95%)', min: 0.5, max: 3, step: 0.02, value: 1.96, format: n2 }, upd);
     const n = slider(f.ctr, { label: 'Observations each', min: 10, max: 200, step: 10, value: 50, format: n0 }, upd);
-    const s = slider(f.ctr, { label: 'New draw', min: 1, max: 20, step: 1, value: 3, format: n0 }, upd);
+    const s = slider(f.ctr, { label: 'New draw', min: 1, max: 20, step: 1, value: 2, format: n0 }, upd);
     function upd() {
       const R = rng(s.value * 17), se = 10 / Math.sqrt(n.value), I = Array.from({ length: 40 }, () => 5 + se * normal(R)), miss = I.filter(m => Math.abs(m - 5) > c.value * se).length;
       draw(f.plot, { height: 230, x: { domain: [0, 41], label: 'Analyst', format: n0 }, y: { domain: [-9, 19], label: 'Interval', format: n0 }, series: I.map((m, i) => ({ type: 'line', data: [[i + 1, Math.max(-9, m - c.value * se)], [i + 1, Math.min(19, m + c.value * se)]], color: Math.abs(m - 5) > c.value * se ? C2 : C1, width: 3 })).concat([{ type: 'hline', value: 5, color: C4 }]) });
