@@ -24,7 +24,7 @@
     upd();
   }
 
-  const R = rng(17), ret = (() => { let v = 1e-4, o = []; for (let i = 0; i < 500; i++) { const s = i > 280 && i < 330 ? 2.3 : 1, u = Math.sqrt(v) * normal(R) * s; o.push(u); v = 0.000004 + 0.09 * u * u + 0.87 * v; } return o; })();
+  const R = rng(17), ret = (() => { let v = 1e-4, o = []; for (let i = 0; i < 500; i++) { const s = i > 280 && i < 330 ? 2.3 : 1, u = Math.sqrt(v) * normal(R) * s; o.push(u); v = 0.000004 + 0.09 * (u / s) ** 2 + 0.87 * v; } return o; })();
   function vizEw(root) {
     const f = frame(root, 'EWMA against the moving average', '500 artificial daily returns with a crisis from day 280.');
     const l = slider(f.ctr, { label: 'λ of the EWMA', min: 0.8, max: 0.995, step: 0.005, value: 0.94, format: n3 }, upd);
@@ -161,7 +161,7 @@
 </tbody></table>
 <p>A <b>regime-switching</b> model lets parameters jump between a few conditions. If only the mean changed, the unconditional distribution would hardly have fat tails; changing volatility is what creates them.</p>`],
       ['vl-ewma', '2. EWMA', 'The new counts more', T`
-<div class="fgrid"><div class="fcard"><span class="flabel">Equal weights</span>$$\sigma_n^2 = \frac1m\sum_{i=1}^m u_{n-i}^2$$</div><div class="fcard"><span class="flabel">EWMA</span>$$\sigma_n^2 = \lambda\sigma_{n-1}^2 + (1-\lambda)u_{n-1}^2$$</div><div class="fcard"><span class="flabel">Covariance</span>$$cov_n = \lambda\,cov_{n-1} + (1-\lambda)x_{n-1}y_{n-1}$$</div></div>
+<div class="fgrid"><div class="fcard"><span class="flabel">Equal weights</span>$$\sigma_n^2 = \frac1m\sum_{i=1}^m u_{n-i}^2$$</div><div class="fcard"><span class="flabel">EWMA</span>$$\sigma_n^2 = \lambda\sigma_{n-1}^2 + (1-\lambda)u_{n-1}^2$$</div><div class="fcard" style="grid-column:1/-1"><span class="flabel">Covariance</span>$$cov_n = \lambda\,cov_{n-1} + (1-\lambda)x_{n-1}y_{n-1}$$</div></div>
 <viz vizEw>
 <viz vizCov>
 <h3>Other ways of weighting history</h3>
