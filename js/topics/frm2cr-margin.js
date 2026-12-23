@@ -8,7 +8,7 @@
   const sg = x => (x < 0 ? '−' : '') + n1(Math.abs(x));
   function vizCsa(root) {
     const f = frame(root, 'Calculating a margin call', 'Amounts in million, from our point of view.');
-    const V = slider(f.ctr, { label: 'Value of the portfolio for us', min: -40, max: 60, step: 0.5, value: 26.3, format: sg }, upd);
+    const V = slider(f.ctr, { label: 'Value of the portfolio for us', min: -40, max: 60, step: 0.1, value: 26.3, format: sg }, upd);
     const K = slider(f.ctr, { label: 'Threshold (both sides)', min: 0, max: 30, step: 1, value: 10, format: n0 }, upd);
     const I = slider(f.ctr, { label: 'Initial margin due to us', min: 0, max: 20, step: 1, value: 0, format: n0 }, upd);
     const H = slider(f.ctr, { label: 'Margin already held (+) or posted (−)', min: -30, max: 40, step: 0.5, value: 12, format: sg }, upd);
