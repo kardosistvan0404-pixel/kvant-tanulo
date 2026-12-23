@@ -557,7 +557,7 @@ KT.subjects = [
       { id: 'structuring', file: true, title: '23. Introduction to Structuring', keys: ['Why structure?', 'CMO tranches', 'Structural credit model', 'CDO overview'] },
       { id: 'credit', file: true, title: '24. Credit Risk and Credit Derivatives', keys: ['Reduced-form model', 'Interest rate swaps', 'CDS', 'Risks'] },
       { id: 'cdo', file: true, title: '25. CDO Structuring of Credit Risk', keys: ['Balance sheet and arbitrage', 'Cash and synthetic', 'Credit enhancement', 'Risks'] },
-      { id: 'equitylinked', title: '26. Equity-Linked Structured Products', keys: ['Wrappers and tax', 'Exotic options', 'Products around the world', 'Pricing'] },
+      { id: 'equitylinked', file: true, title: '26. Equity-Linked Structured Products', keys: ['Wrappers and tax', 'Exotic options', 'Products around the world', 'Pricing'] },
     ],
   },
   {

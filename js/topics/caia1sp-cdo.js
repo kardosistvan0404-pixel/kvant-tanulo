@@ -153,7 +153,7 @@
     ['The correlation between loans rises.', 0, '', 'More extreme outcomes: equity gains.'],
     ['The volatility of the pool’s assets falls.', 1, '', 'The option value of equity falls.'],
     ['An insurer guarantees the senior tranche for a premium.', 2, '', 'External enhancement: the senior tranche gains, the premium reduces the income of equity.'],
-    ['The lowest rating factor worsens: WARF rises from 2,700 to 3,400.', 0, '', 'Riskier pool.'],
+    ['The average rating of the pool worsens: WARF rises from 2,700 to 3,400.', 0, '', 'Riskier pool.'],
   ], ['Equity gains, senior loses', 'Senior gains, equity loses', 'Senior gains for a fee']);
 
   KT.chapter({
