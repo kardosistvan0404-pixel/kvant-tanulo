@@ -475,7 +475,7 @@ KT.subjects = [
     id: 'cfa3pw', lang: 'en', title: 'CFA Level III Pathway: Private Wealth', short: 'CFA III Pathway Wealth',
     desc: 'The Private Wealth pathway of CFA Level III: working with wealthy families, planning, taxes, preserving and passing on wealth. In English.',
     topics: [
-      { id: 'industry', title: 'W1. The Private Wealth Management Industry', keys: ['Business models', 'Fees and revenue', 'Specialists', 'Regulation'] },
+      { id: 'industry', file: true, title: 'W1. The Private Wealth Management Industry', keys: ['Business models', 'Fees and revenue', 'Specialists', 'Regulation'] },
       { id: 'wealthy', title: 'W2. Working with the Wealthy', keys: ['Client profile', 'Family dynamics', 'Ultra-wealthy', 'Family governance'] },
       { id: 'planning', title: 'W3. Wealth Planning', keys: ['Goals', 'Financial plan', 'Taxation', 'Liquidity and cash flow'] },
       { id: 'investment', title: 'W4. Investment Planning', keys: ['Allocation', 'Tax efficiency', 'Retirement', 'Performance'] },
