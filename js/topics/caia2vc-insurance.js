@@ -270,7 +270,7 @@
 </tbody></table>
 <viz vizType>
 <h3>Price</h3>
-<div class="fgrid"><div class="fcard"><span class="flabel">Coupon</span>$$\text{reference rate} + s$$</div><div class="fcard"><span class="flabel">Spread</span>$$s = a + b\cdot EL$$</div><div class="fcard"><span class="flabel">Expected loss</span>$$EL = P(\text{event})\cdot \text{loss given event}$$</div></div>
+<div class="fgrid"><div class="fcard"><span class="flabel">Coupon</span>$$\text{reference rate} + s$$</div><div class="fcard"><span class="flabel">Spread</span>$$s = a + b\cdot EL$$</div><div class="fcard"><span class="flabel">Expected loss</span>$$\small EL = P(\text{event})\cdot \text{loss share}$$</div></div>
 <viz vizSpr>
 <h3>Benefits and drawbacks</h3>
 <viz vizPort>

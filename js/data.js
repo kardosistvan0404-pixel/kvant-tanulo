@@ -665,8 +665,8 @@ KT.subjects = [
       { id: 'products', file: true, title: '37. Volatility, Correlation, Dispersion', keys: ['Option strategies', 'Variance swaps', 'VIX', 'Correlation and dispersion'] },
       { id: 'structured', file: true, title: '38. Complexity and Structured Products', keys: ['Uncertainty', 'Complexity premium', 'CMO and RMBS cases', 'Asset-based lending and ABS'] },
       { id: 'insurance', file: true, title: '39. Insurance-Linked and Hybrid Securities', keys: ['Catastrophe bonds', 'Longevity and mortality', 'Life settlements', 'Mezzanine'] },
-      { id: 'crossborder', title: '40. Cross-Border Real Estate', keys: ['Currency risk', 'Law of one price', 'Quanto futures', 'Taxes and obstacles'] },
-      { id: 'crypto', title: 'Crypto Assets: Investing and Trading (new)', keys: ['Spot, futures, basis', 'DeFi yields', 'Trading strategies', 'Risk'] },
+      { id: 'crossborder', file: true, title: '40. Cross-Border Real Estate', keys: ['Currency risk', 'Law of one price', 'Quanto futures', 'Taxes and obstacles'] },
+      { id: 'crypto', file: true, title: 'Crypto Assets: Investing and Trading (new)', keys: ['Spot, futures, basis', 'DeFi yields', 'Trading strategies', 'Risk'] },
     ],
   },
   {
