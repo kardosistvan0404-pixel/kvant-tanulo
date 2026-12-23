@@ -203,6 +203,31 @@ KT.subjects = [
     ],
   },
   {
+    id: 'cfa1alt', lang: 'en', title: 'CFA Level I: Alternative Investments', short: 'CFA I Alternatives',
+    desc: 'The alternative investment readings of CFA Level I: private equity and debt, real estate, infrastructure, natural resources, hedge funds and digital assets, and above all what is left after fees. In English.',
+    topics: [
+      { id: 'structures', file: true, title: '76. Features, Methods and Structures', keys: ['Three categories', 'Fund, co-investment, direct', 'GP and LP', 'Fees and waterfall'] },
+      { id: 'performance', file: true, title: '77. Performance and Returns', keys: ['J-curve', 'IRR and MOIC', 'Leverage', 'Return after fees'] },
+      { id: 'private', file: true, title: '78. Private Equity and Private Debt', keys: ['LBO and venture capital', 'Exit routes', 'Direct lending', 'Vintage year'] },
+      { id: 'realassets', file: true, title: '79. Real Estate and Infrastructure', keys: ['Four quadrants', 'REIT', 'Core to opportunistic', 'Greenfield and brownfield'] },
+      { id: 'resources', file: true, title: '80. Natural Resources', keys: ['Farmland and timberland', 'Commodities', 'Contango and backwardation', 'Inflation hedge'] },
+      { id: 'hedge', file: true, title: '81. Hedge Funds', keys: ['Four strategy groups', 'Master-feeder', 'Fund of funds', 'Biases'] },
+      { id: 'digital', file: true, title: '82. Digital Assets', keys: ['Distributed ledger', 'Proof of work and stake', 'Coins and tokens', 'Direct and indirect'] },
+    ],
+  },
+  {
+    id: 'cfa1pm', lang: 'en', title: 'CFA Level I: Portfolio Management', short: 'CFA I Portfolio',
+    desc: 'The portfolio readings of CFA Level I: how risk disappears when assets are combined, what is left of it and what it pays, how a portfolio is planned for a client, and where our own mind misleads us. In English.',
+    topics: [
+      { id: 'risk1', title: '83. Portfolio Risk and Return I', keys: ['Risk aversion', 'Two-asset portfolio', 'Efficient frontier', 'Capital allocation line'] },
+      { id: 'risk2', title: '84. Portfolio Risk and Return II', keys: ['CML and SML', 'Systematic risk and beta', 'CAPM', 'Sharpe, Treynor, M-squared, alpha'] },
+      { id: 'overview', title: '85. Portfolio Management: An Overview', keys: ['Three-step process', 'Types of investors', 'DB and DC pensions', 'Funds and ETFs'] },
+      { id: 'planning', title: '86. Basics of Portfolio Planning', keys: ['Investment policy statement', 'Ability and willingness', 'Constraints', 'Asset allocation'] },
+      { id: 'biases', title: '87. Behavioral Biases', keys: ['Cognitive errors', 'Emotional biases', 'How to correct them', 'Market anomalies'] },
+      { id: 'riskmgmt', title: '88. Introduction to Risk Management', keys: ['Framework', 'Risk tolerance and budget', 'Financial and non-financial risks', 'Accept, transfer, shift'] },
+    ],
+  },
+  {
     id: 'frm', title: 'FRM 1: Pénzügyi piacok és termékek', short: 'FRM',
     desc: 'Az FRM Part 1 vizsga 3. könyvének 20 fejezete: intézmények, határidős ügyletek, opciók, kamatok, swapok. Sok elmélet, mintaválaszokkal.',
     topics: [
