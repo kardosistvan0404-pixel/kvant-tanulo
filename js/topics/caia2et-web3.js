@@ -73,7 +73,7 @@
     const l = slider(f.ctr, { label: 'Loan to value per round', min: 0.1, max: 0.9, step: 0.05, value: 0.7, format: p0 }, upd);
     const n = slider(f.ctr, { label: 'Rounds', min: 0, max: 12, step: 1, value: 5, format: n0 }, upd);
     const y = slider(f.ctr, { label: 'Yield on the deposit', min: 0, max: 0.12, step: 0.005, value: 0.04, format: p1 }, upd);
-    const c = slider(f.ctr, { label: 'Borrowing rate', min: 0, max: 0.15, step: 0.005, value: 0.028, format: p1 }, upd);
+    const c = slider(f.ctr, { label: 'Borrowing rate', min: 0, max: 0.15, step: 0.001, value: 0.028, format: p1 }, upd);
     function upd() {
       const A = N => (1 - l.value ** (N + 1)) / (1 - l.value), a = A(n.value), R = N => A(N) * y.value - (A(N) - 1) * c.value, X = Array.from({ length: 13 }, (_, i) => i), ys = X.map(R);
       draw(f.plot, { height: 180, x: { domain: [0, 12], label: 'Rounds', format: n0 }, y: { domain: [Math.min(0, ...ys) * 1.15, Math.max(0.01, ...ys) * 1.15], label: 'Return on own money', format: p0 }, series: [{ type: 'hline', value: 0, color: MUTED }, { type: 'line', data: X.map((x, i) => [x, ys[i]]), color: C1, width: 3 }, { type: 'points', data: [[n.value, R(n.value)]], color: C2, r: 7 }] });
@@ -297,7 +297,7 @@
 </ol>`],
     ],
     deals: {
-      pool: { w: 740, h: 270, aria: 'Automated market maker', nodes: { L: { x: 100, y: 65, label: 'Liquidity providers', sub: 'deposit both tokens', kind: 'me', w: 160 }, P: { x: 370, y: 135, label: 'Pool', sub: 'x · y = k', kind: 'bank', w: 130 }, T: { x: 640, y: 65, label: 'Traders', sub: 'pay the fee', kind: 'mkt', w: 130 }, A: { x: 640, y: 205, label: 'Arbitrageurs', sub: 'correct the price', kind: 'mkt', w: 140 } }, edges: [{ from: 'L', to: 'P', label: 'coins and stablecoins', color: 'c1' }, { from: 'T', to: 'P', label: 'exchange, fee', color: 'c4', both: true }, { from: 'A', to: 'P', label: 'exchange', color: 'c2', both: true }], caption: 'Fees flow to the providers, arbitrage gains flow away from them. The result depends on which is larger.' },
+      pool: { w: 740, h: 270, aria: 'Automated market maker', nodes: { L: { x: 100, y: 65, label: 'Liquidity providers', sub: 'deposit both tokens', kind: 'me', w: 160 }, P: { x: 370, y: 135, label: 'Pool', sub: 'x · y = k', kind: 'bank', w: 130 }, T: { x: 640, y: 65, label: 'Traders', sub: 'pay the fee', kind: 'mkt', w: 130 }, A: { x: 640, y: 205, label: 'Arbitrageurs', sub: 'correct the price', kind: 'mkt', w: 140 } }, edges: [{ from: 'L', to: 'P', label: 'both tokens', color: 'c1' }, { from: 'T', to: 'P', label: 'exchange, fee', color: 'c4', both: true }, { from: 'A', to: 'P', label: 'exchange', color: 'c2', both: true }], caption: 'Fees flow to the providers, arbitrage gains flow away from them. The result depends on which is larger.' },
     },
     viz: { vizWeb, vizTok, vizAmm, vizArb, vizLoan, vizLoop, vizStab, vizRun, vizStack, vizFlash, vizGov },
     qa: [

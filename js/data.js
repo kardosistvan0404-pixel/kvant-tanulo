@@ -675,8 +675,8 @@ KT.subjects = [
     topics: [
       { id: 'web3', file: true, title: 'E1. Web 3.0, Tokenisation and DeFi', keys: ['Web 3.0', 'Tokens', 'Automated market makers', 'Lending'] },
       { id: 'tarevisited', file: true, title: 'E2. Takahashi–Alexander Revisited', keys: ['Original model', 'Fitting to data', 'Uncertainty', 'Use'] },
-      { id: 'longterm', title: 'E3. Performance of Long-Term Investors', keys: ['Horizon', 'Measures', 'Realistic comparison', 'Reporting'] },
-      { id: 'cashcalls', title: 'E4. Cash for Calls', keys: ['Unfunded commitments', 'Where to keep it', 'Cost of cash', 'Stress'] },
+      { id: 'longterm', file: true, title: 'E3. Performance of Long-Term Investors', keys: ['Horizon', 'Measures', 'Realistic comparison', 'Reporting'] },
+      { id: 'cashcalls', file: true, title: 'E4. Cash for Calls', keys: ['Unfunded commitments', 'Where to keep it', 'Cost of cash', 'Stress'] },
       { id: 'direct', title: 'E5. Direct Value Creation by Pension Funds', keys: ['Direct and co-investment', 'Costs', 'Capabilities', 'Evidence'] },
       { id: 'valuepe', title: 'E6. Value Creation in Private Equity', keys: ['Decomposition', 'Leverage', 'Growth and margin', 'Alpha'] },
       { id: 'continuation', title: 'E7. Continuation Funds', keys: ['Structure', 'Conflict of interest', 'Price and choices', 'Evidence'] },

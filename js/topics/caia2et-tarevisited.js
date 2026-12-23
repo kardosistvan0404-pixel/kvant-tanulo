@@ -212,7 +212,7 @@
 </div>`],
       ['tr-orig', '1. The original model', 'Strengths and weaknesses', T`
 <p>The model is derived in detail in <a href="#/caia2rm/pacing">Commitment Pacing and Cash Flow</a>. Here only the core:</p>
-<div class="fgrid"><div class="fcard"><span class="flabel">Call</span>$$C_t = RC_t\,(CC - PIC_t)$$</div><div class="fcard"><span class="flabel">Distribution</span>$$D_t = RD_t\,NAV_{t-1}(1 + G)$$</div><div class="fcard"><span class="flabel">Distribution rate</span>$$RD_t = \left(\frac tL\right)^B$$</div><div class="fcard"><span class="flabel">Net asset value</span>$$NAV_t = NAV_{t-1}(1 + G) + C_t - D_t$$</div></div>
+<div class="fgrid"><div class="fcard"><span class="flabel">Call</span>$$C_t = RC_t\,(CC - PIC_t)$$</div><div class="fcard"><span class="flabel">Distribution</span>$$D_t = RD_t\,NAV_{t-1}(1 + G)$$</div><div class="fcard"><span class="flabel">Distribution rate</span>$$RD_t = \left(\frac tL\right)^B$$</div><div class="fcard"><span class="flabel">Net asset value</span>$$\small NAV_t = NAV_{t-1}(1 + G) + C_t - D_t$$</div></div>
 <viz vizTa>
 <table class="t"><thead><tr><th>Strength</th><th>Weakness</th></tr></thead><tbody>
 <tr><td>few inputs, easily explained</td><td>the result depends entirely on the user’s assumptions</td></tr>
