@@ -734,9 +734,9 @@ KT.subjects = [
     id: 'frm1qa', lang: 'en', title: 'FRM Part I: Quantitative Analysis', short: 'FRM I Quant',
     desc: 'Probability, statistics, regression, time series, simulation and machine learning for risk managers. In English.',
     topics: [
-      { id: 'probability', title: '1. Fundamentals of Probability', keys: ['Events', 'Conditional probability', 'Independence', 'Bayes’ rule'] },
-      { id: 'random', title: '2. Random Variables', keys: ['PMF, PDF and CDF', 'Expectations', 'Moments', 'Quantiles'] },
-      { id: 'distributions', title: '3. Common Univariate Random Variables', keys: ['Discrete distributions', 'Normal and lognormal', 'Chi-squared, t and F', 'Mixtures'] },
+      { id: 'probability', file: true, title: '1. Fundamentals of Probability', keys: ['Events', 'Conditional probability', 'Independence', 'Bayes’ rule'] },
+      { id: 'random', file: true, title: '2. Random Variables', keys: ['PMF, PDF and CDF', 'Expectations', 'Moments', 'Quantiles'] },
+      { id: 'distributions', file: true, title: '3. Common Univariate Random Variables', keys: ['Discrete distributions', 'Normal and lognormal', 'Chi-squared, t and F', 'Mixtures'] },
       { id: 'multivariate', title: '4. Multivariate Random Variables', keys: ['Joint and conditional distributions', 'Covariance', 'Sums of variables', 'Sequences'] },
       { id: 'moments', title: '5. Sample Moments', keys: ['Estimators', 'Bias and consistency', 'Central limit theorem', 'Co-moments'] },
       { id: 'testing', title: '6. Hypothesis Testing', keys: ['Test statistics', 'Errors and power', 'Confidence intervals', 'Multiple testing'] },
