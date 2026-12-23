@@ -611,8 +611,8 @@ KT.subjects = [
     topics: [
       { id: 'tail', file: true, title: '16. Cases in Tail Risk', keys: ['Market losses', 'Trading technology', 'Fraud', 'Lessons'] },
       { id: 'benchmark', file: true, title: '17. Benchmarking and Attribution', keys: ['One factor and many', 'Futures and commodities', 'Private equity', 'Real estate'] },
-      { id: 'liquidity', title: '18. Liquidity and Funding Risks', keys: ['Margin', 'VaR for futures', 'Capital calls', 'Smoothing'] },
-      { id: 'hedging', title: '19. Hedging, Rebalancing, Monitoring', keys: ['Alpha and beta risk', 'Options and delta', 'Diversification return', 'Governance'] },
+      { id: 'liquidity', file: true, title: '18. Liquidity and Funding Risks', keys: ['Margin', 'VaR for futures', 'Capital calls', 'Smoothing'] },
+      { id: 'hedging', file: true, title: '19. Hedging, Rebalancing, Monitoring', keys: ['Alpha and beta risk', 'Options and delta', 'Diversification return', 'Governance'] },
       { id: 'systems', title: '20. Risk Measurement and Systems', keys: ['Aggregation', 'Daily to yearly data', 'Cyber risk', 'Organisation'] },
       { id: 'pepf', title: 'Private Equity Portfolio Design (earlier edition)', keys: ['Bottom-up and top-down', 'Core–satellite', 'Diversification', 'Risk and return'] },
       { id: 'perisk', title: 'Measuring Private Equity Risk (earlier edition)', keys: ['Types of risk', 'Value and cash flow', 'VaR', 'Cash flow at risk'] },

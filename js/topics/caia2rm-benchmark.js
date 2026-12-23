@@ -262,11 +262,11 @@
       ['Several factors (3 points)', 'Excess return 9%. Betas: market 0.7, size 0.5, value 0.2. Factor returns: 6%, 4%, −2%. Alpha with the market only and with all three?', [
         ['One', T`$$9 - 4.2 = 4.8\%$$`],
         ['Three', T`$$9 - (4.2 + 2.0 - 0.4) = 3.2\%$$`]]],
-      ['PME (4 points)', 'Calls: 100 at the start, 50 after one year. Value after four years: 240. Index: −10%, then +8% each in the following three years. Final balance in the index? IRRs? (Check: fund 14.0%, index 5.8%.)', [
+      ['PME (4 points)', 'Calls: 100 at the start, 50 after one year. Value after four years: 240. Index: −10%, then +8% each in the following three years. Final balance in the index? IRRs? (Check: fund 13.6%, index 4.5%.)', [
         ['Year 1', T`$$100\cdot 0.9 + 50 = 140$$`],
         ['Year 4', T`$$140\cdot 1.08^3 = 176.4$$`],
-        ['Fund', T`$$-100 - \frac{50}{1.140} + \frac{240}{1.140^4} \approx 0$$`],
-        ['Index', T`$$-100 - \frac{50}{1.046} + \frac{176.4}{1.046^4} \approx 0:\ 4.6\%$$`]]],
+        ['Fund', T`$$-100 - \frac{50}{1.136} + \frac{240}{1.136^4} \approx 0:\ 13.6\%$$`],
+        ['Index', T`$$-100 - \frac{50}{1.045} + \frac{176.4}{1.045^4} \approx 0:\ 4.5\%$$`]]],
       ['Real estate (3 points)', 'House: 24 million, net operating income 1.32 million. Ten-year bond 3.25%; usual core spread 2.5%. Cap rate, spread? Growth of rents and value needed?', [
         ['Cap rate', T`$$1.32/24 = 5.5\%$$`],
         ['Spread', T`$$5.5 - 3.25 = 2.25\%$$`],
