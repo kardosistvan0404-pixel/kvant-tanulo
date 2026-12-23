@@ -28,7 +28,7 @@
     upd();
   }
 
-  const F_ = (() => { const R = rng(2024), m = [], v = [], s = [], e = []; for (let i = 0; i < 72; i++) { m.push(0.006 + 0.042 * normal(R)); v.push(0.003 + 0.028 * normal(R)); s.push(0.002 + 0.03 * normal(R)); e.push(normal(R)); } return { m, v, s, e }; })();
+  const F_ = (() => { const R = rng(2024), m = [], v = [], s = [], e = []; for (let i = 0; i < 72; i++) { m.push(0.006 + 0.042 * normal(R)); v.push(0.003 + 0.028 * normal(R)); s.push(0.002 + 0.03 * normal(R)); e.push(normal(R)); } const c = (a, t) => { const x = mean(a); return a.map(q => q - x + t); }; return { m: c(m, 0.006), v: c(v, 0.004), s: c(s, 0.003), e: c(e, 0) }; })();
 
   function vizReg(root) {
     const f = frame(root, 'Alpha shrinks as factors are added', '72 simulated months of a fund: true exposure to market, value and size, and a true alpha.');
