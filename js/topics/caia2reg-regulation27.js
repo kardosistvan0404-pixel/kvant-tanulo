@@ -185,11 +185,11 @@
 <p>The rules on liquidity tools were introduced for <b>UCITS</b> funds at the same time. The United Kingdom goes its own way since leaving the Union: it plans size categories based on net assets.</p>`],
       ['r7-sus', 'Sustainability', 'Sustainability rules', T`
 <table class="t"><tr><th>Rule (EU)</th><th>Addressed to</th><th>Essence</th></tr>
-<tr><td>Disclosure regulation (SFDR)</td><td>fund managers</td><td>Article 6: no claim; Article 8: promotes such characteristics; Article 9: sustainable investment is the objective. Its revision, with product categories, is under way</td></tr>
+<tr><td>Disclosure regulation (SFDR)</td><td>fund managers</td><td>Article 6: no claim; Article 8: promotes such characteristics; Article 9: sustainable investment is the objective. On the revision (SFDR 2.0: transition, ESG and sustainable categories, at least 70% in line with the goal) a provisional agreement was reached in November 2026; application around 2029 at the earliest</td></tr>
 <tr><td>Taxonomy</td><td>companies, funds</td><td>which activity counts as environmentally sustainable</td></tr>
-<tr><td>Corporate reporting (CSRD)</td><td>large companies</td><td>double materiality; its scope was reduced in the simplification</td></tr>
+<tr><td>Corporate reporting (CSRD)</td><td>large companies</td><td>double materiality; after the simplification only above 1,000 employees and 450 million euros of revenue</td></tr>
 <tr><td>Guidelines on fund names</td><td>fund managers</td><td>with “sustainable” in the name at least 80% must meet the objective</td></tr></table>
-<p><b>Different directions:</b> in the United States the federal climate disclosure rule was adopted in 2024, but its enforcement was suspended because of litigation, and the authority withdrew its defence; states, companies and European clients continue to demand data. A global manager therefore needs a data system that can serve several regimes at once.</p>
+<p><b>Different directions:</b> in the United States the federal climate disclosure rule of 2024 never took effect, and in May 2026 its withdrawal was proposed; meanwhile 35 jurisdictions have adopted the international (ISSB) standards; states, companies and European clients continue to demand data. A global manager therefore needs a data system that can serve several regimes at once.</p>
 <p><b>Which failure does it treat?</b> Mostly information asymmetry: the investor cannot check what “green” means. Labels do not themselves reduce emissions; for that a price or a limit is needed (externality).</p>
 <p>The content of ESG analysis: <a href="#/caia2reg/esg">ESG Analysis and Application</a>, <a href="#/caia2reg/sustain">Sustainability in Practice</a>.</p>`],
       ['r7-dig', 'Digital assets', 'Digital assets', T`
@@ -207,7 +207,7 @@
 <li><b>Reading the law</b><span class="who">counsel</span><p>Limit 175%: borrowing at most 225 million. Transitional relief for existing funds must be checked separately.</p></li>
 <li><b>Choice</b><p>Repay 35 million, or convert into a closed-end fund (300%)? Investors want redemption: repayment.</p></li>
 <li><b>Liquidity tools</b><p>Two are chosen: notice of 90 days and swing pricing. Written into the prospectus, with the conditions of use.</p></li>
-<li><b>Stress test</b><p>Redemption of 20% in a quarter + 5% loss: borrowing ratio 209%. Buffer needed: target 150%.</p></li>
+<li><b>Stress test</b><p>Redemption of 20% in a quarter + 5% loss: exposure ratio 205%. Buffer needed: target 150%.</p></li>
 <li><b>Retention</b><p>System records for every loan sold that 5% remains until maturity or for the required period.</p></li>
 <li><b>Investors</b><p>Letter with the changes two months in advance; right to leave without a fee.</p></li>
 <li><b>Calendar</b><p>Quarterly check of the status of proposals: three columns (law, adopted but not yet applicable, proposal).</p></li>
