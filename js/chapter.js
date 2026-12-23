@@ -132,6 +132,8 @@
     I: 'CFA Level I questions have <b>three</b> options, and you have about a minute and a half for each.',
     II: 'CFA Level II questions come in sets built around a short case (vignette), each with <b>three</b> options.',
     III: 'CFA Level III combines case-based questions with <b>three</b> options and written answers.',
+    C1: 'CAIA Level I consists of multiple-choice questions, each with <b>four</b> options, and you have a little more than a minute for each.',
+    C2: 'CAIA Level II combines multiple-choice questions with <b>four</b> options and written answers.',
   };
 
   // A jó válasz helye egyenletesen oszlik el a teszten belül (a fejezet azonosítójából számolva, tehát mindig ugyanúgy).
@@ -139,7 +141,7 @@
   const LAST = /^(both|neither|none|all of|either|nothing|the same|equally|it does not matter)\b/i;
   function mixOptions(id, mcq) {
     let h = 7; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-    const rnd = () => (h = (h * 1664525 + 1013904223) >>> 0) / 4294967296, spots = mcq.map((_, i) => i % 3);
+    const rnd = () => (h = (h * 1664525 + 1013904223) >>> 0) / 4294967296, spots = mcq.map(([, a], i) => i % a.length);
     for (let i = spots.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [spots[i], spots[j]] = [spots[j], spots[i]]; }
     return mcq.map(([q, a, ok, e], i) => {
       const fixed = LAST.test(a[a.length - 1]);
@@ -169,7 +171,7 @@
       <div class="qa-list">${o.qa.map(([q, a, k], j) => card('T' + (j + 1), q, 'Sample answer', para(a) + `<ul class="qa-k">${k.map(x => `<li>${x}</li>`).join('')}</ul>`)).join('')}</div>`)}
     ${o.probs ? sec('calc', i++, o.probTitle || (o.level === 'III' ? 'Constructed response problems' : 'Worked problems'), `<p>${o.probIntro || (o.level === 'III' ? 'At Level III about half of the points come from written answers. Write yours first: do exactly what the command word asks (calculate, determine, justify, discuss), show the calculation, and give one clear reason. The solution shows what earns the points.' : 'Solve each problem on paper first. The solution shows every step and ends with an interpretation.')}</p>
       <div class="qa-list">${o.probs.map(([t, q, st], j) => card('P' + (j + 1), `<b>${t}.</b> ${q}`, 'Step-by-step solution', steps(st))).join('')}</div>`) : ''}
-    ${sec('test', i++, 'CFA-style test', `<p>${TEST[o.level || 'I']} Click the option you think is right, and the explanation appears at once. <span class="small">(These are original questions, not official exam questions.)</span></p>
+    ${sec('test', i++, (/^C/.test(o.level) ? 'CAIA' : 'CFA') + '-style test', `<p>${TEST[o.level || 'I']} Click the option you think is right, and the explanation appears at once. <span class="small">(These are original questions, not official exam questions.)</span></p>
       <p class="mcq-score" aria-live="polite"></p>${o.vignette ? `<div class="box">${o.vignette}</div>` : ''}
       <div class="mcq-list">${mixOptions(o.id, o.mcq).map(([q, a, ok, e]) => `<div class="mcq" data-ok="${ok}"><p>${q}</p>${a.map(x => `<button>${x}</button>`).join('')}<div class="ans">${e}</div></div>`).join('')}</div>`)}
     ${sec('sum', i++, 'Summary before the exam', `${S.formulas ? `<h3>${S.formTitle || 'Which formula, and when?'}</h3>${table(S.formHead || ['The question mentions', 'Formula', 'Watch out for'], S.formulas)}` : ''}
