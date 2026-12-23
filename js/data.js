@@ -359,8 +359,8 @@ KT.subjects = [
     id: 'cfa2der', lang: 'en', title: 'CFA Level II: Derivatives', short: 'CFA II Derivatives',
     desc: 'The derivatives readings of CFA Level II: the value of forwards and swaps on any day, and of options with trees, the Black-Scholes-Merton model and the Greeks. In English.',
     topics: [
-      { id: 'commitments', title: '30. Pricing and Valuation of Forward Commitments', keys: ['No-arbitrage price', 'Value during life', 'FRA', 'Interest, currency, equity swaps'] },
-      { id: 'claims', title: '31. Valuation of Contingent Claims', keys: ['Two-period trees', 'Interest rate options', 'BSM and Black', 'Greeks and implied volatility'] },
+      { id: 'commitments', file: true, title: '30. Pricing and Valuation of Forward Commitments', keys: ['No-arbitrage price', 'Value during life', 'FRA', 'Interest, currency, equity swaps'] },
+      { id: 'claims', file: true, title: '31. Valuation of Contingent Claims', keys: ['Two-period trees', 'Interest rate options', 'BSM and Black', 'Greeks and implied volatility'] },
     ],
   },
   {
