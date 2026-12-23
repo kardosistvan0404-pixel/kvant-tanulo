@@ -53,6 +53,11 @@
       };
       [x0, x1] = grow(x0, x1, xs); [y0, y1] = grow(y0, y1, ys);
     }
+    // hosszú tengelyszámoknál (pl. 150,000) szélesebb bal margó, hogy ne érjenek a tengelyfelirathoz
+    if (!(o.margin && o.margin.left !== undefined)) {
+      const f = o.y.format || num(1), len = Math.max(...(Array.isArray(o.y.ticks) ? o.y.ticks : niceTicks(y0, y1, o.y.ticks || 6)).map(v => String(f(v)).length));
+      m.left = Math.max(m.left, Math.round((o.y.label ? 28 : 12) + len * 7));
+    }
     const X = v => m.left + (v - x0) / (x1 - x0) * (W - m.left - m.right);
     const Y = v => H - m.bottom - (v - y0) / (y1 - y0) * (H - m.top - m.bottom);
     const xf = o.x.format || num(1), yf = o.y.format || num(1);

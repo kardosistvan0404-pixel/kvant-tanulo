@@ -219,12 +219,12 @@ KT.subjects = [
     id: 'cfa1pm', lang: 'en', title: 'CFA Level I: Portfolio Management', short: 'CFA I Portfolio',
     desc: 'The portfolio readings of CFA Level I: how risk disappears when assets are combined, what is left of it and what it pays, how a portfolio is planned for a client, and where our own mind misleads us. In English.',
     topics: [
-      { id: 'risk1', title: '83. Portfolio Risk and Return I', keys: ['Risk aversion', 'Two-asset portfolio', 'Efficient frontier', 'Capital allocation line'] },
-      { id: 'risk2', title: '84. Portfolio Risk and Return II', keys: ['CML and SML', 'Systematic risk and beta', 'CAPM', 'Sharpe, Treynor, M-squared, alpha'] },
-      { id: 'overview', title: '85. Portfolio Management: An Overview', keys: ['Three-step process', 'Types of investors', 'DB and DC pensions', 'Funds and ETFs'] },
-      { id: 'planning', title: '86. Basics of Portfolio Planning', keys: ['Investment policy statement', 'Ability and willingness', 'Constraints', 'Asset allocation'] },
-      { id: 'biases', title: '87. Behavioral Biases', keys: ['Cognitive errors', 'Emotional biases', 'How to correct them', 'Market anomalies'] },
-      { id: 'riskmgmt', title: '88. Introduction to Risk Management', keys: ['Framework', 'Risk tolerance and budget', 'Financial and non-financial risks', 'Accept, transfer, shift'] },
+      { id: 'risk1', file: true, title: '83. Portfolio Risk and Return I', keys: ['Risk aversion', 'Two-asset portfolio', 'Efficient frontier', 'Capital allocation line'] },
+      { id: 'risk2', file: true, title: '84. Portfolio Risk and Return II', keys: ['CML and SML', 'Systematic risk and beta', 'CAPM', 'Sharpe, Treynor, M-squared, alpha'] },
+      { id: 'overview', file: true, title: '85. Portfolio Management: An Overview', keys: ['Three-step process', 'Types of investors', 'DB and DC pensions', 'Funds and ETFs'] },
+      { id: 'planning', file: true, title: '86. Basics of Portfolio Planning', keys: ['Investment policy statement', 'Ability and willingness', 'Constraints', 'Asset allocation'] },
+      { id: 'biases', file: true, title: '87. Behavioral Biases', keys: ['Cognitive errors', 'Emotional biases', 'How to correct them', 'Market anomalies'] },
+      { id: 'riskmgmt', file: true, title: '88. Introduction to Risk Management', keys: ['Framework', 'Risk tolerance and budget', 'Financial and non-financial risks', 'Accept, transfer, shift'] },
     ],
   },
   {
