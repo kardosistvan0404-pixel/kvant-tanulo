@@ -216,7 +216,7 @@
 <p><b>For appraisal:</b> no small-sample problem; every building can be valued often. <b>Against:</b> subjective and backward-looking; stale; smoothed (understated volatility); depends on comparable data.</p>
 <p>The <b>NCREIF Property Index</b> (NPI) is appraisal-based, quarterly, unleveraged, before fees and taxes: it is calculated as if every property were bought at the beginning of the quarter and sold at its end. Return = NOI return + capital return (without the effect of capital expenditure). Most buildings, however, are fully appraised only yearly or more rarely.</p>`],
       ['pr-inc', 'Income', 'The income approach', T`
-<div class="fgrid"><div class="fcard"><span class="flabel">Investment value</span>$$\footnotesize IV = \sum_{t=1}^{T}\frac{E(NOI_t)}{(1+r)^t} + \frac{NSP}{(1+r)^T}$$</div><div class="fcard"><span class="flabel">Required return</span>$$\footnotesize r = (1+R_f)(1+RP_L)(1+RP_R) - 1$$</div><div class="fcard"><span class="flabel">Cap rate</span>$$\text{cap rate} = \frac{NOI}{\text{value}}$$</div></div>
+<div class="fgrid"><div class="fcard"><span class="flabel">Investment value</span>$$\footnotesize IV = \sum_{t=1}^{T}\frac{E(NOI_t)}{(1+r)^t} + \frac{NSP}{(1+r)^T}$$</div><div class="fcard"><span class="flabel">Required return</span>$$\footnotesize 1 + r = (1+R_f)(1+RP_L)(1+RP_R)$$</div><div class="fcard"><span class="flabel">Cap rate</span>$$\text{cap rate} = \frac{NOI}{\text{value}}$$</div></div>
 <viz dcf>
 <p><b>Path of the income:</b> potential gross income → minus vacancy loss = effective gross income → minus operating expenses (fixed: insurance, property tax; variable: cleaning, energy, repairs) = NOI. Interest and depreciation are not operating expenses.</p>
 <viz rate>
