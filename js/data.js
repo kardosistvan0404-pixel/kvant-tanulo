@@ -683,8 +683,8 @@ KT.subjects = [
       { id: 'size', file: true, title: 'E8. Size, Scope and Speed', keys: ['Scale', 'Scope', 'Speed', 'Evidence'] },
       { id: 'nlp', file: true, title: 'E9. From ELIZA to ChatGPT', keys: ['Early language models', 'Embeddings', 'Transformers', 'Uses in finance'] },
       { id: 'cio', file: true, title: 'E10. The First 100 Days of a CIO', keys: ['Diagnosis', 'Governance', 'Quick wins', 'Plan'] },
-      { id: 'liqpremium', title: 'E11. The Liquidity Premium', keys: ['Theory', 'Measurement', 'Private assets', 'Allocation'] },
-      { id: 'quantum', title: 'E12. Quantum Computing for Investors', keys: ['Qubits', 'Speed-up', 'Optimisation and Monte Carlo', 'Security'] },
+      { id: 'liqpremium', file: true, title: 'E11. The Liquidity Premium', keys: ['Theory', 'Measurement', 'Private assets', 'Allocation'] },
+      { id: 'quantum', file: true, title: 'E12. Quantum Computing for Investors', keys: ['Qubits', 'Speed-up', 'Optimisation and Monte Carlo', 'Security'] },
     ],
   },
   {

@@ -298,8 +298,8 @@
         ['Positive signal', T`$$0.55\cdot 0.85\cdot 6 - 0.45\cdot 0.15\cdot 5 = 2.47$$`],
         ['Negative signal', T`$$0.55\cdot 0.15\cdot 6 - 0.45\cdot 0.85\cdot 5 \lt 0\ \Rightarrow\ \text{do not replace: } 0$$`],
         ['Waiting', T`$$2.47 - 0.4 = 2.07 \gt 1.05$$`]]],
-      ['Meetings (2 points)', 'The 12 largest of 40 managers hold 66% of the assets. Two meetings a week. How many weeks for 66%, how many for all?', [
-        ['66%', T`$$6\ \text{weeks}$$`],
+      ['Meetings (2 points)', 'The 12 largest of 40 managers hold 68% of the assets. Two meetings a week. How many weeks for 68%, how many for all?', [
+        ["68%", T`$$6\ \text{weeks}$$`],
         ['All', T`$$20\ \text{weeks: more than 100 days}$$`]]],
     ],
     vignette: '<p><b>Case.</b> <b>Ines Falk</b> becomes chief investment officer of the university foundation <b>Marlowe</b> (3 billion). In week one she learns:</p><p>(1) Capital calls of 60 million are due in the next 30 days; 35 million are available in cash, the remainder is in shares that can be sold within three days. (2) Private equity amounts to 34%, the limit is 30%. (3) A single employee enters and approves payments. (4) A macro hedge fund with 90 million has lost 4% a year for three years; nobody knows why it was selected. (5) Costs: shares 50% of assets at 0.2%, bonds 16% at 0.1%, private equity 34% at 2.5%.</p><p>A board member urges: “Show strength, throw out the hedge fund by Friday.” The change would cost 1% of the mandate.</p>',
