@@ -577,8 +577,8 @@ KT.subjects = [
       { id: 'esgalts', file: true, title: '4. ESG and Alternative Investments', keys: ['Natural resources', 'Commodities and property', 'Hedge funds', 'Private equity'] },
       { id: 'esg', file: true, title: '5. ESG Analysis and Application', keys: ['Ratings and materiality', 'Fiduciary duty', 'Screening and impact', 'Externalities'] },
       { id: 'regulation27', file: true, title: 'Global Regulation Today (new)', keys: ['Form PF and private funds', 'AIFMD and UCITS', 'Sustainability rules', 'Digital assets'] },
-      { id: 'sustain', title: 'Sustainability in Practice (new)', keys: ['Climate risk', 'Data and measurement', 'Engagement', 'Impact'] },
-      { id: 'geopolitics', title: 'Geopolitics (new)', keys: ['Sources of risk', 'Scenarios', 'Effect on assets', 'Portfolio response'] },
+      { id: 'sustain', file: true, title: 'Sustainability in Practice (new)', keys: ['Climate risk', 'Data and measurement', 'Engagement', 'Impact'] },
+      { id: 'geopolitics', file: true, title: 'Geopolitics (new)', keys: ['Sources of risk', 'Scenarios', 'Effect on assets', 'Portfolio response'] },
     ],
   },
   {
