@@ -77,7 +77,7 @@
     const n = slider(f.ctr, { label: 'Observations T', min: 40, max: 500, step: 20, value: 200, format: n0 }, upd);
     const m = slider(f.ctr, { label: 'Number of lags m', min: 1, max: 20, step: 1, value: 8, format: n0 }, upd);
     function upd() {
-      const R = rng(99); let y = 0; const Y = Array.from({ length: n.value }, () => (y = p.value * y + normal(R))), r = acf(Y, 20), b = 1.96 / Math.sqrt(n.value), S = r.slice(1, m.value + 1), bp = n.value * S.reduce((u, v) => u + v * v, 0), lb = n.value * (n.value + 2) * S.reduce((u, v, i) => u + v * v / (n.value - i - 1), 0), c = chiInv(0.95, m.value);
+      const R = rng(48); let y = 0; const Y = Array.from({ length: n.value }, () => (y = p.value * y + normal(R))), r = acf(Y, 20), b = 1.96 / Math.sqrt(n.value), S = r.slice(1, m.value + 1), bp = n.value * S.reduce((u, v) => u + v * v, 0), lb = n.value * (n.value + 2) * S.reduce((u, v, i) => u + v * v / (n.value - i - 1), 0), c = chiInv(0.95, m.value);
       draw(f.plot, { height: 220, x: { domain: [0, 20.6], label: 'Lag', format: n0 }, y: { domain: [-0.7, 1], label: 'Sample autocorrelation', format: n1 }, legend: [{ label: '±1.96/√T', color: C2 }], series: r.slice(1).map((v, k) => ({ type: 'line', data: [[k + 1, 0], [k + 1, v]], color: k < m.value ? C1 : MUTED, width: 5 })).concat([{ type: 'hline', value: b, color: C2 }, { type: 'hline', value: -b, color: C2 }, { type: 'hline', value: 0, color: MUTED }]) });
       f.out.innerHTML = `<span>Box–Pierce: <b>${n1(bp)}</b></span><span>Ljung–Box: <b>${n1(lb)}</b></span><span>Critical (χ², ${m.value}): <b>${n1(c)}</b></span><span><b>${lb > c ? 'Not white noise' : 'Compatible with white noise'}</b></span>`;
       explain(f.calc, [

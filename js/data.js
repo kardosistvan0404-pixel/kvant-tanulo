@@ -746,9 +746,9 @@ KT.subjects = [
       { id: 'stationary', file: true, title: '10. Stationary Time Series', keys: ['Covariance stationarity', 'AR models', 'MA and ARMA', 'Forecasting'] },
       { id: 'nonstationary', file: true, title: '11. Nonstationary Time Series', keys: ['Trends', 'Seasonality', 'Unit roots', 'Forecasting'] },
       { id: 'returns', file: true, title: '12. Measuring Returns, Volatility and Correlation', keys: ['Returns', 'Volatility', 'Fat tails', 'Dependence'] },
-      { id: 'simulation', title: '13. Simulation and Bootstrapping', keys: ['Monte Carlo', 'Variance reduction', 'Bootstrap', 'Limits'] },
-      { id: 'mlmethods', title: '14. Machine-Learning Methods', keys: ['Samples and overfitting', 'PCA', 'K-means', 'Reinforcement learning'] },
-      { id: 'mlprediction', title: '15. Machine Learning and Prediction', keys: ['Regularisation', 'Trees and ensembles', 'KNN and SVM', 'Evaluation'] },
+      { id: 'simulation', file: true, title: '13. Simulation and Bootstrapping', keys: ['Monte Carlo', 'Variance reduction', 'Bootstrap', 'Limits'] },
+      { id: 'mlmethods', file: true, title: '14. Machine-Learning Methods', keys: ['Samples and overfitting', 'PCA', 'K-means', 'Reinforcement learning'] },
+      { id: 'mlprediction', file: true, title: '15. Machine Learning and Prediction', keys: ['Regularisation', 'Trees and ensembles', 'KNN and SVM', 'Evaluation'] },
     ],
   },
   {
