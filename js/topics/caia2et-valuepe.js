@@ -315,10 +315,10 @@
       ['Without the cross term the share of growth would be:', ['57%', '73%', '75%', '40%'], 0, '168 / 296.'],
       ['Organic growth of EBITDA:', ['50%', '80%', '30%', '35%'], 0, '15 / 30.'],
       ['Organic growth beyond the listed peers:', ['15 points', '45 points', '50 points', '0 points'], 0, '50 − 35.'],
-      ['The rise in the multiple can be explained mainly by:', ['the market, since peers rose by the same two points', 'Fernhill’s plan', 'the repayment of debt', 'the number of measures'], 0, ''],
-      ['5 of 14 measures completed suggests, according to the study, that:', ['a shorter, prioritised plan would have been better', 'more measures would have been better', 'execution does not matter', 'the plan was perfectly executed'], 0, ''],
+      ['The rise in the multiple can be explained mainly by:', ['the market, since peers rose by the same two points', 'Fernhill’s plan', 'the repayment of debt', 'the number of measures'], 0, 'Listed competitors were also valued two points higher, without Fernhill. This part would have been available through the stock exchange as well.'],
+      ['5 of 14 measures completed suggests, according to the study, that:', ['a shorter, prioritised plan would have been better', 'more measures would have been better', 'execution does not matter', 'the plan was perfectly executed'], 0, 'Too many simultaneous projects tie up management. Few important measures, carried out completely, worked better.'],
       ['The selection of 6 completed deals probably makes the track record look:', ['too good', 'too bad', 'exactly right', 'irrelevant'], 0, 'Good companies are sold first.'],
-      ['Which document should Anscombe request first?', ['plan and actual state of all 17 deals', 'a longer brochure', 'the logo of the logistics company', 'only the best deal in detail'], 0, ''],
+      ['Which document should Anscombe request first?', ['plan and actual state of all 17 deals', 'a longer brochure', 'the logo of the logistics company', 'only the best deal in detail'], 0, 'A single example has been selected by the seller. Only all deals, with plan and result, show whether it is the rule.'],
     ],
     sum: {
       formulas: [['value bridge', T`$\Delta EBITDA\,m_0 + \Delta m\,EBITDA_0 + \Delta EBITDA\,\Delta m - \Delta ND$`, ''], ['leverage', T`$r_E = r_U + (r_U - i)\dfrac DE$`, 'one year'], ['management effect', 'growth − comparison group − earlier lead', ''], ['working capital', 'receivables + inventory − payables', '']],

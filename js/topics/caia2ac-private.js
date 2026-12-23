@@ -289,15 +289,15 @@
     mcq: [
       ['Carry paid in the previous fund with deal by deal:', ['8 million', '3 million', '13 million', '5 million'], 0, '20% · 40.'],
       ['Clawback before tax:', ['5 million', '8 million', '3 million', '0'], 0, 'Due: 20% · 15 = 3.'],
-      ['Which waterfall would have avoided the problem?', ['the whole-fund waterfall', 'a soft hurdle', 'a higher carry', 'a longer term'], 0, ''],
-      ['ILPA recommends that clawback amounts be:', ['gross of tax', 'after tax', 'waived after two years', 'borne by the fund'], 0, ''],
+      ['Which waterfall would have avoided the problem?', ['the whole-fund waterfall', 'a soft hurdle', 'a higher carry', 'a longer term'], 0, 'It adds gains and losses of all deals before carry is paid. Early winners could then not lead to an overpayment.'],
+      ['ILPA recommends that clawback amounts be:', ['gross of tax', 'after tax', 'waived after two years', 'borne by the fund'], 0, 'Investors should receive back the entire excess. After-tax clawback leaves them bearing the manager’s tax.'],
       ['A credit of 60% of portfolio company fees means:', ['the manager keeps 40% in addition to the management fee', 'investors receive 60% of the carry', 'the companies pay nothing', 'the fee falls by 40%'], 0, 'Best practice: 100%.'],
       ['With which clause could Arden claim the 1.5% fee?', ['most favoured nation', 'excuse right', 'lock-step', 'key person'], 0, 'Unless restricted by size.'],
       ['Arden’s overcommitment ratio:', ['135%', '74%', '42%', '162%'], 0, '162 / 120.'],
       ['The greatest warning sign of the offered co-investment:', ['an unusually large deal and a short deadline', 'the missing fees', 'the lead by a known manager', 'the direct holding'], 0, 'Adverse selection.'],
       ['Price of the old interest for the bidder:', ['12.6 million', '18.0 million', '15.7 million', '10.3 million'], 0, '3/1.15 + 5/1.15² + 6/1.15³ + 4/1.15⁴.'],
       ['Discount to NAV:', ['about 30%', 'about 15%', 'about 43%', 'about 5%'], 0, '(18 − 12.6)/18.'],
-      ['The discount shows above all:', ['the buyer’s required return and expected flows', 'fraud by the manager', 'that the bidder makes no profit', 'that NAV is always too low'], 0, ''],
+      ['The discount shows above all:', ['the buyer’s required return and expected flows', 'fraud by the manager', 'that the bidder makes no profit', 'that NAV is always too low'], 0, 'Whoever demands 15% a year pays less than the sum of the expected flows. NAV may still be correct.'],
       ['Which advantage does the buyer have over a primary investor?', ['the companies are already known', 'no fees at all', 'daily liquidity', 'a guaranteed multiple'], 0, 'No blind pool.'],
     ],
     sum: {
