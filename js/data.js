@@ -157,6 +157,20 @@ KT.subjects = [
     ],
   },
   {
+    id: 'cfa1eq', lang: 'en', title: 'CFA Level I: Equity Investments', short: 'CFA I Equity',
+    desc: 'The equity readings of CFA Level I: how markets and orders work, what an index measures, whether the market can be beaten, and how a company and its share are valued. In English.',
+    topics: [
+      { id: 'markets', file: true, title: '39. Market Organization and Structure', keys: ['Intermediaries', 'Margin and short sales', 'Order types', 'Call and continuous markets'] },
+      { id: 'indexes', file: true, title: '40. Security Market Indexes', keys: ['Weighting methods', 'Price and total return', 'Rebalancing', 'Bond and alternative indexes'] },
+      { id: 'efficiency', file: true, title: '41. Market Efficiency', keys: ['Three forms', 'Anomalies', 'Event studies', 'Behavioral finance'] },
+      { id: 'securities', file: true, title: '42. Overview of Equity Securities', keys: ['Common and preference shares', 'Voting', 'Depository receipts', 'ROE and cost of equity'] },
+      { id: 'company', title: '43. Company Analysis: Past and Present', keys: ['Business model', 'Revenue drivers', 'Operating leverage', 'Capital structure'] },
+      { id: 'industry', title: '44. Industry and Competitive Analysis', keys: ['Classification', 'Five forces', 'PESTLE', 'Competitive strategy'] },
+      { id: 'forecast', title: '45. Company Analysis: Forecasting', keys: ['Forecast objects', 'Revenue', 'Costs and working capital', 'Scenarios'] },
+      { id: 'valuation', title: '46. Equity Valuation: Concepts and Basic Tools', keys: ['Dividend discount models', 'Multiples', 'Enterprise value', 'Asset-based models'] },
+    ],
+  },
+  {
     id: 'frm', title: 'FRM 1: Pénzügyi piacok és termékek', short: 'FRM',
     desc: 'Az FRM Part 1 vizsga 3. könyvének 20 fejezete: intézmények, határidős ügyletek, opciók, kamatok, swapok. Sok elmélet, mintaválaszokkal.',
     topics: [
