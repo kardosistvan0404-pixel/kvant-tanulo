@@ -63,6 +63,14 @@
     hist(vals, lo, hi, k) { const w = (hi - lo) / k, c = Array(k).fill(0); vals.forEach(v => { const i = Math.floor((v - lo) / w); if (i >= 0 && i < k) c[i]++; }); const pts = [[lo, 0]]; c.forEach((x, i) => pts.push([lo + i * w, x / vals.length], [lo + (i + 1) * w, x / vals.length])); pts.push([hi, 0]); return { pts, max: Math.max(...c) / vals.length, w }; },
     // kitöltött sáv két görbe között: band(xs, alsó, felső, szín, átlátszóság)
     band: (xs, lo, hi, color, opacity = 0.2) => ({ type: 'area', data: [...xs.map(x => [x, hi(x)]), ...[...xs].reverse().map(x => [x, lo(x)])], base: lo(xs[0]), color, opacity }),
+    // többváltozós legkisebb négyzetek; X soronként a magyarázó változók (állandó nélkül)
+    mols(X, y) {
+      const n = y.length, Z = X.map(r => [1, ...r]), m = Z[0].length, A = Array.from({ length: m }, (_, i) => Array.from({ length: 2 * m }, (_, j) => j < m ? Z.reduce((s, r) => s + r[i] * r[j], 0) : +(j - m === i)));
+      for (let i = 0; i < m; i++) { let q = i; for (let r = i + 1; r < m; r++) if (Math.abs(A[r][i]) > Math.abs(A[q][i])) q = r; [A[i], A[q]] = [A[q], A[i]]; const d = A[i][i] || 1e-12; for (let j = 0; j < 2 * m; j++) A[i][j] /= d; for (let r = 0; r < m; r++) if (r !== i) { const c = A[r][i]; for (let j = 0; j < 2 * m; j++) A[r][j] -= c * A[i][j]; } }
+      const V = A.map(r => r.slice(m)), xy = Z[0].map((_, i) => Z.reduce((s, r, t) => s + r[i] * y[t], 0)), b = V.map(r => r.reduce((s, v, j) => s + v * xy[j], 0)), e = y.map((v, t) => v - Z[t].reduce((s, z, j) => s + z * b[j], 0));
+      const my = y.reduce((s, v) => s + v, 0) / n, sst = y.reduce((s, v) => s + (v - my) ** 2, 0), sse = e.reduce((s, v) => s + v * v, 0), k = m - 1, mse = sse / (n - k - 1), se = V.map((r, i) => Math.sqrt(mse * r[i])), r2 = 1 - sse / sst;
+      return { n, k, b, V, e, sst, sse, ssr: sst - sse, mse, se, t: b.map((v, i) => v / se[i]), r2, adj: 1 - (n - 1) / (n - k - 1) * (1 - r2), F: (sst - sse) / k / mse, lev: Z.map(r => r.reduce((s, z, i) => s + z * V[i].reduce((u, v, j) => u + v * r[j], 0), 0)) };
+    },
     linspace: (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n),
     // egy előjelváltást feltételező gyökkeresés felezéssel
     root(f, a, b) { const s = f(a) > 0; for (let i = 0; i < 100; i++) { const m = (a + b) / 2; if ((f(m) > 0) === s) a = m; else b = m; } return (a + b) / 2; },

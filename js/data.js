@@ -289,6 +289,112 @@ KT.subjects = [
     ],
   },
   {
+    id: 'cfa2q', lang: 'en', title: 'CFA Level II: Quantitative Methods', short: 'CFA II Quant',
+    desc: 'The quantitative readings of CFA Level II: regression with several variables and what can go wrong with it, forecasting series over time, and machine learning from decision trees to neural networks and text. In English.',
+    topics: [
+      { id: 'regression', file: true, title: '1. Multiple Regression', keys: ['Partial slopes', 'ANOVA and adjusted R²', 'AIC and BIC', 'Nested F-test'] },
+      { id: 'diagnostics', file: true, title: '1. Regression Diagnostics and Extensions', keys: ['Misspecification', 'Heteroskedasticity, serial correlation', 'Influence and leverage', 'Dummies and logit'] },
+      { id: 'timeseries', file: true, title: '2. Time-Series Analysis', keys: ['Trend and AR models', 'Unit root', 'Seasonality and ARCH', 'Cointegration'] },
+      { id: 'ml', file: true, title: '3. Machine Learning', keys: ['Overfitting and validation', 'LASSO, SVM, KNN, trees', 'PCA and clustering', 'Choosing an algorithm'] },
+      { id: 'neural', file: true, title: '3. Neural Networks and Reinforcement Learning', keys: ['One neuron', 'Backpropagation', 'Network types', 'Exploration and exploitation'] },
+      { id: 'bigdata', file: true, title: '4. Big Data Projects', keys: ['Text preparation', 'Bag of words, n-grams', 'Confusion matrix and ROC', 'Tuning'] },
+    ],
+  },
+  {
+    id: 'cfa2econ', lang: 'en', title: 'CFA Level II: Economics', short: 'CFA II Economics',
+    desc: 'The economics readings of CFA Level II: what drives exchange rates, why some countries grow faster, and why regulation exists. In English.',
+    topics: [
+      { id: 'fx', title: '5. Currency Exchange Rates: Equilibrium Value', keys: ['Triangular arbitrage', 'Parity conditions', 'Carry trade', 'Balance of payments, crises'] },
+      { id: 'growth', title: '6. Economic Growth', keys: ['Growth accounting', 'Three growth theories', 'Convergence', 'Growth and share prices'] },
+      { id: 'regulation', title: '7. Economics of Regulation', keys: ['Why regulate?', 'Regulatory capture', 'Costs and benefits', 'Antitrust'] },
+    ],
+  },
+  {
+    id: 'cfa2fsa', lang: 'en', title: 'CFA Level II: Financial Statement Analysis', short: 'CFA II FSA',
+    desc: 'The financial statement readings of CFA Level II: investments in other companies, pensions and share-based pay, foreign subsidiaries, banks and insurers, and how to see through a flattering report. In English.',
+    topics: [
+      { id: 'intercorporate', title: '8. Intercorporate Investments', keys: ['Equity method', 'Acquisition method', 'Goodwill', 'Variable interest entities'] },
+      { id: 'benefits', title: '9. Employee Compensation: Post-Employment and Share-Based', keys: ['Pension obligation', 'Periodic pension cost', 'IFRS and US GAAP', 'Share-based pay'] },
+      { id: 'multinational', title: '10. Multinational Operations', keys: ['Functional currency', 'Current rate method', 'Temporal method', 'Hyperinflation'] },
+      { id: 'banks', title: '11. Analysis of Financial Institutions', keys: ['CAMELS', 'Risk-weighted assets', 'Liquidity ratios', 'Insurers'] },
+      { id: 'quality', title: '12. Evaluating Quality of Financial Reports', keys: ['Beneish M-score', 'Altman Z-score', 'Accruals', 'Earnings persistence'] },
+      { id: 'integration', title: '13. Integration of Analysis Techniques', keys: ['Extended DuPont', 'Earnings from associates', 'Off-balance-sheet', 'Case studies'] },
+      { id: 'modeling', title: '14. Financial Statement Modeling', keys: ['Revenue models', 'Costs and capital', 'Pro forma statements', 'Competition and disruption'] },
+    ],
+  },
+  {
+    id: 'cfa2corp', lang: 'en', title: 'CFA Level II: Corporate Issuers', short: 'CFA II Corporate',
+    desc: 'The corporate readings of CFA Level II: paying out cash, environmental and social factors, a deeper look at the cost of capital, and restructuring. In English.',
+    topics: [
+      { id: 'payout', title: '15. Dividends and Share Repurchases', keys: ['Dividend theories', 'Effective tax rate', 'Payout policies', 'Buybacks and EPS'] },
+      { id: 'esg', title: '16. ESG in Investment Analysis', keys: ['Ownership structures', 'Materiality', 'Climate risk', 'Adjusting valuations'] },
+      { id: 'costcapital', title: '17. Cost of Capital: Advanced Topics', keys: ['Top-down and bottom-up', 'Equity risk premium', 'Build-up method', 'Private and foreign companies'] },
+      { id: 'restructuring', title: '18. Corporate Restructuring', keys: ['Investment and divestment', 'Three-step evaluation', 'Merger pro forma', 'Leveraged buyout'] },
+    ],
+  },
+  {
+    id: 'cfa2eq', lang: 'en', title: 'CFA Level II: Equity Valuation', short: 'CFA II Equities',
+    desc: 'The equity readings of CFA Level II: four ways to value a share (dividends, free cash flow, multiples, residual income) and the valuation of companies without a market price. In English.',
+    topics: [
+      { id: 'process', title: '19. Equity Valuation: Applications and Processes', keys: ['Value and price', 'Sources of mispricing', 'Absolute and relative models', 'Sum of the parts'] },
+      { id: 'ddm', title: '20. Discounted Dividend Valuation', keys: ['Gordon model', 'H-model', 'Three-stage model', 'PVGO'] },
+      { id: 'fcf', title: '21. Free Cash Flow Valuation', keys: ['FCFF and FCFE', 'From net income, EBIT, CFO', 'Multistage models', 'Sensitivity'] },
+      { id: 'multiples', title: '22. Market-Based Valuation: Price and EV Multiples', keys: ['Justified P/E and P/B', 'Normalised earnings', 'EV/EBITDA', 'PEG and yields'] },
+      { id: 'residual', title: '23. Residual Income Valuation', keys: ['Economic profit', 'Clean surplus', 'Persistence factor', 'When to use it'] },
+      { id: 'private', title: '24. Private Company Valuation', keys: ['Normalised earnings', 'Three approaches', 'Control premium', 'Discount for illiquidity'] },
+    ],
+  },
+  {
+    id: 'cfa2fi', lang: 'en', title: 'CFA Level II: Fixed Income', short: 'CFA II Fixed Income',
+    desc: 'The fixed income readings of CFA Level II: forward rates and the shape of the curve, valuation with an interest rate tree, bonds with options, credit models and credit default swaps. In English.',
+    topics: [
+      { id: 'term', title: '25. The Term Structure and Interest Rate Dynamics', keys: ['Spot and forward rates', 'Riding the curve', 'Swap spreads', 'Term structure theories'] },
+      { id: 'trees', title: '26. The Arbitrage-Free Valuation Framework', keys: ['Binomial tree', 'Calibration', 'Pathwise valuation', 'Term structure models'] },
+      { id: 'embedded', title: '27. Bonds with Embedded Options', keys: ['Callable and putable', 'Option-adjusted spread', 'Effective duration', 'Convertibles'] },
+      { id: 'credit', title: '28. Credit Analysis Models', keys: ['Expected loss and CVA', 'Structural and reduced form', 'Credit spread', 'Securitised debt'] },
+      { id: 'cds', title: '29. Credit Default Swaps', keys: ['Credit events', 'Upfront payment', 'Curve trades', 'Basis trades'] },
+    ],
+  },
+  {
+    id: 'cfa2der', lang: 'en', title: 'CFA Level II: Derivatives', short: 'CFA II Derivatives',
+    desc: 'The derivatives readings of CFA Level II: the value of forwards and swaps on any day, and of options with trees, the Black-Scholes-Merton model and the Greeks. In English.',
+    topics: [
+      { id: 'commitments', title: '30. Pricing and Valuation of Forward Commitments', keys: ['No-arbitrage price', 'Value during life', 'FRA', 'Interest, currency, equity swaps'] },
+      { id: 'claims', title: '31. Valuation of Contingent Claims', keys: ['Two-period trees', 'Interest rate options', 'BSM and Black', 'Greeks and implied volatility'] },
+    ],
+  },
+  {
+    id: 'cfa2alt', lang: 'en', title: 'CFA Level II: Alternative Investments', short: 'CFA II Alternatives',
+    desc: 'The alternative investment readings of CFA Level II: commodities and their futures curves, the valuation of real estate and REITs, and hedge fund strategies. Two readings introduced for 2027 have separate chapters. In English.',
+    topics: [
+      { id: 'commodities', title: '32. Commodities and Commodity Derivatives', keys: ['Theories of returns', 'Roll return', 'Commodity swaps', 'Indexes'] },
+      { id: 'realestate', title: '33. Real Estate Investments', keys: ['Cost, sales, income approach', 'Cap rate', 'Discounted cash flow', 'Due diligence'] },
+      { id: 'reits', title: '33. Publicly Traded Real Estate Securities', keys: ['REIT types', 'NAVPS', 'FFO and AFFO', 'Valuation'] },
+      { id: 'retypes', title: 'New: Types of Real Estate Investment', keys: ['Four quadrants', 'Property types', 'Indexes', 'Due diligence'] },
+      { id: 'relisted', title: 'New: Listed Real Estate Securities', keys: ['Structures', 'NAV premium', 'AFFO multiple', 'Choosing a vehicle'] },
+      { id: 'hedge', title: '34. Hedge Fund Strategies', keys: ['Six strategy groups', 'Merger arbitrage', 'Factor model', 'Effect on a portfolio'] },
+    ],
+  },
+  {
+    id: 'cfa2pm', lang: 'en', title: 'CFA Level II: Portfolio Management', short: 'CFA II Portfolio',
+    desc: 'The portfolio readings of CFA Level II: exchange-traded funds, factor models, value at risk, testing strategies on the past, the economy behind asset prices, and what makes a manager worth the fee. In English.',
+    topics: [
+      { id: 'etf', title: '35. Exchange-Traded Funds: Mechanics and Applications', keys: ['Creation and redemption', 'Tracking error', 'Premium and discount', 'Total cost'] },
+      { id: 'factors', title: '36. Using Multifactor Models', keys: ['Arbitrage pricing theory', 'Three kinds of factors', 'Active risk', 'Carhart model'] },
+      { id: 'var', title: '37. Measuring and Managing Market Risk', keys: ['Three VaR methods', 'CVaR and relatives', 'Stress and sensitivity', 'Risk budgets'] },
+      { id: 'backtest', title: '38. Backtesting and Simulation', keys: ['Rolling window', 'Biases', 'Historical and Monte Carlo', 'Fat tails, copulas'] },
+      { id: 'macro', title: '39. Economics and Investment Markets', keys: ['Real rates and utility', 'Yield curve and cycle', 'Risk premiums', 'Break-even inflation'] },
+      { id: 'active', title: '40. Analysis of Active Portfolio Management', keys: ['Value added', 'Information ratio', 'Fundamental law', 'Optimal active risk'] },
+    ],
+  },
+  {
+    id: 'cfa2eth', lang: 'en', title: 'CFA Level II: Ethical and Professional Standards', short: 'CFA II Ethics',
+    desc: 'Ethics at CFA Level II uses the same Code and Standards as Level I, so those chapters are shared. Here is what is different: applying them to long cases with several people and several problems at once. In English.',
+    topics: [
+      { id: 'apply', title: '43. Application of the Code and Standards: Level II', keys: ['How to read a vignette', 'Research, trading, clients', 'Several violations at once', 'Practice sets'] },
+    ],
+  },
+  {
     id: 'frm', title: 'FRM 1: Pénzügyi piacok és termékek', short: 'FRM',
     desc: 'Az FRM Part 1 vizsga 3. könyvének 20 fejezete: intézmények, határidős ügyletek, opciók, kamatok, swapok. Sok elmélet, mintaválaszokkal.',
     topics: [
