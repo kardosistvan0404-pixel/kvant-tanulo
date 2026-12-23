@@ -2,7 +2,7 @@
    All explanations, examples and questions are original. */
 (function () {
   const T = String.raw;
-  const { draw, slider, button, frame, explain, bars, table, caseLab, F, P, p0, p1, p2, n0, n1, n2, n3, n4, C1, C2, C3, C4, C5, MUTED, linspace, rng, normal, normPdf, normCdf, normInv, mean, sdev, hist, band, mols, tree, sp } = KT.tools;
+  const { draw, slider, button, frame, explain, bars, table, caseLab, F, P, p0, p1, p2, n0, n1, n2, n3, n4, C1, C2, C3, C4, C5, MUTED, linspace, rng, normal, normPdf, normCdf, normInv, mean, sdev, hist, band, mols, tree, sp, FP, PP, tCdf, tInv, tPdf, chiCdf, chiInv, chiPdf, fCdf, fInv, fPdf } = KT.tools;
   const h1 = sp(p1), h0 = sp(p0), h2 = sp(p2), s1 = sp(n1), s2 = sp(n2), s0 = sp(n0);
 
   function vizJoint(root) {
@@ -132,7 +132,7 @@
 <p><b>4. i.i.d. simplifies everything.</b> Without independence the variance of a sum contains n(n−1) further terms.</p>
 </div>`],
       ['mv-jo', '1. Joint and conditional distributions', 'Cells, margins, slices', T`
-<div class="fgrid"><div class="fcard"><span class="flabel">Marginal</span>$$f_X(x) = \sum_y f_{X,Y}(x,y)$$</div><div class="fcard"><span class="flabel">Conditional</span>$$f_{Y\mid X}(y\mid x) = \frac{f_{X,Y}(x,y)}{f_X(x)}$$</div><div class="fcard"><span class="flabel">Independent</span>$$f_{X,Y}(x,y) = f_X(x)f_Y(y)$$</div><div class="fcard"><span class="flabel">Conditional expectation</span>$$E[Y\mid X=x] = \sum_y y\,f_{Y\mid X}(y\mid x)$$</div></div>
+<div class="fgrid"><div class="fcard"><span class="flabel">Marginal</span>$$f_X(x) = \sum_y f_{X,Y}(x,y)$$</div><div class="fcard"><span class="flabel">Conditional</span>$$f_{Y\mid X}(y\mid x) = \frac{f_{X,Y}(x,y)}{f_X(x)}$$</div><div class="fcard"><span class="flabel">Independent</span>$$f_{X,Y}(x,y) = f_X(x)f_Y(y)$$</div><div class="fcard" style="grid-column:1/-1"><span class="flabel">Conditional expectation</span>$$E[Y\mid X=x] = \sum_y y\,f_{Y\mid X}(y\mid x)$$</div></div>
 <viz vizJoint>
 <p>For continuous variables integrals take the place of sums; nothing else changes. The expected value of a function of two variables weights every cell: $E[g(X,Y)] = \sum\sum g(x,y)f(x,y)$. The mean of the conditional means is the unconditional mean: $E[E[Y\mid X]] = E[Y]$.</p>`],
       ['mv-cov', '2. Covariance', 'Moving together', T`
@@ -197,15 +197,15 @@
       ['Var(X) = 9, Var(Y) = 16, Cov(X, Y) = −6. Var(X + Y) is:', ['13', '25', '19', '37'], 0, '25 − 12.'],
       ['Same data: the correlation is:', ['−0.50', '−0.04', '−0.60', '0.50'], 0, '−6/12.'],
       ['Same data: Var(X − Y) is:', ['37', '13', '25', '−7'], 0, '25 + 12.'],
-      ['X and Y are independent. Then:', ['Cov(X, Y) = 0', 'Var(X + Y) = Var(X) − Var(Y)', 'X = Y', 'E[XY] = 0'], 0, ''],
-      ['The marginal distribution of X is obtained by:', ['summing joint probabilities over all y', 'dividing the joint by the marginal of Y', 'multiplying the conditional distributions', 'setting Y = 0'], 0, ''],
-      ['For 16 i.i.d. variables with σ = 8, the standard deviation of the average is:', ['2.0', '0.5', '8.0', '32.0'], 0, ''],
+      ['X and Y are independent. Then:', ['Cov(X, Y) = 0', 'Var(X + Y) = Var(X) − Var(Y)', 'X = Y', 'E[XY] = 0'], 0, 'With independence E[XY] = E[X]E[Y]. The converse does not hold: a covariance of zero does not prove independence.'],
+      ['The marginal distribution of X is obtained by:', ['summing joint probabilities over all y', 'dividing the joint by the marginal of Y', 'multiplying the conditional distributions', 'setting Y = 0'], 0, 'One adds up everything that may occur together with a given x. Dividing leads to the conditional distribution.'],
+      ['For 16 i.i.d. variables with σ = 8, the standard deviation of the average is:', ['2.0', '0.5', '8.0', '32.0'], 0, 'σ/√n = 8/4 = 2.'],
       ['And that of the sum:', ['32', '128', '8', '2'], 0, '8·4.'],
-      ['ρ(X, Y) = 0.3. ρ(5 − 2X, 3Y) is:', ['−0.3', '0.3', '−1.8', '−0.6'], 0, ''],
+      ['ρ(X, Y) = 0.3. ρ(5 − 2X, 3Y) is:', ['−0.3', '0.3', '−1.8', '−0.6'], 0, 'Scale factors do not change the correlation, but the minus sign in front of X reverses it.'],
       ['P(X=1, Y=1) = 0.12, P(X=1) = 0.3, P(Y=1) = 0.4. These two events are:', ['independent', 'mutually exclusive', 'positively dependent', 'negatively dependent'], 0, '0.3 · 0.4 = 0.12.'],
-      ['Correlation is always between:', ['−1 and 1', '0 and 1', 'minus infinity and infinity', '−σ and σ'], 0, ''],
-      ['E[X] = 2, E[Y] = 5, E[XY] = 13. The covariance is:', ['3', '13', '−3', '10'], 0, ''],
-      ['With pairwise correlation ρ > 0, the variance of an equally weighted average of very many assets approaches:', ['ρσ²', '0', 'σ²', 'σ²/n'], 0, ''],
+      ['Correlation is always between:', ['−1 and 1', '0 and 1', 'minus infinity and infinity', '−σ and σ'], 0, 'This follows from the Cauchy–Schwarz inequality. Covariance, on the other hand, has no limits.'],
+      ['E[X] = 2, E[Y] = 5, E[XY] = 13. The covariance is:', ['3', '13', '−3', '10'], 0, 'E[XY] − E[X]E[Y] = 13 − 2 · 5 = 3.'],
+      ['With pairwise correlation ρ > 0, the variance of an equally weighted average of very many assets approaches:', ['ρσ²', '0', 'σ²', 'σ²/n'], 0, 'Specific fluctuations disappear, the common part remains. Without correlation the limit would be 0.'],
     ],
     sum: {
       formulas: [['conditional', T`$f(x,y)/f_X(x)$`, 'slice, rescaled'], ['covariance', T`$E[XY] - E[X]E[Y]$`, ''], ['weighted sum', T`$a^2\sigma_X^2 + b^2\sigma_Y^2 + 2ab\sigma_{XY}$`, ''], ['average, i.i.d.', T`$\sigma^2/n$`, 'sum: nσ²'], ['average, correlated', T`$\frac{\sigma^2}{n}(1 + (n-1)\rho)$`, 'limit ρσ²']],
