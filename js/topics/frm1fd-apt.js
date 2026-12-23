@@ -6,7 +6,7 @@
   const h1 = sp(p1), h0 = sp(p0), h2 = sp(p2), s1 = sp(n1), s2 = sp(n2), s0 = sp(n0);
 
   function vizDecomp(root) {
-    const f = frame(root, 'What moved the share this month?', 'Expected return 0.8% a month. Three factors with surprises, plus a company event.');
+    const f = frame(root, 'What moved the share this month?', 'Expected return 0.8% a month. Two factors with surprises, plus a company event.');
     const b1 = slider(f.ctr, { label: 'Sensitivity to industrial production', min: -1, max: 3, step: 0.1, value: 1.4, format: n1 }, upd), s1x = slider(f.ctr, { label: 'Surprise in production', min: -0.03, max: 0.03, step: 0.0025, value: 0.01, format: h2 }, upd);
     const b2 = slider(f.ctr, { label: 'Sensitivity to inflation', min: -3, max: 1, step: 0.1, value: -0.8, format: n1 }, upd), s2x = slider(f.ctr, { label: 'Surprise in inflation', min: -0.02, max: 0.02, step: 0.0025, value: 0.005, format: h2 }, upd);
     const e = slider(f.ctr, { label: 'Company event', min: -0.1, max: 0.1, step: 0.005, value: -0.02, format: h1 }, upd);
