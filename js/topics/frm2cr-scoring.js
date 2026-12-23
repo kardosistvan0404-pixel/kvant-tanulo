@@ -86,7 +86,7 @@
   function vizDark(root) {
     const f = frame(root, 'The dark side: what if everybody defaults together?', '100,000 consumer loans of 10,000 each.');
     const p = slider(f.ctr, { label: 'PD in a normal year', min: 0.005, max: 0.1, step: 0.005, value: 0.03, format: p1 }, upd);
-    const s = slider(f.ctr, { label: 'Common factor: PD fluctuates by (standard deviation)', min: 0, max: 0.05, step: 0.0025, value: 0.008, format: p2 }, upd);
+    const s = slider(f.ctr, { label: 'Common factor: PD fluctuates by (standard deviation)', min: 0, max: 0.05, step: 0.001, value: 0.008, format: p2 }, upd);
     function upd() {
       const id = Math.sqrt(p.value * (1 - p.value) / 1e5), tot = Math.sqrt(id * id + s.value * s.value), hi = p.value + 4 * Math.max(tot, id) + 0.005, lo = Math.max(0, p.value - 4 * tot), X = linspace(lo, hi, 160), top = 1 / tot * 0.399;
       draw(f.plot, { height: 180, x: { domain: [lo, hi], label: 'Loss rate of the year', format: p1 }, y: { domain: [0, top * 1.1], label: 'Density', format: n0 }, series: [{ type: 'line', data: X.map(x => [x, phi((x - p.value) / tot) / tot]), color: s.value > 0 ? C2 : C1, width: 3 }] });

@@ -156,7 +156,7 @@
 <h3>Netting and margin</h3>
 <p>Both enter via EE: netting through the sum of values per netting set, margin through threshold and margin period of risk (see <a href="#/frm2cr/exposure">Exposure</a>). Netting cannot increase CVA. With zero threshold and ten days CVA typically falls to a fifth or less; initial margin brings it close to zero.</p>`],
       ['va-dva', '2. DVA', 'We may fail as well', T`
-<div class="fgrid"><div class="fcard" style="grid-column:1/-1"><span class="flabel">DVA</span>$$DVA = LGD_P\sum_i NEE(t_i)\,DF(t_i)\,PD_P(t_{i-1},t_i)$$</div><div class="fcard"><span class="flabel">As a spread</span>$$BCVA\approx -EPE\cdot s_C + ENE\cdot s_P$$</div></div>
+<div class="fgrid"><div class="fcard" style="grid-column:1/-1"><span class="flabel">DVA</span>$$DVA = LGD_P\sum_i NEE(t_i)\,DF(t_i)\,PD_P(t_{i-1},t_i)$$</div><div class="fcard" style="grid-column:1/-1"><span class="flabel">As a spread</span>$$BCVA\approx -EPE\cdot s_C + ENE\cdot s_P$$</div></div>
 <viz vizBcva>
 <p>With DVA both sides can agree on a price: what is a cost to one is a benefit to the other. Without DVA two weak parties could not trade with each other.</p>`],
       ['va-inc', '3. Incremental CVA', 'The price of one more contract', T`
@@ -177,11 +177,11 @@
 <li><b>Receive the enquiry</b><span class="who">sales</span><p>Five-year swap, 100 million, customer rated BBB−.</p></li>
 <li><b>Map the spread</b><span class="who">CVA desk</span><p>No CDS: average of region, sector, rating: 250 bp.</p></li>
 <li><b>Simulate exposure</b><span class="who">system</span><p>With and without the new swap.</p></li>
-<li><b>Calculate the difference</b><span class="who">system</span><p>167 thousand incremental CVA.</p></li>
-<li><b>Convert</b><span class="who">CVA desk</span><p>3.7 bp a year on the fixed rate.</p></li>
+<li><b>Calculate the difference</b><span class="who">system</span><p>114 thousand incremental CVA (first contract with this customer).</p></li>
+<li><b>Convert</b><span class="who">CVA desk</span><p>2.5 bp a year on the fixed rate.</p></li>
 <li><b>Check wrong-way risk</b><span class="who">risk controller</span><p>Customer cyclical: factor 1.2.</p></li>
 <li><b>Hedge</b><span class="who">CVA desk</span><p>Rates with swaps and swaptions, credit with an index CDS.</p></li>
-<li><b>Revalue daily</b><span class="who">CVA desk</span><p>Spread +10 bp: loss of 6 thousand.</p></li>
+<li><b>Revalue daily</b><span class="who">CVA desk</span><p>Spread +10 bp: loss of 4 thousand.</p></li>
 </ol>`],
     ],
     viz: { vizCva, vizSen, vizBcva, vizInc, vizLab, vizWwr },
@@ -203,10 +203,10 @@
       ['BCVA (3 points)', 'EPE 3.5%, ENE 5%, own spread 100 bp, counterparty 300 bp. BCVA as a spread for us? For the counterparty?', [
         ['We', T`$$-3.5\%\cdot 300 + 5\%\cdot 100 = -5.5\ \text{bp}$$`],
         ['Counterparty', '+5.5 bp: symmetrical. We charge 5.5 bp.']]],
-      ['Incremental CVA (3 points)', 'CVA of a netting set is proportional to its standard deviation. Portfolio 2, new swap 0.9, correlation 0.2; CVA per unit 185 thousand. Alone and incremental?', [
-        ['Alone', T`$$0.9\cdot 185 = 167$$`],
+      ['Incremental CVA (3 points)', 'CVA of a netting set is proportional to its standard deviation. Portfolio 2, new swap 0.9, correlation 0.2; CVA per unit 127 thousand. Alone and incremental?', [
+        ['Alone', T`$$0.9\cdot 127 = 114$$`],
         ['Together', T`$$\sqrt{4 + 0.81 + 0.72} = 2.352$$`],
-        ['Incremental', T`$$0.352\cdot 185 = 65\ \text{thousand}$$`]]],
+        ['Incremental', T`$$0.352\cdot 127 = 45\ \text{thousand}$$`]]],
       ['Wrong-way risk with a devaluation (2 points)', 'Forward: we receive 100 million dollars from a state’s bank against local currency at the current rate. On default of the state the currency loses 40% of its value. Exposure on default?', [
         ['Value', T`$$100 - 100\cdot 0.6 = 40\ \text{million dollars}$$`],
         ['Comparison', 'The normal EE would be a few million: a jump model is needed.']]],
