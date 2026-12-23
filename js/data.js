@@ -171,6 +171,23 @@ KT.subjects = [
     ],
   },
   {
+    id: 'cfa1fi', lang: 'en', title: 'CFA Level I: Fixed Income', short: 'CFA I Fixed Income',
+    desc: 'The fixed-income readings of CFA Level I: what a bond promises, how it is issued, priced and quoted, how much it loses when yields rise, who may not pay, and how loans become securities. In English.',
+    topics: [
+      { id: 'features', file: true, title: '47–48. Bond Features, Cash Flows and Types', keys: ['Indenture and covenants', 'Amortization', 'Embedded options', 'Legal and tax rules'] },
+      { id: 'markets', file: true, title: '49–51. Issuance, Trading, Corporate and Government Markets', keys: ['Primary and secondary market', 'Repo', 'High yield', 'Auctions'] },
+      { id: 'pricing', title: '52. Bond Valuation: Prices and Yields', keys: ['Yield to maturity', 'Full and flat price', 'Price and yield', 'Matrix pricing'] },
+      { id: 'yields', title: '53–54. Yield and Spread Measures', keys: ['Periodicity', 'Yield to worst', 'G-, I- and Z-spread, OAS', 'Floaters and money market yields'] },
+      { id: 'curves', title: '55. Spot, Par and Forward Curves', keys: ['No-arbitrage price', 'Bootstrapping', 'Forward rates', 'Shape of the curves'] },
+      { id: 'duration', title: '56–58. Interest Rate Risk, Duration and Convexity', keys: ['Sources of return', 'Macaulay and modified duration', 'PVBP', 'Convexity'] },
+      { id: 'curverisk', title: '59. Curve-Based and Empirical Risk Measures', keys: ['Effective duration', 'Negative convexity', 'Key rate duration', 'Empirical duration'] },
+      { id: 'credit', title: '60. Credit Risk', keys: ['Default probability and loss', 'Ratings', 'Credit spreads', 'Effect on price'] },
+      { id: 'issuers', title: '61–62. Credit Analysis of Governments and Corporations', keys: ['Sovereign factors', 'Credit ratios', 'Priority of claims', 'Notching'] },
+      { id: 'abs', title: '63–64. Securitization and Asset-Backed Securities', keys: ['Parties and process', 'Covered bonds', 'Credit enhancement', 'CDO and CLO'] },
+      { id: 'mbs', title: '65. Mortgage-Backed Securities', keys: ['Prepayment risk', 'Pass-throughs', 'CMO tranches', 'Commercial mortgages'] },
+    ],
+  },
+  {
     id: 'frm', title: 'FRM 1: Pénzügyi piacok és termékek', short: 'FRM',
     desc: 'Az FRM Part 1 vizsga 3. könyvének 20 fejezete: intézmények, határidős ügyletek, opciók, kamatok, swapok. Sok elmélet, mintaválaszokkal.',
     topics: [
