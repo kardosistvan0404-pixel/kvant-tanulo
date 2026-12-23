@@ -755,9 +755,9 @@ KT.subjects = [
     id: 'frm1fmp', lang: 'en', title: 'FRM Part I: Financial Markets and Products', short: 'FRM I Markets',
     desc: 'Institutions, futures, options, interest rates, bonds, mortgages and swaps. In English.',
     topics: [
-      { id: 'banks', title: '1. Banks', keys: ['Risks of banks', 'Capital', 'Deposit insurance', 'Investment banking'] },
-      { id: 'insurance', title: '2. Insurance Companies and Pension Plans', keys: ['Mortality tables', 'Property and casualty', 'Moral hazard', 'Pension plans'] },
-      { id: 'funds', title: '3. Fund Management', keys: ['Mutual funds', 'ETFs', 'Hedge funds', 'Performance and bias'] },
+      { id: 'banks', file: true, title: '1. Banks', keys: ['Risks of banks', 'Capital', 'Deposit insurance', 'Investment banking'] },
+      { id: 'insurance', file: true, title: '2. Insurance Companies and Pension Plans', keys: ['Mortality tables', 'Property and casualty', 'Moral hazard', 'Pension plans'] },
+      { id: 'funds', file: true, title: '3. Fund Management', keys: ['Mutual funds', 'ETFs', 'Hedge funds', 'Performance and bias'] },
       { id: 'derivatives', title: '4. Introduction to Derivatives', keys: ['Markets', 'Forwards and options', 'Hedgers and speculators', 'Arbitrage'] },
       { id: 'otc', title: '5. Exchanges and OTC Markets', keys: ['Netting', 'Margin', 'Special purpose vehicles', 'Systemic risk'] },
       { id: 'clearing', title: '6. Central Clearing', keys: ['CCP', 'Default waterfall', 'Advantages', 'Risks'] },
