@@ -534,7 +534,7 @@ KT.subjects = [
     id: 'caia1pe', lang: 'en', title: 'CAIA Level I: Private Equity', short: 'CAIA I Private Equity',
     desc: 'Venture and growth capital, buyouts, funds and exits. In English.',
     topics: [
-      { id: 'assets', title: '20. Private Equity Assets', keys: ['Terminology', 'Venture and growth', 'Buyouts', 'Merchant banking'] },
+      { id: 'assets', file: true, title: '20. Private Equity Assets', keys: ['Terminology', 'Venture and growth', 'Buyouts', 'Merchant banking'] },
       { id: 'funds', title: '21. Private Equity Funds', keys: ['Partners and stages', 'Fees and terms', 'Private equity in public vehicles', 'Secondary market'] },
       { id: 'venture', title: 'Venture and Growth Capital (new)', keys: ['Rounds and valuation', 'Dilution', 'Term sheet', 'Power law'] },
       { id: 'buyout', title: 'Buyouts: Fees, Long Holds, Value Creation (new)', keys: ['Returns of a buyout', 'Fees', 'Long-hold funds', 'Value creation'] },

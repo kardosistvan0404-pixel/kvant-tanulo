@@ -38,8 +38,8 @@
       f.plot.innerHTML = bars([['Before fees', g.value, C1], ['Fees of the funds', -(m.value + x), C2], ['Arrives at fund of funds', n, C4], ['Its own fees', -(M.value + y), C2], ['Investor', N, C3]].map(([t, v, c]) => ({ label: t, ...mid(v, 150), color: c, text: h2(v) })));
       f.out.innerHTML = `<span>Investor’s return: <b>${h2(N)}</b></span><span>All fees: <b>${p2(g.value - N)}</b></span><span>Direct investing would give ${h2(n)}</span>`;
       explain(f.calc, [
-        ['Underlying funds:', T`${br(g.value)} - ${P(m.value, 2)} - ${P(i.value, 1)}\cdot\max(${br(a, 2)}, 0) = ${P(n, 2)}`],
-        ['Fund of funds:', T`${br(n, 2)} - ${P(M.value, 2)} - ${P(I.value, 0)}\cdot\max(${br(b, 2)}, 0) = ${P(N, 2)}`],
+        ['Underlying funds:', T`${br(g.value)} - ${P(m.value, 2)} - ${P(i.value, 1)}\cdot\max(${P(a, 2)}, 0) = ${P(n, 2)}`],
+        ['Fund of funds:', T`${br(n, 2)} - ${P(M.value, 2)} - ${P(I.value, 0)}\cdot\max(${P(b, 2)}, 0) = ${P(N, 2)}`],
         ['The second layer is worth its price if the manager’s selection adds more, or avoids at least that much loss: access, diversification, due diligence.', null],
       ]);
     }
@@ -55,8 +55,8 @@
       f.plot.innerHTML = bars([['Joint result before fee', g, C1], ['Fund of funds: fee', -x, C2], ['Fund of funds: net', g - x, C4], ['Multistrategy: fee', -y, C2], ['Multistrategy: net', g - y, C3]].map(([t, v, c]) => ({ label: t, ...mid(v, 160), color: c, text: h2(v) })));
       f.out.innerHTML = `<span>Advantage of netting: <b>${p2(x - y)}</b></span>${g > 0 ? `<span>Effective fee in the fund of funds: <b>${p0(x / g)}</b> of the profit</span>` : x > 0 ? '<span>Incentive fee is paid although there is no profit</span>' : ''}`;
       explain(f.calc, [
-        ['Separately:', T`20\%\cdot\left[0.5\cdot\max(${br(a.value)}, 0) + 0.5\cdot\max(${br(b.value)}, 0)\right] = ${P(x, 2)}`],
-        ['Netted:', T`20\%\cdot\max(${br(g, 1)}, 0) = ${P(y, 2)}`],
+        ['Separately:', T`20\%\cdot\left[0.5\cdot\max(${P(a.value, 0)}, 0) + 0.5\cdot\max(${P(b.value, 0)}, 0)\right] = ${P(x, 2)}`],
+        ['Netted:', T`20\%\cdot\max(${P(g, 1)}, 0) = ${P(y, 2)}`],
         ['Option view: the investor of a fund of funds has sold <b>a portfolio of options</b>, that of a multistrategy fund <b>one option on a portfolio</b>. The latter is cheaper, because a portfolio is less volatile.', null],
       ]);
     }
