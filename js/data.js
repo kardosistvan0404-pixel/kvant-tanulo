@@ -176,9 +176,9 @@ KT.subjects = [
     topics: [
       { id: 'features', file: true, title: '47–48. Bond Features, Cash Flows and Types', keys: ['Indenture and covenants', 'Amortization', 'Embedded options', 'Legal and tax rules'] },
       { id: 'markets', file: true, title: '49–51. Issuance, Trading, Corporate and Government Markets', keys: ['Primary and secondary market', 'Repo', 'High yield', 'Auctions'] },
-      { id: 'pricing', title: '52. Bond Valuation: Prices and Yields', keys: ['Yield to maturity', 'Full and flat price', 'Price and yield', 'Matrix pricing'] },
-      { id: 'yields', title: '53–54. Yield and Spread Measures', keys: ['Periodicity', 'Yield to worst', 'G-, I- and Z-spread, OAS', 'Floaters and money market yields'] },
-      { id: 'curves', title: '55. Spot, Par and Forward Curves', keys: ['No-arbitrage price', 'Bootstrapping', 'Forward rates', 'Shape of the curves'] },
+      { id: 'pricing', file: true, title: '52. Bond Valuation: Prices and Yields', keys: ['Yield to maturity', 'Full and flat price', 'Price and yield', 'Matrix pricing'] },
+      { id: 'yields', file: true, title: '53–54. Yield and Spread Measures', keys: ['Periodicity', 'Yield to worst', 'G-, I- and Z-spread, OAS', 'Floaters and money market yields'] },
+      { id: 'curves', file: true, title: '55. Spot, Par and Forward Curves', keys: ['No-arbitrage price', 'Bootstrapping', 'Forward rates', 'Shape of the curves'] },
       { id: 'duration', title: '56–58. Interest Rate Risk, Duration and Convexity', keys: ['Sources of return', 'Macaulay and modified duration', 'PVBP', 'Convexity'] },
       { id: 'curverisk', title: '59. Curve-Based and Empirical Risk Measures', keys: ['Effective duration', 'Negative convexity', 'Key rate duration', 'Empirical duration'] },
       { id: 'credit', title: '60. Credit Risk', keys: ['Default probability and loss', 'Ratings', 'Credit spreads', 'Effect on price'] },
