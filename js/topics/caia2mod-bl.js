@@ -179,11 +179,11 @@
 <ol class="steps">
 <li><b>Present weights</b><span class="who">foundation</span><p>50% equities, 25% bonds, 15% private equity, 10% infrastructure.</p></li>
 <li><b>Risk data</b><span class="who">analyst</span><p>Unsmoothing: private equity 12% → 23%, infrastructure 6% → 12%.</p></li>
-<li><b>Implied returns</b><p>With δ = 2.8: 5.4 / 0.7 / 7.3 / 2.9% above cash. The committee is surprised: “So we assume 7.3% for private equity?”</p></li>
-<li><b>Collecting views</b><p>Two only, each on one page with sources: infrastructure 4.5% (± 2%), private equity beats equities by 1% (± 4%).</p></li>
-<li><b>Ω</b><p>From the ± values: 0.02² and 0.04².</p></li>
-<li><b>Result</b><p>Infrastructure 10% → 16%, private equity 15% → 13%, equities 50% → 47%.</p></li>
-<li><b>Limits</b><p>At most 28% illiquid: infrastructure is cut to 15%.</p></li>
+<li><b>Implied returns</b><p>With δ = 2.8: 5.1 / 0.5 / 6.5 / 2.4% above cash. The committee is surprised: “So we assume 6.5% for private equity?”</p></li>
+<li><b>Collecting views</b><p>Two only, each on one page with sources: infrastructure 3.5% (± 4%), private equity beats equities by 1% (± 4%).</p></li>
+<li><b>Ω</b><p>From the ± values: 0.04² for both.</p></li>
+<li><b>Result</b><p>Infrastructure 10% → 19%, private equity 15% → 12%, equities 50% → 53%, together 109%; scaled back to 100%: 17 / 11 / 49, bonds 23.</p></li>
+<li><b>Limits</b><p>At most 25% illiquid: infrastructure is cut to 14%.</p></li>
 <li><b>Record</b><p>Views are filed with date and author. After three years they compare them: infrastructure views had been too high by 0.8% on average, so Ω is raised.</p></li>
 </ol>`],
     ],

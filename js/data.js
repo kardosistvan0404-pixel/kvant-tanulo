@@ -598,8 +598,8 @@ KT.subjects = [
     id: 'caia2in', lang: 'en', title: 'CAIA Level II: Institutional Investors', short: 'CAIA II Institutions',
     desc: 'Endowments, pension funds, sovereign wealth funds and family offices. In English.',
     topics: [
-      { id: 'ips', title: '11. Types of Owners and Investment Policy', keys: ['Asset owners', 'Strategic allocation', 'Constraints', 'Policy statement'] },
-      { id: 'endowment', title: '12. Foundations and the Endowment Model', keys: ['Spending rule', 'Outperformance', 'Liquidity', 'Tail risk'] },
+      { id: 'ips', file: true, title: '11. Types of Owners and Investment Policy', keys: ['Asset owners', 'Strategic allocation', 'Constraints', 'Policy statement'] },
+      { id: 'endowment', file: true, title: '12. Foundations and the Endowment Model', keys: ['Spending rule', 'Outperformance', 'Liquidity', 'Tail risk'] },
       { id: 'pension', title: '13. Pension Fund Portfolio Management', keys: ['DB and DC', 'Obligations', 'LDI', 'Annuities'] },
       { id: 'swf', title: '14. Sovereign Wealth Funds', keys: ['Sources of wealth', 'Four types', 'Dutch disease', 'Governance'] },
       { id: 'family', title: '15. Family Offices', keys: ['Goals and models', 'Generations and tax', 'Lifestyle assets', 'Governance'] },
