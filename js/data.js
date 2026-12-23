@@ -423,7 +423,7 @@ KT.subjects = [
     desc: 'How to judge a portfolio and its manager at CFA Level III: attribution, appraisal, selection of managers, and the GIPS standards. For every pathway. In English.',
     topics: [
       { id: 'evaluation', file: true, title: '13. Portfolio Performance Evaluation', keys: ['Brinson attribution', 'Bond attribution', 'Benchmarks', 'Appraisal measures'] },
-      { id: 'manager', title: '14. Investment Manager Selection', keys: ['Type I and II errors', 'Style analysis', 'Due diligence', 'Fees'] },
+      { id: 'manager', file: true, title: '14. Investment Manager Selection', keys: ['Type I and II errors', 'Style analysis', 'Due diligence', 'Fees'] },
       { id: 'gips', title: '15. Overview of the Global Investment Performance Standards', keys: ['Firm and discretion', 'Time-weighted returns', 'Composites', 'Verification'] },
     ],
   },
