@@ -402,7 +402,7 @@ KT.subjects = [
       { id: 'cme2', file: true, title: '2. Capital Market Expectations, Part 2: Asset Class Returns', keys: ['Building blocks', 'Grinold and Kroner', 'Singer and Terhaar', 'Property and exchange rates'] },
       { id: 'overview', file: true, title: '3. Overview of Asset Allocation', keys: ['Governance', 'Economic balance sheet', 'Three approaches', 'Strategic allocation'] },
       { id: 'principles', file: true, title: '4. Principles of Asset Allocation', keys: ['Mean and variance', 'Reverse optimisation', 'Risk budgeting', 'Liabilities and goals'] },
-      { id: 'constraints', title: '5. Asset Allocation with Real-World Constraints', keys: ['Size, liquidity, horizon', 'Taxes', 'Short-term shifts', 'Behavioural biases'] },
+      { id: 'constraints', file: true, title: '5. Asset Allocation with Real-World Constraints', keys: ['Size, liquidity, horizon', 'Taxes', 'Short-term shifts', 'Behavioural biases'] },
     ],
   },
   {
