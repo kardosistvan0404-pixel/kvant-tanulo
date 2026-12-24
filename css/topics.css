@@ -259,3 +259,25 @@ ol.steps { grid-template-columns: minmax(0, 1fr); }
 .case-n { display: flex; justify-content: space-between; margin-top: 14px; }
 .case-n button { font-size: 13.5px; padding: 5px 12px; color: var(--text-secondary); }
 .case-n button:disabled { opacity: .4; }
+
+/* Részletes elmélet (js/theory.js) */
+.th { border: 1px solid var(--border); border-radius: 14px; margin: 14px 0; background: color-mix(in srgb, var(--surface-1) 55%, transparent); scroll-margin-top: 70px; }
+.th > summary { cursor: pointer; list-style: none; display: flex; gap: 12px; align-items: center; padding: 12px 16px; }
+.th > summary::-webkit-details-marker { display: none; }
+.th > summary b { display: block; font-size: 1.12em; }
+.th > summary small { display: block; color: var(--text-secondary); font-size: 13.5px; }
+.th-n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); }
+.th[open] > summary { border-bottom: 1px solid var(--border); }
+.th-b { padding: 6px 18px 16px; }
+.th-b h4 { margin: 24px 0 6px; font-size: 1.06em; color: var(--accent); }
+.th-b li { margin: 4px 0; }
+.th-f { display: flex; flex-wrap: wrap; column-gap: 40px; margin: 10px 0; padding: 6px 12px; border-left: 3px solid var(--accent); background: var(--surface-1); border-radius: 0 10px 10px 0; overflow-x: auto; }
+.th-f .katex-display { margin: 4px 0; min-width: 0; }
+.th-dl { margin: 10px 0; display: grid; gap: 8px; }
+.th-dl > div { border-left: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); padding: 2px 0 2px 12px; }
+.th-dl dt { font-weight: 700; } .th-dl dd { margin: 2px 0 0; }
+.th-ex { border: 1px solid color-mix(in srgb, var(--neon-amber) 55%, var(--border)); border-radius: 12px; background: var(--surface-1); padding: 10px 16px; margin: 14px 0; }
+.th-ext { display: block; color: var(--neon-amber); margin-bottom: 2px; }
+.th-toc { margin: 10px 0; padding-left: 22px; } .th-toc li { margin: 3px 0; }
+.th-toc span { color: var(--text-secondary); font-size: 14px; } .th-toc span::before { content: ' · '; }
+@media (max-width: 640px) { .th-b { padding: 4px 12px 12px; } .th > summary { padding: 10px 12px; } }

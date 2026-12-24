@@ -11,7 +11,7 @@
     return loading[key] || (loading[key] = new Promise((res, rej) => {
       const sc = document.createElement('script'); sc.src = `js/topics/${s.id}-${t.id}.js`;
       sc.onload = res; sc.onerror = rej; document.body.appendChild(sc);
-    }));
+    }).then(() => KT.loadTheory && KT.loadTheory(key)));
   }
   // témaoldalak közös kiegészítő stílusai
   if (!document.querySelector('link[href="css/topics.css"]')) {

@@ -162,13 +162,14 @@
     const steps = st => `<ol class="steps">${st.map(([t, h]) => `<li><b>${t}</b>${para(h)}</li>`).join('')}</ol>`;
     const card = (tag, q, sum, body) => `<div class="qa"><div class="qa-q"><span class="qa-n">${tag}</span><div>${q}</div></div><details><summary>${sum}</summary>${body}</details></div>`;
     const tail = [['qa', 'Sample answers'], ['calc', 'Worked problems'], ['test', 'Test'], ['sum', 'Summary']].filter(([k]) => k !== 'calc' || o.probs);
+    const deep = KT.theoryHtml ? KT.theoryHtml(o.id) : '';  // részletes elmélet a 0. szakasz után (js/theory.js)
     let i = o.secs.length;
     return `<section class="hero"><p class="hero-kicker">${o.kicker}</p><h1>${o.title}</h1><p class="hero-lead">${o.lead}</p>
       ${o.tex ? `<div class="hero-formula">$$${o.tex}$$${o.legend ? `<div class="hero-legend">${o.legend.map(([c, t]) => `<span><i class="${c}-bg"></i>${t}</span>`).join('')}</div>` : ''}</div>` : ''}
       <ol class="story">${o.story.map(([id, svg, t, s], k) => `<li><a href="#${id}"><svg viewBox="0 0 120 64" aria-hidden="true">${svg}</svg><b>${k + 1}. ${t}</b><span>${s}</span></a></li>`).join('')}</ol></section>
-    <nav class="chips" aria-label="Sections">${o.secs.concat(tail).map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav>
+    <nav class="chips" aria-label="Sections">${o.secs.slice(0, 1).concat(deep ? [['theory-detail', 'Theory in detail']] : [], o.secs.slice(1), tail).map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav>
     <p class="hint">Tip: hover over a symbol in a formula or a term with a dotted underline to see its definition. On a phone, tap it.</p>
-    ${o.secs.map(([id, , h, body], k) => sec(id, k, h, fill(body))).join('\n')}
+    ${o.secs.map(([id, , h, body], k) => sec(id, k, h, fill(body)) + (k === 0 && deep ? sec('theory-detail', '+', 'Theory in detail', deep) : '')).join('\n')}
     ${sec('qa', i++, 'Theory questions with sample answers', `<p>Answer in your own words first, then open the sample answer. A good answer has four parts: <b>definition, reason, example, limitation.</b></p>
       <div class="qa-list">${o.qa.map(([q, a, k], j) => card('T' + (j + 1), q, 'Sample answer', para(a) + `<ul class="qa-k">${k.map(x => `<li>${x}</li>`).join('')}</ul>`)).join('')}</div>`)}
     ${o.probs ? sec('calc', i++, o.probTitle || (o.level === 'III' ? 'Constructed response problems' : 'Worked problems'), `<p>${o.probIntro || (o.level === 'III' ? 'At Level III about half of the points come from written answers. Write yours first: do exactly what the command word asks (calculate, determine, justify, discuss), show the calculation, and give one clear reason. The solution shows what earns the points.' : 'Solve each problem on paper first. The solution shows every step and ends with an interpretation.')}</p>
@@ -191,6 +192,7 @@
       glossary: { lang: 'en', defs: o.defs || {}, symbols: (o.symbols || []).map(sym), terms },
       render(c) {
         c.innerHTML = build(o);
+        if (KT.theoryWire) KT.theoryWire(o.id, c, this.glossary, sym);
         K.deals(c, o.deals || {});
         Object.keys(o.viz || {}).forEach(k => o.viz[k](c.querySelector('#viz-' + k), KT.tools));
         K.wireMcq(c); K.wireJumps(c);
