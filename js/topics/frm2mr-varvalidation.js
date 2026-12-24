@@ -121,7 +121,7 @@
 <div><b>Bank holding company</b><p>US parent company of a banking group.</p></div>
 </div>
 <h3>Where does the idea come from?</h3>
-<p>The US regulators’ guidance SR 11-7 of 2011 defined the three pillars. David Lynch of the Federal Reserve examined with colleagues how large banks actually validate their VaR models: backtesting was done thoroughly, the rest only cursorily. <span class="small">(Extra background, not exam material.)</span></p>
+<p>The US regulators’ guidance SR 11-7 of 2011 defined the three pillars. (In April 2026 it was replaced by <a href="#/frm2or/modelguidance">SR 26-2</a>; the pillars remained.) David Lynch of the Federal Reserve examined with colleagues how large banks actually validate their VaR models: backtesting was done thoroughly, the rest only cursorily. <span class="small">(Extra background, not exam material.)</span></p>
 <h3>The key idea: right for the right reason</h3>
 <p>A model may show the correct number of exceptions and still be useless: because it is much too cautious on calm days and too careless on turbulent ones, or because it does not notice when a trader doubles the position. Validation asks why a number is right.</p>
 <h3>Assumptions, and why they matter</h3>
@@ -212,7 +212,7 @@
     sum: {
       formulas: [['component', T`$z\,w_i(\Sigma w)_i/\sigma_P$`, 'normal'], ['standard error', T`$\sqrt{p(1-p)/(Tf^2)}$`, ''], ['quantile loss', T`$(\Delta V+VaR)(p-\mathbf 1)$`, 'p = 1%'], ['conditional coverage', T`$LR_{uc}+LR_{ind}$`, 'χ² with 2']],
       mistakes: [['Few exceptions = good model.', 'Possibly too cautious.'], ['CVaR here = ES.', 'Component VaR.'], ['Backtesting = validation.', 'One of three pillars.'], ['VaR without a margin of error.', 'State an interval.']],
-      terms: [['bootstrap', 'drawing repeatedly from the sample with replacement'], ['power', 'probability of detecting a wrong model'], ['proxy', 'substitute for missing data'], ['Euler', 'theorem on homogeneous functions'], ['SR 11-7', 'US guidance on model risk']],
+      terms: [['bootstrap', 'drawing repeatedly from the sample with replacement'], ['power', 'probability of detecting a wrong model'], ['proxy', 'substitute for missing data'], ['Euler', 'theorem on homogeneous functions'], ['SR 11-7', 'US guidance on model risk, 2011 to 2026; successor SR 26-2']],
       goals: [['Data, methods, precision', '<a href="#vv-dat">Part 1</a>, T1, T2, T3, P2'], ['Sensitivity', '<a href="#vv-sens">Part 2</a>, T4, P1'], ['Benchmarking', '<a href="#vv-bench">Part 3</a>, T5, P4, P5'], ['Conditional tests', '<a href="#vv-cond">Part 4</a>, P3']],
       note: 'New reading, not in the source books: written from public sources and general literature, so the official text may differ in emphasis. Previous: <a href="#/frm2mr/frtb">Fundamental Review of the Trading Book</a>. Next: <a href="#/frm2mr/pit">Beyond Exceedance-Based Backtesting</a>.',
     },
