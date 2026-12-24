@@ -17,6 +17,18 @@ KT.theory('credit', {
     basics: {
       t: 'Credit risk from the ground up', d: 'what can go wrong, PD, LGD, EAD, expected and unexpected loss, credit spread',
       x: String.raw`
+## From the ground up
+You lend a friend 100 euros. What do you ask yourself, perhaps without noticing? *Will they pay me back?* *If not, will I get at least a part?* *How much will it be by then?* These three questions, translated into letters, are the whole foundation of credit risk: probability of default (**PD**), loss given default (**LGD**), exposure at default (**EAD**). Multiplied, they give the **expected loss**.
+
+**Why isn't expected loss the actual risk?** Because it's expected! Whoever lends 1,000 people 100 euros each and knows that 2% don't pay calculates 2,000 as a cost and adds it to the price: like a supermarket with shoplifting. The risk is that it may be 80 rather than 20 this year. For this you don't need a price but a *reserve*: capital.
+
+**How does credit differ from shares?** In the shape. A share can double or halve. A loan can only be repaid as agreed, *at best*. So there are many small gains and a few large losses. From this follow three rules. First: you can't make up for one failure with one success: with 3% margin you need 33 good loans for one total loss. Second: diversification is worth more than anywhere else: not because of the average, but because of the tail. Third: the most important decision is the one *not* to lend.
+
+**Defaults like company.** If one baker in town goes bankrupt, it's bad luck. If the car factory closes, the baker, the hairdresser and the restaurant go bankrupt together. This dependence decides whether a portfolio is a solid wall or a house of cards.
+
+**The market gives a price for all this**: the **credit spread**: how much more interest a company has to pay than the state. It contains the expected loss, *plus* a payment for the unpleasant timing (losses come in recessions), plus one for poor saleability. For good companies the first component is the smallest.
+
+## In detail
 **Credit** comes from the Latin *credere*, to believe. The lender believes that money will come back later. **Credit risk** is the possibility of a loss because this belief turns out to be wrong.
 
 ## Kinds of credit risk
@@ -73,10 +85,30 @@ For borrowers with good ratings, conditional probabilities usually rise with tim
 4. **Transfer:** sell the loan, syndicate it, securitise it, buy protection.
 5. **Diversify:** many small loans in different industries.
 6. **Hold capital** for the rest.
+
+## From spread to probability
+$$s\approx PD\cdot LGD+\text{risk premium}+\text{liquidity premium}$$
+!! Example
+BBB bond: spread 1.60%, LGD 60%. *Risk-neutral* PD $\frac{1.60}{0.60}=2.7\%$ a year. Historical frequency: 0.25%. Ten times as much! Of the 1.60: expected loss $0.25\cdot0.6=0.15$; liquidity about 0.45; the remaining 1.00 is payment for bearing risk in bad times. *Whoever confuses the market's probability with the real one overestimates bankruptcies tenfold; whoever takes the difference as a gift will learn in a recession what it was for.*
+!!
+Notching :: Subordinated bonds rated one or two notches below the issuer because of lower recovery.
+Cross-default :: If one debt is in default, all are.
 ` },
     ratings: {
       t: 'Credit ratings', d: 'scales, how agencies work, internal ratings, transition matrices, point-in-time and through-the-cycle',
       x: String.raw`
+## From the ground up
+Before you book a hotel, you look at the stars. Somebody else has looked at the rooms, and has condensed the result into one symbol. **Ratings** do this for borrowers: from AAA ("practically certain") to D ("has not paid"). Among ten thousand bonds nobody can examine each one. And like hotel stars they're useful as long as you know how they come about.
+
+**What do they say?** An *order*: BBB is safer than BB. No exact probability, though it can be measured afterwards: of 1,000 companies rated BBB about 2 to 3 failed within a year, of BB 10, of B 40, of CCC 250. Notice: the steps aren't equal but *multiply*. The step from B to CCC is a different world from that from AA to A. In the middle a line is drawn: down to BBB− "investment grade", below that "high yield" or "speculative". Because many funds and insurers aren't allowed below it, crossing it is brutal: **fallen angels** are sold regardless of price.
+
+**Who pays the examiner?** Usually the examined! Since 1970 the issuer has paid. The conflict is obvious. With ordinary companies it caused little damage: reputation is worth more than one fee. With complex mortgage securities before 2008, where a few banks placed enormous orders, it had a very different effect.
+
+**Fast or steady?** Agencies want to look *through* the business cycle: a rating should not change with every recession. So they're slow. Banks for their own purposes often measure the *current* condition: quick, but fluctuating with the economy. Both have a right to exist, but should not be confused.
+
+**Ratings move.** From 1,000 BBB companies after a year about 40 are better, 50 worse, 900 unchanged. If you write that for all classes in a table, you've got a **transition matrix**, and can calculate where a company will stand in five years.
+
+## In detail
 A **rating** is an opinion, compressed to a few letters, on how likely an issuer is to pay fully and on time. It is not a recommendation to buy and no statement about price or liquidity.
 
 ## The scales
@@ -131,10 +163,34 @@ This assumes the **Markov property**: only today's class counts, not the past. I
 
 ## Recovery
 Recovery depends on rank and collateral: senior secured loans about 60 to 80%, senior unsecured bonds 35 to 50%, subordinated ones 20 to 35% on average. The distribution is wide and often has two humps: much or almost nothing. When many companies default, recovery is lower too: PD and LGD rise together, and that makes crises expensive.
+
+## A small transition matrix
+!! Example
+| From / to | A | B | D |
+|---|---|---|---|
+| A | 92% | 7% | 1% |
+| B | 6% | 86% | 8% |
+| D | 0 | 0 | 100% |
+*Two years for A:* stays A $0.92^2+0.07\cdot0.06=85.1\%$; B $0.92\cdot0.07+0.07\cdot0.86=12.5\%$; D $0.01+0.92\cdot0.01+0.07\cdot0.08=2.5\%$. Default in the second year is *higher* (1.5%) than in the first (1.0%), since some have slipped in the meantime. For B it's the other way round: 8.0% → 6.9%: the weak have gone, the survivors improve.
+!!
+Outlook, watch :: Direction over one to two years; decision within about three months.
+Split rating :: Agencies disagree.
 ` },
     analysis: {
       t: 'Analysing a borrower', d: 'the four Cs, ratios, companies, banks and states, covenants, priority of claims',
       x: String.raw`
+## From the ground up
+An investor in shares and a lender examine the same company. The first asks: "How good could it get?" The second: "How bad does it have to get before I don't receive my money?" It's a completely different way of thinking. A lender doesn't need brilliance but *resilience*. A boring company with steady revenues is a dream, an exciting one a nightmare.
+
+**The old bankers' wisdom of the four Cs.** *Character*: do they want to pay? How did they behave in earlier difficulties? *Capacity*: can they pay, from the current business? The most important. *Collateral*: what can be sold if they can't? *Covenants*: what have they promised, and when does the alarm sound? If the first two are missing, the other two don't help much: you don't grant loans in order to own machines.
+
+**Capacity in figures.** Two questions. *How heavy is the debt?* Debt ÷ EBITDA: how many years of operating profit is it? Below 2 comfortable, above 5 strained. *How well is interest covered?* EBIT ÷ interest: 8 comfortable, below 2 dangerous. But figures from the best year are of no use: calculate with the worst of the past ten.
+
+**Then the position in the queue.** In a bankruptcy those with collateral come first, then ordinary creditors, then subordinated. And note *which* company owes: a loan to the holding on top is served only after the subsidiary below has paid all its own creditors (**structural subordination**).
+
+**States** are a special case: you can't seize them. What counts is the *will* as much as the ability. Debts in their own currency can always be paid (by printing), in foreign currency not. Look at: debt relative to output and to tax revenue, interest burden, foreign exchange reserves, history, institutions. **Banks**: confidence, funding, quality of loans.
+
+## In detail
 Share analysts ask how much a company can grow. Credit analysts ask how badly things can go before the interest is no longer paid. A lender does not take part in success, so attention is on the lower side.
 
 ## The Cs of credit
@@ -190,10 +246,35 @@ Debt in the own currency is easier to serve than debt in a foreign one, so its r
 
 ## From judgement to price
 The spread of a bond is compared with that of similar issuers (sector, rating, maturity). If a bond pays 180 and its peers 150, either the market sees something that the rating does not show, or the bond is cheap. The effect of a change in the spread on the price: $\%\Delta P\approx-\text{spread duration}\cdot\Delta s+\tfrac12\,Conv\cdot(\Delta s)^2$.
+
+## Which company do you lend to?
+!! Example
+| | Waterworks | Machine builder |
+|---|---|---|
+| EBITDA today | 100 | 100 |
+| Worst year of the past ten | 92 | 35 |
+| Debt | 450 | 250 |
+| Interest | 20 | 14 |
+| Investments that can't be postponed | 40 | 25 |
+Today: 4.5× against 2.5×: the machine builder seems safer. *In the worst year:* debt/EBITDA 4.9 against **7.1**; after investments and interest $92-40-20=+32$ against $35-25-14=-4$. The waterworks bears twice the debt more safely. *The amount of debt isn't what matters but its proportion to the certainty of income.*
+!!
+Affirmative covenants :: Must do: pay taxes, insure, send reports.
+Negative :: Must not: more debt above X, dividends, sale of assets, change of ownership without an offer to repay at 101.
 ` },
     corporate: {
       t: 'Corporate bonds: kinds, retirement, default and return', d: 'mortgage bonds to debentures, high yield, ways to redeem, default rates',
       x: String.raw`
+## From the ground up
+When a large company borrows 500 million, it doesn't go to one bank but to thousands of savers at the same time. But how does one negotiate with thousands? Not at all: everything is written into *one* document (the **indenture**), and a **trustee** makes sure on behalf of all that it's observed. Whoever buys the bond accepts everything written in it, usually without having read it. That's worth changing: the interesting things are in there.
+
+**Kinds by security.** With collateral: *mortgage bond* (property), *collateral trust bond* (securities), *equipment trust certificate* (aircraft, railway carriages: particularly safe, as they can be rented to another company at once). Without: **debenture**: just a promise, and nevertheless common with strong companies. *Subordinated*: at the back of the queue. *Guaranteed*: another company vouches.
+
+**How does a company get rid of the debt early?** *Call*: repay at a fixed price. *Make-whole*: repay, but with full compensation for lost interest: for the investor harmless. *Sinking fund*: a part each year: reduces the risk that everything is due at once. *Tender*: buy back from those who want to sell.
+
+**High yield** isn't a kind of bond but a condition. Three routes lead there: *young companies* that have never been better; *fallen angels*; *takeovers* with a great deal of debt. Many are more like shares: they react to company news rather than to interest rates.
+
+**Defaults count in two ways.** *By number* or *by amount*. And the decisive thing is what's left: on average about 40% for unsecured, 55 to 65% for secured, 80% for loans. In recessions both happen at once: more failures *and* lower recovery, since everyone's selling at the same time.
+
 ## The people behind the contract
 The **indenture** is the contract between issuer and bondholders. It is too long for individual investors, and nobody of them could watch over it alone. For this reason there is a **trustee**, usually a bank, that authenticates the bonds, checks the covenants and acts for all after a default. The trustee is paid by the issuer, and does no more than the contract demands: it does not warn of a mere worsening of credit.
 
@@ -235,10 +316,30 @@ Yield 8.5%, government bond 4.0%, default rate 4% per year, recovery 40%. Expect
 
 ## Return components
 Return = risk-free return + spread − losses from defaults ± change of spread. **Credit spread risk** exists without any default: a bond with a spread duration of 6 loses 6% if spreads widen by 100 basis points. For investment-grade bonds this dominates, for high-yield bonds default risk does. **Spread duration** and **duration times spread (DTS)** are the measures: spreads tend to move in proportion to their level, so a bond at 400 fluctuates about twice as much as one at 200.
+
+## Does high yield pay?
+!! Example
+Portfolio with a yield of 8.0%, government bonds 3.5%: spread 4.5%. Average year: defaults 3.5%, recovery 40%: loss 2.1% + lost interest about 0.1: excess return **2.3%**. Recession: defaults 10%, recovery 28%: loss 7.2%: −2.9%, plus price losses as spreads widen by 5 points (duration 4): −20%. A year later usually the reverse.
+Conclusion: it pays on average, for those who don't have to sell in the recession.
+!!
+Event risk :: A takeover turns an A-rated bond into a BB one overnight: remedy: change-of-control clause.
+Medium-term notes :: Issued continuously in small amounts, tailored to demand, terms from 9 months to 30 years.
 ` },
     scoring: {
       t: 'Scoring models and how to test them', d: 'Z-score, logistic regression, scorecards, ROC and accuracy ratio, risk-based pricing',
       x: String.raw`
+## From the ground up
+A small shop assistant used to know her customers: "Give Mrs Kovács credit, she always pays." A bank with two million customers can't do that. But it has something she didn't: *memory in numbers*. What did the customers who didn't pay look like *beforehand*? A **scoring model** looks for the pattern and turns it into points.
+
+**How does it come about?** Take 50,000 old loans, of which 1,500 went wrong. For each characteristic (years with the same employer, existing debts, late payments) ask: how much more frequently does it occur among the bad ones? From this points are calculated, usually by *logistic regression*, because it gives a probability between 0 and 1. The sum is the score. The first famous model for companies, Altman's **Z-score** (1968), did the same with five ratios.
+
+**How can you tell if it's good?** Not by the hit rate! If 97% pay anyway, "everybody pays" is right in 97% of cases. What matters: does it *sort* well? Take at random one good and one bad customer: how often does the bad one have the lower score? In 50%: coin. In 80%: useful. In 100%: miracle (or mistake). This number is called **AUC**. It says nothing about whether the predicted *probabilities* are right: this must be checked separately (**calibration**).
+
+**Where do you draw the line?** That's not a statistical but a commercial question. Strict: few losses, but many good customers sent away. Generous: the other way round. The optimum is where the last customer accepted just covers their cost. More modern: no line but a *price*: worse customers pay more (**risk-based pricing**).
+
+**Two blind spots.** One only knows the behaviour of those who *received* a loan; about those refused nothing is known (**reject inference**). And the past may have been unfair: then the machine learns the unfairness, without anyone having wanted it.
+
+## In detail
 When thousands of decisions are to be made, one does not want to study each borrower for a day. A **scoring model** turns data into a number that sorts borrowers from good to bad.
 
 ## From judgement to statistics
@@ -285,10 +386,33 @@ Discrimination is not enough: a model may sort correctly and still predict half 
 ## Risk-based pricing
 $$\text{rate}=\text{funding}+PD\cdot LGD+\text{operating costs}+\text{cost of capital}$$
 Customers with better scores pay less. Without it, only bad customers would accept a uniform rate (**adverse selection**). Retail portfolios consist of many small loans, so losses can be predicted well, except when a common cause such as unemployment or falling house prices hits everyone at the same time.
+
+## Where to draw the line
+!! Example
+Good customer brings 60, bad one costs 900: accept as long as $60(1-p)>900p$: $p\lt6.25\%$.
+| Score band | Customers | Bad | Rate | Profit |
+|---|---|---|---|---|
+| > 700 | 4,000 | 40 | 1.0% | +201,600 |
+| 650 to 700 | 3,000 | 90 | 3.0% | +93,600 |
+| 600 to 650 | 2,000 | 110 | 5.5% | +14,400 |
+| < 600 | 1,000 | 120 | 12.0% | −55,200 |
+Cut-off at 600: 309,600. With risk-based pricing the last band would need interest that brings 123 instead of 60 per customer, *provided the good ones among them don't then go elsewhere*.
+!!
+Z-score :: $1.2X_1+1.4X_2+3.3X_3+0.6X_4+1.0X_5$ (working capital, retained earnings, EBIT, market value to debt, sales): above 3 safe, below 1.8 in danger.
 ` },
     merton: {
       t: 'Structural models: Merton and KMV', d: 'equity as a call on the assets, default probability, spread, distance to default, extensions',
       x: String.raw`
+## From the ground up
+A company owns machines worth 100 and owes the bank 80, due in one year. What will the owners do in a year? If the company is then worth 120, they repay 80 and keep 40. If it's worth 60, they say: "Dear bank, here are the keys", and have lost nothing beyond what they put in. This is *exactly* the position of someone with a call option: right to buy the company from the bank for 80. **Shares are an option on the company.** This simple observation by Robert Merton (1974) connects two worlds: options and credit risk.
+
+**And the bank?** It gets 80 or, if there's less, what's there. That's a safe loan of 80 *minus* a put option it has sold to the owners. The value of this put is the price of credit risk. So the spread can be calculated instead of estimated.
+
+**What follows?** First: more *fluctuation* in the company's value is good for owners and bad for creditors. Whoever is near bankruptcy has an incentive to gamble. Second: the share price contains information about default risk, updated every second: long before a rating agency reacts. Third: a company far above its debts fails practically never within the next year. A handy measure results: **how many standard deviations away is it from the cliff?** (*distance to default*).
+
+**The weak points.** The value of the company isn't visible (it must be deduced from the shares). Real debts aren't all due on one day. The model says that a healthy company can't fail in the next few weeks, since value moves without jumps; in reality spreads for short periods are clearly above zero: surprises happen. And probabilities from the bell curve are too small. KMV therefore replaced the bell with experience: "of all companies with a distance of 3, so many actually failed".
+
+## In detail
 Robert Merton had the idea in 1974: a company defaults when its assets are worth less than its debt. Then shares and debt are **options** on the assets, and option pricing yields the credit risk.
 
 ## The idea
@@ -346,10 +470,28 @@ Endogenous default (Leland) :: Shareholders decide when it is no longer worthwhi
 | reacts immediately to share prices | nervous: also reacts to exaggerations of the market |
 | connects shares, debt and options; basis for capital structure arbitrage | capital structure far too simple |
 | common risk factors through asset correlation | spreads too small, especially for short terms and good companies |
+
+## From share to spread
+!! Example
+Company value 120, volatility 25%, debt 100 in one year, rate 4%. $d_1=\frac{\ln1.2+0.04+0.03125}{0.25}=1.014$; $d_2=0.764$. Equity $120\cdot0.8448-96.08\cdot0.7776=101.37-74.71=26.66$. Debt $120-26.66=93.34$: yield $\ln\frac{100}{93.34}=6.89\%$: spread **2.89%**.
+Default probability (risk-neutral) $N(-0.764)=22.2\%$; expected loss relative $1-\frac{93.34}{96.08}=2.9\%$: so the average loss in a default is only 13%. With volatility of 35%: equity 29.9: +3.2 for the owners, −3.2 for the bank, *without a single euro more having been earned*.
+!!
 ` },
     intensity: {
       t: 'Reduced-form models: hazard rates', d: 'default as a random event, survival, bootstrapping from spreads, comparison with structural models',
       x: String.raw`
+## From the ground up
+When does a light bulb fail? No one knows. But of a thousand bulbs we know that about two fail each day. The rate is constant and predictable, the individual case isn't. **Reduced-form models** treat companies like light bulbs: they don't ask *why* one fails but only *how often*. The measure is the **hazard rate** λ: probability of failing within the next short moment *if it has survived until now*.
+
+**From this a survival curve follows.** With 3% a year: 97.0% are alive after one year, 94.2 after two, 86 after five, 74 after ten. Exactly like radioactive decay. If the rate changes over time (young companies are fragile, or a loan is due in year three), use a different λ for each period.
+
+**Where does λ come from?** From the market! If investors demand a surcharge of 1.8% for a bond and expect 40% of their money in the event of failure, then the expected annual loss must be about 1.8%: $\lambda\cdot60\%=1.8\%$: $\lambda=3\%$. This little formula, $\lambda\approx\frac{s}{1-R}$, is probably the most used in the entire credit market. With CDS prices for 1, 3, 5, 7 and 10 years you can build up a curve step by step.
+
+**Two schools.** The *structural* one (Merton) tells a story: value falls below debt. Good for understanding, analysing, private companies. The *reduced* one tells no story but always fits market prices exactly. Good for valuing and hedging. It's like the difference between a doctor who understands the illness and an insurer who knows the statistics. Each needs the other.
+
+**Beware:** what's extracted from prices is a *risk-neutral* probability: it includes fear. For capital and provisions use historical frequencies, for prices market ones.
+
+## In detail
 Reduced-form models do not ask why a company fails. They treat default like a radioactive decay: it comes as a surprise, and only its rate is modelled. In exchange they fit market prices exactly.
 
 ## Hazard rate and survival
@@ -400,10 +542,28 @@ Hazard rates from historical data are much lower than those from spreads. For a 
 | Typical use | early warning, loans, capital structure | trading, CDS, CVA |
 
 Both can be brought together: if the asset value is observed only imperfectly, a structural model looks like a reduced-form one from outside.
+
+## A curve from two prices
+!! Example
+CDS 1 year 90 basis points, 3 years 150; recovery 40%. $\lambda_1=\frac{0.0090}{0.6}=1.5\%$. Average over 3 years 2.5%: $3\cdot2.5=1\cdot1.5+2\cdot\lambda_{2,3}$: $\lambda_{2,3}=3.0\%$.
+Survival: 1 year $e^{-0.015}=98.5\%$; 3 years $e^{-0.075}=92.8\%$. Probability of failure *in* year 3: $e^{-0.045}-e^{-0.075}=2.8\%$; *conditional* on surviving until then 2.96%.
+!!
 ` },
     portfolio: {
       t: 'Credit portfolio models', d: 'default correlation, the single-factor (Vasicek) model, CreditMetrics, CreditRisk+, copulas, credit VaR',
       x: String.raw`
+## From the ground up
+A thousand loans, each with a 1% risk. How many will fail? Ten on average. But how likely are fifty? If the loans were independent of one another like coins: practically impossible. In reality, with typical dependence, it happens once in about fifty years. The difference between the two answers is **default correlation**, and nearly everything in credit portfolio models is about it.
+
+**How can one grasp it?** Imagine that each company's fate has two sources: the *economy* (common to all) and its *own* (private luck). In good years the private part is decisive: a few fail. In a severe recession everybody's threshold moves closer, and 1% becomes 8%, for all at once. In this one-factor world the loss of a large portfolio depends *only* on the economy, because private misfortunes balance out. From this follows a compact formula for "how much do we lose in the worst year in a thousand?", and this very formula is in the Basel rules.
+
+**Four families of models** differ in what they count. *CreditMetrics*: every change in rating changes the value: gains and losses. *KMV portfolio*: with share prices as a measure of the economy. *CreditRisk+*: only defaults, borrowed from insurance mathematics, quick. *CreditPortfolioView*: probabilities depend directly on unemployment and growth.
+
+**What does one learn?** That the *tail* reacts completely differently from the average. Doubling the correlation doesn't change the expected loss at all but may double the worst case. That a large loan in the portfolio is dangerous even if it is good (**concentration**). And that a hundred loans aren't "diversified" if they're all in the same town.
+
+**A dose of caution:** nobody has observed a thousand years. Correlation is estimated from a few decades, and the result at 99.9% depends more on this assumption than on all the rest.
+
+## In detail
 One default is misfortune, many at once are a catastrophe. A portfolio model answers: how large can the loss be in one year in 99.9% of cases?
 
 ## Why is the distribution so skewed?
@@ -465,10 +625,31 @@ The formula above assumes infinitely many small loans. Real portfolios have larg
 
 ## Who contributes how much?
 **Marginal contribution** $\frac{\partial UL_P}{\partial UL_i}$, multiplied by $UL_i$, adds up to the total (Euler). A loan with a small own risk may contribute much, if it moves in step with the rest. That is why a limit on the single loan is not enough.
+
+## The worst year, calculated
+$$WCDR=N\!\left(\frac{N^{-1}(PD)+\sqrt\rho\,N^{-1}(0.999)}{\sqrt{1-\rho}}\right)$$
+!! Example
+PD 1%, $\rho=0.15$: $\frac{-2.326+0.387\cdot3.090}{0.922}=-1.225$: **11.0%** instead of 1%. LGD 45% on 1,000 million: worst case 49.7; expected 4.5; capital **45**.
+$\rho=0.05$: 4.7%: capital 17; $\rho=0.30$: 22.4%: 96. *Average in every case 4.5.* The unknown variable determines everything.
+!!
+Herfindahl :: Effective number of loans $\frac{1}{\sum w_i^2}$: 1,000 loans, of which one is 20% of the total: only about 25.
 ` },
     cds: {
       t: 'Credit default swaps', d: 'mechanics, credit events, valuation, upfront, indices, basis, strategies',
       x: String.raw`
+## From the ground up
+You have lent a company 10 million and suddenly have a bad feeling. Selling the loan would offend the customer. So you call an insurer: "I'll pay you 1.5% a year. If the company fails, you replace my loss." That's a **credit default swap (CDS)**: an insurance policy against the failure of a third party. The company learns nothing of it.
+
+**With one important difference from insurance:** you don't have to own the thing insured. It's as if you could take out fire insurance on your neighbour's house. That sounds dubious, and is controversial for that reason, but it allows opinions about creditworthiness to be traded: whoever believes that a company is getting weaker buys protection. This gives rise to a price that moves every day, even if the bonds are hardly traded.
+
+**What exactly counts as "failure"?** Bankruptcy, not paying, in some contracts also restructuring. A committee decides. Then an auction determines how much the bonds are still worth: say 35. The protection seller pays 65.
+
+**What should the premium be?** So that both sides are equal: present value of premiums (paid as long as the company lives) = present value of the payment (if it dies). With PD of 2% a year and a loss of 60%: about 1.2%. If the market later demands 2% for the same thing, whoever pays only 1.2% has a valuable contract.
+
+**In practice** the premium is standardised (1 or 5%), and the difference is paid once at the start (**upfront**). There are indices of 125 companies (iTraxx, CDX): protection for a whole market with one trade.
+
+**The danger sits on the other side.** Insurance is worth as much as the insurer. AIG had sold protection for over 400 billion dollars, without reserves, because "it'll never happen". Therefore today: margin, clearing houses.
+
 ## The contract
 The **protection buyer** pays a premium (spread) on the notional every quarter. If a **credit event** happens to the **reference entity**, the **protection seller** compensates the loss, and payments stop.
 
@@ -524,10 +705,28 @@ Should be zero: bond plus protection is a riskless bond. **Negative basis trade*
 
 ## Dangers
 The seller may fail precisely when the reference company does (**wrong-way risk**): AIG had sold protection on over 400 billion dollars without holding enough reserves for it. If lenders are fully insured, they have no more interest in a rescue (**empty creditor**).
+
+## Premium, revaluation, upfront
+!! Example
+Hazard rate 2%, recovery 40%, rate 3%, 5 years, annually, default in mid-year. Survival 0.9802; 0.9608; 0.9418; 0.9231; 0.9048. Discount factors 0.9704; 0.9418; 0.9139; 0.8869; 0.8607.
+*Premium side* per 1: $\sum=4.316$ + accrued about 0.044 = 4.360. *Protection* $0.6\cdot\sum(\text{default}_i\cdot df_{mid})=0.6\cdot0.0885=0.0531$. Fair spread $\frac{0.0531}{4.360}=1.22\%$.
+Standard coupon 1%: buyer pays upfront $(1.22-1.00)\%\cdot4.36=0.95\%$ of the nominal. If the spread jumps to 2.5% the next day: gain about $(2.5-1.22)\%\cdot4.2=5.4\%$.
+!!
+CDS basis :: CDS spread − bond spread: negative: buy bond + protection: apparently riskless; in 2008 it widened to −2.5% since nobody had financing.
 ` },
     exposure: {
       t: 'Counterparty risk: exposure and its mitigation', d: 'current and potential exposure, EE, EPE, PFE, netting, collateral, profile of each product',
       x: String.raw`
+## From the ground up
+With a loan of 100 it's clear what you lose: 100. With a swap nobody has lent anybody anything. Today it's worth zero to both. What would you lose if the partner went bankrupt? *Today*: nothing. *In two years*: that depends on how interest rates have moved. If the contract is then worth 5 to you, you lose 5. If it's worth −5, you lose nothing, but have to go on paying. Counterparty risk is therefore a risk with two unknowns: *does the partner fail?* and *how much is the contract worth at that moment?* And it's one-sided: **exposure = max(value, 0)**.
+
+**How do you describe something uncertain in the future?** With curves over time. *Expected exposure (EE)*: average over all scenarios (negative ones count as zero). *Potential future exposure (PFE)*: how bad in the worst 5%? The first is for pricing, the second for limits.
+
+**Each product has its silhouette.** *Interest rate swap*: a hill: first uncertainty rises, but with each payment less remains outstanding: at the end zero. *Currency swap*: rises steadily, since the principal comes at the end. *Option sold*: zero (you've received your money; you owe). *Option bought*: large. *CDS*: calm, with a sudden jump.
+
+**What makes it smaller?** *Netting*: if there are twenty contracts with the same partner, only the sum counts: +12 and −9 are 3 and not 12. *Collateral*: whoever loses deposits money: then only the movement of the last few days remains. *Clearing house*. *Termination clause*: after five years we settle and start again. Every one of these creates new, smaller risks: legal ones (is netting valid in this country?), liquidity (collateral must be delivered tomorrow).
+
+## In detail
 A loan of 100 has an exposure of 100. A swap has an exposure of zero today, and of 8 or of nothing in two years, depending on interest rates. Counterparty risk differs from lending risk in two respects: the **amount is random**, and the risk is **bilateral**: either side can lose.
 
 If the partner defaults and the contract is worth $V$ to us, we lose $\max(V,0)$ (minus recovery). If it is worth less than nothing, we still have to pay. So exposure is like an option: always the positive part only.
@@ -584,10 +783,30 @@ It converts credit risk into **liquidity risk** (one has to deliver every day), 
 5. From the distribution at each date take mean and quantiles.
 
 Faster but rougher: percentage add-ons by product and maturity, or formulas as above.
+
+## Netting and collateral at work
+!! Example
+Four contracts with one bank: +14, −6, +3, −8. *Without netting* 17; *with* 3: **netting factor** 18%. Collateral threshold 2, minimum transfer 0.5: they post 1; exposure 2. If until settlement (10 days) the value may rise by a further 4 (95%): PFE $2+4=6$, instead of 17 plus movement.
+!!
+!! Example: profile of a swap
+5 years, annual volatility of the swap rate 0.9%: value at time $t$: deviation ≈ $0.9\sqrt t\cdot(5-t)$ (% of the nominal): year 1: 3.6; year 2: 3.8; year 3: 3.1; year 4: 1.8. EE = 0.4 × that: at most 1.5%; PFE 95%: 1.65 ×: 6.3%.
+!!
 ` },
     cva: {
       t: 'CVA, DVA and the other valuation adjustments', d: 'pricing counterparty risk, formula, wrong-way risk, funding, capital, stress tests',
       x: String.raw`
+## From the ground up
+Two companies want the same swap from you. One is a solid giant, the other shaky. Do both receive the same price? Before 2007 most did. Afterwards it was realised: a contract with somebody who may fail is worth *less* than one with somebody who certainly pays. The difference has a name: **credit valuation adjustment (CVA)**. It's the price of the counterparty risk, and thus nothing but an expected loss: probability × amount × what's lost, added up over all future dates.
+
+**How can it be imagined?** The bank has given the customer an insurance: "if you go bankrupt while owing me something, I'll bear the loss." CVA is the premium. Today large banks have their own department (**CVA desk**), which sells this insurance internally to the traders, and hedges itself in the market.
+
+**The mirror image is strange:** if I myself may fail, my debts are worth less, to me an "advantage" (**DVA**). If a bank's creditworthiness falls, its profit rises! In 2011 some banks reported billions in profit because the market trusted them less. Logically consistent, humanly absurd; accountants have since moved it out of the profit.
+
+**It doesn't stop at one letter.** A contract without collateral has to be financed: **FVA**. Collateral has its own interest rate: **ColVA**. Capital must be held: **KVA**. Initial margin costs: **MVA**. The family is called XVA. A ten-year swap's "fair price" today consists of a riskless value and five corrections.
+
+**The most dangerous case: wrong-way risk.** Usually it's assumed that the partner's bankruptcy has nothing to do with the value of the contract. But if you buy protection against the failure of Russian companies from a Russian bank, protection is most valuable exactly when the seller is no longer there. The simple multiplication then greatly underestimates.
+
+## In detail
 Before 2007 derivatives were priced as if everybody always paid. During the crisis two thirds of the losses from counterparty risk came not from defaults, but from the fact that this risk was suddenly *priced*. The adjustment for it is the **credit valuation adjustment**.
 $$\text{value}=\text{riskless value}-CVA$$
 
@@ -643,10 +862,29 @@ Current exposure is stressed first: what does each partner owe us if shares fall
 - **Stressed CVA:** revalue with stressed spreads *and* stressed exposures: loss in market value.
 
 The two views must be kept apart: the first is a credit view (what will I lose?), the second a trading view (what will the market deduct?). Frequent errors: the delta approximation used in ordinary market risk stress tests fails for exposure, because it is an option; and the loan book and the derivatives with the same customer are not added.
+
+## CVA calculated
+$$CVA=LGD\sum_i EE(t_i)\,DF(t_i)\,PD(t_{i-1},t_i)$$
+!! Example
+Swap 100 million, 5 years; EE (million) 1.4; 1.5; 1.3; 0.7; 0. DF 0.97; 0.94; 0.91; 0.88. Partner's spread 2.4%, LGD 60%: $\lambda=4\%$: PD per year 3.92; 3.77; 3.62; 3.48%.
+$0.6\,(1.4\cdot0.97\cdot0.0392+1.5\cdot0.94\cdot0.0377+1.3\cdot0.91\cdot0.0362+0.7\cdot0.88\cdot0.0348)=0.6\cdot0.1706=0.102$ million. As a surcharge on the rate: $\frac{0.102}{4.5\cdot100}=0.023\%$ a year: 2.3 basis points. For a solid partner (0.5%): 0.5.
+With *wrong-way* risk (EE 60% higher when the partner fails): 0.164.
+!!
 ` },
     country: {
       t: 'Country and sovereign risk', d: 'sources, why states default, measuring, country risk premium for equity',
       x: String.raw`
+## From the ground up
+A perfect company in a difficult country: excellent products, no debts, clever management. And then: the government fixes prices, the currency loses half its value, profits may not be transferred abroad. The company has done nothing wrong. **Country risk** is all the danger that comes from the *place* and not from the company. **Sovereign risk** is a part of it: that the state itself doesn't pay.
+
+**Why don't states always pay?** One can't take them to court and auction the palace. They pay as long as not paying is dearer: loss of access to loans, trade disruptions, domestic banking crisis, political shame. In times of need the calculation tips. In the past two centuries there have been hundreds of defaults; some countries have spent half of their history in default.
+
+**Own or foreign currency?** In its own a state can always pay by printing: creditors then lose by inflation instead of default. In foreign currency not. That's why a rating in domestic currency is usually higher. But why have states nevertheless defaulted in their own currency? Because inflation would have destroyed even more.
+
+**How do you measure it?** *Rating*: slow but thorough. *Market price*: CDS or yield spread: fast, sometimes hysterical. *Own scoring*: debt to GDP, share of revenue spent on interest, reserves, structure of debt, political stability. Debt alone says little: Japan lives with 250% of GDP, others have failed at 50%.
+
+**For a share investor:** how much more return do I have to demand for a company in such a country? Start: spread of the government bond. But shares fluctuate more than bonds: multiply. And then ask: how exposed is *this* company really? An exporter with factories there but customers all over the world is less affected than the local telephone company; a European brewery with 40% of sales there, more so.
+
 ## Two different things
 Country risk :: All the dangers of doing business in a country: politics, law, economy, currency. Affects companies and investors.
 Sovereign risk :: The state does not repay its debt. A part of country risk.
@@ -686,10 +924,29 @@ What counts is **where a company does business**, not where it is registered: a 
 
 ## Can it be diversified away?
 Partly. If only one country is in trouble, a global portfolio hardly notices. But crises spread (**contagion**), through trade, through common creditors, and because investors withdraw from all similar countries. Correlations between emerging markets rise precisely then. Therefore a premium remains.
+
+## A surcharge for a country
+$$ERP=ERP_{\text{mature}}+\lambda\cdot\text{spread}\cdot\frac{\sigma_{\text{shares}}}{\sigma_{\text{bonds}}}$$
+!! Example
+Spread 2.8%; share volatility 24%, bond 16%: surcharge $2.8\cdot1.5=4.2\%$. Mature premium 5%. Local telephone company ($\lambda=1.2$, beta 0.9): $3.5+0.9\cdot5+1.2\cdot4.2=13.0\%$. Exporter ($\lambda=0.4$): 9.7%. European brewery with 40% of sales there, beta 0.8: $3.5+0.8\cdot5+0.4\cdot4.2=9.2\%$.
+!!
+Collective action clause :: If 75% of creditors agree to a restructuring, it binds everyone: reduces blocking by individual funds.
+Paris Club, London Club :: Creditor states; creditor banks.
 ` },
     lending: {
       t: 'How a bank lends and manages credit risk', d: 'credit process, governance, limits, loan classification, provisions, prudential rules',
       x: String.raw`
+## From the ground up
+Lending is easy: hand over money. Getting it back is the profession. Between application and final repayment there's a chain of steps, and banks which have failed almost always had a gap in this chain, seldom bad luck.
+
+**The chain.** *Application*: what's the money really for? "Working capital" can mean growth or a hole. *Analysis*: from what will it be repaid (**first way out**), and if this fails, from what (**second way out**)? *Decision*: by someone who doesn't earn from the volume; large amounts by a committee. *Documentation*: is the security legally registered? *Payment*: only when all conditions are fulfilled. *Monitoring*: the longest and most neglected phase. *Repayment or workout*.
+
+**Why must sales and decision be separate?** Because the customer adviser likes the customer and has targets. This isn't an accusation but human nature. The separation protects both.
+
+**Early detection is worth more than any security.** Signs are rarely in the annual accounts (they're eight months old) and more often in behaviour: the account constantly at the limit, reports late, the finance director has left, changes of suppliers, new kinds of excuses. A loan put under observation early on loses on average half as much.
+
+**How honest are we with ourselves?** Loans are classified: normal, special mention, substandard, doubtful, loss. The temptation is great to grant a customer in difficulties a new loan with which to pay the old one: officially everything's fine (**evergreening**). Whole countries have lost a decade in this way. Modern accounting therefore demands provisions *in advance*: for normal loans the expected loss of one year, for weakened ones that of the whole remaining term.
+
 ## Who borrows, and how do the risks differ?
 | Borrower | Decision based on | Typical danger |
 |---|---|---|
@@ -750,6 +1007,14 @@ Income 2.5% of the loan, costs 1.0%, expected loss 0.4%, capital 8%: $1.1/8=13.7
 
 ## The analyst
 An analyst of credit works for a bank, an investor, an agency or a regulator. The skills are the same: accounting, industry knowledge, law, statistics, and the courage to say no. Sources: annual reports, prospectuses, meetings, news, market prices. Good reports begin with the conclusion, state the main reasons and the main dangers, and say what would change the opinion.
+
+## Provisions in three stages
+!! Example
+Loan 1 million, 4 years remaining, LGD 45%. *Stage 1* (normal): PD for one year 0.8%: 3,600. *Stage 2* (significantly worse): PD per year now 4%: over the entire term $1-0.96^4=15.1\%$: 67,800 (undiscounted). *Stage 3* (defaulted): 450,000.
+The jump from 1 to 2 is a factor of 19, although nothing has failed. In a recession thousands of loans migrate at once: profit collapses *earlier* than under the old rules: that was the intention.
+!!
+Limits :: Per customer (EU: 25% of Tier 1 capital), industry, country, product.
+Five Cs, RAROC pricing :: Rate = funding + costs + expected loss + return on capital.
 ` },
   },
 });
