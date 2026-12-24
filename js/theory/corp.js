@@ -18,6 +18,15 @@ KT.theory('corp', {
     forms: {
       t: 'Legal forms and business models', d: 'who owns, who is liable, who pays tax; public and private; how a company earns money',
       x: String.raw`
+## From the ground up
+Suppose three friends want to open a restaurant. Before they buy a single chair, they have to answer: *whose restaurant is it?* If it simply belongs to them personally, then so do its debts. When a guest falls ill and claims 500,000, their houses are at stake. That is the situation of a sole trader or an ordinary partnership.
+
+The great invention that solves this is the **corporation**: the law treats the restaurant as a person of its own. *It* signs contracts, *it* owes money, *it* is sued. The friends own shares, and the most they can lose is what they paid for these. **Limited liability** sounds like a legal detail, but it changed the world: only because losses are limited can a stranger who knows nothing of cooking put money into the restaurant. Without it there would be no stock exchanges.
+
+This invention has its price. First, whoever deals with the restaurant now bears the risk that its assets do not suffice; that is why creditors demand accounts, security and covenants. Second, the state sees two persons where there used to be one, and taxes both: the company on its profit, and the owner on the dividend (**double taxation**). Third, once many strangers hold shares, someone else has to run the place: *ownership and control separate*, with all the consequences dealt with under governance.
+
+**What is a business model?** The legal form says who owns the firm; the business model says why anybody gives it money. A good way to understand a company is to complete one sentence: "*Customers* pay *this much* for *this*, because *otherwise* they would …, and it costs us *that much* to deliver." The word "otherwise" is the important one: it names the alternative and thus the limit to the price.
+
 ## Three questions define every legal form
 Who is liable, who decides, and how is profit taxed?
 | Form | Liability | Management | Taxation | Raising capital |
@@ -63,10 +72,32 @@ Business risk :: Industry (competition, cyclicality, regulation) and company (ex
 Financial risk :: Arises through debt. $\text{total risk}=\text{business risk}\times\text{leverage}$.
 
 Operating leverage: with high fixed costs profit reacts strongly to sales, $DOL=\frac{\text{contribution}}{\text{operating profit}}$. Contribution 60, fixed costs 40: $DOL=3$; sales +10%, profit +30%. Companies with high operating leverage should have little debt.
+
+## Unit economics: does one sale pay?
+!! Example
+A meal-kit service earns 45 per box. Ingredients 20, delivery 9, packaging 4: **contribution** 12. A new customer costs 60 in advertising and orders 1.5 boxes a month for 5 months on average: $7.5\cdot12=90$. Lifetime value to acquisition cost $\frac{90}{60}=1.5$, payback after $\frac{60}{18}=3.3$ months. If customers stay only 3 months: 54: every new customer *destroys* 6, and the faster the company grows, the faster it loses money. "We'll make it up in volume" is then an error.
+!!
+Asset-light :: Others own the expensive things (hotel franchises, platforms): high returns on capital, less control.
+Two-sided platform :: Brings together two groups (drivers and passengers); usually one side is subsidised to attract the other.
+Razor and blades :: Cheap device, dear consumables.
+Subscription, licence, pay-per-use, freemium, advertising :: Different answers to *who pays, when, for what*. Subscriptions give predictable income, and therefore usually higher valuations.
+Public versus private company :: Whether shares are listed. *Not*: whether the state owns it. A listed firm must report quarterly; a private one may think in decades but finds money less easily.
 ` },
     governance: {
       t: 'Corporate governance and stakeholders', d: 'interest groups, agency conflicts, board, controls, ESG considerations',
       x: String.raw`
+## From the ground up
+Would you handle a rented car exactly like your own? Most people are honest enough to hesitate. The manager of a large company drives a rented car worth billions. That is the **principal-agent problem**: one person (the agent) decides, another (the principal) bears the consequences, and the principal cannot see everything.
+
+What does the agent do wrong? Rarely theft. More often something quite human: buying a competitor because a larger company pays higher salaries and brings more prestige (**empire building**); avoiding a risky but good project because failure would cost the job, whereas shareholders with 50 shares can bear the risk easily; continuing a failing project because stopping would admit an error; or simply a comfortable life.
+
+**Costs of mistrust.** The owner can control (auditors, supervisory boards, reports: *monitoring costs*); the agent can give assurances (*bonding costs*), and something always remains (*residual loss*). The sum is called **agency cost**. Good governance does not eliminate it but keeps it small in an economical way: a rule that costs more than the damage it prevents is bad governance too.
+
+**There are more conflicts than one.** *Majority against minority*: a family with 30% of the capital but 60% of the votes sells its own property to the company at a high price (**tunnelling**). *Shareholders against lenders*: once the loan has been paid out, the owners prefer risk: gains belong to them, losses partly to the bank. *Management against shareholders* in a takeover bid: it would be good for the owners and costs the managers their jobs. For each conflict, look at which party has information, votes and time.
+
+**Three layers of protection.** Inside: board, committees, remuneration, internal audit. Outside through the market: takeover, activists, analysts, reputation, lenders. Outside through the state: law, supervision, courts. If one layer is thin, the others have to be thicker. That is why companies in countries with weak courts are often held by families: whoever cannot rely on the judge keeps control personally.
+
+## In detail
 **Governance** is the system of rules, controls and incentives by which a company is run. It exists because those who own the company are not those who run it.
 
 ## Two theories
@@ -116,10 +147,35 @@ Weak control allows fraud and poor investments; higher cost of capital; lawsuits
 4. How did the board react to the last crisis?
 5. Is the auditor changed often, are reports late?
 !!
+
+## Paying managers: every incentive has a side effect
+| Instrument | Encourages | Side effect |
+|---|---|---|
+| Fixed salary | security | no effort |
+| Bonus on profit | this year's result | cuts research and maintenance |
+| Options | higher share price | too much risk: no loss if it goes wrong |
+| Shares with a holding period | thinking like an owner | poorly diversified, may be too cautious |
+| Clawback, malus | honesty | hard to enforce |
+!! Example: options and risk
+Options on 1 million shares, strike 50, price 50. Project A: price certainly 52: options worth 2 million. Project B: 70 or 30 with equal probability: average 50, *less* than A, options worth $\frac{20+0}{2}=10$ million. The manager chooses B, the shareholder would prefer A.
+!!
+**Signs worth looking for:** chair and CEO the same person; directors with more than four other mandates; board without knowledge of the industry; auditor for twenty years; loans to relatives; several classes of shares; repeated repricing of options.
 ` },
     working: {
       t: 'Working capital and liquidity', d: 'cash conversion cycle, sources of liquidity, cost of trade credit, managing receivables and inventories',
       x: String.raw`
+## From the ground up
+A garden centre sells most of its plants in May. It orders in January, pays in March, and receives money from wholesale customers in July. In April the shelves are full, the order book is full, profits are certain, and the account is empty. The owner is rich on paper and cannot pay salaries. This gap in *time* between paying and being paid is what **working capital** is about.
+
+Imagine that every euro makes a round trip: cash → goods → sale → receivable → cash. The length of this journey is the cash conversion cycle. The money under way has to come from somewhere, and it costs something. If daily costs are 100,000 and the journey takes 60 days, 6 million is permanently tied up. If the journey shortens to 45 days, 1.5 million becomes free *once*, and stays free as long as the improvement lasts. For many firms this is the cheapest source of finance there is.
+
+**And growth?** Here lies a trap for successful companies. If sales double, the money under way doubles as well: before the profit arrives. Fast-growing, profitable firms go bankrupt surprisingly often for this reason (**overtrading**). The opposite case is wonderful: a supermarket is paid immediately, turns its stock in 20 days, and pays suppliers after 60: *suppliers finance its growth*. Its cycle is negative, −40 days.
+
+**How much liquidity is right?** Too little endangers existence; too much is idle capital earning nothing, and tempts management to waste it. A sensible approach is to think in layers: money for everyday operations; a reserve for normal fluctuations; access (a committed line) for the exceptional. The third layer costs a fee instead of idle capital.
+
+**Do not forget the human side.** Every day that one company gains in payment terms, another loses. Large customers who pay after 120 days ruin small suppliers, and in the end stand there without them. This is why many countries now limit payment terms by law.
+
+## In detail
 A profitable company can go bankrupt if the money comes too late. **Liquidity** is the ability to meet obligations when they are due.
 
 ## The cycle
@@ -164,10 +220,30 @@ Cash :: Pooling across subsidiaries, forecasts, short-term investment in safe pa
 
 ## Choice of short-term financing
 Uncommitted line (cheap, can be cancelled), committed line, revolving credit (several years), secured loans, commercial paper, factoring. Decide by cost, certainty, flexibility, and dependence on a single lender.
+
+## Signals of weak liquidity
+Drags on liquidity :: Money comes in more slowly: uncollected receivables, obsolete stock, tighter credit.
+Pulls on liquidity :: Money leaves sooner: suppliers demand prepayment, lines are reduced, early repayment demanded.
+Primary sources :: Cash, short-term funds, day-to-day cash flow: using them changes nothing in operations.
+Secondary sources :: Renegotiating debts, selling assets, insolvency proceedings: they change the business itself, and everyone notices.
+!! Example: what does the discount cost?
+"2/10, net 45": 2% discount if paid within 10 days, otherwise full amount after 45. Whoever does not take the discount borrows 98 for 35 days for 2: $\left(1+\frac{2}{98}\right)^{365/35}-1=23.5\%$ a year. A bank line at 8% is far cheaper: take the discount and borrow.
+!!
 ` },
     capex: {
       t: 'Investment decisions', d: 'NPV, IRR, payback, ROIC, pitfalls, real options',
       x: String.raw`
+## From the ground up
+A company is nothing but the sum of the investments it has made. Whoever decides well about these for twenty years has a good company; brilliant marketing cannot rescue poor investments. The basic question is always the same: *will we receive more than we could have earned elsewhere at the same risk?*
+
+Why not simply add up receipts and expenditure? Because 100 in five years is not 100 today: with 9% a year you could turn 65 into 100. So every future amount is translated into today's money, and then compared. What remains is the **net present value**: the amount by which the owners become richer *today* by the decision. If NPV is +4 million, the company's value should rise by 4 million on the announcement, even though not a single screw has been bought.
+
+**Why do people prefer IRR?** Because "14% return" is easier to say than "4 million". The internal rate of return is the rate at which NPV is zero. It gives the same answer as NPV for a single normal project. It misleads when you must *choose*: a return of 50% on 1,000 euros is worth less than 15% on a million. And it assumes silently that interim receipts can be reinvested at the same high rate, which is rarely possible.
+
+**Which cash flows count?** Ask of each amount: *does it change because of the decision?* The 2 million already spent on market research do not (**sunk cost**), however painful. The warehouse we own and could let does (**opportunity cost**), though no invoice arrives. The new model takes customers from the old one: this must be deducted (**cannibalisation**), unless a competitor would have taken them anyway. Interest is not deducted: it is already contained in the discount rate; doing both counts it twice.
+
+**Where does positive NPV come from?** In a competitive world every obvious opportunity is taken. If a calculation shows an NPV of 200% of the investment, first look for the error, then for the reason: *what can we do that others cannot?* If you cannot name one, the forecast is too rosy.
+
 ## Kinds of projects
 Going concern (replacement, cost reduction), regulatory (mandatory), expansion of the existing business, and new lines. The further from today's business, the more uncertain the figures.
 
@@ -221,10 +297,31 @@ $$\text{value}=NPV_{\text{without option}}+\text{option value}-\text{cost of the
 Investment 100. Next year it turns out to be good (50%): present value then 160, or bad: 40. At 10%: $\frac{0.5\cdot160+0.5\cdot40}{1.1}-100=-9.1$. But if the plant can be sold for 75 in the bad case: $\frac{0.5\cdot160+0.5\cdot75}{1.1}-100=+6.8$. The right to stop is worth 15.9 and turns "no" into "yes".
 !!
 Methods: decision tree, or option pricing. As with financial options: more uncertainty makes them more valuable.
+
+## Example from beginning to end
+!! Example
+Machine 500, five years, no residual value; revenue 260, cash costs 100, tax 25%, straight-line depreciation 100, working capital 40 at the beginning and back at the end; rate 9%.
+Annual: $(260-100-100)\cdot0.75+100=145$. Start: $-540$; year 5: $+40$.
+Annuity factor $\frac{1-1.09^{-5}}{0.09}=3.890$: $145\cdot3.890=564.0$; working capital $\frac{40}{1.539}=26.0$. $NPV=564.0+26.0-540=+50.0$.
+*Sensitivity:* revenue 5% lower (−13): $-13\cdot0.75\cdot3.890=-37.9$: 12.1 remain; 7% lower: negative. So everything hangs on revenue: examine this figure, not the third decimal of the discount rate.
+!!
+Habits that distort :: Forecasts by the person who wants the project; copying last year's budget (*inertia*); only looking at earnings per share; no post-audit. A simple antidote: compare three years later what was promised with what happened, and *say so in advance*.
 ` },
     structure: {
       t: 'Capital structure', d: 'WACC, Modigliani–Miller with derivation, tax shield, costs of distress, pecking order, signals',
       x: String.raw`
+## From the ground up
+A company needs 100 million. It can ask for it in two ways: "Lend it to me, you will receive 5% whatever happens", or "Become a co-owner, you will share whatever remains". Does it matter which one it chooses?
+
+The first answer, by Modigliani and Miller, astonished everyone: **no, in a perfect world it does not**. The machines earn the same regardless of who financed them. If two companies have the same machines but one costs more merely because it has debt, an investor can buy the cheaper one, borrow privately, and has exactly the same at less cost. This arbitrage forces equal values. A pizza does not grow by being cut into eight slices.
+
+**But isn't debt cheaper than equity?** It seems so: 5% against 9%. The trick is that debt makes the *remaining equity riskier*. Creditors take their fixed part first, so that all fluctuation is concentrated on a smaller number of owners, who demand a higher return: just enough to cancel the advantage. Whoever praises "cheap" debt has forgotten its hidden cost.
+
+**The theorem is useful because it is false.** It lists the conditions under which financing would *not* matter. So if it does matter, the reason must be in a violated condition: *taxes* (interest is deductible: the state contributes), *bankruptcy* (lawyers, lost customers and staff), *information* (managers know more than investors), *incentives* (debt disciplines, but also tempts). Every real decision weighs these.
+
+**Think of the customer.** Who can afford much debt? A water company with stable revenues, pipes as collateral, taxable profits. Who can't? A biotech firm: no profits (no tax shield), no collateral (its value is in people's heads), uncertain future. And a third group is seldom mentioned: firms whose *customers* must trust in their survival, like aircraft makers or software providers. For them even the *rumour* of difficulties is expensive.
+
+## In detail
 Does it matter how a pizza is cut? That is the question of **capital structure**: does the division of the financing between debt and equity change the value of the company?
 $$WACC=\frac EV\,r_e+\frac DV\,r_d(1-t)$$
 Debt is cheaper than equity because lenders are served first and interest reduces tax. So is more debt always better? No: the more debt, the more shareholders demand.
@@ -265,10 +362,33 @@ Agency costs of debt :: Shareholders are tempted to take risk; lenders protect t
 Target structure by market values, often by rating ("at least BBB"), and adjusted to the life cycle: start-up no debt, growth little, maturity considerable. Reasons for deviating: market conditions (shares dear: issue), minimum issue size, takeovers. **For WACC use market values and target weights,** not book values.
 
 **Whose interests?** Shareholders like more debt than lenders; employees fear for jobs; managers with options like volatility, those with a lot of shares and a career less.
+
+## The numbers side by side
+!! Example
+Operating profit 100, tax 25%, unlevered cost of equity 10%, no growth. Without debt: $V_U=\frac{75}{0.10}=750$. With 300 of debt at 5%: tax shield $0.25\cdot300=75$: $V_L=825$; equity 525. Profit $(100-15)\cdot0.75=63.75$; return on equity $\frac{63.75}{525}=12.14\%$.
+Check with the formula: $r_e=10+(10-5)(1-0.25)\frac{300}{525}=12.14\%$. WACC $=\frac{75}{825}=9.09\%$.
+Interpretation: value rises by 75, not because the business is better but because the tax office receives $0.25\cdot15=3.75$ less each year.
+Now distress: with 300 of debt a 5% probability of costs of 200: −10; with 500 of debt 25%: −50, against an additional shield of 50. The optimum lies somewhere between.
+!!
+Pecking order :: First own profits, then debt, only as a last resort new shares: because issuing shares tells the market "we think they are dear".
+Target structure :: In *market* values; managers often watch the rating instead.
+Debt overhang :: Too much debt prevents even good projects, because the benefit would go to creditors first.
 ` },
     costcap: {
       t: 'Estimating the cost of capital', d: 'cost of debt and equity, equity risk premium methods, build-up, beta adjustments, foreign companies',
       x: String.raw`
+## From the ground up
+What does the use of money cost? If you put 100,000 of your own money into your friend's café, no bill arrives. It nevertheless costs you something: you could have had shares with an expected 8%. That is the **cost of capital**: the return on the best alternative with the same risk. It is never *paid*, only *forgone*, which is why it is so often forgotten.
+
+For debt the matter is easy, because the price is visible: at what interest would we get a new long-term loan *today*? Not the coupon of the old bond: it tells us about the past. If the firm has bonds outstanding, their current yield is the answer; if not, look at companies with the same rating.
+
+For equity it is hard, since nobody promises anything. Three roads lead to an estimate, and one should take at least two. *Road one, from risk:* risk-free rate plus a premium depending on how strongly the share moves with the market (CAPM). *Road two, from price:* if I know the price and expected dividends, I can calculate which return the market expects (Gordon formula reversed). *Road three, from debt:* shares must return more than the firm's own bonds, because they come last: bond yield plus 3 to 4%.
+
+**The most common mistake** is to use *one* rate for everything. A company with stable supermarkets and a risky online laboratory calculates 8% for both. Result: the laboratory gets too much money, the supermarkets too little, and over the years the company becomes riskier without anyone having decided so. The rate belongs to the *project*, not to the company. Whoever finances the laboratory with a cheap loan secured on supermarkets has not made it cheaper: the supermarkets guarantee for it.
+
+**How exact is it?** Honestly: ±1 to 2 percentage points. The equity premium alone is estimated between 3 and 7%. So never calculate only with 8.37%; show what happens at 7.5 and 9.5. If the decision flips, it is not a clear case.
+
+## In detail
 The cost of capital is what investors could earn elsewhere with the same risk. It depends on the *use* of the money, not on its source.
 
 ## Influences
@@ -320,10 +440,30 @@ Currency :: Cash flows and rate must be in the *same* currency; conversion throu
 - Coupon instead of yield as the cost of debt.
 - Flotation costs in the rate instead of as an outflow at the start.
 - Too much precision: the ERP alone is uncertain by one to two points. Show a range.
+
+## Beta for a company without a listing
+!! Example
+Comparable firm: beta 1.20, debt/equity 0.5, tax 25%. *Unlever* (remove its financing): $\beta_U=\frac{1.20}{1+0.75\cdot0.5}=0.873$. *Relever* with our ratio 0.8: $0.873\cdot(1+0.75\cdot0.8)=1.396$. Cost of equity $3+1.396\cdot5=9.98\%$. Debt at 6%: after tax 4.5%. Weights $\frac{1}{1.8}$ and $\frac{0.8}{1.8}$: $WACC=0.556\cdot9.98+0.444\cdot4.5=7.54\%$.
+!!
+Flotation costs :: Fees of an issue. Correct: deduct as an amount in the NPV, not as a permanent surcharge on the rate (they are paid only once).
+Country risk premium :: Yield spread of the government bond × (volatility of shares ÷ volatility of bonds). 3% × 1.4 = 4.2%.
+Blume adjustment :: $\frac23\beta+\frac13$: measured betas tend towards 1 over time.
+Size and illiquidity premium :: For small and unlisted companies in the build-up approach; empirically disputed.
 ` },
     payout: {
       t: 'Dividends and share buybacks', d: 'theories, taxes, policies, effects on share price and earnings per share, safety',
       x: String.raw`
+## From the ground up
+You own a tenth of a bakery. At the end of the year it has 100,000 in the bank that it does not need. There are only three possibilities: it *invests* the money, *keeps* it, or *gives it back* to you. If it invests at a return above what you could obtain elsewhere, be glad. If not, you want your 10,000. This is the whole logic of payout policy, and all complications come from taxes, signals and mistrust.
+
+**Are dividends "free income"?** Many investors think so, but on the day the dividend is paid the share price falls by about the same amount: 100 in the hand and 100 less in the company. If you need income and there is no dividend, sell 3% of your shares: the same result (**homemade dividend**). In a world without taxes and friction, dividend policy is irrelevant, for the same reason as capital structure.
+
+**Then why do investors cheer when a dividend rises?** Because it *says* something. Anybody can write "we are optimistic" in a letter. But a higher dividend must be paid every year, in cash. Only a management that is truly convinced dares to do so. The dividend is a costly, and therefore credible, signal. A cut is the opposite: an admission. Hence managers only increase it when they are sure they will never have to take it back, and increases lag behind profits.
+
+**Why have buybacks become so popular?** They are flexible: nobody complains if there are fewer next year. Whoever sells decides on taxes personally. And earnings per share rise, which looks good and sometimes increases bonuses. But a buyback creates value only if the shares are bought *below their value*. Unfortunately companies buy most when they have much cash, that is, in good times at high prices, and stop in crises when shares are cheap.
+
+**The disciplinary argument** (Jensen): money that has been paid out cannot be wasted on prestige projects. In mature industries with few ideas a high payout is therefore the best governance.
+
 ## Forms
 Regular cash dividend :: A promise in the eyes of the market: a cut is punished severely, so increases are cautious.
 Special dividend :: One-off after an exceptional profit.
@@ -368,10 +508,30 @@ An increase in EPS is *not* value creation: leverage and therefore risk have ris
 ## Can the dividend be sustained?
 $$\text{dividend cover}=\frac{\text{profit}}{\text{dividends}},\qquad \text{FCFE cover}=\frac{FCFE}{\text{dividends}+\text{buybacks}}$$
 Below 1 it comes from reserves or debt. A very high dividend yield is often not a bargain but the expectation of a cut. **Worldwide:** fewer companies pay dividends than before, more buy back; payout ratios are higher in Europe than in the USA.
+
+## Dividend or buyback: the calculation
+!! Example
+Company: value 1,000 including 100 of spare cash, 10 million shares at 100. *Dividend:* 10 per share: share worth 90 + 10 cash. *Buyback at 100:* 1 million shares: value 900, 9 million shares: 100 each. Whoever sold has 100, whoever stayed as well. **The same.**
+*Buyback at 125 (too dear):* 0.8 million shares: 900 over 9.2 million = 97.8. Sellers gain 25, remaining owners lose 2.2 each: value has been transferred from the loyal to the leaving.
+*Earnings per share:* profit 80: 8.0 → 8.9 after a buyback at 100 (+11%). The company has not become better, only smaller.
+!!
+Clientele effect :: Pensioners prefer dividends, highly taxed investors do not: each company attracts the owners who fit its policy.
+Residual policy :: Pay only what remains after all good projects: logical but erratic.
+Coverage :: $\frac{\text{free cash flow}}{\text{dividends + buybacks}}$ below 1 for years: the payout is financed by debt.
 ` },
     esg: {
       t: 'ESG in the analysis', d: 'ownership, material factors, climate scenarios, how to turn them into numbers',
       x: String.raw`
+## From the ground up
+A coal power station may be highly profitable today and worthless in ten years, although not one accounting rule has been violated. A supplier who employs children may be the cheapest until the photographs appear in the newspaper. Traditional analysis looks at what has been *measured in money*; ESG asks for what will be measured in money *later*.
+
+**Three meanings are regularly confused.** *Financial materiality*: does the environmental or social question influence the company's value? That is analysis, and every investor should do it, also one who does not care for morality. *Impact*: does the company influence the world? That is ethics or politics. *Preference*: I do not want to own this. All three are legitimate, but whoever mixes them argues past others. "ESG brings higher returns" can only be argued about after saying which one is meant.
+
+**What is material depends on the industry.** For a bank its own electricity consumption is irrelevant, but to whom it lends is important. For a mining company water, accidents and relations with the local population decide about its licence. For a software company: data protection and keeping its people. A list of 100 indicators for everyone creates an average of irrelevant things. Two or three questions that are really decisive for *this* company are worth more.
+
+**Climate as an example of thinking in two kinds of risk.** *Physical risk:* floods, heat, drought: acute or creeping. *Transition risk:* the world reacts: CO₂ prices, prohibitions, new technologies, changed customers. The two are connected: the less transition, the more physical risk. For assets that will no longer be used although they would still function, there is a term: **stranded assets**.
+
+## In detail
 **ESG** (environmental, social, governance) covers factors that do not appear in the balance sheet but can change future cash flows and risk. The analyst asks not "is the company good?" but "is it material, and is it in the price?"
 
 ## Ownership structures and governance risk
@@ -415,10 +575,31 @@ Negative screening, best-in-class, norms-based exclusion, thematic, full integra
 
 ## Does it bring higher returns?
 Results are mixed. *For*: risks avoided, better management. *Against*: if many investors accept lower returns, the expected return of "good" shares falls; a rising demand produces a one-off price gain that must not be extrapolated. Governance has the clearest link to results.
+
+## From a concern to a figure
+!! Example: a carbon price
+Cement producer: 4 million tonnes of CO₂ a year, price today 60 (of which 80% allocated free), profit before tax 150. Scenario: price 120, free allocation 30%, a third can be passed on to customers.
+Today: $4\cdot0.2\cdot60=48$. Scenario: $4\cdot0.7\cdot120=336$; two thirds stay with the firm: 224. Difference $224-48=176$: the profit has gone completely. So the question for management is no longer "do you have a sustainability report?" but "what does your low-emission process cost, and when is it ready?".
+!!
+Ways to include it in a valuation: lower growth or margin; higher investments; shorter life; higher discount rate (coarse: punishes near and far alike); scenarios with probabilities (best).
+Scope 1, 2, 3 :: Emissions from own chimneys; from purchased electricity; from suppliers and use of the products. For an oil company 85% is scope 3.
+Greenwashing :: Statement and action diverge. Test: is it reflected in the investment budget and in the bonus?
+Disagreement of ratings :: ESG scores of different agencies correlate only at around 0.5 (credit ratings: above 0.95): they measure different things.
 ` },
     restructuring: {
       t: 'Mergers, spin-offs and other restructuring', d: 'motives, forms, evaluation in three steps, synergies, exchange ratio, LBO',
       x: String.raw`
+## From the ground up
+Two companies are each worth 100. Together they are worth 230. That is how every takeover is explained at the press conference. The question is always the same: **where do the 30 come from, and who gets them?**
+
+Real sources can be named. *Costs:* one head office instead of two, larger purchases, one network of branches. *Revenues:* selling A's products to B's customers: attractive but uncertain, realised in fewer than half of all cases. *Tax, financing:* small. *Better management:* the buyer runs the target's assets better. If nobody can state in which department how many millions will be saved in which year, there are no synergies, only hopes.
+
+**Who gets them?** The seller. Owners of the target do not give up their shares at the market price; they demand 25 to 40% more. If this **premium** exceeds the present value of the synergies, the buyer has paid more than received: its shares fall on the day of the announcement. Over many studies targets gain around 25%, and buyers on average nothing. The reasons are human: overconfidence ("we can do it better"), competition in an auction (**winner's curse**: whoever overestimates most wins), advisers who are paid only on completion.
+
+**Why the opposite can create value too.** A conglomerate with a boring but profitable division and an exciting growing one is often worth *less* than the two would be separately: investors do not understand it, the profitable division subsidises the weak, and management pays attention to neither. Separation (spin-off) makes both transparent and gives both managements a share price of their own.
+
+**What is really difficult begins after signature.** Two cultures, two IT systems, best people who leave first. A calculation in which integration costs nothing and takes no time is a warning sign.
+
 ## Three directions
 Investment :: Equity stake, joint venture, acquisition: growth, new capabilities, access to resources.
 Divestment :: Sale of a division, **spin-off** (shareholders receive shares of the new company): focus, better valuation, liquidity, order of the regulator.
@@ -466,6 +647,16 @@ Suitable: stable cash flow, low investment, strong position, saleable assets. Da
 
 ## Evaluating a sale
 Price against value for the owner (discounted cash flows that are given up), tax, one-off costs, **stranded costs** (overhead that remains), effect on multiples: if a group trades at 7× and its growing division would be worth 12× alone, a spin-off can reveal value.
+
+## Judging a deal in five lines
+!! Example
+Buyer: value 800, 40 million shares at 20. Target: value 200. Synergies 60 a year? No: *present value* 60 after integration costs of 25: net 35. Offer: 250 in cash.
+1. Premium $250-200=50$ (25%). 2. Gain for the target's owners 50. 3. Gain for the buyer $35-50=-15$: $-0.375$ per share. 4. To break even net synergies of 50 are needed. 5. Paid in shares instead of cash: 12.5 million new shares: combined value $800+200+35=1{,}035$ over 52.5 million = 19.71 per share: the target's owners receive $12.5\cdot19.71=246$: they bear part of the disappointment.
+Lesson: *paying in shares shares the risk*, and at the same time signals that the buyer does not consider its own shares cheap.
+!!
+Horizontal, vertical, conglomerate :: Competitor; supplier or customer; unrelated.
+Hostile takeover :: Against the will of management, directly to shareholders. Defences: poison pill, white knight, staggered board, golden parachute.
+Accretion and dilution :: Earnings per share rise when a firm with a high P/E buys one with a low P/E: pure arithmetic, no proof of value (**bootstrapping**).
 ` },
   },
 });
