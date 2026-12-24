@@ -19,6 +19,16 @@ KT.theory('derivs', {
     types: {
       t: 'The kinds of derivatives', d: 'forward, futures, swap, option, credit derivative: rights, duties, payoffs and markets',
       x: String.raw`
+## From the ground up
+A farmer grows wheat, a miller needs it. In spring both are worried: the farmer that prices will fall, the miller that they'll rise. They shake hands: "In September you'll get 100 tonnes from me at 210 a tonne." No money changes hands today. This handshake is a **derivative**: a contract whose value *derives* from something else, here the price of wheat. If wheat costs 240 in September, the contract is worth 30 a tonne to the miller. If it costs 180, to the farmer. Neither has become richer on average, but both can plan.
+
+**Every derivative is a modification of this handshake.** *Forward*: exactly this: individually agreed, both must fulfil. *Future*: the same, but standardised, on an exchange, with a clearing house in the middle and daily settlement of gains and losses: so no one needs to know or trust the other. *Swap*: not one handshake but a series: every half-year for ten years. *Option*: one side may, the other must: hence the first pays something. *Credit derivative*: what's insured isn't a price but the failure of a company.
+
+**Two families result.** *Forward commitments* (forward, future, swap): both sides bound, nobody pays at the start, gain and loss symmetrical. *Contingent claims* (option, credit default swap): only one is bound, the other pays a premium, kink in the payoff.
+
+**What are they good for?** *Shift risks* to where they can be borne better. *Discover prices*: the futures price of oil is known to everybody around the world every second. *Save costs*: turning an entire portfolio into cash for a month takes three trades with futures instead of three hundred. **What makes them dangerous?** The same thing: a small deposit moves a large amount. And because nobody pays at the start, one doesn't see in the balance sheet what one has let oneself in for.
+
+## In detail
 A **derivative** is a contract whose value depends on something else, the **underlying**: a share, an index, a bond, an interest rate, a currency, a commodity, the creditworthiness of a company, even the weather. The parties agree today on a rule for a future payment or delivery. Nothing is produced, only risk changes hands.
 
 ## The first division: duty or right
@@ -82,10 +92,35 @@ Arbitrageurs :: Exploit differences between prices that belong together. Their t
 Exchange-traded derivatives are transparent, liquid and safe but rigid. OTC contracts are flexible but opaque, and carry counterparty risk. Since the crisis of 2008 standardised OTC contracts must be **centrally cleared** and reported to trade repositories, and the others require collateral. Measured by notional amount, interest rate contracts are by far the largest group; the notional, however, vastly overstates the risk, because only the differences are paid.
 
 > Benefits: risk is transferred, information becomes visible (implied volatility, expected rates), leverage at low cost, easy short positions. Dangers: leverage, opacity, mismatch with the position to be hedged (basis risk), sudden need for liquidity, and contagion.
+
+## One worry, five solutions
+!! Example
+Hungarian company will receive 1 million dollars in six months; dollar today 360 forints, forward 366.
+| Solution | At 330 | At 400 | Price today |
+|---|---|---|---|
+| Do nothing | 330 m | 400 m | 0 |
+| Forward | 366 m | 366 m | 0 |
+| Put, strike 360, premium 9 | 351 m | 391 m | 9 m |
+| Collar 350/384 | 350 m | 384 m | 0 |
+| Future (contracts of 100,000) | ≈366 m | ≈366 m | margin |
+There's no best line: only different answers to the question what you're most afraid of: a loss, a missed gain, or costs.
+!!
+Notional :: Amount to which the contract refers, not what can be lost: a swap of 100 million typically risks a few per cent of it.
 ` },
     carry: {
       t: 'Arbitrage and the cost of carry', d: 'why the forward price has nothing to do with forecasts; costs and benefits of holding',
       x: String.raw`
+## From the ground up
+You're to sell a bar of gold in one year at a price fixed today. What do you demand? Not what you *think* gold will cost! Think practically: to be on the safe side you could buy the bar *today*, for 2,000. For this you borrow 2,000 at 5%: in one year you'll owe 2,100. The safe costs 10. So if you demand 2,110, you've earned nothing and risked nothing. If the market offers more, everyone would do this, and the price would fall. If it offers less, do the reverse. **The forward price is today's price plus the cost of holding until then.** No forecast included.
+
+**Benefits reduce it.** If the object brings something while you hold it (dividend, coupon, foreign interest), you need to demand less. A share with a 3% dividend and 5% interest: only 2% more. In general:
+$$F=S\,e^{(r+c-q)T}$$
+Interest $r$ and storage $c$ push up, income $q$ pushes down.
+
+**What about expectations?** They're already in today's price. If everyone believes that gold will rise by 20% next year, they buy now, until the price today has risen. That's why the forward price of an exciting technology share is no higher (relatively) than that of a boring one.
+
+**When does the argument fail?** If you can't store the object (electricity!), or can't borrow it. Or if it's so scarce that possessing it is worth something in itself: a refinery without oil stands still. This invisible benefit is called **convenience yield**, and explains why oil sometimes costs less in the future than today.
+
 ## The question
 What is a fair price today for a share that will be delivered in six months? The intuitive answer, "what it will probably cost then", is wrong. The right answer needs no forecast at all.
 
@@ -147,10 +182,33 @@ Transaction costs, different rates for borrowing and lending, fees for short sal
 
 ## Is the forward price a forecast after all?
 Keynes and Hicks: if hedgers are mostly sellers (farmers), speculators must be paid to take the other side. Then the futures price is below the expected spot price: **normal backwardation**. If hedgers are mostly buyers, it is above: **normal contango**. With the CAPM: the futures price is below the expected spot price if the asset has positive systematic risk. Do not confuse these with the terms for the *curve*: contango means futures above spot, backwardation futures below spot.
+
+## The same formula, five objects
+!! Example: one year, rate 4%
+| Object | Spot | Plus, minus | Forward (annual compounding) |
+|---|---|---|---|
+| Share without dividend | 80 | – | 83.20 |
+| Share, dividend 3 in six months | 80 | − 3·1.02 | 80.14 |
+| Index, dividend yield 2.5% | 5,000 | ×1.04/1.025 | 5,073 |
+| Euro in dollars, euro rate 2% | 1.10 | ×1.04/1.02 | 1.1216 |
+| Gold, storage 0.3% | 2,000 | + 6 | 2,086 |
+*Arbitrage check, first line:* if the forward were quoted at 85: buy the share with borrowed money (−83.20 at the end), deliver at 85: +1.80 without risk. At 81: sell short, invest 80 → 83.20, buy at 81: +2.20.
+!!
 ` },
     value: {
       t: 'Valuing forwards and futures during their life', d: 'price against value, mark-to-market, offsetting, FRA, convexity bias',
       x: String.raw`
+## From the ground up
+In January you agree: "In December I'll buy your car from you for 10,000." In June similar cars cost 12,000 for delivery in December. The *price* in your contract is still 10,000: it's in writing. But the contract is now *worth* something: whoever has it saves 2,000 in December. Today that's a little less than 2,000, since December is still six months away. **Price and value of a forward are two different things**, and confusing them is the most common mistake with derivatives.
+
+**At the start the value is zero.** The price was chosen precisely so that nobody has an advantage. After that every movement of the market creates value for one and the same loss for the other.
+
+**How do you find the value during the term?** With a trick: imagine you concluded the opposite contract today. In January: buy at 10,000. Today: sell at 12,000. The car goes in and out; 2,000 remains, payable in December. Discount that: finished. This trick works with every forward, every swap, every FRA.
+
+**What does a future do differently?** It's settled *every evening*. If the price rises by 2, 2 are put in your account, and the contract restarts at the new price. So its value is always brought back to zero. Advantage: nobody can build up a large debt. Disadvantage: you need money *on the way*, even if you'll be right in the end.
+
+**Does this make their prices different?** Only if interest rates and the object move together. If rates are always high when your future wins, you can invest your daily gains well: that's an advantage; then the future is slightly dearer. With shares immaterial, with interest rate futures over years noticeable: **convexity bias**.
+
 ## Price is not value
 The forward **price** is a number in the contract. The **value** is what the contract is worth to one side. At the start the price is chosen so that the value is zero. Afterwards the price stays fixed, but the value moves.
 
@@ -216,10 +274,28 @@ $$\text{amount received}=\text{futures price}\cdot CF+\text{accrued interest}$$
 The factors are not perfect, so one bond is the **cheapest to deliver** (CTD): the one with the smallest value of quoted price − futures price × CF. As a rule, if yields are above 6%, long bonds with low coupons are the cheapest, below 6% short ones with high coupons. The choice of bond and the choice of the day are options of the seller, which lowers the futures price slightly.
 $$F_0=\left[(S_0-I)\,e^{rT}-AI_T\right]\frac1{CF}$$
 where $S_0$ is the full price of the cheapest bond, $I$ the present value of coupons before delivery and $AI_T$ the accrued interest on the delivery date.
+
+## Forward, future, FRA in one example
+!! Example
+*Forward:* bought at 105 for 12 months; after 4 months the 8-month forward stands at 111; rate 5%: value $\frac{111-105}{1.05^{8/12}}=5.81$. By the spot price: share 107.44: $107.44-\frac{105}{1.05^{8/12}}=5.80$ ✓.
+*Future* on the same: 6.00 have already been paid into the account; value 0.
+*FRA* 3×6 on 10 million at 4.20%; fixing 4.80%; 91 days: $10\text{m}\cdot0.006\cdot\frac{91}{360}=15{,}167$ due at the end; paid at the beginning: $\frac{15{,}167}{1+0.048\cdot\frac{91}{360}}=14{,}985$.
+!!
 ` },
     swaps: {
       t: 'Swaps: mechanics, pricing, valuation', d: 'swap as bonds or as forwards, par swap rate, currency and equity swaps, credit risk',
       x: String.raw`
+## From the ground up
+Two people have loans. Anna pays a fixed 5% and is annoyed since she believes rates will fall. Ben pays a floating rate and sleeps badly since he's afraid they'll rise. They could repay and take out new loans, with fees. Or they simply say: "You pay mine, I'll pay yours." No loan is altered, no amount is exchanged, only the difference in interest is paid each half-year. That's an **interest rate swap**, and in this unassuming form it's the largest derivatives market in the world, with a notional amount of several hundred thousand billion dollars.
+
+**How is the fixed rate determined?** So that nobody has an advantage at the start: the present value of all fixed payments must be equal to the present value of the expected floating ones. The result is a kind of weighted average of forward rates. If the curve rises, the payer of the fixed rate pays more than they receive at first, and hopes to receive more later. This isn't a "loss at the start", but part of the fair price.
+
+**Two ways of seeing through a swap.** *As two bonds*: whoever receives fixed and pays floating has a fixed bond, financed by a floating loan. This tells you immediately how it reacts: like a bond with borrowed money: if rates rise, it loses. *As a chain of forwards*: each payment is a small bet on the rate at one date. This helps in pricing.
+
+**Who uses it?** A bank with fixed mortgages and floating deposits: pays fixed. A company with a floating loan that wants certainty: pays fixed. A pension fund whose obligations are long: receives fixed for thirty years: duration without having to buy bonds. A speculator: bets on rates without capital.
+
+**Relatives:** *currency swap*: loans in different currencies are exchanged (here principal is exchanged too); *equity swap*: share index against interest; *overnight index swap*, *basis swap*: floating against floating; *total return swap*: everything an asset yields.
+
 ## What happens in an interest rate swap
 Two parties exchange interest payments on a notional amount. One pays a **fixed** rate, the other a **floating** one. Only the difference is transferred.
 
@@ -280,10 +356,25 @@ A swap is worth zero at first, but may later have a positive value for one side:
 
 ## Ending a swap early
 Opposite swap (offset), agreed termination against payment of the value, transfer to a third party (assignment, novation), or exercise of a swaption bought beforehand.
+
+## Priced and revalued
+!! Example
+Discount factors 1 to 4 years: 0.9650; 0.9280; 0.8900; 0.8510. *Swap rate* $\frac{1-0.8510}{0.9650+0.9280+0.8900+0.8510}=\frac{0.1490}{3.6340}=4.10\%$.
+*One year later* factors 1 to 3: 0.9560; 0.9100; 0.8640 (rates have risen). New rate for 3 years $\frac{0.1360}{2.7300}=4.98\%$. Whoever pays 4.10 on 50 million: value $(4.98-4.10)\%\cdot2.73\cdot50\text{m}=1.20$ million. The bank on the other side now has a claim problem: *exposure* arises from movement, not from the notional.
+!!
 ` },
     futhedge: {
       t: 'Hedging with futures', d: 'short and long hedge, basis risk, optimal hedge ratio, equity and duration hedges, rolling',
       x: String.raw`
+## From the ground up
+An airline needs 10 million litres of kerosene in six months. Kerosene futures hardly exist, but there are heating oil futures, a close relative. If the airline buys these, it's not protected against "kerosene becomes dearer" but against "heating oil becomes dearer". As long as both move alike: perfect. The difference is called **basis**, and the uncertainty about it **basis risk**. In practice hedging never means "eliminate risk", but **"exchange a large risk for a small one"**.
+
+**How many contracts?** The obvious answer: as many as I need litres. Better: ask how strongly kerosene moves *when* heating oil moves. If kerosene moves 1.1 times as much, I need more. If the correlation is only 0.8, less, because otherwise I'd bring in additional fluctuation. The best ratio is the slope of a regression line: $h=\rho\frac{\sigma_S}{\sigma_F}$. And how much does it help? $\rho^2$ of the variance disappears: with 0.9: 81%, but the *standard deviation* falls only by 56%.
+
+**Which month?** The one just after the need, so that you aren't in the turmoil of the last days. If the need is further away than any traded contract: roll over again and again, and each time you pay or receive the difference between old and new.
+
+**A psychological trap.** The hedge "loses" when things go well. If kerosene falls by 30%, the airline buys more cheaply, and the future brings a loss. Then the boss asks: "Who's responsible for this loss?" Whoever looks at only one side always judges wrongly. Therefore agree *beforehand* that the hedge is judged together with the business.
+
 ## Two directions
 Short hedge :: Sell futures because you own the asset, or will own it (farmer, exporter, holder of a portfolio). Protects against falling prices.
 Long hedge :: Buy futures because you will need the asset (airline, food producer). Protects against rising prices.
@@ -336,10 +427,30 @@ with $P$ and $D_P$ value and duration of the portfolio *at the end of the hedge*
 
 ## Stack and roll
 If no contract is long enough, short ones are used and renewed again and again. Each renewal carries a new basis risk. And there is a liquidity problem: losses on futures are due immediately, while the gain on the underlying comes years later. **Metallgesellschaft** (1993) hedged long-term delivery contracts with short oil futures. When prices fell, margin calls of over a billion dollars came in, the parent company lost its nerve and closed the hedge at the worst moment.
+
+## Optimal hedge
+!! Example
+Monthly changes: kerosene $\sigma_S=2.9$ cents, heating oil $\sigma_F=2.6$, correlation 0.92: $h=0.92\cdot\frac{2.9}{2.6}=1.026$. Need 10 million litres, contract 159,000 litres: $\frac{1.026\cdot10{,}000{,}000}{159{,}000}=64.5$: 65 contracts. Remaining risk $2.9\sqrt{1-0.846}=1.14$ cents instead of 2.9.
+!!
+!! Example: portfolio
+Shares 40 million, beta 1.15, index 5,000, multiplier 10. To beta 0: sell $\frac{1.15\cdot40{,}000{,}000}{50{,}000}=920$; to beta 0.5: $\frac{0.65\cdot40\text{m}}{50{,}000}=520$. Market −10%, portfolio −11.5% = −4.6 million; 920 futures +4.6 million.
+!!
 ` },
     clearing: {
       t: 'Exchanges, OTC markets and central clearing', d: 'order types, margin, netting, the default waterfall, risks of a CCP',
       x: String.raw`
+## From the ground up
+You sell your old bicycle on the internet to a stranger 500 km away. Who goes first: do you send it, or does the other person pay? Each fears being left empty-handed. Solution: a trusted third party takes the money, waits for the bicycle, then releases both. In the derivatives world this third party is the **clearing house**. It places itself in the middle: buyer to every seller and seller to every buyer. If one fails, the other hardly notices.
+
+**But then the clearing house bears all the risk! How does it survive?** By a series of defences. *First*: daily settlement: no debts older than a day. *Second*: **initial margin**: deposit that covers a bad movement over a few days. If someone fails, their deposit is used first. *Third*: its own contribution. *Fourth*: a fund into which all members have paid. *Fifth*: additional calls. This order is called the **default waterfall**. In practice a failure has seldom got beyond the second stage.
+
+**What does it bring besides safety?** *Netting*: whoever has bought 100 from A and sold 100 to B has no position towards the clearing house: 200 of business, 0 of risk. *Overview*: somebody sees who's too large (with AIG in 2008 nobody saw it).
+
+**What does it cost?** Liquidity. In a crisis fluctuation rises, therefore margins: everyone needs cash on the same day, *when it's most scarce*. The risk of default has been exchanged for a risk of liquidity. And: many small dangers have been combined into one that must on no account happen. Clearing houses are today what big banks were in 2007: too important to fail.
+
+**What stays outside?** Tailor-made contracts. There both sides must post margin with each other directly.
+
+## In detail
 Every derivative raises one question besides the price: will the other side pay? The history of these markets is the history of the answers.
 
 ## From handshake to clearing house
@@ -393,10 +504,36 @@ Discretionary (market not held) :: The broker may wait for a better price.
 
 ## Terms of a futures contract
 Quality and quantity of the good, place and months of delivery, quotation, smallest price step, daily **price limits**, position limits. **Open interest** is the number of contracts outstanding: it rises when both sides open new positions and falls when both close. In the delivery month futures and spot price converge, because otherwise one could buy in one market and deliver in the other.
+
+## Margin over three days
+!! Example
+Long 10 oil futures (1,000 barrels each) at 80.00. Initial margin 6,000 per contract, maintenance 4,500.
+| Day | Price | Gain/loss | Account | Call |
+|---|---|---|---|---|
+| 0 | 80.00 | | 60,000 | |
+| 1 | 79.20 | −8,000 | 52,000 | |
+| 2 | 78.30 | −9,000 | 43,000 | 17,000 (to 60,000) |
+| 3 | 80.50 | +22,000 | 82,000 | 22,000 may be withdrawn |
+Overall $+0.50\cdot10{,}000=5{,}000$; but whoever didn't have 17,000 on the evening of day 2 was closed out at 78.30 with −17,000. *Being right in the end isn't enough.*
+!!
+Variation margin, initial margin :: What has been lost so far; what could be lost by the time one is out.
+Novation :: The original contract is replaced by two with the clearing house.
 ` },
     commodity: {
       t: 'Commodity derivatives', d: 'kinds of commodities, storage, lease rate, convenience yield, shape of the curve, sources of return',
       x: String.raw`
+## From the ground up
+A share certificate needs no warehouse, a barrel of oil does. And a share isn't burned, oil is. From these two differences follows everything that makes **commodities** special: storage costs, spoilage, seasons, weather, and the fact that they can be *needed*, right now, not next month.
+
+**Why do futures prices sometimes rise with maturity and sometimes fall?** With full warehouses nobody needs anything urgently. Then the price for later is higher: interest and storage must be paid (**contango**). With empty warehouses the refinery is happy to pay a surcharge for *immediately* available oil: the price today is higher than for later (**backwardation**). The shape of the curve is therefore a thermometer for stocks.
+
+**What does an investor earn who constantly holds futures?** Not the change in the oil price! They earn three things: the change in the spot price, interest on the money deposited, and the **roll yield**: the contract approaches expiry, you sell it and buy the next. If the next is dearer (contango), you lose each time; if it's cheaper, you gain. Over decades this third thing has mattered more than the first. In 2009 the oil price rose by 78%, and a well-known oil fund only by about 20%.
+
+**Who insures whom?** Producers sell futures in order to be safe: they pay an insurance premium to those who buy (*Keynes: normal backwardation*). But sometimes consumers are more frightened: then the premium goes the other way. The **theory of storage** looks at stocks instead. The two explanations complement each other.
+
+**Every commodity has its character.** Gold: hardly consumed, behaves like a currency. Gas: heating in winter, storage. Electricity: not storable at all: prices may jump 50-fold or become negative. Grain: harvest once a year. Cattle: grow while you wait.
+
+## In detail
 Commodities differ from financial assets in one respect: they are used up. A share is held because somebody wants to own it, oil because somebody wants to burn it. Storage costs money, quality and place matter, and many goods cannot be sold short.
 
 ## The kinds
@@ -445,10 +582,29 @@ Basis (location, quality) spread :: The same good in another place or grade.
 
 ## Hedging jet fuel, weather and electricity
 If no contract exists for the good, a related one is used (cross hedge). **Weather derivatives** pay according to degree days: heating degree days = the sum of max(0, 65°F − average temperature) over a month. They hedge the *quantity* sold, not the price. Electricity contracts are swaps or options on delivery over a certain period, such as "base load, first quarter".
+
+## Roll yield calculated
+!! Example
+Oil spot 75. Curve: 1 month 75.6, 2 months 76.2 (contango 0.8% a month). If the spot remains at 75 all year: each month buy at the higher price, watch it slip to 75: $\left(\frac{75.0}{75.6}\right)^{12}-1=-9.1\%$; interest +4%: total **−5.5%** although the price of oil hasn't changed.
+In backwardation (74.4 for one month): $+10.1\%$ and interest: +14.5%.
+!!
+Commodity swap, crack, crush and spark spread :: Fixed against floating price over months; margin of refineries, soya mills, gas power stations as a tradable product.
+Convenience yield :: $y=r+c-\frac1T\ln\frac FS$.
 ` },
     fx: {
       t: 'Foreign exchange: quotes, forwards, parities', d: 'spot and cross rates, points, purchasing power and interest parity, kinds of FX risk',
       x: String.raw`
+## From the ground up
+What does one euro cost? 1.10 dollars. And one dollar? 0.909 euros. An **exchange rate** is the only price in which both sides are money, and that causes endless confusion. Therefore a simple rule: in the notation EUR/USD the *first* is the good, the *second* the money you pay with. If the number rises, the first has become dearer.
+
+**What does it depend on in the long run?** On prices. If a basket of goods costs 100 euros here and 120 dollars there, then a rate of 1.20 would be "fair" (**purchasing power parity**): otherwise people would buy everything where it's cheaper. Over ten years and more this roughly holds, over one year hardly at all: deviations of 20 to 30% can last for years, since a haircut can't be shipped.
+
+**In the medium term: interest.** Suppose dollars bring 5%, euros 2%. Why doesn't everyone hold dollars? Because one expects the dollar to lose 3% a year (**uncovered parity**). That sounds convincing and is mostly wrong: high-interest currencies on average *don't* fall enough. Betting on this is called **carry trade**: long the high, short the low: gains year after year and loses everything in a week if panic breaks out.
+
+**What's certainly right is the covered version.** If I fix the rate at which I exchange back *today*, there's no risk, so the two ways must bring the same. From this follows the forward rate: *the currency with the higher interest is cheaper in the forward market*, by exactly the interest differential. This isn't a forecast of a fall but arithmetic.
+
+**Three kinds of danger for a company.** *Transaction*: an invoice in dollars that has not yet been paid. *Translation*: the subsidiary in the books. *Economic*: the competitor from a country whose currency has fallen can suddenly undercut you. The third is the biggest, and can't be hedged with a forward.
+
 ## Reading a quote
 An exchange rate is the price of one currency in units of another. In EUR/USD = 1.1000 the first is the **base currency** (the good), the second the **quote currency** (the money): one euro costs 1.10 dollars. A rise means that the base currency has become stronger. The dollar is the base against most currencies; exceptions are euro, pound, Australian and New Zealand dollar.
 
@@ -493,6 +649,13 @@ Translation risk :: Foreign subsidiaries have to be converted for the consolidat
 Economic risk :: Future competitiveness: if the home currency rises, foreign rivals become cheaper. Hardest to measure, hedged by moving production rather than by contracts.
 
 Forward or option? A **forward** locks in the rate, also when it later turns out to have been a mistake. An **option** gives a guaranteed minimum and leaves the chance open, for a premium. For uncertain orders (a bid that may not be accepted) an option is the right instrument, because a forward would become a naked position.
+
+## Around the triangle and through time
+!! Example
+EUR/USD 1.1000, USD/HUF 360.0: cross rate EUR/HUF $1.1000\cdot360.0=396.0$. If a bank quotes 399: euro → dollar → forint gives 396, selling the euro directly 399: start with 1 million euros: 399.0 m forints → 1,108,333 dollars → 1,007,576 euros: **+7,576**.
+*Forward one year:* rates HUF 6.5%, EUR 2.5%: $396.0\cdot\frac{1.065}{1.025}=411.5$: +15.5 points. A Hungarian exporter selling euros forward receives 411.5: more than today: not a present but the interest differential.
+*Bid and ask:* 395.7 / 396.3: whoever buys and sells at once loses 0.15%.
+!!
 ` },
   },
 });
