@@ -16,7 +16,7 @@
   KT.theoryFams = FAM;
 
   // a fejezethez tartozó családfájlok betöltése
-  KT.loadTheory = id => Promise.all([...new Set(list(id).map(r => r.split(':')[0]))].filter(f => !FAM[f]).map(f =>
+  KT.loadTheory = id => Promise.all([...new Set([...new Set(list(id).map(r => r.split(':')[0]))].filter(f => !FAM[f]).map(f => (KT.theoryPacks || {})[f] || f))].map(f =>
     loading[f] || (loading[f] = new Promise(res => {
       const s = document.createElement('script'); s.src = `js/theory/${f}.js`; s.onload = res;
       s.onerror = () => { delete loading[f]; res(); }; document.body.appendChild(s);
