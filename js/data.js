@@ -951,9 +951,9 @@ KT.subjects = [
       { id: 'ai', file: true, title: '1. Artificial Intelligence in Financial Markets (new)', keys: ['Uses', 'Market effects', 'Stability risks', 'Supervision'] },
       { id: 'nonbank', file: true, title: '2. Private Credit and Non-Bank Intermediaries (new)', keys: ['Growth', 'Links to banks', 'Fragility', 'Policy'] },
       { id: 'geopolitical', file: true, title: '3. Geopolitical Risk (new)', keys: ['Measurement', 'Asset prices', 'Banks', 'Preparation'] },
-      { id: 'debt', title: '4. Public Debt, Monetary and Fiscal Policy (new)', keys: ['Debt dynamics', 'Interaction', 'Limits', 'Stability'] },
-      { id: 'digital', title: '5. Digital Assets and Tokenisation (new)', keys: ['Unbacked crypto', 'Stablecoins', 'Tokenisation', 'Regulation'] },
-      { id: 'resilience', title: '6. Digital Resilience and Financial Stability (new)', keys: ['Dependence', 'Outages', 'Quantum threat', 'Policy tools'] },
+      { id: 'debt', file: true, title: '4. Public Debt, Monetary and Fiscal Policy (new)', keys: ['Debt dynamics', 'Interaction', 'Limits', 'Stability'] },
+      { id: 'digital', file: true, title: '5. Digital Assets and Tokenisation (new)', keys: ['Unbacked crypto', 'Stablecoins', 'Tokenisation', 'Regulation'] },
+      { id: 'resilience', file: true, title: '6. Digital Resilience and Financial Stability (new)', keys: ['Dependence', 'Outages', 'Quantum threat', 'Policy tools'] },
     ],
   },
 ];
