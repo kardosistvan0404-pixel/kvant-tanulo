@@ -380,7 +380,7 @@ Copulas :: Flexible, data missing.
 Full simulation of common drivers :: Best, expensive.
 !! Example
 Market 30, credit 60, operational 20; correlations 0.5 (M–C), 0.2 (M–O), 0.2 (C–O).
-$\sqrt{900+3{,}600+400+2(0.5\cdot1{,}800+0.2\cdot600+0.2\cdot1{,}200)}=\sqrt{7{,}420}=86.1$. Sum 110: diversification 22%. Who receives this benefit: each unit by its *marginal* contribution (for steering), or *stand-alone* (for judging a unit whose manager does not influence the others)?
+Squares: $900+3{,}600+400=4{,}900$. Cross terms: $2(0.5\cdot1{,}800+0.2\cdot600+0.2\cdot1{,}200)=2{,}520$. Root of 7,420: 86.1. Sum 110: diversification 22%. Who receives this benefit: each unit by its *marginal* contribution (for steering), or *stand-alone* (for judging a unit whose manager does not influence the others)?
 !!
 
 ## RAROC
