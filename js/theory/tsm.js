@@ -14,6 +14,18 @@ KT.theory('tsm', {
     trees: {
       t: 'Arbitrage pricing with interest rate trees', d: 'replication, risk-neutral probabilities, calibration, pathwise valuation, OAS, comparison with equity options',
       x: String.raw`
+## From the ground up
+How do you price something that depends on interest rates, when you don't know how interest rates will develop? Surprising answer: you don't have to know. You only need to know the prices of simple bonds *today*, and the rule that two things with the same payments cost the same. A tree makes this visible.
+
+**Imagine only two futures.** In half a year the rate is either 5 or 4%. A bond then has either value A or value B. An option on it pays something in one case, nothing in the other. With the right mixture of two simple bonds you can construct *exactly* this payment, in both cases. So the option must cost as much as the mixture. That's all: **replication**. Your opinion about whether rates will rise isn't needed anywhere!
+
+**The trick that saves work.** Constructing a mixture each time is laborious. It turns out: you get the same price if you choose the probabilities so that the *simple* bond is correctly priced on average, and use them for the complicated one too. These **risk-neutral probabilities** aren't a forecast. They're a calculating device in which the market's fear is already included. If true probability of rising rates is 50%, the risk-neutral might be 60, because investors dislike rising rates.
+
+**Why are interest rate trees more difficult than share trees?** With shares one thing fluctuates, and the discount rate is fixed. Here the discount rate *itself* is what fluctuates: at each node another. And the tree must fit the entire curve observed today: it's adjusted step by step until all simple bonds come out right (**calibration**).
+
+**What do you do with it?** Go from back to front: value at the end known; at every node before: average of the two successors, discounted at the rate there; and ask whether somebody will exercise a right (call, put): then take the better value for the person entitled. So any bond with rights can be valued.
+
+## In detail
 To price a bond with fixed payments, today's curve is enough. As soon as payments *depend on future rates* (options, callable bonds, mortgages), one needs a model of how rates can move.
 
 ## A tree with real probabilities does not give prices
@@ -61,10 +73,33 @@ For short options on long bonds the error is small, and Black's formula is used 
 
 ## Finer steps
 Smaller steps bring more accuracy but more computing time. Trees for rates are built **recombining**: up-down leads to the same place as down-up. If volatility depends on time or mean reversion is included, this has to be brought about artificially by adjusting probabilities.
+
+## A tree in detail
+!! Example
+Semi-annual steps. Six-month rate today 4.00%; in six months 4.60 or 3.60%. One-year zero-coupon bond today 96.05. At the nodes it is worth $\frac{100}{1.023}=97.752$ or $\frac{100}{1.018}=98.232$.
+*Risk-neutral p:* $96.05\cdot1.02=97.971=97.752p+98.232(1-p)$: $p=0.544$. Real probability 0.5 would give a price of 96.07: the difference is the risk premium.
+*Call on the bond at 98 in six months:* pays 0 or 0.232: $\frac{0.456\cdot0.232}{1.02}=0.1037$. *Replication:* $\frac{0.232}{98.232-97.752}=0.483$ one-year bonds = 46.42, and borrow 47.25 nominal at six months $=\frac{47.25}{1.02}=46.32$: cost 0.10 ✓.
+!!
 ` },
     models: {
       t: 'Term structure models: from Ho–Lee to Gauss+', d: 'drift, mean reversion, volatility, equilibrium and arbitrage-free, all common models',
       x: String.raw`
+## From the ground up
+A short-term interest rate resembles a dog on a lead in the wind. The wind (chance) pushes it this way and that. The lead (economy, central bank) pulls it back towards somewhere. The ground slopes slightly (**drift**). **Term structure models** differ only in how they describe these three things: slope, lead, wind.
+
+**No lead (Ho–Lee and simple relatives).** The rate wanders with constant wind. Easy to calculate, always fits today's curve. But in the long run it goes anywhere: to 20% or −8%.
+
+**With a lead (Vasicek).** The further from home, the stronger the pull. This corresponds to experience: after high rates come lower ones. Consequence: today's shock hardly affects long rates. If a lead with half-life of three years pulls, a jump of one point today is worth almost nothing in ten years.
+
+**Wind that depends on the level (Cox–Ingersoll–Ross, lognormal).** With low rates the fluctuation is small, with high rates large: then the rate can't become negative. That was considered an advantage until, in 2015, rates were negative and models collapsed.
+
+**Two families according to purpose.** *Equilibrium models* explain from economic assumptions how the curve *should* look, and say: this bond is too dear. *Arbitrage-free* ones take today's curve as given and price options relative to it. Whoever trades options needs the second; whoever wants to judge the curve, the first.
+
+**One wind or several?** In reality short and long rates aren't perfectly synchronised. Two or three factors (short-term policy, medium-term business cycle, long-term inflation expectations) describe this considerably better: *Gauss+*, *Libor market models*.
+
+**The question for choosing isn't "which is true?"** (none), but "which error doesn't matter for my purpose?".
+
+## In detail
 All one-factor models have the same form:
 $$dr=\text{drift}\cdot dt+\text{volatility}\cdot dw$$
 $dw$ is a random shock with standard deviation $\sqrt{dt}$. The models differ only in what drift and volatility depend on.
@@ -114,10 +149,32 @@ Gauss+ :: A **cascade** of three: the short rate is pulled towards a medium-term
 HJM, Libor market model :: Model the whole forward curve instead of the short rate; the drift follows from the volatilities. Fit caps and swaptions directly, need simulation.
 
 > A model is chosen for a task. The questions are: which movements does it permit, does it price the instruments with which I hedge, and how wrong are its hedge ratios if the world is different?
+
+## Mean reversion in figures
+$$E[r_T]=\theta+(r_0-\theta)e^{-kT},\qquad \sigma_T=\sigma\sqrt{\tfrac{1-e^{-2kT}}{2k}}$$
+!! Example
+$r_0=5\%$, home 3%, $k=0.23$ (half-life 3.0 years), $\sigma=1.2\%$. In 1 year: 4.59% ± 1.08; in 5: 3.63% ± 1.68; in 20: 3.02% ± 1.77. Without a lead: 5.0% ± 1.2; ± 2.7; ± 5.4: the range after twenty years is three times as wide.
+Sensitivity of the average ten-year rate to a shock of 1 point today: $\frac{1-e^{-2.3}}{2.3}=0.39$.
+!!
+Normal, lognormal, square-root volatility :: Wind constant in basis points; proportional to the rate; to its root: 100 basis points at 4% are 25% lognormal volatility.
 ` },
     shape: {
       t: 'What shapes the curve: expectations, convexity, risk premium', d: 'three forces with numbers, forward rates, roll-down, long maturities',
       x: String.raw`
+## From the ground up
+Why do you usually get more interest for ten years than for one? "Because it takes longer" isn't a reason, only a description. If everybody knew that short-term rates would always stay at 3%, a ten-year bond would yield 3% too: otherwise one would switch. So behind the shape of the curve there must be *forces*. There are three.
+
+**Force one: expectation.** If the market expects rates to fall next year, then today's two-year rate is lower than the one-year rate: it's the average. An inverted curve therefore generally says: "we expect cuts". That is why it's regarded as an omen of recession.
+
+**Force two: the price of fear.** Someone who holds a ten-year bond bears fluctuations. For this they demand a surcharge (**term premium**). It raises long rates. It can also become negative: if many need long bonds *because* they rise in crises, they pay for this insurance.
+
+**Force three: the gift of curvature.** Bond prices don't move in a straight line: if rates fall, price rises more than it falls when they rise by the same amount. Whoever owns such an asymmetry gains from fluctuation itself. For this one pays with lower yield. The effect grows with the *square* of the term: hardly noticeable at five years, considerable at thirty. That's why curves often bend downwards at the very end.
+
+**So a curve can't be read naively.** 4.0% for ten years against 3.5% for one year may mean: expectation 3.7%, premium +0.4, curvature −0.1; or: expectation 4.3, premium −0.2, … Both look the same. Separating them requires models or surveys.
+
+**What can one earn from it?** If nothing changes, a bond "rolls down" the curve: it gets younger, its yield falls, price rises. Tempting, but the curve is steep for a reason: usually because rising rates are expected.
+
+## In detail
 A long-term rate consists of three parts:
 $$\text{yield}=\text{expected short rates}-\text{convexity}+\text{risk premium}$$
 
@@ -151,10 +208,30 @@ An upward-sloping curve can thus mean "rates will rise" *or* "investors demand a
 ## Return of a bond over a short period
 $$\text{return}=\underbrace{\text{carry and roll-down}}_{\text{passage of time}}-\,D\,\Delta y+\tfrac12C(\Delta y)^2$$
 Whoever holds a bond while the *forward* rates come true earns the short rate, whatever the maturity. Whoever expects rates to rise by *less* than the forwards say should buy long bonds.
+
+## Curvature as a number
+!! Example
+Two years, rate today 6%, in a year 9 or 3% (average 6). *Two-year bond:* $\frac{1}{1.06}\cdot\frac12\left(\frac{100}{1.09}+\frac{100}{1.03}\right)=\frac{1}{1.06}\cdot94.415=89.07$: yield $\left(\frac{100}{89.07}\right)^{1/2}-1=5.96\%$. Expectation 6.00%; curvature **−0.04%**. With ±6 points: 5.83%: four times as much with double the fluctuation.
+With a risk premium of 0.3% in the second year: about +0.15%: yield 6.11%: the curve rises, though nobody expects rising rates.
+!!
+Approximate convexity effect :: $-\frac{\sigma^2T^2}{6}$ (for continuous zero-coupon yields): with 1%: 10 years −0.17%, 30 years −1.5% without mean reversion (with it much less).
 ` },
     hedge: {
       t: 'Hedging interest rate risk beyond duration', d: 'DV01, key rates and forward buckets, regression hedge, reverse regression, PCA hedge',
       x: String.raw`
+## From the ground up
+You own a ten-year bond and are afraid of rising rates. So you sell something that loses just as much when rates rise. If you sell another ten-year bond, that's easy. But if you only have a five-year available? Then you must decide *how much five-year rates move when ten-year ones move*. Every method of hedging is an answer to precisely this question, and they differ in how honest the answer is.
+
+**Answer 1: equally much.** (Duration, DV01.) Simple, often almost right, and wrong when the curve turns. Whoever hedges 30 years with 2 years in this way isn't protected but has a bet on the steepness of the curve.
+
+**Answer 2: divide the curve into sections.** (Key rates.) How sensitive am I to the 2-, 5-, 10-, 30-year rate? Hedge each section with an instrument of its own. No assumption about co-movement necessary, but four trades instead of one. *Forward buckets* do the same with sections of the forward curve; popular with swaps.
+
+**Answer 3: ask the past.** (Regression.) If in the last year the ten-year rate moved on average 0.85 when the five-year moved 1, then hedge accordingly. You also learn how good the hedge will be ($R^2$). But the past must resemble the future.
+
+**Answer 4: principal components.** Let the data themselves say in which patterns the curve moves (level, slope, curvature), and make the position insensitive to the first two or three.
+
+**What does "hedged" mean?** Not without risk, but with *chosen* risk. If a trader buys the seven-year bond, sells the five- and ten-year ones, and level and slope cancel out, precisely the bet remains that was intended: seven years are too cheap in comparison. A good hedge removes everything except your opinion.
+
 ## Step 1: DV01-neutral
 $$F^{hedge}=F\cdot\frac{DV01}{DV01^{hedge}}$$
 A position of 100 million with a DV01 of 0.080 per 100 is hedged with a bond of DV01 0.050: sell 160 million. Assumption: both yields move by the *same* number of basis points. For different maturities or nominal against real yields this is wrong.
@@ -194,6 +271,13 @@ $\beta$ changes with monetary policy: at rates near zero the two-year rate hardl
 
 ## Barbell and bullet
 Two portfolios with the same price and DV01: the **barbell** (2 and 30 years) has more convexity than the **bullet** (10 years) and gains from any *large* parallel shift. In exchange its yield is lower, if the curve is bent as usual. The barbell is thus a bet on volatility, the bullet on calm, and in addition the barbell loses if the curve steepens.
+
+## Three hedges compared
+!! Example
+Long 100 million 10-year (DV01 0.083 per 100: 83,000 per bp). Available: 5-year (0.045) and 30-year (0.175).
+*DV01:* sell $\frac{0.083}{0.045}\cdot100=184$ million five-year. *Regression* (Δ10 = 0.85·Δ5): $184\cdot0.85=157$ million. *Both ends* with key rates (10-year exposure split 60/40 between 5 and 30 years): $\frac{49{,}800}{450}=111$ million 5-year and $\frac{33{,}200}{1{,}750}=19$ million 30-year.
+*Day:* 5-year +10 bp, 10-year +7, 30-year +4. Position −581,000. DV01 hedge +830,000: net +249,000 (overhedged). Regression +706,000: +125,000. Both ends: $+498{,}000+133{,}000=631{,}000$: **+50,000**.
+!!
 ` },
   },
 });
