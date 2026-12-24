@@ -401,7 +401,8 @@ Financially relevant factors may and must be considered; purely ethical ones onl
 Appearing greener than one is: vague words, irrelevant facts, no proof. Remedies: taxonomy (what counts?), disclosure (EU: Articles 6, 8, 9 of the SFDR), rules on fund names, audit.
 
 ## In alternatives
-Natural resources :: Certified forests, water rights, carbon credits (is the saving *additional* and permanent?). Property :: energy, certificates (LEED, BREEAM): "green premium" in rents, "brown discount". Commodities: futures do not finance anyone directly. Hedge funds: data poor, short positions as an expression of opinion. Private equity: control enables real change; standard ESG questionnaires, 100-day plan. Infrastructure: long life, therefore high climate risk.
+Natural resources :: Certified forests, water rights, carbon credits (is the saving *additional* and permanent?).
+Property :: energy, certificates (LEED, BREEAM): "green premium" in rents, "brown discount". Commodities: futures do not finance anyone directly. Hedge funds: data poor, short positions as an expression of opinion. Private equity: control enables real change; standard ESG questionnaires, 100-day plan. Infrastructure: long life, therefore high climate risk.
 
 ## Impact measurement
 Inputs → activities → outputs → outcomes → **impact** (compared with what would have happened anyway). Standards: SDGs, IRIS+, GIIN. Without a counterfactual there is only a story.

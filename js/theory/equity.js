@@ -68,7 +68,8 @@ Operationally efficient (low costs), liquid (tight, deep, resilient), informatio
 An index is a calculated portfolio that represents a market. Its value has meaning only in comparison with another day.
 $$V_{PR}=\frac{\sum n_iP_i}{D}$$
 The **divisor** $D$ is chosen so that the starting value is 100 or 1,000, and adapted whenever a composition or split would otherwise cause a jump.
-Price return :: Only prices. **Total return** :: with reinvested income. Over 30 years with 2% dividends the difference is $1.02^{30}=1.81$ times.
+Price return :: Only prices.
+Total return :: with reinvested income. Over 30 years with 2% dividends the difference is $1.02^{30}=1.81$ times.
 
 ## How much weight for whom?
 | | Method | Tilted towards | Rebalancing |
@@ -487,7 +488,8 @@ Method of comparables :: Similar assets should sell at similar prices.
 Method of fundamentals (**justified multiple**) :: Derived from a cash flow model: what multiple does this company deserve?
 
 ## P/E
-Trailing :: Price ÷ earnings of the last four quarters. **Forward** :: ÷ expected earnings.
+Trailing :: Price ÷ earnings of the last four quarters.
+Forward :: ÷ expected earnings.
 $$\frac{P_0}{E_1}=\frac{1-b}{r-g},\qquad\frac{P_0}{E_0}=\frac{(1-b)(1+g)}{r-g}$$
 Higher with growth, lower with risk. Payout 50%, $r=9\%$, $g=5\%$: 12.5 forward, 13.1 trailing.
 **Normalised earnings** for cyclical companies, for which P/E is highest at the bottom (*Molodovsky effect*): average of EPS over a cycle, or average ROE × current book value.
