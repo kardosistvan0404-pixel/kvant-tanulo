@@ -9,6 +9,18 @@ KT.theory('mr', {
     measures: {
       t: 'Measuring risk: volatility, VaR, expected shortfall', d: 'definitions, formulas, coherence, spectral measures, choice of parameters, scaling, liquidity adjustment, limits',
       x: String.raw`
+## From the ground up
+"How dangerous is this portfolio?" The boss wants *one* number, and by 4 pm. The history of risk measurement is the history of attempts to give an answer that is short without being misleading.
+
+**First attempt: volatility.** How much does the value fluctuate around its average? Useful, but it has two weaknesses: it counts pleasant surprises like unpleasant ones, and it says nothing about *how bad* it can really get if the distribution isn't bell-shaped.
+
+**Second attempt: value-at-risk (VaR).** Turn the question round: "What loss will we not exceed on 99 out of 100 days?" Answer: "4 million." Everybody understands it, it's an amount of money, and it allows shares to be compared with bonds. That's why it became the world's language in the 1990s. But listen carefully: it's the *smallest* loss on the *worst* day out of a hundred, not the largest. What happens on this one day, whether 4.1 or 400 million is lost, VaR doesn't tell you. Two portfolios with the same VaR can be completely different: in one the cliff is one metre high beyond the fence, in the other a hundred.
+
+**Third attempt: expected shortfall (ES).** "If the bad day comes, how much do we lose *on average*?" It looks beyond the fence. It has another advantage: if one merges two portfolios, ES never becomes greater than the sum: diversification is always recognised. With VaR it can happen that two harmless portfolios become a dangerous one together, on paper: nonsense that punishes sensible behaviour.
+
+**What must one always ask about a risk figure?** Three things: over what *period* (a day, ten days, a year)? At what *probability* (95, 99, 99.9%)? From what *data* (calm or stormy years)? "Our VaR is 4 million" without these is like "it's 30": degrees, kilometres, minutes?
+
+## In detail
 How can the danger of a portfolio be put in one number? Every answer omits something. It is therefore worth knowing what each measure sees and what it does not.
 
 ## Volatility
@@ -45,10 +57,31 @@ $\mu_s$ average relative spread, $\sigma_s$ its volatility. For 10 million, spre
 
 ## Limits of VaR
 Says nothing about the size beyond; depends on the past window; invites to hide risks just behind the limit (sale of far out-of-the-money options); procyclical: calm times → low VaR → more positions. A number for *ordinary bad* days. Extraordinary ones need stress tests.
+
+## Two portfolios, the same VaR
+!! Example
+100 scenarios, the five worst losses (in millions). *A:* 5, 5, 4, 4, 3. *B:* 40, 12, 4, 4, 3. 97% VaR (here the third-worst loss): 4 for both. 97% ES (average of the worst three): A $\frac{5+5+4}{3}=4.7$; B $\frac{40+12+4}{3}=18.7$.
+Whoever steers only by VaR prefers B if it earns 0.1 more.
+!!
+!! Example: why VaR can punish diversification
+Two loans of 100, each fails with 4% probability (loss 100). Individually 95% VaR = 0. Both together: probability of at least one failure $1-0.96^2=7.8\%\gt5\%$: VaR = 100. "Sum 0, together 100". ES at 95%: individually $\frac{0.04\cdot100}{0.05}=80$; together $\frac{0.0016\cdot200+0.0484\cdot100}{0.05}=103.2\lt160$ ✓.
+!!
 ` },
     methods: {
       t: 'Three ways to calculate VaR', d: 'delta-normal, delta-gamma, historical simulation, Monte Carlo, with a worked example, precision, comparison',
       x: String.raw`
+## From the ground up
+VaR is a question about a distribution: where does the worst 1% begin? The three methods differ solely in where they get the distribution from, and that can be compared to weather forecasts.
+
+**Method 1: a formula.** "Temperature follows a bell curve with mean 15 and deviation 5." Then the coldest 1% is quickly calculated. In finance: estimate volatilities and correlations, assume normal distribution, multiply by 2.33. A second on the computer, understandable, easy to dissect. But if the world isn't bell-shaped (it isn't) or the portfolio contains options (value doesn't change in a straight line), it's wrong, mostly in the dangerous direction.
+
+**Method 2: the diary.** "Let's look at what the last 500 days were like." Take each past day, apply its price changes to *today's* portfolio, sort the results, count off the five worst. No assumption about the bell, correlations are automatically included, everyone understands it ("it would have been like that on 12 March"). But: only what has already happened can happen. And a diary of a mild winter does not warn of frost.
+
+**Method 3: simulation.** "Let's build a climate model and let it run 100,000 times." One can put in fat tails, jumps, options, changing volatility. The most flexible method, and the slowest; and it's only as good as the model: garbage in, garbage out, with four decimal places.
+
+**Which is best?** Ask about the portfolio. Straight-line positions, short period: method 1. A mixed portfolio with a good data history: 2. Options, long periods, credit: 3. In practice most banks use 2, because it's the easiest to defend. And whoever is wise calculates with two methods and thinks about the *difference*.
+
+## In detail
 VaR requires a distribution of gains and losses. The three methods differ only in *where they get it from*.
 
 ## 1. Parametric (delta-normal, variance–covariance)
@@ -93,10 +126,31 @@ ES is harder to estimate than VaR when tails are fat, since it depends on a few 
 | Danger | normality | window | model |
 **QQ plot:** sample quantiles against theoretical ones: straight line = distribution fits; an S-shape at the ends = fat tails.
 In practice banks usually use historical simulation with extensions, and stress tests in addition.
+
+## The same portfolio three times
+!! Example
+10 million in shares, daily volatility 1.1%. *Formula:* $2.33\cdot0.011\cdot10=0.256$ million. *History:* the 5th- and 6th-worst of 500 days: −3.1%, −2.9%: 0.30. *Simulation* with t distribution (5 degrees of freedom): 0.287.
+Add short puts: delta-equivalent additional 2 million, gamma −40 million per (100%)²: with −3%: $-0.36-\frac12\cdot40\cdot0.03^2=-0.378$. Formula with delta only: 0.307. *The straight line overlooks 0.07: a fifth.*
+!!
+Precision :: Standard error of a quantile: at 500 days the 99% VaR has a range of about ±15 to 20%. Anyone presenting it with three decimals is presenting noise.
 ` },
     nonparam: {
       t: 'Better historical simulation', d: 'bootstrap, density estimation, age-, volatility-, correlation-weighted, filtered simulation with examples',
       x: String.raw`
+## From the ground up
+The diary method has a fault that every grandmother would notice: it treats a day from two years ago like yesterday. If the weather has just turned stormy, yesterday is more informative than July of the year before last. The improvements to **historical simulation** all answer the question: *how do I use the past without assuming that all of it is equally relevant?*
+
+**Idea 1: older days count less.** Give yesterday weight 1, the day before 0.98, then 0.96 … Sort the losses and add up weights until 1% is reached. Advantage: a large loss acts at once and fades away gently, instead of suddenly vanishing from the statistics after exactly 500 days (**ghost effect**).
+
+**Idea 2: translate old days into today's weather.** On a day two years ago the loss was 2%, when daily volatility was 1%: a "two-sigma day". Today volatility is 1.8%: the same day would be a loss of 3.6%. So divide each historical return by its volatility then and multiply by today's. This is **volatility weighting**, the most successful of all variants. It can yield losses greater than any that ever occurred.
+
+**Idea 3: translate correlations too**, or go all the way: a model for volatility (GARCH) supplies standardised residuals, and these are drawn at random for days ahead (**filtered historical simulation**).
+
+**And how certain is the result?** Here the **bootstrap** helps: draw 500 days from the 500 with replacement, calculate VaR, repeat it a thousand times. The spread of the thousand results shows how much is chance. Brilliantly simple: the data themselves tell us how much we can trust them.
+
+**What remains a problem:** a long history contains old worlds, a short one contains no crises. There is no length that is right; only clever weighting.
+
+## In detail
 Plain historical simulation treats a day 499 days ago like yesterday, and a day from a calm year like one from a crisis. The refinements correct this *without* giving up the advantage of having no distribution assumption.
 
 ## Bootstrap
@@ -133,10 +187,30 @@ Forecast volatility today 1.5%. Drawn residual −2.1: return −3.15%. GARCH: $
 | Several days | root rule | root rule | root rule | directly |
 
 A compromise with **extreme value theory**: middle of the distribution from history, the outermost tail from a fitted function.
+
+## Age weighting calculated
+$$w(i)=\frac{\lambda^{i-1}(1-\lambda)}{1-\lambda^n}$$
+!! Example
+$\lambda=0.98$, $n=100$: denominator 0.867. Worst losses: 5.2% (40 days ago), 4.1% (3 days), 3.8% (75 days), 3.0% (10 days). Weights: $0.02307\cdot0.98^{39}=1.05\%$; $0.98^2$: 2.22%; $0.98^{74}$: 0.52%; $0.98^9$: 1.92%.
+Cumulative: 1.05; 3.27; 3.79; 5.71. 95% VaR lies between 3.8 and 3.0: about 3.3%. Equally weighted (1% each) it would be the fifth-worst: 2.9%. The recent loss of 4.1% raises the figure.
+!!
+Kernel density estimation :: Places a small hill over every data point and adds them up: a smooth curve instead of steps: allows any confidence level, but hardly helps at the very edge.
 ` },
     evt: {
       t: 'Extreme value theory', d: 'block maxima, GEV, peaks over threshold, GPD, tail index, Hill, VaR and ES formulas, multivariate, limits',
       x: String.raw`
+## From the ground up
+The highest tide of the last hundred years was 5.8 metres. How high must a dyke be so that it holds for a thousand years? No one has a thousand years of data. The Netherlands asked this question after the flood of 1953, and the answer came from an unusual branch of statistics: **extreme value theory (EVT)**.
+
+**The surprising discovery:** for averages we know that, whatever the original distribution, a sum of many things approaches the bell curve. For *extremes* there is a similar law! Whatever the distribution looks like, its outermost edge always takes on one of only a few shapes. So you don't need to know the whole distribution to say something about the edge: you can concentrate on the edge itself.
+
+**One number decides:** the tail index $\xi$. If it's zero, the edge falls quickly (as with the bell curve). If positive, slowly: **fat tails**, as with share prices, claims, floods, city sizes. For shares typically 0.2 to 0.4. From $\xi=0.5$ on variance is infinite, from 1 even the mean: then sampling averages no longer calm down, however much data one has.
+
+**Two ways of getting at the edge.** *Block maxima*: take the worst day of each year. Tidy, but wastes: the second-worst day of 2008 was worse than the worst of 2017 and is ignored. *Peaks over threshold*: take every loss above, say, 3%. Uses the data better. The difficulty: where to place the threshold? Too low: you aren't at the edge. Too high: only seven points left. One looks for a range in which the estimate remains stable.
+
+**What do you get?** VaR at 99.9% and ES, although there are only 1,000 observations. What don't you get? Certainty. You're extrapolating beyond everything that has been seen, and the uncertainty grows with every step. EVT doesn't replace imagination: it's a disciplined way of saying "it could be worse than anything we know, and roughly this much".
+
+## In detail
 Dykes are built for a flood that occurs once in a thousand years, although only a hundred years of data exist. The mathematics behind it also answers the question of how large a loss can be on a day worse than any yet seen.
 
 **Basic idea:** averages obey the central limit theorem, whatever the distribution. *Extremes* also obey a limit theorem, but a different one. So one need not know the entire distribution in order to describe its end.
@@ -178,10 +252,29 @@ Extremes come in clusters: either first remove volatility (GARCH) and apply EVT 
 
 ## What EVT cannot do
 It extrapolates from the known tail; a change of regime or an event without precedent is not in it. Results at 99.97% have enormous confidence intervals: report them. It helps to be honest: with EVT one says *how* one extrapolates; without it one does so without noticing.
+
+## Formula with numbers
+$$VaR_\alpha=u+\frac{\beta}{\xi}\left[\left(\frac{n}{N_u}(1-\alpha)\right)^{-\xi}-1\right],\qquad ES_\alpha=\frac{VaR_\alpha+\beta-\xi u}{1-\xi}$$
+!! Example
+Threshold $u=2\%$, 40 of 1,000 days beyond; $\xi=0.25$, $\beta=0.8$. *99%:* $\left(\frac{1000}{40}\cdot0.01\right)^{-0.25}=0.25^{-0.25}=1.414$: $VaR=2+3.2\cdot0.414=3.33\%$; $ES=\frac{3.33+0.8-0.5}{0.75}=4.83\%$. *99.9%:* $0.025^{-0.25}=2.515$: $VaR=6.85\%$; $ES=9.53\%$.
+Normal distribution with the same 99% VaR would give 4.42% at 99.9%: 2.4 points too little.
+!!
 ` },
     backtest: {
       t: 'Checking VaR models', d: 'exceptions, binomial test, Kupiec, Christoffersen, Basel zones, power, PIT, tests of ES, validation',
       x: String.raw`
+## From the ground up
+A weather forecaster says "10% chance of rain". It rains. Was the forecaster wrong? You can't tell from one day. But if over a year it rained on 30% of all the days for which they announced 10%, then yes. Exactly like this are VaR models examined: **count how often the loss exceeded the forecast.** At 99% this should happen on about 2.5 of 250 days. Zero? Perhaps too cautious. Seven? Probably too careless. But *how* sure can we be?
+
+**Here statistics intervene, with an uncomfortable message.** Even a perfect model has 5 or more exceptions in 11% of years: innocent and yet conspicuous. And a bad model (97% instead of 99) stays below 5 in 13% of cases: guilty and undiscovered. With one year of data these cannot be cleanly separated. Hence Basel's *traffic light*: up to 4 green, 5 to 9 yellow (surcharge; talk to us), from 10 red (model wrong).
+
+**The number isn't everything.** If all five exceptions happened in a single week, the model hasn't noticed that the world has changed. Good exceptions are scattered like raindrops, not in clusters. So one tests two things: *right number* (Kupiec) and *independence* (Christoffersen).
+
+**What is compared with what?** The actual result contains fees and trades during the day. The model assumes the portfolio stands still. So a *hypothetical* result is calculated: what would yesterday evening's portfolio have earned today? Exceptions there point to the model; exceptions only in the actual result point to trading.
+
+**And after an exception?** Don't correct the model at once but ask: bad luck, new market conditions, missing risk factor, wrong data? The four answers lead to four different measures.
+
+## In detail
 A VaR forecast is a claim that can be examined: at 99%, losses should exceed it on 1% of days. More often: the model underestimates risk. *Rarer* is also a fault: capital is wasted.
 
 ## Counting exceptions
@@ -226,10 +319,30 @@ Not *elicitable* by itself, therefore jointly with VaR. Simple: average of loss 
 
 ## Validation is more than a backtest
 Data (missing values, proxies for new products, stale prices); method; implementation (independent recalculation); **sensitivity** (window, weighting); **benchmarking** against another model on the same portfolio; use (limits understood?). A model may pass its test and yet be wrong for the portfolio one will have tomorrow.
+
+## Kupiec's test calculated
+$$LR=-2\ln\frac{(1-p)^{T-x}p^x}{(1-\hat p)^{T-x}\hat p^x},\qquad\hat p=\frac xT$$
+!! Example
+$T=250$, $p=1\%$, $x=6$: $\hat p=2.4\%$. Numerator $\ln$: $244\ln0.99+6\ln0.01=-2.452-27.631=-30.083$. Denominator: $244\ln0.976+6\ln0.024=-5.927-22.378=-28.305$. $LR=3.56\lt3.84$: not (quite) significant at 5%. With 7: 5.50: rejected.
+!!
+Type I error :: Rejecting a correct model.
+Type II :: Accepting a wrong one. With few data one of the two is always large. Test ES as well: average of loss ÷ ES on days with exceptions should be 1.
 ` },
     mapping: {
       t: 'Mapping positions to risk factors', d: 'why, principles, bonds in three ways, forwards, FRA, swaps, options, shares, tracking error',
       x: String.raw`
+## From the ground up
+A bank has a hundred thousand positions. Must one collect the history of a hundred thousand prices? For many there isn't one: a bond issued last month has no past. **Mapping** is a solution that everybody uses daily without noticing: whoever describes a colour as "a bit of red, much yellow" has mapped it onto basic colours. Each position is described as a mixture of a few well-known *risk factors*: interest rates for twelve maturities, exchange rates, share indexes, spreads.
+
+**An example from the kitchen.** A corporate bond in dollars over seven years, seen from Budapest, is: a seven-year dollar rate + a credit spread + the exchange rate. With three factors you have captured it almost completely. The remainder (that this company has just lost its boss) is *specific risk*, and it's either added or forgotten: the latter is the most common mistake.
+
+**With bonds there are three degrees of accuracy.** *Principal*: act as if only the final repayment existed: crude, too much risk. *Duration*: replace the bond by a zero-coupon bond with the same average term: better. *Cash flow*: each coupon to its own point on the curve: exact. The more even the payments, the more the difference counts.
+
+**Derivatives are disassembled into simple parts.** A forward exchange contract = long a foreign bond, short a domestic one. An interest rate swap = a fixed bond against a floating one. An option = delta times the underlying (plus curvature, which is lost in linear mapping). So the most complicated book finally becomes a list of twenty amounts.
+
+**What gets lost?** All that lies between the factors. Whoever has bought the old and sold the new government bond, maps both to the same point: risk zero! But precisely this difference is the bet. So mapping has to be as fine as the strategy it's meant to measure.
+
+## In detail
 A bank has a hundred thousand positions, but not a hundred thousand independent risks. **Mapping** replaces each position by exposures to a few hundred **risk factors**: like describing any colour by red, green and blue.
 
 ## Why?
@@ -270,10 +383,29 @@ Subtract the benchmark positions, map the *difference*: **tracking error VaR**. 
 Each factor moved to its worst quantile *simultaneously* (correlation 1): undiversified VaR. If this is 40% above the diversified one, much depends on correlations staying as they are.
 
 **The most dangerous sentence** in a risk department is "we use a proxy": in 2007 AAA mortgage tranches were mapped to AAA corporate bonds. The mapping was simple, and the risk invisible.
+
+## A bond on two points of the curve
+!! Example
+Payment of 100 in 6 years; vertices 5 and 7 years. Rates 3.0 and 3.4%: interpolated 3.2%: present value 82.8. Volatilities of the zero-coupon *prices*: 5 years 0.46%, 7 years 0.60%, correlation 0.98; interpolated for six years 0.53%.
+Find share $w$ at 5 years such that the variance is right: $0.53^2=w^2 0.46^2+(1-w)^2 0.60^2+2w(1-w)0.98\cdot0.46\cdot0.60$: $w\approx0.48$: 39.8 at 5 years, 43.0 at 7.
+!!
+Tracking error VaR :: Map portfolio minus benchmark: what counts is the *difference*. Benchmarks with equal duration can differ considerably if one is a barbell.
 ` },
     decomp: {
       t: 'Splitting risk: marginal, incremental, component VaR and budgets', d: 'definitions, two-asset example, best hedge, optimum, risk budgeting for funds, monitoring, guidelines',
       x: String.raw`
+## From the ground up
+"Our risk is 2 million a day." The next question will be: *whose fault is it?* That is harder than it sounds, because risks don't add up. Department A has 1.5, B 1.2, the whole 2.0 instead of 2.7. How are the 0.7 of diversification to be shared? Think of three flatmates cooking together: the total is cheaper than three meals, but who saved how much?
+
+**Three questions, three measures.** *Marginal*: how much does risk change if I add *one more euro* here? It's the slope at the current point. *Incremental*: how much does it change if I add or remove the *whole* position? Requires recalculation. *Component*: what share of today's risk is to be attributed to this position? Component = marginal × size, and beautifully: all components *add up exactly to the total*. That is why one can use it to distribute budgets.
+
+**A surprise lies in the sign.** A component can be negative: a position which fluctuates strongly in itself but always against the others *reduces* the risk. The boss wants to abolish it ("so volatile!"): risk would rise.
+
+**What is it good for?** To *control*: where is risk concentrated? Usually 80% in three out of thirty positions. To *hedge*: which single trade reduces risk most? To *optimise*: in a well-built portfolio each euro of risk brings the same return everywhere: $\frac{\text{excess return}_i}{\text{marginal risk}_i}$ equal for all. If one is higher, increase it. This isn't a new wisdom but the condition for an optimum, translated into the language of risk managers.
+
+**Risk budgets for managers** follow: instead of "you get 100 million", "you may contribute 5 million of risk". Whoever has the higher information ratio gets more budget.
+
+## In detail
 "Our VaR is 2 million." The next question is always: *Where does it come from, and what should I change?*
 
 ## Individual and diversified
@@ -320,10 +452,29 @@ Funding risk (pension fund) :: Assets against liabilities: surplus at risk.
 **Questions for each deviation:** intentional? Within competence? Rewarded?
 
 VaR in guidelines complements classic limits ("no more than 5% per issuer"), which ignore leverage, correlation and derivatives. Hedge funds: positions change quickly, leverage, illiquidity: here VaR from monthly returns is misleading; need position data.
+
+## Two positions, all measures
+!! Example
+A: 4 million, volatility 2%; B: 6 million, 1%; correlation 0.3; 95% ($z=1.645$). Individual: $\sigma_A=80$, $\sigma_B=60$ (thousand). $\sigma_P=\sqrt{6400+3600+2\cdot0.3\cdot4800}=113.5$: VaR **186.7**.
+Component A: $\frac{6400+1440}{113.5}\cdot1.645=113.6$; B: $\frac{3600+1440}{113.5}\cdot1.645=73.0$. Sum 186.6 ✓. A: 61% of the risk with 40% of the money.
+Marginal: A $\frac{113.6}{4000}=2.84\%$; B 1.22%. *Best hedge with A:* reduce to $-\frac{0.3\cdot60}{80}\cdot4=-0.9$ million: risk then $60\sqrt{1-0.09}=57.2$.
+!!
 ` },
     corr: {
       t: 'Correlation risk', d: 'where it hides, wrong-way, multi-asset options, correlation swap, empirical behaviour, mean reversion, stress',
       x: String.raw`
+## From the ground up
+Everybody knows that shares can fall. Hardly anyone thinks about the fact that *relationships* can change: that two things which have always moved independently suddenly go hand in hand. This is **correlation risk**, and it's so dangerous because it appears in no price list. In 2007 investors had bought tranches of thousands of mortgages because "not everyone will become insolvent at the same time". They did.
+
+**Where does it hide?** In every *diversified portfolio*: protection consists of low correlation. In every *hedge*: it works as long as the two sides move together. In *options on several shares* (does the best, worst, average count?). In *counterparties*: you insure yourself against bankruptcy of a bank with another bank of the same country: **wrong-way risk**. In *loan portfolios*: the probability that many fail at the same time.
+
+**How does correlation behave?** Three facts. It's *higher in bad times*: in recessions average correlation between shares is around 40 to 60%, in booms 20 to 30%. It *fluctuates* itself, most in ordinary times. And it *returns to its average*, fairly quickly. Thus it resembles volatility, only it has been studied less.
+
+**Can it be traded?** Yes: with a *correlation swap* one pays a fixed value and receives the realised average correlation. Or indirectly: sell options on the index and buy options on the individual shares (**dispersion**): earns when the shares each go their own way.
+
+**What should one do?** Never calculate a stress test with everyday correlations. Ask: how much would our risk be if all correlations went to 0.8? For a portfolio of 20 assets with 0.2 on average, risk would double. If that is unbearable, then the diversification was the largest position in the portfolio.
+
+## In detail
 Correlation is not a price, does not appear on any screen, and yet decides on the value and risk of whole classes of products. **Correlation risk**: loss from an unfavourable change in how things move together.
 
 ## Where does it hide?
@@ -368,10 +519,27 @@ In October 2008 almost everything rose to 0.8 and above; in 2022 the correlation
 Ten loans of 1 million, each with default probability 5%, independent: probability that all fail $0.05^{10}\approx10^{-13}$. With perfect dependence 5%. The *expected* loss is the same in both cases: 0.5 million. Only the shape differs.
 !!
 **Limits of Pearson's coefficient:** measures only *linear* connection ($Y=X^2$: zero), depends on outliers, says nothing about the tail. Alternatives: rank correlations, copulas.
+
+## Correlation in a stress case
+!! Example
+20 assets, each 1 million, daily volatility 1.5%. $\sigma_P=15{,}000\sqrt{20+20\cdot19\rho}$. $\rho=0$: 67,000; $\rho=0.2$: $15{,}000\sqrt{96}=147{,}000$; $\rho=0.8$: $15{,}000\sqrt{324}=270{,}000$.
+*Correlation swap:* nominal 5 million, fixed 30%; realised average of three pairs $\frac{0.62+0.41+0.53}{3}=0.52$: payment $5\cdot(0.52-0.30)=1.1$ million to the buyer.
+!!
+Pearson, Spearman, Kendall :: Linear relation of values; of ranks; number of concordant minus discordant pairs. The last two also recognise curved relations but underestimate the significance of outliers: which are exactly what matters in risk.
 ` },
     copulas: {
       t: 'Copulas and joint default', d: 'idea, Sklar, Gaussian and t copula, step-by-step example, default times, one-factor model, tail dependence, 2008',
       x: String.raw`
+## From the ground up
+You know the weather habits of Vienna: rain on 30% of days. And those of Budapest: 25%. How likely is rain in *both* tomorrow? From these two numbers you can't tell. If they were independent: 7.5%. If always together: 25%. The missing information is the *connection*, and it is independent of how often it rains in each city. **A copula is exactly this connection**, separated from everything else. That is the content of Sklar's theorem: each joint distribution = individual distributions + copula.
+
+**Why is that practical?** For individual companies the probability of default is known (from CDS prices, ratings). For the simultaneous default of five hardly any data exist. With a copula you keep the individual probabilities exactly and *choose* a form for the connection.
+
+**How does it work in practice?** By a trick of translation. Default probability 5% → the point on the bell curve below which 5% lie (−1.645). Do this for each company. Now imagine for each a hidden bell-shaped number "health", all correlated. If health falls below the point: default. So the difficult question (defaults) becomes an easy one (correlated bell curves). The name: **Gaussian copula**.
+
+**Its deadly weakness:** in the bell world extreme events are almost independent. If one falls off the cliff, this says little about the others. In the real world the opposite is true: in a crisis everything falls together (**tail dependence**). The *t copula* shows this property, the Gaussian one doesn't. In 2008 thousands of tranches had been valued with the harmless version, *one* correlation number for the entire world, and all traders used the same formula. It wasn't the mathematics that failed, but the convenience.
+
+## In detail
 We know how each of two companies behaves on its own. How do we join them to a *common* distribution if they do not follow the normal law? A **copula** is the glue: it separates the *behaviour of each* from their *dependence*.
 
 ## Sklar's theorem
@@ -412,10 +580,26 @@ Li's article (2000) made CDO pricing simple: *one* number, the correlation. The 
 **Better:** stochastic correlation, dynamic factor models, t copula, stress of $\rho$; and to ask what the model cannot see.
 
 **Rank correlations** needed for copulas: Spearman, Kendall: $\tau=\frac{\text{concordant}-\text{discordant}}{\text{pairs}}$; for the Gaussian copula $\rho=\sin\left(\frac\pi2\tau\right)$.
+
+## Two companies, joint default
+!! Example
+Each with a default probability of 5% ($-1.645$). Joint default: *independent* 0.25%. *Gaussian copula* $\rho=0.3$: 0.75%; $\rho=0.6$: 1.7%. *t copula* (4 degrees), $\rho=0.3$: 1.3%. Perfect: 5%.
+Tail dependence of the t copula: $\lambda=2\,t_{\nu+1}\!\left(-\sqrt{\tfrac{(\nu+1)(1-\rho)}{1+\rho}}\right)$; $\nu=4$, $\rho=0.3$: $2\,t_5(-1.64)=0.16$: given a catastrophe of one, 16% for the other, *no matter how extreme*. Gaussian: 0.
+!!
 ` },
     frtb: {
       t: 'Trading book rules (FRTB)', d: 'boundary, standardised approach, sensitivities, internal models, liquidity horizons, desk approval, NMRF, default risk',
       x: String.raw`
+## From the ground up
+Before 2008 a bank could reduce its capital with a pencil. If a security was in the "trading book", a ten-day VaR counted; in the "banking book" for the same security capital for credit risk was needed: many times as much. So everything that was hard to sell ended up in the trading book. When the crisis came, losses there were many times the capital held. The **Fundamental Review of the Trading Book** is the answer: a complete reconstruction.
+
+**Four repairs, each to a specific fault.** *The wall*: a clear list of what belongs where; moving later is almost impossible, and never lowers capital. *Expected shortfall instead of VaR*: looks beyond the fence. *Calculated in a crisis*: parameters from the worst year for this portfolio, not from the last (calm) one. *Different liquidity*: big company shares can be sold in ten days, exotic credit in 120: so the assumed holding period depends on the kind of risk.
+
+**Two approaches to calculation.** *Standardised*: every bank calculates its sensitivities (delta, vega, curvature), multiplies by prescribed weights, and aggregates using prescribed correlations, in three variants (low, medium, high): the largest counts. Plus supplements for default and for exotic things. *Internal model*: only with approval, and not for the bank as a whole but *per trading desk*: each has to pass two tests: does the forecast fit reality (backtest)? Does the risk model explain the daily result (P&L attribution)? A desk that fails returns to the standardised approach.
+
+**What does this mean economically?** Illiquid, complicated and poorly documented positions become expensive. Risk factors for which there are too few real prices (**NMRF**) must be backed individually by stress capital, without diversification. Many banks gave up the internal model for most desks: cost and benefit no longer matched.
+
+## In detail
 In 2007 and 2008 banks lost several times the capital held for their trading books. The first repair (Basel 2.5: additional stressed VaR) was a patch; the **Fundamental Review of the Trading Book** is the rebuilding.
 
 ## What was wrong?
@@ -454,10 +638,31 @@ Default risk: separate model with 99.9% over a year.
 
 ## Consequences
 Standardised approach must always be calculated (monthly) and forms a **floor** (72.5% of total RWA). Smaller banks: simplified approach. Fewer internal models, more expensive securitisation, exotic trades. Introduction differs in time from country to country, so check the state in each jurisdiction.
+
+## Liquidity horizons at work
+$$ES=\sqrt{\sum_j\left(ES_{P,j}\sqrt{\tfrac{LH_j-LH_{j-1}}{10}}\right)^2}$$
+!! Example
+10-day ES of all factors 10; only those with a horizon ≥ 20 days: 6; ≥ 40: 4; ≥ 60: 2; (10, 20, 40, 60). $10^2\cdot1+6^2\cdot1+4^2\cdot2+2^2\cdot2=100+36+32+8=176$: ES **13.3**. If everything could be sold in ten days: 10.0. A third more merely for illiquidity.
+!!
+Default risk charge :: 99.9%, one year, separately.
+Residual risk add-on :: 1% of the nominal for exotic, 0.1% for others.
+Output floor :: Internal result at least 72.5% of the standardised.
 ` },
     stress: {
       t: 'Stress tests and scenarios', d: 'purpose, kinds, historical and hypothetical, reverse, plausibility, conditional expectation, stressed VaR, governance',
       x: String.raw`
+## From the ground up
+You drive to work every day, and nothing has ever happened. Does it follow that seat belts are superfluous? Statistics of ordinary days say nothing about the day on which it happens. VaR is a statistic of ordinary days. A **stress test** asks: *what if?* It gives no probability, and that isn't a flaw but its strength: it permits thinking about what the data don't contain.
+
+**Where do scenarios come from?** *From history*: 1987, 1998, 2008, March 2020. Advantage: nobody can say "that's impossible". Disadvantage: the next crisis will be different. *From imagination*: what if rates rise by 300 basis points *and* property falls by 25%? More relevant, but arguable. *Backwards*: under what circumstances would we be bankrupt? The most honest variant, because it begins with one's own weakness.
+
+**What makes a good scenario?** Severe but plausible. Coherent: it tells a story in which the movements fit together. Focused on *us*: a bank full of Turkish loans needs a Turkish scenario. It includes second-round effects: not only does the price fall, but the market for selling disappears, partners demand collateral, customers draw their lines.
+
+**How to avoid it ending up in a drawer?** Connect it with a decision *before* the calculation: "if the loss exceeds 60 million, we reduce position X." And let it be discussed by people who may contradict. Many banks had calculated scenarios in 2006 in which house prices fell; the results were considered "unrealistic".
+
+**VaR and stress test complement each other** like speedometer and airbag. The first controls the daily routine, the second protects survival.
+
+## In detail
 VaR asks: *What happens on 99 out of 100 days?* A stress test asks: *What happens to us if …?* No probability necessary, but imagination and honesty.
 
 ## Kinds
@@ -494,6 +699,14 @@ USA: DFAST (yearly, large banks) and CCAR/SCB; Europe: EBA; also ECB climate tes
 ## Governance
 Board approves scenarios and draws conclusions; management performs; independent validation; internal audit. Principles: clear aims, sufficient severity, whole bank, documented, regularly updated, models challenged.
 **Typical weaknesses before 2008:** separate per department, too mild ("the board would laugh"), history too short, no second-round effects, results ignored.
+
+## Conditional scenario
+!! Example
+Shock given: shares −30%. What happens to the rest? Estimated from *crisis data* by regression: credit spreads +4 basis points per −1%: +120; government bond yields −2.5 bp: −75; volatility +1.1 points: +33; dollar +0.25%: +7.5%.
+Portfolio: shares 40 (−12.0), corporate bonds 30 with spread duration 5 (−1.8) and rate duration 5 (+1.1), government bonds 20 duration 8 (+1.2), short options vega −0.05 per point (−1.7), foreign currency 10 (+0.75). Sum **−12.4**. With everyday correlations the calculation would have been about −9.
+!!
+Stressed VaR :: VaR of today's portfolio with data from a crisis year.
+EBA, Fed (CCAR) and others :: Supervisory tests with common scenarios over 2 to 3 years; the *published* result creates confidence, or doesn't.
 ` },
   },
 });

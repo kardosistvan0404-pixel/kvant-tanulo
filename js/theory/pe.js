@@ -537,7 +537,7 @@ Institutional custody: multi-signature or split keys, insurance, segregation, au
 
 ## A little calculation of risk
 !! Example
-Portfolio 60/40 with 10% volatility; Bitcoin 65%, correlation 0.35. With 3%: $\sqrt{(0.97\cdot10)^2+(0.03\cdot65)^2+2\cdot0.35\cdot9.7\cdot1.95}=10.5\%$; share of risk $\frac{3.8+6.6}{111.1}=9.4\%$ for 3% of the money. For this to be neutral, the expected return must exceed that of the remainder by about $\frac{0.094}{0.03}$: three times the premium per euro.
+Portfolio 60/40 with 10% volatility; Bitcoin 65%, correlation 0.35. With 3% the two parts have risks of $0.97\cdot10=9.7$ and $0.03\cdot65=1.95$; together $\sqrt{94.1+3.8+13.2}=10.5\%$; share of risk $\frac{3.8+6.6}{111.1}=9.4\%$ for 3% of the money. For this to be neutral, the expected return must exceed that of the remainder by about $\frac{0.094}{0.03}$: three times the premium per euro.
 !!
 Halving :: The reward for miners halves about every four years.
 Public and private key :: Account number and signature: whoever loses the second has lost everything.
