@@ -923,9 +923,9 @@ KT.subjects = [
     id: 'frm2im', lang: 'en', title: 'FRM Part II: Risk Management and Investment Management', short: 'FRM II Investment Mgmt',
     desc: 'Factors, alpha, portfolio construction, risk budgets, hedge funds, private markets and due diligence. In English.',
     topics: [
-      { id: 'factortheory', title: '1. Factor Theory', keys: ['Factors', 'CAPM lessons', 'Pricing kernel', 'Efficiency'] },
-      { id: 'factors', title: '2. Factors', keys: ['Value', 'Macro factors', 'Volatility', 'Fama–French'] },
-      { id: 'alpha', title: '3. Alpha and the Low-Risk Anomaly', keys: ['Alpha', 'Fundamental law', 'Factor benchmarks', 'Low risk'] },
+      { id: 'factortheory', file: true, title: '1. Factor Theory', keys: ['Factors', 'CAPM lessons', 'Pricing kernel', 'Efficiency'] },
+      { id: 'factors', file: true, title: '2. Factors', keys: ['Value', 'Macro factors', 'Volatility', 'Fama–French'] },
+      { id: 'alpha', file: true, title: '3. Alpha and the Low-Risk Anomaly', keys: ['Alpha', 'Fundamental law', 'Factor benchmarks', 'Low risk'] },
       { id: 'construction', title: '4. Portfolio Construction', keys: ['Refining alphas', 'Transaction costs', 'Techniques', 'Dispersion'] },
       { id: 'analytical', title: '5. Portfolio Risk: Analytical Methods', keys: ['Diversified VaR', 'Marginal VaR', 'Component VaR', 'Optimisation'] },
       { id: 'budgeting', title: '6. VaR and Risk Budgeting in Investment Management', keys: ['Risk types', 'Hedge funds', 'Budgets', 'Guidelines'] },

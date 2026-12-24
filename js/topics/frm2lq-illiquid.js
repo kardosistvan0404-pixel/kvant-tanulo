@@ -31,7 +31,7 @@
 
   function vizSel(root) {
     const f = frame(root, 'Selection bias', 'Only sales at good prices are recorded. Market return on the horizontal axis; true alpha −1%, beta 1.3.');
-    const c = slider(f.ctr, { label: 'Recorded only if return is above', min: -0.6, max: 0.2, step: 0.02, value: 0, format: h0 }, upd); let sd = 3; button(f, 'New sample', () => { sd++; upd(); });
+    const c = slider(f.ctr, { label: 'Recorded only if return is above', min: -0.6, max: 0.2, step: 0.02, value: 0, format: h0 }, upd); let sd = 5; button(f, 'New sample', () => { sd++; upd(); });
     function upd() {
       const R = rng(sd), P0 = Array.from({ length: 260 }, () => { const m = 0.05 + 0.16 * normal(R); return [m, -0.01 + 1.3 * m + 0.2 * normal(R)]; }), S = P0.filter(x => x[1] > c.value), a = mols(P0.map(x => [x[0]]), P0.map(x => x[1])), b = mols(S.map(x => [x[0]]), S.map(x => x[1]));
       draw(f.plot, { height: 210, x: { domain: [-0.5, 0.6], label: 'Market', format: p0 }, y: { domain: [-1, 1.1], label: 'Asset', format: p0 }, legend: [{ label: 'recorded', color: C1 }, { label: 'not recorded', color: MUTED }], series: [{ type: 'points', data: P0.filter(x => x[1] <= c.value).map(x => [Math.max(-0.5, Math.min(0.6, x[0])), Math.max(-1, Math.min(1.1, x[1]))]), color: MUTED, r: 2.5 }, { type: 'points', data: S.map(x => [Math.max(-0.5, Math.min(0.6, x[0])), Math.max(-1, Math.min(1.1, x[1]))]), color: C1, r: 3 }, { type: 'line', data: [[-0.5, a.b[0] - 0.5 * a.b[1]], [0.6, a.b[0] + 0.6 * a.b[1]]], color: MUTED, width: 2, dash: '5 4' }, { type: 'line', data: [[-0.5, b.b[0] - 0.5 * b.b[1]], [0.6, b.b[0] + 0.6 * b.b[1]]], color: C1, width: 3 }] });
