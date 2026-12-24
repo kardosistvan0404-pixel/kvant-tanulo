@@ -52,7 +52,7 @@
     function upd() {
       const z = x.value / s.value, p = normCdf(-z), y = 1 / p / 12, R = [0.03, 0.045, 0.06, 0.08];
       f.plot.innerHTML = table(['Sample volatility', 'Shock in standard deviations', 'Once in … years (normal)'], [['Yours: ' + p2(s.value), n1(z), y > 1e6 ? 'over a million' : n1(y)]].concat(R.map(v => { const q = 1 / normCdf(-x.value / v) / 12; return [p1(v), n1(x.value / v), q > 1e6 ? 'over a million' : n1(q)]; })), [0]);
-      f.out.innerHTML = `<span>Actual frequency of a monthly loss of 12% or more in US shares since 1926: roughly once in <b>8 years</b></span>`;
+      f.out.innerHTML = `<span>Monthly losses of 12% or more in US shares since 1950: October 1987, August 1998, October 2008, March 2020, so about <b>once in 19 years</b>; around 1930 there were several a year</span>`;
       explain(f.calc, [['', T`P = N\!\left(-\frac{${P(x.value, 0)}}{${P(s.value, 2)}}\right)`], ['With data of quiet years every shock appears absurd, and the derived movements become too small. For crisis scenarios use a period containing a crisis.', null]]);
     }
     upd();

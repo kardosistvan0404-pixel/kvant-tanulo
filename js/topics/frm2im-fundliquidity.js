@@ -112,7 +112,7 @@
 <viz vizBuck>
 <div class="fgrid">
 <div class="fcard"><span class="flabel">Days to liquidate</span>$$DTL=\frac{Q}{r\cdot ADV}$$</div>
-<div class="fcard"><span class="flabel">Rarely traded: expected volume</span>$$E[V]=P(\text{trade})\cdot E[V\mid\text{trade}]$$</div>
+<div class="fcard" style="grid-column:1/-1"><span class="flabel">Rarely traded: expected volume</span>$$E[V]=P(\text{trade})\cdot E[V\mid\text{trade}]$$</div>
 <div class="fcard"><span class="flabel">Transaction costs</span>$$TC=a+b\left(\frac{Q}{ADV}\right)^{\gamma}$$</div>
 <div class="fcard"><span class="flabel">Risk of steady selling</span>$$\sigma\sqrt{T/3}$$</div>
 </div>

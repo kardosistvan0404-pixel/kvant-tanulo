@@ -948,9 +948,9 @@ KT.subjects = [
     id: 'frm2ci', lang: 'en', title: 'FRM Part II: Current Issues', short: 'FRM II Current Issues',
     desc: 'The current articles by theme: artificial intelligence, private credit, geopolitics, public debt, digital assets and digital resilience. In English.',
     topics: [
-      { id: 'ai', title: '1. Artificial Intelligence in Financial Markets (new)', keys: ['Uses', 'Market effects', 'Stability risks', 'Supervision'] },
-      { id: 'nonbank', title: '2. Private Credit and Non-Bank Intermediaries (new)', keys: ['Growth', 'Links to banks', 'Fragility', 'Policy'] },
-      { id: 'geopolitical', title: '3. Geopolitical Risk (new)', keys: ['Measurement', 'Asset prices', 'Banks', 'Preparation'] },
+      { id: 'ai', file: true, title: '1. Artificial Intelligence in Financial Markets (new)', keys: ['Uses', 'Market effects', 'Stability risks', 'Supervision'] },
+      { id: 'nonbank', file: true, title: '2. Private Credit and Non-Bank Intermediaries (new)', keys: ['Growth', 'Links to banks', 'Fragility', 'Policy'] },
+      { id: 'geopolitical', file: true, title: '3. Geopolitical Risk (new)', keys: ['Measurement', 'Asset prices', 'Banks', 'Preparation'] },
       { id: 'debt', title: '4. Public Debt, Monetary and Fiscal Policy (new)', keys: ['Debt dynamics', 'Interaction', 'Limits', 'Stability'] },
       { id: 'digital', title: '5. Digital Assets and Tokenisation (new)', keys: ['Unbacked crypto', 'Stablecoins', 'Tokenisation', 'Regulation'] },
       { id: 'resilience', title: '6. Digital Resilience and Financial Stability (new)', keys: ['Dependence', 'Outages', 'Quantum threat', 'Policy tools'] },
