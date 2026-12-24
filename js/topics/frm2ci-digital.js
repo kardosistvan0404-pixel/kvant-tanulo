@@ -128,8 +128,8 @@
 <p><b>Six elements of the IMF:</b> common classification; reliable data; risk-based global standards; complete coverage of all essential activities; stricter rules for systemic entities; limits for the exposure of banks. Begin with centralised entities (exchanges, custodians), as they can be reached; complete prohibition is hard to enforce.</p>
 <table class="t"><thead><tr><th>Where</th><th>State of affairs</th></tr></thead><tbody>
 <tr><td>EU</td><td>MiCA: stablecoins since June 2024, service providers since December 2024</td></tr>
-<tr><td>USA</td><td>GENIUS Act, July 2025: licensed issuers, full reserve in money and short bills, no interest paid by the issuer</td></tr>
-<tr><td>Basel</td><td>group 1 (tokenised, well-backed stablecoins) as traditional; group 2 up to 1,250% risk weight, limit 1 to 2% of Tier 1; under review</td></tr>
+<tr><td>USA</td><td>GENIUS Act, July 2025; rules take effect on 18 January 2027: licensed issuers, reserve of 1:1 in money and short bills, no interest for mere holding, redemption normally within two business days</td></tr>
+<tr><td>Basel</td><td>group 1 (tokenised, well-backed stablecoins) as traditional; group 2 up to 1,250% risk weight, limit 1 to 2% of Tier 1; in the framework since January 2026, implemented by each country itself, targeted review under way</td></tr>
 </tbody></table>
 <p class="small">The IMF note dates from 2022; figures and rules have changed since.</p>
 <p>Related: <a href="#/caia1da/crypto">CAIA: crypto assets</a>, <a href="#/caia1da/ledger">Ledger technology</a>, <a href="#/cfa1alt/digital">CFA: digital assets</a>, <a href="#/frm1fmp/clearing">Clearing</a>.</p>`],
