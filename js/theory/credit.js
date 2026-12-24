@@ -494,7 +494,7 @@ Market spread 1.8%, coupon 1%, duration 4.5: $0.8\%\cdot4.5=3.6\%$, paid by the 
 !! Example: five years
 Hazard rate 2%, recovery 40%, rate 3%, annual premiums, defaults in the middle of the year.
 1. Premium leg per 1 of spread: $\sum e^{-0.05t}=4.314$, accrued part 0.044; together 4.358.
-2. Protection leg: $0.6\sum\left(e^{-0.02(t-1)}-e^{-0.02t}\right)e^{-0.03(t-0.5)}=0.05308$.
+2. Protection leg: probability of default in year $t$ is $e^{-0.02(t-1)}-e^{-0.02t}$; multiplied by $e^{-0.03(t-0.5)}$ and by the loss of 0.6, summed over five years: 0.05308.
 3. Fair spread: $0.05308/4.358=1.22\%$, close to the rule of thumb $2\%\cdot0.6=1.2\%$.
 !!
 
