@@ -28,6 +28,16 @@ KT.theory('bonds', {
     types: {
       t: 'The kinds of bonds and how each is priced', d: 'by coupon, repayment, issuer, security, embedded rights and market',
       x: String.raw`
+## From the ground up
+Your neighbour asks: "Lend me 1,000 euros. I'll give you 40 each year, and in five years your 1,000 back." You write this on a piece of paper. That piece of paper is a **bond**. If you may sell it on to somebody else, who then receives the 40 euros and the 1,000, it is a *tradable* bond. Everything else in the enormous world of fixed income consists of variations on this piece of paper, and each variation answers a concrete wish of the borrower or the lender.
+
+**Five questions sort all bonds.** *Who owes?* A state (can raise taxes), a town, a company, a bank, a pool of mortgages. This decides whether you'll get your money. *How is interest paid?* Fixed; floating with the market; not at all, but as a discount on purchase; tied to inflation; rising in steps. This decides who bears the risk of changing interest rates. *How is the principal repaid?* All at the end; a bit each year; with a large final instalment. *What serves as security?* Nothing but a promise; a building; a portfolio of loans. *Who has additional rights?* The borrower may repay early (bad for you: they do so when rates have fallen); you may return it early (good for you); you may exchange it for shares.
+
+**Every right has a price.** This is the key to understanding valuations. A bond which the borrower may repay early must yield more than an otherwise identical one without this right. A bond you can convert into shares may yield less. So whoever sees an unusually high yield should ask not "why is this such a good deal?" but "which right am I giving away, or which risk am I taking?".
+
+**And why "fixed" income?** Because the *plan* is fixed, not the value. If the market rate rises to 6%, nobody will pay 1,000 for your paper with 40 euros a year. Its price falls until the buyer also gets 6%. That seesaw, *rates up, prices down*, accompanies us through the whole subject.
+
+## In detail
 A **fixed-income instrument** is a loan in the form of a security: the issuer receives money today and promises payments according to a fixed plan. "Fixed" does not mean that the amounts never change. It means that the *rule* for the payments is fixed in advance, in contrast to a share, whose dividends are decided by the company year by year.
 
 One principle prices all of them: **the value is the sum of the present values of all payments, each discounted at a rate that fits its date and its risk.** The kinds differ in what the payments are, how certain they are, and who may change the plan.
@@ -114,10 +124,36 @@ Green, social, sustainability bond :: The money is tied to a purpose. Legally an
 Up to one year: **money market** (Treasury bills, commercial paper, certificates of deposit, repo). Longer: **capital market**, called notes (in the USA two to ten years) or bonds (more than ten years). Money market instruments have their own quoting rules, with simple interest and 360-day years.
 
 > For any unknown instrument three questions lead to a price: what are the payments, in every possible state? Who has the right to change them? What is the right discount rate for this maturity and this risk?
+
+## One borrower, seven bonds
+!! Example: which coupon would the same company have to pay?
+Five-year risk-free rate 3.0%, credit spread 1.5%.
+| Bond | Coupon | Why? |
+|---|---|---|
+| Plain, fixed | 4.50% | 3.0 + 1.5 |
+| Callable after 2 years | 5.05% | + price of the issuer's right |
+| Putable after 2 years | 4.10% | − price of the investor's right |
+| Convertible | 2.00% | − value of the share option |
+| Secured by property | 4.00% | higher recovery |
+| Subordinated | 6.20% | lower recovery |
+| Floating | reference + 1.5% | no rate risk, same credit risk |
+All seven sold at 100, all "fair". The highest coupon isn't the best one: it's the one with the greatest burden.
+!!
 ` },
     pricing: {
       t: 'Pricing a bond, and the price–yield relationship', d: 'discounting, premium and discount, accrued interest, matrix pricing',
       x: String.raw`
+## From the ground up
+What would you pay for the right to receive 100 euros in one year? If you get 5% at the bank: 95.24, for that amount grows to exactly 100. And for 100 in two years: 90.70. A bond with a 5% coupon for two years is nothing other than 5 euros in one year plus 105 in two: $4.76+95.24=100$. **To price a bond means: discount each payment by itself and add up.** That's the whole theory. The rest is about which rate to use.
+
+**Why does the price fall when rates rise?** The payments are written in stone. If new bonds pay 6%, yours with 5% is less attractive; a buyer will only take it at a discount: 98.17. The discount is precisely as large as is needed for the buyer to get 6% as well. You could say: *coupon says what you receive, price adjusts so that the yield is right.*
+
+**Three words that beginners mix up.** *Coupon rate*: what's printed on it, never changes. *Yield*: what the market demands today, changes by the minute. *Price*: result of the two. Coupon above yield → price above 100 (**premium**). Below → **discount**. Equal → **par**. And with every year that passes, the price wanders towards 100 by itself, even if nothing happens in the market (**pull to par**): whoever buys at 110 and holds to the end loses 10 but has received higher coupons for it.
+
+**Buying in the middle of the year.** Three months after the last coupon the seller is entitled to a quarter of the next. The buyer pays this in addition: **accrued interest**. The price on the screen (*clean*) doesn't contain it, otherwise it would jump on each coupon date; what's really paid is the *dirty* or full price.
+
+**And if a bond is never traded?** Look at neighbours: same rating, three and five years; between them you estimate four (**matrix pricing**). A large part of all "bond prices" is born like that.
+
 ## From payments to a price
 A bond is a bundle of payments. Each is discounted with the yield per period; with $m$ coupons per year, the yield and the coupon are divided by $m$ and the number of periods is multiplied by $m$.
 
@@ -182,10 +218,28 @@ Most bonds are traded rarely. Then the yield is estimated from similar bonds, i.
 3. Discount with this yield.
 
 For a new issue one works with the spread instead of the yield: spreads are interpolated, then added to the yield of the government bond of the same maturity.
+
+## Accurate to the day
+!! Example
+Coupon 4% annually, remaining 3 years minus 146 days (since last coupon 146 of 365), yield 5%. Value on the last coupon date $\frac{4}{1.05}+\frac{4}{1.05^2}+\frac{104}{1.05^3}=97.277$. *Full price* $97.277\cdot1.05^{0.4}=99.194$. *Accrued* $4\cdot0.4=1.600$. *Clean* **97.594**.
+Path of the price at a constant yield: 97.28 → 98.14 → 99.05 → 100: rises a little faster each year.
+!!
 ` },
     yields: {
       t: 'Yield and spread measures', d: 'current, simple, true yield, yield to call and worst; G-, I-, Z-spread and OAS; money market yields',
       x: String.raw`
+## From the ground up
+"This bond yields 6%." Before being pleased, ask: *calculated how, and on what condition?* It's like the fuel consumption of a car: laboratory, city, motorway? None of the figures is false, but each answers another question.
+
+**The most used: yield to maturity.** The single rate at which all payments together are worth today's price. It contains three quiet conditions: you hold to the end; all payments arrive; you can reinvest every coupon *at the same rate*. If one isn't fulfilled, you get something else.
+
+**If the issuer may repay early**, one calculates the yield for each possible date and takes the smallest: **yield to worst**. For the borrower will choose what is worst for you.
+
+**Is 6% much?** It depends on what's available without risk. If a government bond with the same term brings 3.5%, then 2.5 is the **spread**: compensation for possible default, poorer saleability and other disadvantages. The spread is the real "price" of a corporate bond. Spreads too exist in several precisions. *G-spread*: simply the difference from the government bond. *I-spread*: from the swap curve. *Z-spread*: a constant surcharge on the *whole* curve, month by month: more exact when the curve is steep. *OAS*: the Z-spread after deducting the value of embedded rights: only this makes callable and ordinary bonds comparable.
+
+**Money market instruments follow customs of their own**, for historical reasons: sometimes a year has 360 days, sometimes interest is calculated on the final value instead of the amount paid. 5% isn't always 5%. Before comparing, convert everything to the same convention (365 days, on the amount invested).
+
+## In detail
 "The yield" of a bond does not exist. There are many figures, each of which answers another question.
 
 ## Yields of fixed-rate bonds
@@ -237,10 +291,32 @@ For a putable bond the sign is reversed: the OAS is *larger* than the Z-spread.
 !! Example: which bond is cheap?
 Two bonds of the same rating and duration. Bond A has no option: Z-spread 140 basis points. Bond B is callable: Z-spread 190, option value 70, so the OAS is 120. At first sight B pays 50 more; after removing the option it pays 20 less for the same credit risk. A is the better offer.
 !!
+
+## One bond, many yields
+!! Example
+Coupon 6%, 7 years, price 104; callable at 102 in 3 years; government bond 7 years 3.60%.
+*Current yield* $\frac{6}{104}=5.77\%$. *To maturity* 5.30%. *To call* (3 years, 102) 5.16%: *to worst* **5.16%**. *G-spread* 1.70%. With a steep curve the Z-spread would be 1.74. Option worth 0.35% → *OAS* **1.39%**.
+A comparable bond without a call at a spread of 1.50% is thus better, although its headline yield of 5.10% looks lower.
+!!
+!! Example: conventions
+90-day paper: *discount* 5.00% on 360 days: price $100\cdot(1-0.05\cdot0.25)=98.75$. True yield $\frac{1.25}{98.75}\cdot\frac{365}{90}=5.13\%$. A deposit with 5.06% on 360 days gives the same.
+!!
 ` },
     curve: {
       t: 'The term structure: spot, par and forward rates', d: 'bootstrapping, how the three curves are related, theories of the shape',
       x: String.raw`
+## From the ground up
+Ask a bank for the interest rate, and it asks back: "For how long?" One year: 3%. Ten: 4%. Join the points and you get the **yield curve**. It's the most-watched chart in finance, for it contains what the market thinks about the future of interest rates, inflation and the economy.
+
+**Three curves that are one.** *Spot rate*: what do I get if I tie up money today until year $n$ without interim payments? *Forward rate*: what rate can I fix today for a year in the future? *Par rate*: what coupon would a bond need in order to cost exactly 100? If you know one, you can calculate the others. Think of a journey: the spot rate is the average speed from the start to kilometre $n$; the forward rate the speed on the section between $n$ and $n+1$. If the average rises, you must be driving faster than the average at the moment. Therefore: *if the spot curve rises, the forward curve lies above it.*
+
+**How do you get forward rates out of the curve?** By a simple thought: two years at the two-year rate must bring as much as one year followed by the second at the forward rate. Otherwise a riskless profit would be possible. $(1+z_2)^2=(1+z_1)(1+f)$.
+
+**And spot rates?** From prices of ordinary bonds, step by step (**bootstrapping**): from the one-year bond you know the first rate. With it you discount the first coupon of the two-year bond, and what remains gives the second. And so on.
+
+**Is the forward rate a forecast?** Only if there were no fear. In reality it contains expectation plus premium. It's better seen as a *break-even*: if rates turn out lower than the forward rate, whoever invested long wins; if higher, the one who invested short.
+
+## In detail
 The **term structure** describes how yields depend on maturity, everything else (issuer, currency, liquidity) being equal. The same information can be written in four ways, and whoever knows one knows them all.
 
 Discount factor $P(T)$ :: Price today of 1 unit paid at time $T$. The most fundamental form, because it is a price.
@@ -291,10 +367,28 @@ If the curve does not move and slopes upwards, a bond gains when it is held, bec
 About nine tenths of all changes of the curve are described by three independent components: **level** (all rates rise or fall together), **slope** (short and long ends move differently) and **curvature** (the middle against the ends). A fourth of these is not needed in practice. Typical names: bull steepener (short rates fall more), bear flattener (short rates rise more), butterfly (the middle moves alone).
 
 An **inverted** curve, with short rates above long ones, says that the market expects falling rates, usually because of a recession. In the USA nearly every recession since the 1950s was preceded by an inversion, though with a varying delay.
+
+## All three from bond prices
+!! Example
+Annual coupon bonds at par: 1 year 3.0%; 2 years 3.5%; 3 years 3.9%. *Spot:* $z_1=3.000\%$. Two years: $100=\frac{3.5}{1.03}+\frac{103.5}{(1+z_2)^2}$: $z_2=3.509\%$. Three years: $100=\frac{3.9}{1.03}+\frac{3.9}{1.03509^2}+\frac{103.9}{(1+z_3)^3}$: $z_3=3.923\%$.
+*Forward:* second year $\frac{1.03509^2}{1.03}-1=4.02\%$; third $\frac{1.03923^3}{1.03509^2}-1=4.75\%$.
+Reading: the market fixes today 4.75% for the third year. If you believe that the rate will then be 4.0%, buy the three-year bond.
+!!
 ` },
     duration: {
       t: 'Interest rate risk: duration and convexity', d: 'sources of return, every duration measure, convexity, key rates, immunisation',
       x: String.raw`
+## From the ground up
+A child asks: "If interest rates rise by one per cent, how much does my bond lose?" The adult answer: "It depends how long it takes until you get your money back *on average*." With a payment in one year you lose about 1%, with one in ten years about 10%. A bond with coupons is a mixture of early and late payments; the average waiting time, weighted by present value, is called **duration**. And as a rule of thumb: *duration 6 means that for each percentage point, price moves about 6% in the opposite direction.*
+
+**A picture helps.** Put the payments as weights on a plank with the years marked. Where do you have to support it so that it balances? That's the duration. If the coupons get larger, the point moves to the left (sooner). If maturity gets longer: to the right. If the yield rises: to the left, because distant weights become lighter.
+
+**Two risks that cancel out.** If rates rise, your price falls: bad. But you reinvest the coupons at better rates: good. In the short term the first dominates, in the long term the second. At a single point in time the two are equally strong: *at the duration*. Whoever needs money in six years and buys a bond with duration six is protected in both directions. This is the secret of immunisation.
+
+**The straight line is only an approximation.** The relationship of price and yield is a curve, bulging to the investor's advantage: when rates fall, one gains more than duration says; when they rise, one loses less. This **convexity** correction is negligible for small movements, important for large. It isn't free: the market gives slightly lower yields for it.
+
+**When does duration mislead?** When payments themselves depend on interest rates. If borrowers repay early after a fall in rates, the bond gets shorter just when you wish it were long. Then the *effective* duration, measured by experiment, is needed.
+
 ## Two risks that pull in opposite directions
 A bond investor has three sources of return: the promised payments, the reinvestment of coupons, and the gain or loss on a sale before maturity. If yields rise right after the purchase:
 - the price falls (**price risk**), which hurts if one sells soon;
@@ -377,10 +471,33 @@ Whoever has to pay a certain sum on a certain date can lock in the result by thr
 Duration changes with time and with yields, so the portfolio has to be **rebalanced**. A cheaper method for long liabilities is a **derivatives overlay** with futures: number of contracts = (target DV01 − current DV01) ÷ DV01 of one contract.
 
 > Duration is a local measure for small parallel movements. For large movements add convexity, for twists use key rate durations, for bonds with options use effective figures, for risky bonds think about the spread.
+
+## By hand
+!! Example
+5 years, 4% annually, yield 5%: price 95.671. Present values 3.810; 3.628; 3.455; 3.291; 81.487. *Macaulay* $\frac{3.810+7.256+10.366+13.163+407.435}{95.671}=4.62$ years. *Modified* $\frac{4.62}{1.05}=4.40$. *Convexity* 24.5. *DV01* $95.671\cdot4.40\cdot0.0001=0.0421$.
+Rates +1%: $-4.40+\frac12\cdot24.5\cdot0.0001\cdot100=-4.40+0.12=-4.28\%$. Exact price at 6%: 91.575: −4.28% ✓. Rates −1%: +4.52%; exact +4.53%.
+!!
+!! Example: immunised?
+Obligation 1,000,000 in 4.62 years. The bond above is bought for the present value 798,200. Rates jump at once to 6 or 4%: at the due date there are about 1,000,050 in either case: a tiny bit *more* (convexity).
+!!
 ` },
     embedded: {
       t: 'Bonds with embedded options', d: 'callable, putable and convertible bonds, valuation with a rate tree, OAS, one-sided durations',
       x: String.raw`
+## From the ground up
+You rent a flat for ten years but have the right to leave after three. Would you pay a bit more for this right? Of course: circumstances may change. Some bonds contain precisely such rights of termination, only it's important *who* has them.
+
+**If the borrower may terminate (callable):** the company has borrowed at 6%. After three years the market rate is 4%. The company repays you and borrows again more cheaply. You sit there with your money and get only 4%. If rates had risen to 8%, it would have left everything as it was, and you'd be stuck with 6%. *Heads they win, tails you lose.* For this you get compensation: a higher coupon. Its price can hardly rise above the call price: like a balloon under a ceiling.
+
+**If the lender may terminate (putable):** the reverse. If rates rise, you return the bond and invest better. The price has a floor. For this security you accept less interest.
+
+**If the lender may exchange it for shares (convertible):** a bond with a lottery ticket. If the share rises, you become a shareholder. If it falls, you have a bond (provided the company survives). Popular with young companies that cannot afford high interest.
+
+**From this follows a formula for everything:** $V_{\text{bond with right}}=V_{\text{plain}}\pm V_{\text{right}}$. Plus if it's yours, minus if it's the other's. More uncertainty about rates makes rights more valuable: hence callable bonds *fall* when volatility rises, although neither rate nor credit has changed.
+
+**How is a right valued?** With a tree: possible paths of interest rates, from the end backwards; at every node ask: would a sensible owner exercise here? The difference from the plain bond is the value.
+
+## In detail
 Some bonds contain a right to change the plan of payments. The value of the bond is then the value of a plain bond, minus the rights of the issuer, plus the rights of the investor.
 $$V_{callable}=V_{plain}-V_{call},\qquad V_{putable}=V_{plain}+V_{put}$$
 
@@ -442,10 +559,30 @@ Face value 1,000, coupon 2%, five years, 20 shares per bond, share price 45, bon
 
 $$V_{convertible}=V_{plain}+V_{call\ on\ share},\qquad V_{callable\ convertible}=V_{plain}+V_{call\ on\ share}-V_{issuer\ call}$$
 With a low share price the convertible behaves like a bond (**busted convertible**), with a high one like a share, in between like both (hybrid). Issuers like it because the coupon is low. Many are small growth companies with volatile shares: it is precisely this volatility that makes the option valuable. Issuers call the bond to force conversion when the share has risen far enough.
+
+## Valued in a tree
+!! Example
+Three years, 5% coupon, callable at 100 after years 1 and 2. One-year rates: today 4%; year 1: 5.8 or 3.9%; year 2: 7.6; 5.1; 3.4% (each up or down with 50%).
+*Plain:* year 2: $\frac{105}{1.076}=97.58$; 99.90; 101.55. Year 1: $\frac{0.5(97.58+99.90)+5}{1.058}=98.06$; $\frac{0.5(99.90+101.55)+5}{1.039}=101.76$. Today $\frac{0.5(98.06+101.76)+5}{1.04}=100.87$.
+*Callable:* year 2: 97.58; 99.90; **100**. Year 1: 98.06; $\frac{0.5(99.90+100)+5}{1.039}=101.01\to$ **100**. Today $\frac{0.5(98.06+100)+5}{1.04}=100.03$. *Value of the right:* **0.84**.
+Putable at 100 instead: year 2: 100; 100; 101.55; year 1: $99.24\to100$; 101.80; today 101.83: right worth 0.96 to the investor.
+!!
 ` },
     mm: {
       t: 'Money market instruments', d: 'bills, commercial paper, certificates of deposit, interbank loans and repo',
       x: String.raw`
+## From the ground up
+On Friday afternoon a company has 80 million in its account, needed for salaries on Wednesday. Leaving it lying there would be a waste; buying shares madness. So it lends the money for five days: to a bank, against security, or to the state. This is the **money market**: the place where the economy parks its cash and bridges its gaps. It's gigantic, unspectacular, and nobody notices it as long as it works. If it stands still, as in September 2008, salaries can't be paid within a week.
+
+**Who comes there?** *Those with too much for a short time*: companies, money market funds, authorities. *Those with too little for a short time*: banks at the end of the day, traders financing their stock, states between two tax dates. What unites them: nobody wants to get rich here. The most important thing is that the money is back on Wednesday.
+
+**What do they trade?** The state: **treasury bills** (no interest, bought at a discount). Good companies: **commercial paper**: an unsecured promise, up to nine months. Banks: **certificates of deposit** and overnight loans. And **repo**: sell today, buy back tomorrow at a slightly higher price: a loan with a bond as security.
+
+**Why do companies borrow for 30 days although they need the money for years?** Because it's cheaper. They renew again and again (**rolling**). The danger: one day nobody renews. Therefore they keep a bank line as a safety net, for which they pay a fee: the net costs something, and in a crisis everybody jumps into it at the same time.
+
+**The reference rate** is the heartbeat: millions of loans say "reference + 1.5%". It used to be a survey of banks (Libor), and was manipulated by those surveyed. Today it's calculated from real overnight transactions (SOFR, €STR, SONIA).
+
+## In detail
 The money market is the market for loans of up to one year between governments, banks, companies and funds. Its purpose is not to earn a lot but to park money safely, or to bridge a gap. Amounts are large and losses are rare; when they do occur, whole systems shake, as in September 2008.
 
 ## The instruments
@@ -477,10 +614,27 @@ What determines the repo rate? It is higher for longer terms, for collateral of 
 Repo is the lubricant of the bond market. Dealers finance their stock with it, short sellers obtain bonds, hedge funds build leverage: with a haircut of 2% a capital of 2 supports a position of 100. That is also its danger. If lenders raise haircuts from 2% to 5% in a panic, the same capital only supports 40, and 60 have to be sold.
 
 > The three questions of every money market investor, in this order: do I get my money back? Do I get it back on the day I need it? And only then: what does it pay?
+
+## Three ways to park 80 million for 30 days
+!! Example
+*Treasury bill:* discount 3.80% on 360: price $1-0.038\cdot\frac{30}{360}=99.683$: bond equivalent yield 3.86%: 254,000. *Commercial paper:* 4.15% (360, on the amount invested): 276,700; risk: company. *Repo* against government bonds, haircut 2%: 3.95%: 263,300; if the counterparty fails: sell bonds worth 81.6 million.
+Difference between the safest and the most profitable: 22,700 for a month. Is that worth the risk of losing 80 million with a probability of perhaps 1 in 20,000 ($=4{,}000$ expected loss)? This is the trade-off of every treasurer.
+!!
 ` },
     markets: {
       t: 'How bonds are issued and traded', d: 'primary and secondary market, auctions, dealers, funding of companies and governments',
       x: String.raw`
+## From the ground up
+A share has a home address: the exchange. A bond usually doesn't. If you want to sell one, you (or your bank) call a dealer: "What do you give me for it?" The dealer names a price, perhaps two others are asked, and the trade is done. Of the hundreds of thousands of bonds in existence, only a fraction change hands on a given day. That's why everything in this market is about *dealers, inventories and relationships*.
+
+**How is a bond born?** States hold **auctions**: on a published date everyone writes down how much they want at what rate; the cheapest offers are accepted until the amount is reached. Companies use banks: *underwritten* (the bank guarantees to sell everything, and buys the rest itself) or *best effort* (it tries). Frequent issuers register a framework once and then issue a bit whenever the market is favourable (**shelf**).
+
+**What happens afterwards?** Fresh bonds are traded briskly for a few weeks. Then they disappear into the portfolios of insurers and pension funds, and are held until maturity. That's why the *newest* government bond ("on the run") costs more than its nearly identical older sister: it can be sold more quickly.
+
+**Why don't companies just go to the bank?** The large ones choose: bank loan (flexible, confidential, conditions renegotiable), bond (larger, longer, cheaper, but anonymous: with ten thousand owners you can't renegotiate over coffee). Small ones have no choice.
+
+**And states?** They have an advantage nobody else has: taxes, and often their own currency. Yet they too must refinance themselves. Whoever borrows mainly short is vulnerable: if confidence falls, everything must be renewed at high rates. Hence the art of debt management: spread maturities evenly, regular calendar, broad ownership.
+
 ## Primary market: the birth of a bond
 | Way | How does it work? | Used by |
 |---|---|---|
@@ -524,6 +678,12 @@ Domestic debt in the home currency is safest: the state has the taxes, and its c
 
 ## Indices
 A bond index is hard to copy. It contains thousands of bonds, changes every month because bonds mature and new ones appear, and gives the largest weight to the largest debtors ("bums problem"). Therefore funds hold a **sample** with the same duration, ratings and sectors.
+
+## An auction played through
+!! Example
+State offers 1,000. Non-competitive bids 150 (take whatever comes). Competitive: 300 at 3.98%; 250 at 3.99%; 280 at 4.00%; 400 at 4.01%; 200 at 4.03%.
+For competitive bids 850 remain: 300 + 250 + 280 = 830; the remaining 20 at 4.01% (5% of these bids). *Single price:* everyone, including those who offered 3.98%, receives **4.01%**. *Multiple price:* everyone their own rate: average 3.99%: apparently cheaper for the state, but bidders then bid more cautiously. *Bid to cover* $\frac{1{,}580}{1{,}000}=1.58$: rather weak; *tail*: difference between the highest accepted rate and the average: 2 basis points.
+!!
 ` },
   },
 });
