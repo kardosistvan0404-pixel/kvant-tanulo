@@ -583,7 +583,7 @@ Li's article (2000) made CDO pricing simple: *one* number, the correlation. The 
 
 ## Two companies, joint default
 !! Example
-Each with a default probability of 5% ($-1.645$). Joint default: *independent* 0.25%. *Gaussian copula* $\rho=0.3$: 0.75%; $\rho=0.6$: 1.7%. *t copula* (4 degrees), $\rho=0.3$: 1.3%. Perfect: 5%.
+Each with a default probability of 5% ($-1.645$). Joint default: *independent* 0.25%. *Gaussian copula* $\rho=0.3$: 0.71%; $\rho=0.6$: 1.55%. *t copula* (4 degrees), $\rho=0.3$: 1.18%. Perfect: 5%.
 Tail dependence of the t copula: $\lambda=2\,t_{\nu+1}\!\left(-\sqrt{\tfrac{(\nu+1)(1-\rho)}{1+\rho}}\right)$; $\nu=4$, $\rho=0.3$: $2\,t_5(-1.64)=0.16$: given a catastrophe of one, 16% for the other, *no matter how extreme*. Gaussian: 0.
 !!
 ` },

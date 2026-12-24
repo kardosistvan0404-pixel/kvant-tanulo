@@ -12,6 +12,18 @@ KT.theory('orisk', {
     basics: {
       t: 'Risk and risk management: the foundations', d: 'risk and uncertainty, types, expected and unexpected loss, process, responses, tools, risk and return, conflicts',
       x: String.raw`
+## From the ground up
+A farmer sows in spring without knowing what grain will cost in autumn. The baker knows what bread will sell for but not what flour will cost. If the two agree on a price today, *both* sleep better. No one has lost anything, and the risk has disappeared for both. This little story contains the beginning of risk management: risk isn't fate, it can be recognised, shared, transferred, and sometimes dissolved.
+
+**What exactly is risk?** Not the bad event but the *not knowing*. If you're certain to lose 100, that's a cost, not a risk. Economist Frank Knight distinguished further: with *risk* we know the possibilities and roughly their probabilities (dice, car accidents). With *uncertainty* we don't even know these (a new technology, a war). Most mistakes arise when uncertainty is treated as if it were risk, with four decimals.
+
+**Three layers of loss.** *Expected*: a bank knows that about 1% of its credit card customers won't pay. That's a cost and belongs in the price. *Unexpected*: some years it's 3%. For this a cushion is needed: capital. *Extraordinary*: once in a generation 15%. For this neither price nor cushion suffice; here only avoiding, limiting and emergency plans help. Whoever mixes the three makes prices wrong and cushions too small.
+
+**What does one do with a risk?** There are only four answers. *Avoid* it (don't do the business), *reduce* it (controls, diversification), *transfer* it (insurance, derivatives), *keep* it (and hold capital for it). Which is right depends on one question: *are we better at bearing this risk than others, and are we paid for it?* An airline is good at flying and not at forecasting oil prices.
+
+**Why isn't zero risk the goal?** Because without risk there is no profit. A ship is safest in port, but that's not what ships are built for. Risk management doesn't mean braking but having brakes that are good enough for one to drive fast.
+
+## In detail
 **Risk** is not the bad result but its *uncertainty*. A certain loss is a cost: it is put into the price. Risk management therefore does not mean avoiding risks, but *choosing* them: which ones do we understand better than others, which ones are we paid for?
 
 ## Risk, uncertainty, ignorance
@@ -57,10 +69,29 @@ Businesses are compared by return on the *risk* they use, not on revenue.
 ## Conflicts and human weaknesses
 Those who take risks are paid for profits; those who warn are not popular in good years. Hence independence of the risk function, bonus paid later, several lines of defence. Risk factors interact; models cover only what was measured. "Risk management is asking what might happen the other 1% of the time" (Richard Felson).
 **Risk tolerance** (how much can and do we want to bear?) → **risk budget** (how is it distributed?) → **risk governance** (who decides and checks?).
+
+## Expected and unexpected loss
+$$EL=PD\cdot LGD\cdot EAD,\qquad UL=EAD\sqrt{PD\,\sigma_{LGD}^2+LGD^2\,PD(1-PD)}$$
+!! Example
+Loan 1 million, PD 2%, LGD 40% (deviation 20%). $EL=8{,}000$. $UL=1{,}000{,}000\sqrt{0.02\cdot0.04+0.16\cdot0.0196}=62{,}700$: nearly *eight times* the expected loss.
+100 such loans, correlation of defaults 3%: EL 0.8 million; UL $62{,}700\sqrt{100+9900\cdot0.03}=1.25$ million, not 6.27: diversification. With correlation 0: 0.63.
+!!
+Types: market, credit, liquidity, operational, business and strategic, reputation. They merge into each other: a market loss becomes a liquidity problem, this a loss of reputation, this a bankruptcy.
 ` },
     firm: {
       t: 'How firms manage risk: appetite, hedging, governance', d: 'risk appetite, arguments for and against hedging, what to hedge, board and committees, incentives, lessons of the crisis',
       x: String.raw`
+## From the ground up
+A gold mine has to decide whether to sell its production for the next five years today at a fixed price. If it does, it sleeps peacefully, and gains nothing if gold doubles. If it doesn't, its fate depends on a price it can't influence. What do the owners want? Perhaps they bought the share *because* they believe in gold! The question "should we hedge?" therefore isn't answered by mathematics but by asking *who we are and what our owners expect of us*.
+
+**The theoretical starting point:** shareholders can hedge themselves; so it's superfluous for the company to do so. As with capital structure, the point is where this fails. *Bankruptcy costs*: lawyers, lost customers: hedging makes them less likely. *Investments*: whoever has a cash shortage in a bad year has to stop good projects. *Tax*: progressive rates penalise fluctuation. *Employees and suppliers* demand more from shaky companies. So hedging creates value where it prevents *these* costs, and not because it "reduces fluctuation" per se.
+
+**Before acting comes appetite.** The board must say how much risk the company wants to bear, in sentences that mean something. Not "moderate", but: "we want to be able to survive a loss of 200 million in one year without cutting the dividend". From this limits follow for departments, and from limits daily action. Without this chain the traders decide on appetite.
+
+**Who's responsible?** Three lines: those who take risk (business) own it. The risk department measures, sets limits, contradicts. Internal audit checks both. The most common failure isn't the lack of one of the three but that everyone believes the others were taking care of it. And the head of risk has to be able to enter the boardroom without the boss's permission.
+
+**Hedging can go wrong itself:** if you hedge more than you have (speculation in disguise), if margin calls come before the gain, if the hedge covers something similar rather than the same thing (basis risk), or if nobody on the board understood it.
+
 ## Should a company hedge at all?
 **Against** (Modigliani and Miller): in a perfect world shareholders can diversify themselves; hedging is a zero-sum game with costs; may distract from the business.
 **For**, as the world is not perfect:
@@ -106,10 +137,29 @@ Bonus = option on profit: encourages risk. Remedies: deferral over 3 to 5 years,
 ## Lessons of 2007 to 2009
 Boards did not understand complex products; CROs had too little authority; reports were late, by silo; limits raised as soon as they were reached; short-term financing of long-term assets; faith in ratings. Rules since: Basel III, Dodd–Frank (Volcker rule, stress tests, living wills), SREP in Europe, corporate governance principles of the Basel Committee.
 **Relationship:** risk management finds, governance decides, culture determines whether anybody listens.
+
+## Does hedging pay?
+!! Example
+Company, cash flow before investment either 120 or 40 (each 50%), depending on the exchange rate. Investment opportunity: 80 today brings 105 (present value). External money costs 25% extra.
+*Unhedged:* at 40 it lacks 40: external costs 10: profit 15 instead of 25; average 20. *Hedged:* always 80: profit always 25. Gain through hedging **5**, although the average cash flow is identical. If hedging costs less than 5, do it.
+!!
+Risk appetite, capacity, tolerance, profile :: What one wants; what one *could* bear at most; permitted deviation per category; what one actually has. Healthy order: profile ≤ appetite < capacity.
 ` },
     erm: {
       t: 'Enterprise risk management, culture and data', d: 'silos, framework, five dimensions, culture indicators, scenario analysis, BCBS 239, data architecture, reporting',
       x: String.raw`
+## From the ground up
+Seven blind people touch an elephant. One feels the leg and says "a tree", another the trunk: "a snake", a third the ear: "a fan". Each is right about their part, and nobody notices that it's an elephant, about to sit down. Large companies used to manage risk like this: loans here, trading there, computers in the basement. **Enterprise risk management (ERM)** means looking at the elephant.
+
+**What does one see that was invisible before?** *Sums*: the loan department finances property developers, the trading desk holds mortgage bonds, the pension fund owns office buildings: three moderate risks that together are one enormous one. *Compensation*: one department needs dollars, another has too many: they pay twice for hedging. *Chains*: a computer failure → customers can't get their money → rumours → deposits flow out.
+
+**Five things that must fit together:** goals and appetite (what do we want?), governance (who decides?), methods (how do we measure in comparable form?), data and systems (do we know it in time?), culture (does anyone speak up?). A chain as strong as its weakest link, and that's almost always the last.
+
+**Culture is what people do when nobody is looking.** It isn't measured by asking whether they agree with the values, but through signs: do people report their own mistakes? How long does it take for bad news to reach the top? What happened to the last person who said "stop"? Were bonuses cut after limit violations? An organisation in which nobody contradicts has no harmony but a problem.
+
+**And the data?** On the weekend when Lehman collapsed, large banks took days to find out *how much Lehman owed them*. Since then rules have required that this be possible in hours: complete, correct, up to date, in crisis too. It sounds like bookkeeping, and is one of the most expensive and least completed projects in the industry.
+
+## In detail
 In a silo organisation the loan department limits loans, the trading desk its trades, insurance buys insurance. Nobody sees that all three depend on the same large customer. **Enterprise risk management (ERM)** treats the company as *one* portfolio.
 
 ## What is gained?
@@ -146,10 +196,34 @@ Trade-off: exact or fast? In a crisis 95% tomorrow is better than 100% next week
 Of 40,000 borrowers 3% exist twice, with an average limit of 200,000: apparent diversification, true single exposure up to 1,200 × 200,000 = 240 million not noticed.
 !!
 **Good report:** short, forward-looking, comments on what has *changed*, and what the reader is supposed to decide.
+
+## Seeing the whole
+!! Example
+| Unit | Property exposure | Loss at −25% prices |
+|---|---|---|
+| Developer loans | 900 | 135 |
+| Mortgage portfolio | 2,500 | 60 |
+| Trading: MBS | 400 | 70 |
+| Pension fund (own shortfall) | 300 | 50 |
+| Guarantees to a fund | 200 | 40 |
+| **Total** | 4,300 | **355** |
+Each unit was within its limit. Capital: 800. *Nobody had approved a loss of 44% of capital.* The question for the board: do we want this, and if so, are we paid for it?
+!!
+Scenario analysis in ERM :: Workshops with people from all departments on *one* story ("cyber attack on the main bank holiday"): the most useful outcome is often who needs whom.
 ` },
     disasters: {
       t: 'Financial disasters and what they teach', d: 'liquidity, hedging, model, rogue trading, complex derivatives, reputation and governance, cyber, with patterns',
       x: String.raw`
+## From the ground up
+Anyone who studies aircraft accidents doesn't find thousands of causes, but a dozen, always recurring. That's why flying became so safe: each accident was investigated, each lesson made compulsory for everyone. In finance the same dozen exists, only the lessons are learned less thoroughly. This part is the accident record. For each case ask: *which door was open?*
+
+**Door 1: short-term money for long-term things.** Works for years, until lenders don't renew. Northern Rock, Lehman, Silicon Valley Bank. **Door 2: a hedge that eats cash.** Metallgesellschaft had sold oil for ten years and hedged with one-month futures: economically nearly right; but when oil fell, it had to pay in cash at once, while the gain on the contracts lay in the distant future. **Door 3: a model that nobody questioned.** LTCM's correlations; the London Whale's spreadsheet, in which something was divided by a sum instead of an average, halving the VaR. **Door 4: one person for two tasks.** Nick Leeson traded *and* did the books: Barings, 233 years old, gone within weeks. **Door 5: products the customer didn't understand.** **Door 6: a boss nobody contradicted.** **Door 7: technology.** Knight Capital lost 440 million dollars in 45 minutes due to an old piece of code on one of eight computers.
+
+**The common pattern** has five parts. (1) It goes well for a long time. (2) Profit is unusual, and nobody asks why. (3) There are warnings, which are explained away. (4) Losses are first concealed, then doubled ("I'll get it back"). (5) In the end it isn't the loss that kills, but the loss of trust, and with it the money.
+
+**The most useful question** in any company is therefore not "why are we losing money there?" but: *"why are we making so much there?"*
+
+## In detail
 Every great loss has its own story and the same few causes. Learn the *pattern*.
 
 ## 1. Funding and liquidity
@@ -197,10 +271,35 @@ Own funds 7.5 billion, borrowed through repo 12.5 billion, average duration 2.7 
 | Control without authority | when was the last veto? |
 | Incentives for volume | who suffers in case of loss? |
 | Warnings ignored | which open audit finding is oldest? |
+
+## Barings: arithmetic of doubling
+!! Example of the mechanism (own simplified figures)
+A trader loses 2 and hides it. To get it back, they double the position each time. With a fair game the chance of recovering everything within six rounds is $1-0.5^6=98.4\%$. With 1.6% probability the loss is $2\cdot(2^7-1)=254$. Expected value: zero. But the *observer* sees in 98 of 100 cases a trader with steady small gains, and gives them more capital.
+!!
+| Case | Year | Loss (approx.) | Main door |
+|---|---|---|---|
+| Metallgesellschaft | 1993 | 1.3 bn USD | 2 |
+| Barings | 1995 | 1.3 bn USD | 4 |
+| LTCM | 1998 | 4.6 bn USD | 1, 3 |
+| Société Générale | 2008 | 4.9 bn EUR | 4 |
+| London Whale | 2012 | 6.2 bn USD | 3, 6 |
+| Archegos (Credit Suisse) | 2021 | 5.5 bn USD | 5, 6 |
 ` },
     oprisk: {
       t: 'Operational risk: from identification to control', d: 'definition, seven categories, loss data, RCSA, KRI, scenarios, loss distribution, controls, transfer, reporting',
       x: String.raw`
+## From the ground up
+In 2012 an exhausted bank employee in Germany fell asleep for a moment at the keyboard with a finger on the 2 key, and turned a transfer of 62.40 euros into one of 222 million. It was noticed. **Operational risk** is everything of this kind: people, procedures, computers and events from outside that go wrong. It's the oldest kind of risk and the last to be measured, because it's so *varied*: a fire, a fraud, a mistyped digit, a pandemic, a lawsuit.
+
+**What distinguishes it from market and credit risk?** You don't take it on *in order to* earn. More operational risk doesn't bring more return. It has no upper limit and no price on the market. And it often comes disguised: a loan loss that arose because the security was never registered is, in truth, an operational one.
+
+**Two very different populations.** *Frequent and small*: wrong transfers, card fraud: hundreds a year, predictable, a cost. *Rare and enormous*: rogue trader, billion fine: perhaps once in twenty years, and precisely this determines the capital. The first are managed by better processes, the second by imagination. Whoever only looks at their own loss database sees only the first.
+
+**The cycle of work:** *identify* (what could go wrong?), *assess* (how often, how bad?), *control* (prevent, detect, limit), *monitor* (indicators), *report* and *learn*. The core is the workshop in which people who do the job say what worries them. An auditor from outside finds missing signatures; the clerk knows that everybody uses the same password.
+
+**A control is only worth something if it works on the bad day.** "Four eyes" fails if the second pair signs without looking. That's why controls should be *tested*, not merely described. And the more boring a control, the more probable it is that someone will skip it.
+
+## In detail
 > Risk of loss from inadequate or failed internal processes, people and systems, or from external events. Includes legal risk, excludes strategic and reputational risk.
 
 Nobody takes operational risk voluntarily, no one is paid for it, and it cannot be hedged on an exchange. It is the price of doing anything at all.
@@ -246,10 +345,30 @@ New products: approval process. Projects: risks before go-live.
 
 ## Reporting
 Losses against appetite, top 10 risks, KRIs with traffic lights, large incidents with **root cause**, progress of measures. Averages mislead with fat tails: show median, largest, trend by category. External events: "Could this happen here?"
+
+## Frequency and severity
+!! Example
+Category "wrong payments": 40 a year (Poisson), on average 5,000 (lognormal): expected 200,000; 99.9% quantile about 0.4 million. Category "large internal fraud": 0.05 a year, on average 30 million: expected 1.5 million; 99.9%: about 180 million.
+First: eight hundred times as frequent. Second: over 400 times as important for capital.
+!!
+Seven event types :: Internal fraud; external fraud; employment practices; clients, products and business practices (largest losses: fines); damage to physical assets; system failures; execution and process management (most frequent).
+Risk and control self-assessment (RCSA), key risk indicators (KRI), loss data, scenarios :: Four sources of information: opinion today; early signs; past; imagination.
 ` },
     modelrisk: {
       t: 'Model risk and validation', d: 'definition, sources, development, validation, governance, case studies, stress of models, machine learning',
       x: String.raw`
+## From the ground up
+A map isn't the landscape. It leaves out trees, houses, puddles, and that's why it's useful. It becomes dangerous when someone follows it into a river because the bridge on the map hasn't existed for three years. Financial models are maps. **Model risk** is the loss from trusting a wrong map, or misreading a right one.
+
+**Four ways of going wrong.** *The model is conceptually wrong*: assumes a bell curve where there isn't one. *It's correctly conceived but wrongly built*: a sign, a unit, a formula in cell D14. *It's correct but fed with poor data*. *It's right but used for something for which it wasn't made*: a formula for mortgages in Ohio is used for flats in Florida. The last is the most common and hardest to spot, because the calculation itself is flawless.
+
+**How does one protect oneself?** *Validation*: someone who didn't build it takes it apart: is the theory sensible? Do results fit reality? What happens with extreme inputs? *Challenger model*: a second, simpler one next to it: if the two diverge, there's something to learn. *Inventory*: do we even know which models we have? (Large banks discover thousands.) *Limits of use* in writing. *Reserve*: the more uncertain a price, the more is deducted.
+
+**Why is it so difficult in practice?** Because the validator says "no" to a colleague who has worked on it for a year and is supported by the most profitable department. Independence is thus an organisational question, not a mathematical one.
+
+**With machine learning a further question arises:** what if no one can explain any longer *why* the model decides? It may have learnt something that happens to be correct (ruler on the photo means tumour, since doctors measure tumours). Then testing on different data, simple explanations for individual decisions and monitoring in use are not extras but the minimum.
+
+## In detail
 "All models are wrong, but some are useful" (George Box). **Model risk** is the possible loss from decisions based on wrong or wrongly used models. Two sources:
 1. **The model is wrong:** assumption, data, mathematics, code.
 2. **The model is right but used wrongly:** for another product, market, purpose; output misunderstood.
@@ -290,10 +409,30 @@ Difference among plausible models; range under changed parameters; frequency of 
 
 ## Learning machines
 More parameters, less transparency, change by retraining. Additional checks: explanation (Shapley values), stability over time, **drift**, bias against groups, leakage of data from the future, attack by manipulated inputs. The same principle: whoever cannot say when the model fails must not use it for important decisions.
+
+## How big is the model error?
+!! Example
+Exotic option, three plausible models, each calibrated to the same market prices: 4.10; 4.65; 5.30. Trader's model 5.30. Reserve: $5.30-\frac{4.10+4.65+5.30}{3}=0.62$ per unit; on 500,000 units 310,000 that aren't shown as profit until the option expires. The spread of 1.2 (26%) *is* the model risk, although every single model fits "perfectly".
+!!
+!! Example: a simple check with extreme inputs
+Volatility 0 → value must be the discounted intrinsic one; price 0 → call 0; term → 0: payoff. A model that fails here needs no further statistics.
+!!
 ` },
     outsourcing: {
       t: 'Third parties, cyber risk and resilience', d: 'outsourcing life cycle, contract, concentration, cyber threats and frameworks, resilience metrics, testing, digital dependence',
       x: String.raw`
+## From the ground up
+You no longer bake bread yourself but buy it. That is sensible: the baker is better at it. But if the bakery burns down, you have no bread, and your guests don't complain to the baker but to *you*. A bank which has its computing done elsewhere is in the same position. **You can hand over a task, never the responsibility.**
+
+**Why is it done anyway?** Cheaper, better, faster, and for security often even an improvement: a large cloud provider has more experts than any bank. The new risks: dependence (changing takes years), less insight (what are they really doing?), *concentration*: if hundreds of banks use the same three providers, a failure there is a system problem, although every individual bank has decided sensibly.
+
+**The life cycle** of a relationship: *plan* (how critical is this? what if it fails?), *select* (financial strength, security, references), *contract* (service levels, right to inspect, subcontractors, data location, exit), *monitor* (not trust, but measure), *terminate* (how do we get our data back, and who then does it?). The last point is usually forgotten at the first meeting, when negotiating power is greatest.
+
+**Cyber risk** differs from other operational risks in one thing: on the other side there is a *thinking opponent*. Fire doesn't look for the gap in the fire wall. Therefore probability from past data is of little use, and prevention alone isn't enough. One assumes that somebody will get in. The questions are then: how quickly do we notice? How far do they get? How quickly are we back?
+
+**This has given rise to the idea of resilience.** Not "how do we prevent every failure?", but: "which services must never be interrupted for longer than X hours, and do we manage that even if the worst happens?". This sounds like a small change of wording, but it turns the approach around: starting from the customer rather than from the computer.
+
+## In detail
 Banks buy computing power, software, call centres and payment processing. The work goes outside, **responsibility stays**. And if a hundred banks use the same provider, its failure is no longer an individual problem.
 
 ## Risks of third parties
@@ -326,10 +465,29 @@ Availability of 99.9% = 8.8 hours of failure per year; two independent systems i
 
 ## The financial system as a whole
 Three cloud providers host a large part; payment systems and clearing houses are single points. **Quantum threat:** "harvest now, decrypt later": start changing keys to post-quantum methods (inventory → priority → migration until about 2030 to 2035). AI helps attackers and defenders alike. Policy: designate critical providers, joint exercises, common standards, contingency plans for the *simultaneous* failure of several banks.
+
+## Resilience in figures
+!! Example
+Service "payments": tolerable interruption 4 hours. Chain: app → network → cloud → core system → clearing. Availability 99.9; 99.95; 99.95; 99.9; 99.99%: together $99.69\%$: 27 hours a year. *A chain is worse than its worst link.*
+Second cloud region (independent): 99.95 → $1-0.0005^2=99.99998\%$; duplicating the core system too: total 99.84%: 14 hours. Remaining: app and network. In a test the switch-over took 7 hours, because a certificate was missing: so the tolerance of 4 is *not* met, whatever is on paper.
+!!
+RTO, RPO :: Recovery time objective (how long?), recovery point objective (how much data may be lost?).
+Attack types :: Phishing, ransomware, supply chain, overload (DDoS), insider.
 ` },
     fincrime: {
       t: 'Financial crime, compliance and investor protection', d: 'money laundering, terrorist financing, customer due diligence, monitoring, sanctions, fraud, MiFID, conduct',
       x: String.raw`
+## From the ground up
+A drug dealer has two suitcases of cash and a problem: whoever pays for a villa from a suitcase will be asked questions. The money has to receive a *story*. **Money laundering** is the art of inventing a past for money. Three steps: *place* (many small payments; a restaurant with surprisingly good takings), *disguise* (transfer around the world, through companies with nice names), *integrate* (buy a hotel). Banks are the places through which it has to go; so the law makes them watchmen.
+
+**What does the watchman have to do?** Know who the customer really is (**know your customer**), also *behind* the company: which human being ultimately owns it? Understand what is normal for them. Watch whether something is abnormal. Report it, *without* telling the customer. Keep records. Effort according to risk: a pensioner with a savings account needs little; the relative of a minister from a corrupt country, much.
+
+**Terrorist financing** is the mirror image: here clean money is to serve a dirty purpose. Amounts are small, origin legal: hence much harder to detect. **Sanctions** are simple in principle (these people: no), difficult in practice: names in different alphabets, companies with a 49% stake.
+
+**Investor protection** belongs to the same family: protecting those who know less. Is the product suitable? Were costs disclosed? Did the seller receive a commission? The basic idea of modern rules (MiFID II in Europe) is that a warning in small print isn't enough: the seller has to *act* in the client's interest, and product designers have to consider for whom it's meant, before it's sold.
+
+**An uncomfortable figure:** estimates say less than 1% of laundered money is confiscated. The banks' effort costs several times as much as is seized. Whether the system deters or just produces paper is a serious debate.
+
 ## Money laundering: three stages
 **Placement** (cash into the system) → **layering** (many transfers, companies, countries) → **integration** (house, business). Terrorist financing is the reverse: often clean money for a dirty purpose, small amounts.
 Why does it concern banks? They are the door. Penalties run into billions (HSBC 1.9 billion in 2012; Danske Bank 2 billion after suspicious flows of about 200 billion through Estonia; TD Bank 3 billion in 2024).
@@ -361,10 +519,29 @@ A lesson from supervisory cases: growing quickly without growing the compliance 
 Prevent: understand products from the customer's side, sales incentives, language, complaints as an early warning, vulnerable customers.
 
 **Cost of compliance:** 2 to 5% of costs; but the cost of failure includes fines, business restrictions (asset cap at Wells Fargo from 2018 to 2025), supervision by monitors, and years of management attention.
+
+## Why so many false alarms?
+!! Example
+1 million transactions, 200 of them suspicious (0.02%). System detects 90% of them, and sounds a false alarm in 1% of the others. Alarms: 180 real + 9,998 false: only **1.8%** are justified. Analysts who see 98 false ones in a row will overlook the 99th.
+Better system: false alarm 0.2%: 180 of 2,180: 8.3%. So quality is measured by *false alarms*, not by the detection rate.
+!!
+Typologies :: Smurfing (many payments just below the reporting threshold), trade-based laundering (invoices too high or too low), shell companies, casinos, property, crypto mixers.
 ` },
     ecap: {
       t: 'Economic capital, RAROC and capital planning', d: 'risk capital, confidence level, aggregation, RAROC and hurdle rate, adjusted RAROC, stress tests, capital plan',
       x: String.raw`
+## From the ground up
+How much of its own money does a bank need? Accountants say: assets minus debts, this much we *have*. The authority says: at least this much you *must* have. The bank's own risk manager asks a third question: how much would we *need*, given our real risks, so that we'd survive the worst year in a thousand? That's **economic capital**.
+
+**Why three answers?** Because each has a different purpose. Regulatory rules must be the same for everyone, simple, verifiable; so they only roughly match an individual bank. Economic capital fits tightly but depends on one's own models. If the two diverge widely, this is interesting: either the bank carries risks the rules overlook, or vice versa.
+
+**The best thing about it is a common currency.** How do you compare a credit card business (high interest, many small defaults) with currency trading (no loan, but fluctuation)? Convert both into *capital needed*. Then ask: how much does each earn per euro of capital? That is **RAROC**. A business with 20 million profit can be worse than one with 5, if it ties up ten times as much capital.
+$$RAROC=\frac{\text{income}-\text{costs}-\text{expected loss}+\text{return on capital}}{\text{economic capital}}$$
+
+**And when is it worthwhile?** When RAROC exceeds what the owners demand. Here is a trap: with *one* hurdle rate for all, the bank prefers risky businesses, since their RAROC is high without anybody noticing that the owners demand more for such risk. Hence the **adjusted RAROC**, which takes beta into account.
+
+**Capital planning** adds time: what will our capital be in three years if a recession comes, profits collapse, and loans worsen at the same time? If it falls below the limit, act today: retain dividends, reduce risks, or raise capital, as long as nobody asks why.
+
 ## Three kinds of capital
 Book capital :: What accounting shows.
 Regulatory capital :: What the supervisor requires.
@@ -407,10 +584,27 @@ Risk measure justified (VaR, ES); consistent across risks; correlations tested; 
 CET1 60, RWA 500: 12.0%. Two stress years: revenue 18, credit losses 28, trading 7, operational 3, tax relief 4, dividends 0; RWA +8% = 540. Capital $60+18-28-7-3+4=44$; 8.1%. Minimum 4.5%: stays above; buffer used: 3.9 points = **stress capital buffer** (minimum 2.5).
 !!
 **Before 2008** tests were static, single-factor, without second effects; since **SCAP (2009)** macroeconomic, simultaneous, *disclosed*: publication restored confidence. Trade-off: too much detail of the model lets banks optimise for the test; danger of uniform behaviour. Difference: US supervisor calculates itself, in Europe the banks calculate under constraints.
+
+## Two businesses compared
+!! Example
+*A: company loans* 1,000; margin 2.2% (22), costs 8, EL 6; capital 60, invested at 3% (1.8); tax 25%: $\frac{(22-8-6+1.8)\cdot0.75}{60}=12.3\%$. *B: trading* income 30, costs 18, EL 0; capital 45 (1.35): $\frac{13.35\cdot0.75}{45}=22.3\%$.
+B looks better. *Adjusted* with $R_f=3\%$, market premium 5%: A beta 0.9: $\frac{12.3-3}{0.9}=10.3$; B beta 2.4: $\frac{22.3-3}{2.4}=8.0$. Compared with 5% both create value; A more per unit of market risk.
+!!
+Diversification benefit :: Sum of individual risks 105, total 84: a fifth less. Distributing it among the units is a political question; mathematically by component contributions.
 ` },
     basel: {
       t: 'Basel I to III and the final reforms', d: 'history, risk weights, IRB formula, capital definition and buffers, leverage, output floor, LCR and NSFR, operational risk standard, comparison',
       x: String.raw`
+## From the ground up
+In 1974 a small bank in Cologne, Herstatt, was closed at midday. Partners in New York had already paid their Deutschmarks and were waiting for dollars that never came. The shock led central banks to meet regularly in Basel. Since then they have been working on a question that never ends: *how much of its own money must a bank have so that others need not pay for its mistakes?*
+
+**Why does the state interfere at all?** With a baker creditors take care that he doesn't borrow too much. Depositors can't (too small) and needn't (insured). So a bank has an incentive to run with little capital: gains belong to it, great losses to the public. The capital rule compensates for this lack of discipline.
+
+**The history as a series of repairs.** *Basel I (1988)*: simple: 8% of risk-weighted assets, four drawers (state 0, banks 20, mortgages 50, companies 100%). Too simple: a loan to Siemens weighed the same as one to a kiosk: so banks kept the kiosk. *Market risk (1996)*: own VaR models allowed. *Basel II (2004)*: finer: weights by rating or by the bank's own estimates; plus operational risk; three pillars (rule, supervision, publicity). Too trusting: banks calculated their own requirements, downwards. *Basel III (2010 on)*: after the crisis: *more* capital, *better* capital (real equity instead of hybrid paper), buffers, a simple brake independent of models (**leverage ratio**), and for the first time rules for *liquidity*. *Final reforms (2017)*: own models may save at most 27.5% compared with the standard (**output floor**).
+
+**The pendulum** swings between "simple and cheatable" and "exact and manipulable". Today's answer: use both and let the stricter one count.
+
+## In detail
 Why does the state prescribe capital for banks? Because their failure harms others, and because insured depositors do not watch. **Capital** is not money in the vault but the part of financing which need not be repaid.
 
 ## Basel I (1988)
@@ -462,10 +656,29 @@ Business indicator 5 billion: $BIC=0.12\cdot1+0.15\cdot4=0.72$. Average losses 0
 !!
 Loss data: ten years, from 20,000 euros, gross, independent review.
 Implementation varies: EU from 2025 (market risk later), UK from 2027, USA with its own version: check the state at the time.
+
+## The capital stack today
+!! Example
+Bank with RWA 500, total assets 1,100. Minimum CET1 4.5% (22.5); conservation buffer 2.5% (12.5); countercyclical 1% (5); surcharge for systemic importance 1.5% (7.5): CET1 total 9.5%: **47.5**. Plus AT1 1.5% (7.5), Tier 2 2% (10): total 13%: 65.
+Leverage ratio: Tier 1 $\frac{55}{1100}=5.0\%$ ≥ 3% ✓. If the bank has CET1 of 44 (8.8%): not illegal, but in the buffer: dividends and bonuses limited.
+!!
+Risk weight :: Loan of 100 at 50% weight requires $100\cdot0.5\cdot0.08=4$ of capital.
+Pillar 2 :: Individual surcharge by the supervisor for what Pillar 1 overlooks: interest rate risk in the banking book, concentration, business model.
 ` },
     ai: {
       t: 'Artificial intelligence and non-banks as systemic questions', d: 'uses, market effects, correlation, supervision; non-bank intermediation, links, fragilities, policy; public debt',
       x: String.raw`
+## From the ground up
+Three themes that at first glance have little in common: machines that decide; financial companies that aren't banks; states with growing debts. The common question is: *could something that is sensible for each individual become dangerous for everybody together?* That is **systemic risk**, and it can't be recognised by looking at individuals.
+
+**Artificial intelligence.** For an individual bank it brings better fraud detection, quicker loans, cheaper service. For the system, new questions. If all use the same three models and the same data, they decide in the same way at the same time: *a herd without knowing it*. If a program reacts in milliseconds, an error can go round the world before anybody has finished their coffee. If a language model hears a false rumour, it spreads it more fluently than any human being. And fraudsters use it too: cloned voices, forged documents. Conversely: supervisors and defenders also become better.
+
+**Non-banks** (funds, insurers, private lenders, trading firms) now hold about half of all financial assets. They are useful: competition, more sources of finance. But they do things banks do (borrowing short, lending long, leverage) without deposit insurance and access to the central bank. In March 2020 it wasn't the banks that wavered but money market and bond funds and leveraged hedge funds. The banks aren't uninvolved: they lend to them.
+
+**Public debt.** Government bonds are the foundation on which everything stands: collateral, reserve, yardstick. If this foundation itself starts to move, it hits all at once: banks (that hold many), funds (that use them as security), companies (whose interest rates depend on them). Then the *lender of last resort* buys bonds, and must explain that it is saving the market, not financing the state.
+
+**What do supervisors do?** Shed light (data on leverage), dampen (margin, liquidity buffers, limits), prevent monoculture (models, providers), and practise (common stress tests, now including non-banks).
+
 ## Artificial intelligence in finance
 **Uses:** credit scoring, fraud detection, document reading, customer service, trading, risk models, programming, supervision itself (*suptech*).
 **What is new?** Models learn patterns nobody has written in; language models handle text; agents act on their own.
@@ -499,6 +712,12 @@ LDI fund with leverage 4 and duration 20: yields +1% cost 80% of capital: must s
 ## Debt of the state as a risk for banks
 $$\Delta d\approx(r-g)\,d-pb$$
 $d$ debt ratio, $pb$ primary surplus. $d=110\%$, $r=4\%$, $g=3\%$: a primary surplus of 1.1% is necessary merely to stabilise. **Doom loop:** banks hold government bonds, the state guarantees banks: weakness of one infects the other. **Fiscal dominance:** central bank keeps rates low for the sake of the state; the opposite: monetary dominance. Basis trades of hedge funds in government bonds connect all three topics: leverage, non-banks, public debt.
+
+## How a herd arises
+!! Example
+100 investors with 1 billion each. *Different* rules: on a −3% day 8 sell, each 10%: 0.8 billion: price −0.2%: end. *Same* model: 70 sell: 7 billion: price −2% more: next threshold: 90 sell: another 9 … total −9%. Each model was tested individually, and faultless. *What was missing was the question of how many others are using it.*
+!!
+Explainability, fairness, accountability :: Can the refusal of a loan be justified? Does it disadvantage a group? Who is liable? These three questions underlie almost all rules on AI in finance (in Europe the AI Act classes credit scoring as high-risk).
 ` },
   },
 });
