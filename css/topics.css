@@ -1,6 +1,6 @@
 /* Témaoldalak közös kiegészítő elemei (a fő téma a style.css-ben) */
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; max-width: 100%; }
-.hero-formula, .fcard, .formula, .derive, .ans { max-width: 100%; overflow-x: auto; }
+.hero-formula, .fcard, .formula, .derive, .ans { max-width: 100%; overflow-x: auto; position: relative; }
 .viz { overflow: hidden; }
 table.t { display: block; max-width: 100%; overflow-x: auto; position: relative; }
 /* vízszintes sávdiagram (HTML) */
@@ -271,7 +271,7 @@ ol.steps { grid-template-columns: minmax(0, 1fr); }
 .th-b { padding: 6px 18px 16px; }
 .th-b h4 { margin: 24px 0 6px; font-size: 1.06em; color: var(--accent); }
 .th-b li { margin: 4px 0; }
-.th-f { display: flex; flex-wrap: wrap; column-gap: 40px; margin: 10px 0; padding: 6px 12px; border-left: 3px solid var(--accent); background: var(--surface-1); border-radius: 0 10px 10px 0; overflow-x: auto; }
+.th-f { position: relative; display: flex; flex-wrap: wrap; column-gap: 40px; margin: 10px 0; padding: 6px 12px; border-left: 3px solid var(--accent); background: var(--surface-1); border-radius: 0 10px 10px 0; overflow-x: auto; }
 .th-f .katex-display { margin: 4px 0; min-width: 0; }
 .th-dl { margin: 10px 0; display: grid; gap: 8px; }
 .th-dl > div { border-left: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); padding: 2px 0 2px 12px; }
