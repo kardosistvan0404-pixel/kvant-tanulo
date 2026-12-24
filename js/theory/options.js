@@ -22,6 +22,18 @@ KT.theory('options', {
     types: {
       t: 'The kinds of options', d: 'by right, exercise date, underlying, settlement, issuer and path',
       x: String.raw`
+## From the ground up
+You've found a house you would like to buy for 300,000, but you need three months to arrange a loan. You say to the owner: "I'll give you 5,000 today, and for that you reserve the house for me at 300,000 for three months." If the city announces a new underground station in the meantime and the house is worth 380,000, you'll buy at 300,000. If mould is found and it's worth 220,000, you walk away and have lost only the 5,000. That's an **option**: *the right, but not the obligation*, to do something at a price agreed today. The 5,000 is the premium. The owner has the opposite position: they receive 5,000 in any case, and must do whatever you decide.
+
+**From this story you can read off everything important.** *Why does the option cost something?* Because it gives you only advantages, and nobody gives those away. *When is it worth more?* If the reserved price is lower, the period longer, and above all if it's *uncertain* what the house will be worth: with great uncertainty large gains are possible, while your loss remains 5,000. In no other place in finance is uncertainty something good for its owner.
+
+**Two basic kinds.** The right to buy: **call** (as with the house). The right to sell: **put**: like insurance: "whatever happens to my car, I may sell it to you for 20,000." Since each can be bought or sold, there are four positions; every more complicated structure is composed of these.
+
+**What does one use them for?** *Protect*: put on one's own shares. *Earn*: sell a call on shares one wouldn't mind selling anyway. *Bet* with a limited stake. *Express something that can't be done otherwise*: "I don't know whether it will go up or down, but it will move violently."
+
+**Many hidden options** surround you: the right to repay a mortgage early, to return a purchase within 14 days, to extend a tenancy, to stop a project halfway. Whoever has learned to recognise them sees value where others see nothing.
+
+## In detail
 An **option** is a contract that gives its buyer a right without an obligation. The buyer pays for this right once, at the start: the price is called the **premium**. The seller, also called the **writer**, receives the premium and in exchange takes on the obligation: if the buyer wants to use the right, the writer must perform. Every other difference between options is a variation on this theme. It helps to classify an option by asking six questions.
 
 ## 1. What may the holder do?
@@ -80,10 +92,34 @@ A share costs 52. A call with exercise price 50 costs 4.60. Intrinsic value: $52
 !!
 
 > One question answers most confusions: who has the right, and who has the obligation? Whoever paid the premium has the right and can lose no more than the premium. Whoever received it has the obligation, and the loss can be many times the premium.
+
+## A family tree in one table
+| Distinguished by | Kinds | In one sentence |
+|---|---|---|
+| Right | call, put | buy or sell |
+| When? | European, American, Bermudan | only at the end; at any time; on certain days |
+| On what? | share, index, currency, future, rate, credit, commodity | the object |
+| How is it settled? | physical, cash | goods or difference |
+| What does the payoff look like? | vanilla, digital, power, chooser | normal; all or nothing; … |
+| Does the path matter? | barrier, Asian, lookback, cliquet | "if ever …"; average; best; in stages |
+| How many objects? | basket, rainbow, spread, exchange, quanto | sum; best of; difference; swap; other currency |
+| Who issues? | exchange, bank (OTC), company (warrant, employee option), nature (real option) | |
 ` },
     payoff: {
       t: 'Payoff and profit of the four basic positions', d: 'formulas, break-even points, largest gain and loss',
       x: String.raw`
+## From the ground up
+The best way to understand options is to draw them. On the horizontal axis: what the share costs on the last day. On the vertical: what you have. An ordinary share gives a diagonal line: one euro up, one euro more. An option gives a line with a *kink*. The whole art of options consists of placing kinks where you want them.
+
+**Four pictures you should be able to draw in your sleep.** *Call bought*: flat, then from the strike price on rising: a hockey stick. Loss limited, gain unlimited. *Call sold*: the same picture turned upside down: gain limited to the premium, loss unlimited. *Put bought*: falling, then from the strike on flat: gain if it falls. *Put sold*: upside down: collects the premium and has to buy when prices are falling.
+
+**Payoff isn't profit.** The payoff is what the option is worth at the end; it's never negative for the buyer. For the profit, deduct the premium. Many beginners don't exercise an option that's worth 3 because they paid 5: "I'd make a loss!" Wrong: the 5 are gone either way. Exercising reduces the loss from 5 to 2. *Past costs are no argument.*
+
+**Break-even:** call: strike + premium. Put: strike − premium. The share must cross not only the strike but the premium as well. That's why "the share rose and I still lost" is a common experience.
+
+**Zero-sum.** What one wins, the other loses. The buyer has many small losses and rare large gains, the seller the reverse. On average, fairly priced, neither wins; in practice sellers earn slightly, as payment for the unpleasantness of their risk.
+
+## In detail
 The **payoff** is what the option is worth on the expiration date. The **profit** is the payoff minus the premium paid, or plus the premium received. (Strictly, the premium should be carried forward with interest, because it is paid earlier. In simple diagrams this is ignored.)
 
 ## Long call
@@ -124,10 +160,35 @@ The profits of buyer and writer add up to zero in every state. This does not mea
 
 ## Leverage
 An option is a cheap way to a large exposure. In the example, 1,000 of capital buys 10 shares or about 96 calls. If the share rises by 20%, the shares earn 200; the calls earn $96\times 9.55\approx 917$. If the share stays at 100, the shares lose nothing, the calls lose everything. Leverage does not create a better average result, it spreads the results more widely.
+
+## Four positions with numbers
+!! Example
+Share 50; call and put with strike 50, premiums 3.20 and 2.60.
+| Share at the end | Call bought | Call sold | Put bought | Put sold |
+|---|---|---|---|---|
+| 40 | −3.20 | +3.20 | +7.40 | −7.40 |
+| 48 | −3.20 | +3.20 | −0.60 | +0.60 |
+| 50 | −3.20 | +3.20 | −2.60 | +2.60 |
+| 52 | −1.20 | +1.20 | −2.60 | +2.60 |
+| 60 | +6.80 | −6.80 | −2.60 | +2.60 |
+Break-even: call 53.20; put 47.40. Return on the stake at 60: share +20%, call +213%; at 50: share 0%, call −100%.
+!!
 ` },
     bounds: {
       t: 'What determines the price, and its limits', d: 'six drivers, upper and lower bounds, early exercise',
       x: String.raw`
+## From the ground up
+Before using a formula, it's worth asking what can be said about the price of an option *without any model*, by common sense alone. Surprisingly much. The method is always the same: "If the price were lower than X, I could make a profit without risk, and thousands of others too. So it isn't lower."
+
+**Upper limit.** The right to buy a share can't be worth more than the share itself. Who would pay 60 for the right to buy something that costs 50? The right to sell for 50 can't be worth more than 50.
+
+**Lower limit.** A call with a strike of 40 on a share at 50 must be worth *at least* the difference, and even a little more: for you pay the 40 only at the end, and in the meantime you have the interest on it. So at least $50-40e^{-rT}$. If it were lower: buy the option, sell the share, put the money in the bank: certain gain.
+
+**Six things move the price**, and you can work out each direction with the house example. Share price up: call up, put down. Strike higher: call down, put up. *Volatility* higher: **both up**. Longer time: usually both up. Interest rate up: call up (you pay later), put down. Dividend: call down (share loses value, option holder doesn't receive it), put up.
+
+**An astonishing consequence: never exercise an American call early** (without dividends). If you don't want the share any more, *sell* the option rather than exercise it: you get at least the lower limit, which is higher than what exercising would bring. You'd give away insurance and interest. With *puts* it's different: if the company is almost bankrupt, the share can hardly fall further; then better to take the money today than later.
+
+## In detail
 Before any model is used, a great deal can be said about option prices from one principle: **no arbitrage**. If two portfolios are certain to be worth the same in the future, they must cost the same today; and a portfolio that can never lose must not be free.
 
 ## The six drivers of the price
@@ -185,10 +246,30 @@ With the standard numbers ($S_0=K=100$, $r=5\%$, $\sigma=20\%$, one year) the Eu
 ## Bounds for American options
 $$C\ge\max(S_0-K,0),\quad P\ge\max(K-S_0,0),\quad S_0-K\ \le\ C-P\ \le\ S_0-Ke^{-rT}$$
 The last line is all that remains of put–call parity for American options without dividends: an interval instead of an equation, because nobody knows when the other side will exercise.
+
+## Finding the mispriced option
+!! Example
+Share 50, strike 45, half a year, rate 6%: lower limit $50-45e^{-0.03}=6.33$. Offered at 5.80. Buy the call (−5.80), sell the share short (+50), invest 44.20 at 6% → 45.55. In six months: share at 60: exercise, pay 45, return the share: **+0.55**. Share at 38: let it expire, buy at 38: **+7.55**. In no case a loss.
+!!
+!! Example: dividend and early exercise
+American call, strike 40, share 58, dividend 2.50 tomorrow, 20 days left, 5%. Exercise today: 18.00. Wait: share about 55.50: call at least $55.5-40e^{-0.0027}=15.61$. Interest gained by waiting: 0.11, insurance almost nothing: less than 2.50: *exercise shortly before the dividend*.
+!!
 ` },
     parity: {
       t: 'Put–call parity', d: 'derivation, forms for dividends, currencies and futures, synthetic positions',
       x: String.raw`
+## From the ground up
+Suppose you own a share and buy a put with a strike of 100. Whatever happens, you have at least 100 at the end; if the share rises, you have more. Your neighbour has no share but 100 in the bank (discounted) and a call with a strike of 100. At the end: if the share is below 100, they have 100; if above, they exercise and have the share. *You both have exactly the same, in every conceivable world.* So today both must have cost the same.
+$$S+P=C+Ke^{-rT}$$
+That's **put–call parity**: perhaps the most beautiful equation in finance, since it needs no assumption at all about how prices move. No volatility, no bell curve. Just the thought that two equal things have equal prices.
+
+**What can you do with it?** *Calculate one from the other*: whoever has a formula for calls has one for puts as well. *Check prices*: if the equation isn't true, someone is giving away money (or you've forgotten a dividend). *Rebuild things that are missing*: a share = call − put + bond. Short selling banned? Sell a call and buy a put: works the same (**synthetic**). *See through products*: "capital protection with participation" is a bond plus a call, that is, a share plus a put.
+
+**What it teaches about volatility:** call and put with the same strike and date must have the *same* implied volatility, otherwise parity would be violated. "Calls are dear, puts are cheap" can't be true with the same strike.
+
+**When does it only hold approximately?** With American options (you can exercise early), with dividends (then deduct their present value from the share price), when a share is difficult to borrow (then puts seem too dear: in truth borrowing is dear).
+
+## In detail
 A put, a call, a share and a bond are four different securities, but if you know the prices of three, you know the fourth. This relation needs no model and no assumption about volatility.
 
 $$c+Ke^{-rT}=p+S_0$$
@@ -240,10 +321,29 @@ The 0.93 is riskless. In reality borrowing the share, spreads and fees eat up mo
 - **Volatility cancels out.** A call and a put with the same strike and date must have the same implied volatility. If they seem not to, the forward price or the dividends used are wrong.
 - **Market practice uses it to read out dividends and funding rates:** from a pair of options one obtains the implied forward price.
 - **The value of a company can be read in the same way.** Shareholders own a call on the company's assets with the debt as the exercise price; lenders own a riskless bond and have sold a put. This is the idea of the Merton model of credit risk.
+
+## Arbitrage by parity
+!! Example
+Share 80; strike 80; nine months; 4%; call 7.40; put 4.10. $S+P=84.10$; $C+Ke^{-rT}=7.40+77.64=85.04$. Right side is 0.94 too dear: sell call and borrow 77.64, buy share and put. Today $+85.04-84.10=+0.94$. At the end: share at 95: called away for 80, repay 80. At 65: put: sell for 80, repay 80. **0.94 remains, always.**
+If, the other way round, the *left* side seems 0.94 too dear, check for a forgotten dividend before celebrating: its present value must be deducted from the share price. First look for the dividend, then for the free lunch.
+!!
+Forward version :: $C-P=(F-K)e^{-rT}$: the difference between call and put is a forward. Strike = forward price: call = put.
 ` },
     binomial: {
       t: 'Pricing with binomial trees', d: 'replication, risk-neutral probabilities, many steps, early exercise',
       x: String.raw`
+## From the ground up
+How much should an option cost, if a share stands at 100 today and will be at 120 or 90 tomorrow? The call with a strike of 100 pays 20 or 0. Your first thought: "It depends on how likely the rise is." That's natural and *wrong*. Here comes one of the most surprising insights in finance.
+
+**Try to imitate the option.** Buy two thirds of a share and borrow 60 (interest ignored). If the share rises: $\frac23\cdot120-60=20$. If it falls: $\frac23\cdot90-60=0$. Exactly like the option! And what did it cost? $66.67-60=6.67$. So the option must cost 6.67. Where did probability come in? *Nowhere.* If the rise is almost certain, the share is still at 100 today because it's risky; that is already contained in its price.
+
+**Why two thirds?** Because the option fluctuates by 20 when the share fluctuates by 30: $\frac{20}{30}$. This ratio is called **delta**, and tells you how many shares behave like the option at the moment.
+
+**A shortcut:** instead of imitating, ask: with which probability would the *share* be a fair game (without a risk premium)? $120p+90(1-p)=100$: $p=\frac13$. Use this artificial probability for the option: $\frac13\cdot20=6.67$. The same result. This *risk-neutral* probability isn't what will happen; it's a tool that incorporates the imitation argument.
+
+**One step is a toy. A hundred steps aren't.** Divide the year into 100 small periods in which the price moves up or down a little: a dense tree with a hundred end points, whose distribution resembles the bell curve. Calculate from back to front. And at every node you can ask whether early exercise would be better: this makes the tree the standard method for *American* options, for which there's no formula.
+
+## In detail
 The binomial model assumes something that is obviously too simple: in one period the price either rises by a factor $u$ or falls by a factor $d$. From this it extracts the central idea of all option pricing.
 
 ## One period: build the option from shares and debt
@@ -312,10 +412,29 @@ The values swing around the limit and settle down. This is no accident: with eve
 Only the growth rate changes: $\pi=\frac{a-d}{u-d}$ with $a=e^{r\Delta t}$ for a share without dividends, $a=e^{(r-q)\Delta t}$ for an index, $a=e^{(r-r_f)\Delta t}$ for a currency, and $a=1$ for a futures, because a futures requires no capital and therefore has no growth in the risk-neutral world. Discounting is always with $r$.
 
 > The three great ideas in this simple model are: hedge the risk away, so that the real probability does not matter; calculate in the risk-neutral world; and work backwards, so that decisions along the way can be included.
+
+## Two steps, American put
+$$u=e^{\sigma\sqrt{\Delta t}},\quad d=\tfrac1u,\quad p=\frac{e^{r\Delta t}-d}{u-d}$$
+!! Example
+Share 60, strike 62, volatility 30%, 5%, two steps of 3 months. $u=1.1618$, $d=0.8607$, $p=\frac{1.01258-0.8607}{0.3011}=0.504$.
+End: 80.99; 60; 44.45: put 0; 2; 17.55. *Upper node* (69.71): $\frac{0.496\cdot2}{1.01258}=0.98$; exercise: 0. *Lower node* (51.64): waiting $\frac{0.504\cdot2+0.496\cdot17.55}{1.01258}=9.59$; exercise **10.36**: exercise! *Today:* $\frac{0.504\cdot0.98+0.496\cdot10.36}{1.01258}=5.56$ (exercising today: 2). European: 5.18. The right to exercise early is worth 0.38.
+!!
 ` },
     bsm: {
       t: 'The Black–Scholes–Merton model', d: 'assumptions, where the formula comes from, what each part means, extensions',
       x: String.raw`
+## From the ground up
+In 1973 three economists answered a question that people had been puzzling over for seventy years: is there a formula for the price of an option? What they found became the most used formula in economics, and earned a Nobel Prize. The thought is the one you know from the tree: *imitate the option with shares and loans*, but adjusted not once a day but continuously. If imitation succeeds perfectly, the price is known.
+
+**Read the formula as a sentence:** $C=S\,N(d_1)-Ke^{-rT}N(d_2)$. "What I receive on average, minus what I pay on average." $N(d_2)$ is the (risk-neutral) probability that it will be exercised at all; multiplied by the discounted strike: my expected payment. $S\,N(d_1)$ is the present value of the share I get in the cases when I exercise. And $N(d_1)$ is at the same time the delta: the number of shares in the imitation. Three meanings in one formula.
+
+**What does *not* appear in it?** The expected return of the share. If you believe that the share will double and I that it will halve, we nevertheless agree on the option price, provided we agree on *volatility*. That's hard to believe and the core of everything.
+
+**What does it assume?** Trading without costs and at any moment; constant volatility; no jumps; known interest rate. All of this is wrong. Why is it still used? Because it serves as a *translator*. Traders don't quote "4.72" but "volatility 23%". The formula translates one into the other, like a thermometer turning warmth into a number. If you put in different volatilities for different strikes, it gives right prices for wrong reasons.
+
+**How precise does it have to be?** For an ordinary three-month option: volatility uncertain by 2 percentage points means 8% on the price. The third decimal is therefore a decoration.
+
+## In detail
 In 1973 Fischer Black, Myron Scholes and Robert Merton found a formula for European options in continuous time. The thought is that of the binomial tree with infinitely many steps: an option can be copied by constantly adjusted trading in the share, so its price is the cost of this copy.
 
 ## The formula
@@ -386,10 +505,34 @@ With a dividend yield of 3% the call of the example falls from 10.45 to 8.65, an
 When company warrants are exercised, new shares are created. With $N_s$ existing shares and $M$ warrants (one new share each), the value of each warrant is $\frac{N_s}{N_s+M}$ times the value of an ordinary call on the share. If the market knows about the issue, the dilution is already in the share price.
 
 > Traders do not believe in the assumptions, but they still use the formula: as a language. A price is translated into the one unknown number, the volatility, and options with different strikes and dates become comparable.
+
+## Once by hand
+!! Example
+$S=60$, $K=62$, $T=0.5$, $r=5\%$, $\sigma=30\%$. $d_1=\frac{\ln\frac{60}{62}+(0.05+0.045)\cdot0.5}{0.2121}=\frac{-0.0328+0.0475}{0.2121}=0.069$; $d_2=-0.143$. $N(d_1)=0.5276$; $N(d_2)=0.4432$.
+$C=60\cdot0.5276-62\cdot0.9753\cdot0.4432=31.66-26.80=4.86$. Put by parity: $4.86+60.47-60=5.33$. The two-step tree gave 5.18: with 50 steps 5.33.
+What if volatility were 32%: call 5.19: +0.33: vega 0.167 per point.
+!!
+Dividend yield :: Replace $S$ by $Se^{-qT}$.
+Currency (Garman–Kohlhagen) :: $q$ = foreign interest rate.
+Future (Black 1976) :: $S\to Fe^{-rT}$.
 ` },
     greeks: {
       t: 'The Greeks: how the price reacts', d: 'delta, gamma, vega, theta, rho, second-order Greeks, hedging',
       x: String.raw`
+## From the ground up
+A car has a speedometer, rev counter, fuel gauge and thermometer. An option too has several instruments, each measuring something else, named after Greek letters. Whoever drives without them learns that something is wrong only when the engine smokes.
+
+**Delta: how fast am I going?** If the share rises by 1, the option rises by delta (between 0 and 1 for a call). 0.60 means: behaves at the moment like 0.60 shares. Also a rough estimate of the chance that the option will end in the money.
+
+**Gamma: how quickly does the speed change?** Delta isn't constant. If the share rises, the call resembles a share more and more. Gamma measures by how much delta changes. Whoever has *bought* options has positive gamma: things get better in the right direction and less bad in the wrong one: pleasant. Whoever has *sold* them has the reverse: like a car whose brakes get weaker the faster it goes. Greatest shortly before expiry close to the strike.
+
+**Theta: what does time cost?** Each day an option loses a little value even if nothing happens: like an ice cube. For the buyer the price they pay for pleasant gamma. *Gamma and theta are two sides of the same coin.* No one gets the first without paying the second.
+
+**Vega: what if the mood changes?** If the market expects greater fluctuation, all options become dearer. Greatest with long maturities. **Rho:** interest rate; small, except with long maturities.
+
+**What are they used for?** *Hedging*: a trader who has sold 1,000 calls with delta 0.60 buys 600 shares: small movements then no longer matter. Tomorrow delta is 0.65: buy another 50. This *buying after rises and selling after falls* costs money: exactly as much as the premium brought in, if volatility was estimated correctly. That is the deepest meaning of Black–Scholes: *the price of an option is the cost of its hedging.*
+
+## In detail
 A **Greek** is the answer to the question: how much does the value of the option change if one input moves a little and all others stay the same? Mathematically they are partial derivatives. For a trader they are the inventory of risks.
 
 The numbers below belong to a call and a put with $S_0=K=100$, $r=5\%$, $\sigma=20\%$, one year; call 10.45, put 5.57.
@@ -455,10 +598,29 @@ Speed :: Change of gamma when the price moves.
 If a portfolio has a gamma of $-3{,}000$, and a traded option has a gamma of 1.5 and a delta of 0.6, buy 2,000 options and sell 1,200 shares.
 
 In practice nobody aims at zero for everything all the time, because every trade costs money. Banks set limits for each Greek, bring delta near zero every day, and watch gamma and vega.
+
+## A trader's book for one day
+$$\Delta V\approx\Delta\cdot\delta S+\tfrac12\Gamma\,\delta S^2+\Theta\,\delta t+\mathcal V\,\delta\sigma$$
+!! Example
+Sold: 10,000 calls; delta 0.55, gamma 0.030, theta −0.022 per day, vega 0.14; hedged with 5,500 shares; share 60.
+*Share +2.50, volatility +1 point:* options: $-10{,}000\,(0.55\cdot2.5+0.5\cdot0.030\cdot6.25-0.022+0.14)=-15{,}868$; shares +13,750: **−2,118**. *Quiet day:* +220. Break-even movement: $\sqrt{\frac{2\cdot0.022}{0.030}}=1.21$ (2.0%): corresponds to 32% annual volatility. *If the share moves less per day than 1.21 on average, the seller earns.*
+!!
 ` },
     vol: {
       t: 'Volatility: historical, implied, smile', d: 'how it is measured, what the market says, why the smile exists',
       x: String.raw`
+## From the ground up
+Weather can be measured backwards ("last month it rained on 12 days") or as expectation ("the umbrella seller charges triple prices, so rain is expected"). It's the same with volatility. **Historical** volatility is measured from past prices. **Implied** volatility is read from option prices: what fluctuation must buyers and sellers expect in order for this price to be right? One looks in the rear-view mirror, the other through the windscreen, slightly coloured by fear.
+
+**Why coloured?** Because options are insurance, and insurance usually costs more than the average damage. Implied volatility lies on average 2 to 4 points above what then occurs. This **premium** is what sellers of options live on, until the day of the storm.
+
+**The smile.** If the model were right, all options on the same share would have the same implied volatility, whatever the strike. They don't. For shares, puts far below today's price are *considerably* dearer (**skew**). It has been so since October 1987, when markets fell by 20% in one day, something the model considers impossible. Since then buyers pay a surcharge for protection against crashes. For currencies the picture resembles a smile: both sides dearer, since large movements in both directions happen.
+
+**What else?** For different maturities there is a **term structure**: in calm times rising, in panic falling (today terrible, in a year it will be better). Strike and maturity together give a surface: the **volatility surface**: the actual price list of the options market.
+
+**VIX** condenses the prices of many index options into one number: expected fluctuation over the next 30 days, annualised. 16 means: about 1% per day. 32: 2%. It's called a fear gauge, but it's more exactly the price of insurance.
+
+## In detail
 Of all inputs of the option formula only one cannot be observed: volatility. So everything in option trading turns around it.
 
 ## Kinds of volatility
@@ -503,10 +665,27 @@ Butterfly (strangle) quote :: Average of the two 25-delta volatilities minus the
 - A model with a wrong volatility for the strike also gives a wrong delta. If volatility falls as the share rises, the true delta of an index call is smaller than the formula says.
 - Products with a jump in the payoff (barriers, digitals) depend strongly on the slope of the smile.
 - A large expected event, for example a court ruling, creates two humps in the distribution. Then the smile can even turn upside down, with a peak at the money.
+
+## Two measurements compared
+!! Example
+Ten daily log returns (%): 0.8; −1.1; 0.3; −0.4; 1.5; −0.9; 0.2; −1.6; 0.7; 0.5. Mean 0; sum of squares 8.50: variance $\frac{8.50}{9}=0.944$: 0.972% per day: $\cdot\sqrt{252}=15.4\%$ a year.
+Option prices imply 19%. *Bet:* sell options and hedge delta: profit approx. $\frac12\Gamma S^2(\sigma_{impl}^2-\sigma_{real}^2)T$. If realised volatility remains 15.4%, gain; with 25% triple loss.
+*One-month range* implied by 19% for an index at 5,000: $5{,}000\cdot0.19\cdot\sqrt{\frac1{12}}=274$: ±5.5% in two of three cases.
+!!
 ` },
     exotics: {
       t: 'Exotic options and their pricing', d: 'every type: how it pays, its formula or method, a price, who needs it',
       x: String.raw`
+## From the ground up
+Ordinary options are off-the-peg clothes. They fit most people fairly well. **Exotic options** are made to measure: someone has a special need, and a bank tailors the right contract. They sound complicated, but each begins with a simple sentence spoken by a customer.
+
+*"I buy oil every day; the price on one particular day doesn't interest me."* → **Asian** option on the average: cheaper, as averages fluctuate less. *"I need protection only if it gets really bad."* → **barrier** (knock-in): comes to life only when a threshold is touched. *"I want protection, but as cheap as possible; if things go well, I don't need it."* → knock-out: dies when the price rises above a threshold. *"I just want 100 if it's above 50, nothing otherwise."* → **digital**. *"I'm afraid of picking the wrong moment."* → **lookback**: the best price during the term; expensive. *"I don't yet know whether I need a call or a put."* → **chooser**. *"I'm bidding for a contract and will know in March whether I need currency."* → **compound**: an option on an option. *"I'd like the better of the two."* → **rainbow**. *"I want the return of American shares, but in euros without currency risk."* → **quanto**.
+
+**Three questions help to understand every one of them.** Does only the *end* count, or also the *path*? How many things does it depend on? Can I *assemble* it from known ones? The last is the most useful: a knock-in plus a knock-out is an ordinary option; a chooser is a call plus a put with other data; a digital is a tight spread of two calls.
+
+**And the price?** Some have formulas. Others need a tree or simulation: let the price take 100,000 random paths, record what the contract pays each time, average, discount. *Every contract that can be described can be priced in this way.* Whether it can be *hedged* is another question: a barrier option close to its barrier shortly before the end has a delta that jumps wildly: traders fear it.
+
+## In detail
 An **exotic** option differs from an ordinary one in at least one respect: the form of the payoff, the dependence on the path, the date of exercise, or the number of underlyings. All prices below refer to the same example, so that they can be compared: $S_0=100$, $K=100$, $r=5\%$, $\sigma=20\%$, $T=1$, no dividends. The ordinary call costs **10.45**, the put **5.57**.
 
 There are three ways to a price: a closed formula (if the distribution of what counts is known), a tree or grid (if there is early exercise), and simulation (if the path counts or there are several underlyings).
@@ -588,10 +767,44 @@ The fair fixed variance can be read from the prices of all options out of the mo
 | Barrier for hedging purposes | static replication with ordinary options along the barrier |
 
 > Two warnings hold for all of them. A formula with constant volatility can be clearly wrong where the payoff jumps. And a product that costs nothing at the start always contains a sold option: look for it.
+
+## The same underlying, eight contracts
+!! Example
+Share 100, strike 100, one year, 25%, 4%. (Simulated or by formula, rounded.)
+| Contract | Price | Compared with plain |
+|---|---|---|
+| Plain call | 11.8 | 100% |
+| Digital: 10 if above 100 | 4.9 | |
+| Asian call (daily average) | 6.7 | 57% |
+| Knock-out at 80 (down-and-out) | 11.5 | 97% |
+| Knock-out at 130 (up-and-out) | 2.2 | 18% |
+| Lookback call (lowest price as strike) | 20.2 | 170% |
+| Chooser after 6 months | 16.9 | 143% |
+| Forward start in 6 months (6 months at the money) | 8.0 | 68% |
+Whoever understands *why* each line is dearer or cheaper has understood exotic options.
+!!
 ` },
     strategies: {
       t: 'Option strategies', d: 'covered call, protective put, spreads, straddles and collars, with numbers',
       x: String.raw`
+## From the ground up
+A cook has only a few basic ingredients and makes hundreds of dishes of them. With options there are four (call and put, bought and sold), plus share and bond. A **strategy** is a recipe. Instead of learning recipes by heart, ask: *what do I expect, how certain am I, and what do I want to give up for it?*
+
+**"I own the share and am worried."** Buy a put (**protective put**): floor under the price, costs like insurance. Too dear? Also sell a call: gives up gains above a limit in exchange (**collar**).
+
+**"I own the share and expect nothing."** Sell a call (**covered call**): rent on the share. Popular as "additional income"; in truth you sell the good future for cash today. In a year with +40% you'll regret it.
+
+**"I expect a moderate rise."** Buy a call at 100, sell one at 110 (**bull spread**): half the price, half the dream. Reverse: bear spread.
+
+**"Something is going to happen, I don't know which way."** Buy call and put (**straddle**); more cheaply with strikes further apart (**strangle**). Before quarterly figures everybody has this idea: so it's expensive. You don't win if it moves but if it moves *more than expected*.
+
+**"Nothing will happen."** Sell both: income while it's quiet. With protection further out (**butterfly, condor**), so that a storm doesn't ruin you. Anyone who does it without protection has usually been successful for years, and then not any more.
+
+**"Now is quieter than later."** Sell a short one and buy a long one (**calendar**): time gnaws faster at the short.
+
+**The rule behind all:** no recipe has a gain without a price. With fair prices all have an expected value of zero (apart from premiums for risk). So choose not "the best" strategy but the one which *expresses your opinion precisely* and whose loss you can bear.
+
+## In detail
 Options are building blocks. Nearly every payoff can be composed from calls and puts with various strikes. The following prices belong to one example: share 100, one year, $r=5\%$, $\sigma=20\%$.
 | Strike | Call | Put |
 |---|---|---|
@@ -644,6 +857,21 @@ If options with all strikes were traded, every function of the final price could
 3. Add cash for the level.
 
 The butterfly has slopes $0,1,-1,0$ with kinks at 90, 100, 110, so the changes are $+1,-2,+1$: exactly the quantities above.
+
+## Five recipes compared
+!! Example
+Share 100; 3 months; call 100: 5.5; put 100: 4.5; call 110: 2.0; put 90: 1.3.
+| Strategy | Cost | At 85 | At 100 | At 107 | At 125 |
+|---|---|---|---|---|---|
+| Share | – | −15 | 0 | +7 | +25 |
+| Protective put 90 | 1.3 | −11.3 | −1.3 | +5.7 | +23.7 |
+| Covered call 110 | −2.0 | −13 | +2 | +9 | +12 |
+| Collar 90/110 | −0.7 | −9.3 | +0.7 | +7.7 | +10.7 |
+| Bull spread 100/110 | 3.5 | −3.5 | −3.5 | +3.5 | +6.5 |
+| Straddle 100 | 10 | +5 | −10 | −3 | +15 |
+| Short strangle 90/110 | −3.3 | −1.7 | +3.3 | +3.3 | −11.7 |
+Look at the columns rather than the rows: in each world another one wins.
+!!
 ` },
   },
 });
