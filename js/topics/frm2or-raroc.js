@@ -140,7 +140,7 @@
 <viz vizTime>
 <ul><li><b>Horizon:</b> one year; for illiquid positions longer.</li><li><b>Default probability:</b> point-in-time for pricing and short-term management, through the cycle for capital and long-term decisions, so that requirements do not fluctuate.</li><li><b>Confidence level:</b> consistent with the rating targeted: AA approximately 99.95 to 99.97%. For internal comparison a lower level is more reliable; the ranking may change with it, since option sellers appear harmless at 95%.</li></ul>`],
       ['ra-hur', '3. Hurdle rate', 'How high must one jump?', T`
-<div class="fgrid"><div class="fcard"><span class="flabel">Weighted cost of equity</span>$$h = \frac{CE\cdot r_{CE} + PE\cdot r_{PE}}{CE + PE}$$</div><div class="fcard"><span class="flabel">CAPM</span>$$r_{CE} = r_f + \beta_{CE}(R_M - r_f)$$</div><div class="fcard"><span class="flabel">Adjusted RAROC</span>$$RAROC - \beta_E(R_M - r_f) \gt r_f$$</div></div>
+<div class="fgrid"><div class="fcard"><span class="flabel">Weighted cost of equity</span>$$h = \frac{CE\cdot r_{CE} + PE\cdot r_{PE}}{CE + PE}$$</div><div class="fcard"><span class="flabel">CAPM</span>$$r_{CE} = r_f + \beta_{CE}(R_M - r_f)$$</div><div class="fcard" style="grid-column:1/-1"><span class="flabel">Adjusted RAROC</span>$$RAROC - \beta_E(R_M - r_f) \gt r_f$$</div></div>
 <viz vizHur>
 <p>CE and PE are market values of common and preferred equity. If the aim is a positive net present value, the adjusted version is right: it corrects each activity for its own systematic risk.</p>`],
       ['ra-div', '4. Diversification', 'Who gets the benefit?', T`

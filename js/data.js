@@ -889,9 +889,9 @@ KT.subjects = [
       { id: 'ecframeworks', file: true, title: '19. Range of Practices in Economic Capital Frameworks', keys: ['Risk measures', 'Aggregation', 'Validation', 'Credit and interest rate risk'] },
       { id: 'planning', file: true, title: '20. Capital Planning at Large Bank Holding Companies', keys: ['Seven principles', 'Loss estimates', 'Capital policy', 'Controls'] },
       { id: 'basel', file: true, title: '21. Capital Regulation Before the Global Financial Crisis', keys: ['Basel I', 'Market risk', 'Basel II', 'IRB formula'] },
-      { id: 'basel3', title: '22. Solvency, Liquidity and Other Regulation After the Crisis', keys: ['Basel 2.5', 'Capital buffers', 'Leverage', 'LCR and NSFR'] },
-      { id: 'reforms', title: '23. Basel III: Finalising Post-Crisis Reforms', keys: ['Standardised credit risk', 'IRB limits', 'CVA', 'Output floor'] },
-      { id: 'sma', title: '24. Basel III: The Operational Risk Standard', keys: ['Business indicator', 'Loss component', 'Loss data', 'Calculation'] },
+      { id: 'basel3', file: true, title: '22. Solvency, Liquidity and Other Regulation After the Crisis', keys: ['Basel 2.5', 'Capital buffers', 'Leverage', 'LCR and NSFR'] },
+      { id: 'reforms', file: true, title: '23. Basel III: Finalising Post-Crisis Reforms', keys: ['Standardised credit risk', 'IRB limits', 'CVA', 'Output floor'] },
+      { id: 'sma', file: true, title: '24. Basel III: The Operational Risk Standard', keys: ['Business indicator', 'Loss component', 'Loss data', 'Calculation'] },
     ],
   },
   {

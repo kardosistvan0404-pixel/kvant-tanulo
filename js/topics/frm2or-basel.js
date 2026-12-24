@@ -154,7 +154,7 @@
 <h3>Operational risk</h3>
 <viz vizOp>`],
       ['bl-irb', '4. IRB formula', 'Capital from PD and LGD', T`
-<div class="fgrid"><div class="fcard" style="grid-column:1/-1"><span class="flabel">Default rate at 99.9%</span>$$DR_{99.9} = \Phi\!\left(\frac{\Phi^{-1}(PD) + \sqrt{\rho}\;\Phi^{-1}(0.999)}{\sqrt{1-\rho}}\right)$$</div><div class="fcard"><span class="flabel">Correlation (companies)</span>$$\rho = 0.12\,(1 + e^{-50\,PD})$$</div><div class="fcard"><span class="flabel">RWA</span>$$12.5\cdot EAD\cdot K$$</div><div class="fcard"><span class="flabel">Maturity factor</span>$$MA = \frac{1 + (M-2.5)\,b}{1 - 1.5\,b}$$</div><div class="fcard"><span class="flabel">with</span>$$b = (0.11852 - 0.05478\ln PD)^2$$</div></div>
+<div class="fgrid"><div class="fcard" style="grid-column:1/-1"><span class="flabel">Default rate at 99.9%</span>$$DR_{99.9} = \Phi\!\left(\frac{\Phi^{-1}(PD) + \sqrt{\rho}\;\Phi^{-1}(0.999)}{\sqrt{1-\rho}}\right)$$</div><div class="fcard"><span class="flabel">Correlation (companies)</span>$$\rho = 0.12\,(1 + e^{-50\,PD})$$</div><div class="fcard"><span class="flabel">RWA</span>$$12.5\cdot EAD\cdot K$$</div><div class="fcard"><span class="flabel">Maturity factor</span>$$MA = \frac{1 + (M-2.5)\,b}{1 - 1.5\,b}$$</div><div class="fcard" style="grid-column:1/-1"><span class="flabel">with</span>$$b = (0.11852 - 0.05478\ln PD)^2$$</div></div>
 <viz vizIrb>
 <table class="t"><thead><tr><th>PD</th><th>0.1%</th><th>0.5%</th><th>1%</th><th>1.5%</th><th>2%</th></tr></thead><tbody>
 <tr><td>Correlation</td><td>0.234</td><td>0.213</td><td>0.193</td><td>0.177</td><td>0.164</td></tr>
