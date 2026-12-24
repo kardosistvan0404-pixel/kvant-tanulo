@@ -11,6 +11,16 @@ KT.theory('alts', {
     overview: {
       t: 'What alternative investments are', d: 'categories, common features, forms of access, legal structures, participants, role in a portfolio',
       x: String.raw`
+## From the ground up
+Suppose your savings consist of shares and bonds. Whoever looks closely will notice that this is only a small excerpt of the world. The office block opposite, the forest behind the town, the family company that makes screws, the patent for a medicine, the loan to a medium-sized firm: all of this earns money, belongs to somebody, and hardly appears on any stock exchange. **Alternative investments** are the door to this larger part.
+
+**Why "alternative"?** Not because they are exotic: land and trade are thousands of years older than shares. The word means that they lie *outside the usual channel*. What distinguishes them is usually one or more of four things. The *asset* is different (a bridge instead of a share). The *strategy* is different (selling short, borrowing). The *structure* is different (a partnership over ten years instead of a fund with daily exit). The *information* is different (no price in the newspaper).
+
+**What do they offer, and what do they cost?** There are three honest reasons for buying them. *Other sources of return*: rent, tree growth, the premium for insuring hurricanes: things that do not depend on company profits. *Payment for patience*: whoever can wait ten years is paid by those who can't. *Room for skill*: where prices aren't determined by thousands of analysts, knowledge counts for more. For each there is a price: high fees, little transparency, no quick exit, large differences between good and bad managers. "Average" alternative investments after costs are often no better than a simple mixture of shares and bonds. So the reason must be *specific*: which source, through whom, on what terms?
+
+**Beware of the greatest illusion:** they look calm because nobody checks the price every day. A house whose value isn't looked at has no volatility, and yet burns.
+
+## In detail
 "Alternative" is defined by what it is not: not publicly traded shares, bonds and cash. Behind the word stands something positive: other *structures*, other *sources of return*, other *skills*.
 
 ## Categories
@@ -56,10 +66,36 @@ A fund reports quarterly appraisals, volatility 6%, correlation with shares 0.3.
 
 ## A little history
 Yale from 1985 made the "endowment model" famous: large share in private markets, justified by long horizon and access to the best managers. Many imitated allocation without access, and received the illiquidity without the premium.
+
+## How to compare any alternative: seven questions
+| Question | Listed share | Typical private fund |
+|---|---|---|
+| Where does the return come from? | company profits | same + leverage + improvement |
+| When do I get out? | in seconds | after 7 to 12 years |
+| Who determines the value? | market | manager, appraiser |
+| What does it cost? | 0.05% | 4 to 6% in total |
+| How much do managers differ? | 1 to 2% | 10 to 15% |
+| Who controls? | votes, board | partnership agreement |
+| What if everything goes wrong? | loss of the amount | the same, plus further calls |
+!! Example
+"15% IRR" of a private fund against 10% from an index. Leverage of the companies twice that of listed ones: with leverage adjusted, index equivalent 12.5%. Money uninvested on average 30% of the time at 3%: on the total committed amount $0.7\cdot15+0.3\cdot3=11.4\%$. The advantage has turned into a small disadvantage: not always, but this is the calculation that needs to be done.
+!!
 ` },
     fees: {
       t: 'Fees, waterfalls and incentives', d: 'management and performance fee, hurdle, catch-up, high-water mark, waterfall types, clawback, fee as an option',
       x: String.raw`
+## From the ground up
+You have an apple tree and hire someone to look after it. Suggestion A: 100 a year. Suggestion B: a fifth of the apples. With A the gardener works just enough not to be dismissed. With B they are interested in a good harvest, and perhaps also in taking risks: if a daring pruning doubles the harvest or ruins the tree, the gardener gains from the first and loses nothing in the second. In this little story you have all the problems of fees for alternative investments.
+
+**The fixed part** is meant to pay for office and salaries. For a fund of 100 million 2% is 2 million: appropriate. For 10 billion it's 200 million a year, *regardless of result*. Many managers earn more by being big than by being good. So the first question: what does the fee pay for, and does it fall with size?
+
+**The variable part** should create common interest. But it is asymmetrical, an *option*. Four clauses bring it back into balance. *Hurdle*: only what exceeds, say, 8% counts, since the first few per cent would have been available elsewhere. *High-water mark*: losses must be made up first, no payment twice for the same gain. *Clawback*: what was paid too early must be returned. *Own money*: the manager loses as well.
+
+**When is it paid?** In private equity it makes a great difference whether profit is shared after every successful sale (**American**, deal by deal) or only after all investors have received back *all* their money plus preferred return (**European**, whole fund). In the first case the manager takes from the successes before the failures are known.
+
+**Why does the high-water mark have an odd side effect?** After −30% a manager would have to work for free for years. Many close the fund and open a new one with the counter at zero. Investors have borne the loss, but the promised free recovery never comes.
+
+## In detail
 The classic "2 and 20": 2% of capital a year, 20% of profit. Who gets what and when is decided in the small print.
 
 ## Management fee
@@ -101,10 +137,32 @@ Transaction and monitoring fees (**offset** against management fee?), organisati
 **Netting risk:** in several funds, fees are paid on winners although the total is a loss.
 $$\text{gross-to-net spread}\approx\text{3 to 6 percentage points a year in private equity}$$
 **Negotiable:** size, early commitment ("founders' class"), longer lock-up; or 1% *or* 30% (the greater of the two) models.
+
+## Waterfall step by step
+!! Example
+Capital 100, held 4 years, proceeds 180. Preferred return 8% compounded: $100\cdot1.08^4=136.0$. Carry 20%, full catch-up.
+1. Investors receive 136.0 (capital and preference). 2. *Catch-up:* manager receives everything until they have 20% of the profit: $36.0\cdot\frac{0.2}{0.8}=9.0$. 3. Remaining $180-145=35$: 80/20: 28 and 7. Manager: **16.0** = 20% of 80 ✓. Investors 164.
+Without catch-up: $0.2\cdot(180-136)=8.8$. *One word in the contract: 7.2 million.*
+!!
+Soft hurdle :: Once exceeded, everything counts.
+Hard hurdle :: Only the excess.
+Crystallisation :: The moment when the performance fee is finally owed: monthly is worst for the investor.
 ` },
     perf: {
       t: 'Measuring performance in private markets', d: 'IRR and its traps, multiples, J-curve, public market equivalent, vintage, subscription lines, measures for hedge funds',
       x: String.raw`
+## From the ground up
+Two managers each turned 100 into 150. The first needed two years, the second eight. The first is obviously better: 22% a year against 5%. So time matters. But what if the first bought a kiosk with 1 million, and the second a harbour with a billion? In private markets amounts, times and sizes differ from case to case, and there is no price every day. That is why their measurement has its own tools, and its own tricks.
+
+**Why not simply a time-weighted return as with share funds?** There one wants to remove the timing of cash flows from the manager's responsibility. Here the *manager* decides when to call and when to return money. So this decision should be included: hence **IRR**, the rate at which all calls and distributions have a present value of zero.
+
+**The IRR has a weakness that can be exploited.** It assumes that money returned can go on earning the same. If a manager returns 30% after three months with a quick success, the IRR remains high for ever, even if everything afterwards is mediocre. And if a credit line pays for purchases during the first months and investors are only called later, the clock starts later: IRR rises, *without a single euro more having been earned*. So always look at the **multiple** next to it: how many euros came back for each one paid in? DPI (actually paid), RVPI (still estimated), TVPI (sum).
+
+**The J-curve** frightens beginners: in the first years a fund always looks poor: fees are deducted from day one, investments stand at cost, failures show up quickly, successes take time. A fund with −8% after two years is not bad, it is young.
+
+**The fairest question:** what would have become of the *same money on the same days* in a stock index? This is what **public market equivalents** answer. A ratio of 1.15 says: 15% more wealth than with the index. It can't be embellished by timing.
+
+## In detail
 In private markets the *manager* determines when money comes and goes. Therefore money-weighted measures are used; and they can be embellished.
 
 ## The family
@@ -147,10 +205,30 @@ Sharpe (misleading with smoothing or option-like returns), Sortino, maximum draw
 **Biases of databases:** survivorship (+2 to 4% a year), backfill (instant history), self-selection, liquidation. Net after fees, by currency, since inception or time slice?
 
 > One figure is never enough: IRR *and* multiple *and* PME, net of all fees, with the share that is realised.
+
+## IRR, multiple and PME of one fund
+!! Example
+Year 0: −50; year 1: −50; year 3: +40; year 5: +120. Multiple $\frac{160}{100}=1.6$. IRR: $-50-\frac{50}{1+r}+\frac{40}{(1+r)^3}+\frac{120}{(1+r)^5}=0$: $r=12.6\%$.
+Index rises 9% a year. PME (Kaplan–Schoar): distributions carried to year 5: $40\cdot1.09^2+120=167.5$; calls $50\cdot1.09^5+50\cdot1.09^4=147.5$: **1.14**.
+With a credit line that postpones the calls of years 0 and 1 by one year each (interest 6): $-53$ in year 1, $-53$ in year 2: multiple 1.51, IRR 14.9%. *Less money, better figure.*
+!!
+Vintage year :: Year of the first investment: only compare funds of the same vintage: whoever bought in 2006 had different conditions from 2010.
 ` },
     smooth: {
       t: 'Smoothed returns and true risk', d: 'appraisal, autocorrelation, unsmoothing formula, corrected volatility, beta and correlation, transaction indexes, managed prices',
       x: String.raw`
+## From the ground up
+A thermometer that always shows the average of today's and yesterday's temperature is not wrong, just *slow*. After a cold spell it shows too mild a figure for a while; fluctuations appear smaller than they are. Valuations of buildings and private companies are such thermometers. An appraiser asks: what did comparable houses cost? The answers are months old. And when things are uncertain, one sticks to the last figure (**anchoring**), because it can be justified.
+
+**What damage does this cause?** Three illusions at once. *Volatility too low*: property seems to fluctuate as little as government bonds. *Correlation too low*: if shares fall in October and the valuation reacts only in March, the two appear unrelated. *Sharpe ratio too high*: normal return, tiny risk. Feed these figures to an optimiser, and it will recommend 60% property and private equity. Not because it's sensible but because the thermometer is slow.
+
+**How do you recognise it?** In a properly functioning market yesterday's return says nothing about today's. If instead there is a positive relationship (**autocorrelation**), the prices are smoothed. The stronger it is, the greater the distortion.
+
+**How do you repair it?** By assuming that the reported value is a mixture of true and past values and solving backwards. If a third of the reported change comes from last quarter, one can calculate what the true one must have been. The result: volatility one and a half to two and a half times as high, and beta considerably higher.
+
+**Is it only an illusion?** Some investors say: "That's precisely what I like! I don't have to look at the fluctuation, and don't make a mistake." There is something in that: smoothing protects against panic. But it isn't a reduction of risk, and those who have to sell in a crisis learn the true temperature.
+
+## In detail
 A house on your street is not valued every day. That is why it seems calm. Illiquid assets have the same illusion: the *price* is delayed, the *value* is not.
 
 ## Where does it come from?
@@ -189,10 +267,31 @@ In 2022 listed property fell by a quarter, appraised values rose; a year later t
 Autocorrelation of 0.3 to 0.5 in credit and convertible strategies: partly illiquid holdings, partly deliberate. A sudden break in calm returns is more frequent than the past shows. **Regular small gains are themselves a warning** (Madoff: about four losing months a decade).
 
 **Depreciation and tax:** accounting returns on property also need care: depreciation for tax defers tax (interest-free loan), so after-tax return can be higher than the rate suggests, if tax depreciation exceeds true loss in value.
+
+## Unsmoothing in practice
+$$R_t^{\text{rep}}=\alpha R_t^{\text{true}}+(1-\alpha)R_{t-1}^{\text{rep}}\ \Rightarrow\ R_t^{\text{true}}=\frac{R_t^{\text{rep}}-(1-\alpha)R_{t-1}^{\text{rep}}}{\alpha}$$
+!! Example
+Reported quarterly returns 2.0; 1.5; −1.0; −3.0; −1.5%; autocorrelation 0.6 ($\alpha=0.4$). True: $\frac{1.5-0.6\cdot2.0}{0.4}=0.75$; $\frac{-1.0-0.9}{0.4}=-4.75$; $\frac{-3.0+0.6}{0.4}=-6.0$; $\frac{-1.5+1.8}{0.4}=+0.75$.
+Worst quarter −6 instead of −3; and the recovery is visible *earlier*. Volatility is multiplied by $\sqrt{\frac{1+0.6}{1-0.6}}=2.0$.
+!!
+Transaction-based indexes :: Repeat sales (same house sold twice) or hedonic (regression on properties): less smoothed, but only sold objects appear: selection.
+Managed pricing :: Deliberate: choosing the most favourable broker, valuing small losses as zero, "marking" the last days of a month.
 ` },
     bench: {
       t: 'Benchmarks for alternatives', d: 'purposes, good properties, peer groups, investable indexes, multi-factor, reference portfolio, choice by asset class, traps',
       x: String.raw`
+## From the ground up
+Someone reports: "I ran ten kilometres in 55 minutes." Good? That depends: on the track, in the mountains, at the age of 70? Without comparison every number is mute. For shares comparisons are easy: there is an index that everyone can buy. For a forest in Finland or a fund that finances lawsuits there isn't. Yet a comparison is needed, for three different purposes that are often confused.
+
+**Purpose one: was the decision for the asset class right?** Compare with what one would otherwise have done with the money: usually shares and bonds (**opportunity cost**). **Purpose two: was the manager good?** Compare with others who do the same (**peer group**). **Purpose three: how much risk do I have?** Compare with something whose fluctuations are known. A single yardstick can't do all three. A buyout fund may beat its peers and lag behind the stock exchange: good manager, bad class.
+
+**Why peer groups are treacherous.** Those who report do so voluntarily. Successful funds report until they are closed; unsuccessful ones stop shortly before the end. New ones are admitted together with their good history. The average of the list is therefore 2 to 5% a year too high. "Above average" compared with an embellished average is indeed good, "below average" may be normal. Besides, nobody can buy the average.
+
+**A practical compromise:** *shares + 3%* or "inflation + 5%" as a long-term target, a peer group of the same vintage for managers, and a mix of listed things (small companies with leverage) to judge risk. With absolute targets one thing must be clear: they say nothing about any individual year. In 2008 nobody achieved inflation + 5%, in 2013 everybody did.
+
+**The temptation:** whoever chooses their own yardstick chooses a low one. So the committee should decide on it, *before* the investment, and nobody should change it after a bad year.
+
+## In detail
 "Compared with what?" is the most important question of performance measurement, and the hardest for assets that no index can hold.
 
 ## What is a benchmark for?
@@ -233,10 +332,33 @@ Private equity: PME against an index with similar size, sector and leverage; vin
 !! Example: the wrong ruler
 A pension fund reports +180 basis points above policy. The policy contains private equity at its own peer median. Against a reference portfolio 70/30 the total result is −20. Both are true, only the second answers the pensioners' question.
 !!
+
+## Checking a benchmark
+| Quality | Listed index | Peer group | CPI + 5% |
+|---|---|---|---|
+| Known beforehand | ✓ | ✗ | ✓ |
+| Can be bought | ✓ | ✗ | ✗ |
+| Measurable | ✓ | late | ✓ |
+| Fits the strategy | partly | ✓ | ✗ |
+| Not embellished | ✓ | ✗ | ✓ |
+!! Example: one fund, three answers
+Property fund 7.2% a year. Peer median 6.5%: top third. Listed property 8.1%: worse. With leverage of 50% against 30% for peers, unlevered: $\frac{7.2+1.0\cdot4}{2}=5.6\%$ (debt cost 4%), peers $\frac{6.5+0.43\cdot4}{1.43}=5.75\%$: the manager owes the advantage solely to more debt.
+!!
 ` },
     liquid: {
       t: 'Illiquidity: premium, measurement, allocation', d: 'forms of liquidity, theory, evidence, secondary market, how much is bearable, tiers, stress',
       x: String.raw`
+## From the ground up
+You own a flat worth 300,000 and 200 in cash. Are you rich or poor? If a bill for 10,000 arrives tomorrow: poor. **Liquidity** is the ability to turn value into money *when it's needed*, and it is a strange good: nobody notices it as long as it's there. In good times one gives it away for free, and in bad ones it can hardly be bought at any price.
+
+**Should one be paid for giving it up?** In theory yes. If two houses are equal but one can be sold only after five years, everyone would pay less for it, so its return is higher: the **illiquidity premium**. But the size depends on *who* else is buying. If only patient people are interested in it, they compete the premium away. That is why it is hard to find in private markets: depending on the study between 0 and 4%. What is certain is the *cost* of illiquidity. Whether there is compensation must be examined every time.
+
+**Who can afford it?** Not the one who is rich, but the one who has few *obligations*. A young sovereign fund without withdrawals: up to 50%. A university fund that finances a third of the budget: less than one would think. A pension fund whose members are retiring: little. The decisive figure is not the average need but that of the worst two years, when markets are down, calls continue, and nobody buys.
+
+**What happens when one is wrong?** 2008: endowment funds had promised future payments to private funds. Distributions stopped, calls came, shares had halved. Some sold fund shares at 50 to 60% of their value, others borrowed at high rates or stopped building. It wasn't the investments that failed, but the plan.
+
+**Ways out exist but cost money:** secondary market (selling to specialised funds at a discount of 5 to 40%), borrowing against the portfolio, redemption with gates, or simply more in cash and government bonds.
+
 ## What is liquidity?
 Asset liquidity :: How quickly, in what amount, at what discount can I sell?
 Funding liquidity :: Can I meet payments and margin calls? They fail together: whoever needs money sells, prices fall, collateral shrinks, others need money.
@@ -267,10 +389,27 @@ Coverage ratio :: (liquid assets + inflows) ÷ (outflows + capital calls + margi
 NAV 100, expected distributions 60 in 2 years and 80 in 4; buyer requires 15%: $45.4+45.7=91$: discount 9%.
 !!
 Side letters, redemption terms: *suspension*, *gate*, **side pocket**. The more illiquid the assets, the longer the terms must be; a mismatch favours those who run first.
+
+## How much is bearable?
+!! Example: stress test of liquidity
+Fund 1,000: listed shares 350, bonds 150, hedge funds 150 (quarterly, 25% gate), private 350; outstanding commitments 200; spending 45 a year.
+*Shock:* shares −40% → 210, bonds 150, hedge funds 120, private reported −15% → 298. Total 778: private share 38% (denominator effect). Needs in 12 months: spending 45 + calls 80 − distributions 15 = 110. Available: shares 210 + bonds 150 + hedge funds 82 $=442$: covers four years: bearable. With 600 in private assets and commitments of 400: available about 190, needs 190: *one* year.
+!!
+Liquidity tiers :: Tier 1 daily; tier 2 within a quarter; tier 3 within a year; tier 4 beyond: with minimum percentages for each, *under stress*.
 ` },
     pacing: {
       t: 'Commitments, capital calls and cash flows', d: 'life of a fund, Takahashi–Alexander, commitment planning, overcommitment, sources of liquidity, cash drag, top-down and bottom-up',
       x: String.raw`
+## From the ground up
+You want to have 100 in private equity. So you sign for 100? Then you will never have 100. Of the money you commit in 2025 perhaps 25 will be called this year, 30 next year, and by the time the last part is called, the first is flowing back. At its peak a single commitment of 100 has perhaps 65 to 75 actually at work. It's like filling a bath with the plug out: to keep the water at a certain level you have to let water in *continuously*.
+
+**That is why there is a plan.** The question "how much should I commit each year in order to have 15% in the long run?" can be answered with a model. The best-known, by Takahashi and Alexander (Yale), needs only a few assumptions: how quickly is money called (e.g. 25%, 33%, 50% of what remains)? How does the invested money grow? How quickly is it returned (slowly at first, then faster)? From these come three curves: calls, distributions, value. Rule of thumb: annual commitments of around a fifth to a quarter of the target amount, evenly.
+
+**Why evenly?** Nobody knows which vintage will be good. In 2007 everybody wanted to commit, in 2009 nobody. The vintages of 2009 to 2011 were excellent. Whoever commits the same amount each year automatically buys in the bad years.
+
+**The dilemma of waiting money.** What do you do with the money that has been promised but not called? In cash: safe but expensive (**cash drag**). In shares: earns more, but falls just when you might need it. Many **overcommit**: sign for 130 in order to have 100 working. It works as long as distributions arrive. If they stop, 130 will be due.
+
+## In detail
 A commitment of 100 to a private fund is not an investment of 100 but the *promise* to pay whenever called. On average the invested amount never exceeds 60 to 80% of the commitment, because money flows back before everything has been called.
 
 ## Life of a fund
@@ -312,10 +451,30 @@ Middle way: tiered: next year's calls in cash and short bonds, the rest in an in
 ## Portfolio construction
 Bottom-up :: Good managers first, weights result.
 Top-down :: Stages, regions, sectors, vintages by plan. **Core–satellite**: proven funds plus new, specialised ones. Diversification: from about 20 to 30 funds specific risk almost gone; too many mean average with double fees. Naive equal weighting per vintage is hard to beat.
+
+## The model in figures
+$$C_t=RC_t\,(CC-PIC_t),\quad D_t=RD_t\,NAV_{t-1}(1+G),\quad NAV_t=NAV_{t-1}(1+G)+C_t-D_t$$
+!! Example
+Commitment 100; calls 25%, 33%, 50% of the remainder, then 50%; growth 12%; distribution rate $\left(\frac{t}{12}\right)^{2.5}$.
+Year 1: call 25; NAV 25. Year 2: call $0.33\cdot75=24.8$; distribution $0.011\cdot28=0.3$; NAV 52.5. Year 3: call 25.1; distribution $0.031\cdot58.8=1.8$; NAV 82.0. Year 4: call 12.6; distribution $0.064\cdot91.9=5.9$; NAV 98.5.
+Although only 100 was committed, at the end of year 4 87.5 have been paid in, and 98.5 is at work; distributions peak at about 34 in year 8.
+!!
+Self-funding :: A mature programme finances calls from distributions, until in a crisis distributions fall by 60 to 70% and calls by only 20 to 30%.
 ` },
     risk: {
       t: 'Risk management of alternative portfolios', d: 'risk types in private equity, VaR and cash flow at risk, hedging, margin, rebalancing with illiquid assets, aggregation, systems',
       x: String.raw`
+## From the ground up
+A pilot has two sorts of instruments: those showing where the plane is and those showing how much fuel remains. Investors in private funds often look only at the first (value, volatility), and crash because of the second. **Risk management for alternative investments** has to monitor both, and faces the problem that the instruments react with a delay.
+
+**What risks does an investor in private funds have at all?** The *market* pulls valuations down, only later. *Liquidity*: no way out. *Commitments*: must pay even if it doesn't suit. If you don't pay, you lose up to everything paid in so far. *Manager*: average may be fine and yours is terrible. *Currency*: over ten years, with unknown dates and amounts. *Concentration*: ten funds, but all financed software companies in 2021.
+
+**Can these risks be measured?** With private funds the ordinary value-at-risk based on reported figures is worthless, since these are smoothed. Better: take listed companies with corresponding leverage as a substitute; simulate cash flows instead of values (**cash flow at risk**: how much could we have to pay net in the worst 5% of cases within a year?); ask what the fund would bring at the end of its life, not what it's worth in between.
+
+**Hedging sounds better than it is.** If you protect a foreign property with a currency forward, then with a movement of 15% cash is due *today*, while the gain on the building exists only on paper. More than one fund has got into difficulties through a "protective" transaction. So hedge partially, in staggered maturities, and keep a reserve for margin.
+
+**And rebalancing?** What can't be sold can't be rebalanced. When shares fall by half, the private share suddenly jumps from 20 to 32% (**denominator effect**). Whoever has fixed limits has to stop new commitments, precisely when they would be most worthwhile. Hence broad ranges, and compensation through the liquid part.
+
 ## Which risks does an LP bear?
 Market :: Listed valuations drag NAV along.
 Funding :: Capital calls at the wrong moment.
@@ -353,10 +512,31 @@ Different dates, frequencies, valuation methods, pooled funds without positions.
 **Governance:** first line: investment team; second: risk; third: audit.
 
 > Ask not only "how volatile?" but: How much could I lose for ever? How much must I pay, and when? What do I do if both happen at once?
+
+## Hedging that costs liquidity
+!! Example
+Property in the USA, 50 million dollars, investor in euros, fully hedged at 1.10 dollars per euro by annual forwards. The dollar *rises* to 0.98: building in euros from 45.5 to 51.0: +5.6 on paper. The forward: loss 5.6 million, payable *in cash*. The fund has 2 million in its account. Either sell something or borrow.
+With a 50% hedge: 2.8. With options instead: maximum the premium (about 1.4), no margin.
+!!
+Aggregation :: Combine all funds by *factors* (shares, credit, rates, inflation, currency) rather than by names: only then does one see that private credit, buyout and high-yield bonds are three doors to the same room.
 ` },
     dd: {
       t: 'Due diligence and red flags', d: 'investment, business, operational, legal; process; Madoff and others; fraud prediction; terms; documents; decision',
       x: String.raw`
+## From the ground up
+Buying a used car, a sensible person takes someone along who knows about cars, looks at the service book and has it tested. Buying a fund for ten million, astonishingly many rely on a pleasant presentation. **Due diligence** is the service book.
+
+**Its basic attitude is friendly mistrust.** Not "this person is a cheat", but "I would believe the same thing if it were untrue; so let me check". Three separate examinations, best done by different people. *Investment*: is the idea good, and is the success really due to it? *Operations*: do the assets exist, who can move them, who determines the value? *Law and terms*: what have I actually signed?
+
+**Why are the operations so important?** With a poor idea you lose 20%. With a fraud you lose everything. And while you are paid for market risk, nobody pays you for the risk that the accountant is the brother-in-law. Thus there should be a veto: whoever fails operationally is out, no matter how brilliant.
+
+**Signs that should always make you stop:** returns that are too even; an auditor nobody knows; one person who can do everything alone; assets held by the manager's own company; irritation at simple questions; pressure of time; reports only on paper and late. Each of them was visible with Madoff.
+
+**And why did so many clever people overlook it?** Because each thought the others had checked. A long list of famous investors is no evidence, just a list of people who perhaps thought the same thing. The only evidence is what you have verified *yourself, at the source*: call the custodian, not the number on the manager's letterhead.
+
+**After signing it begins again.** Teams change, funds grow, strategies drift. A fund that was good in 2019 is a different fund in 2025.
+
+## In detail
 **Due diligence** is the examination before signing; **monitoring** is the same afterwards. Losses with alternative funds come in about half of the failures from *operational* problems, not from bad markets.
 
 ## Three questions before all details
@@ -398,10 +578,34 @@ Weigh findings: *correctable* (missing manual), *price-relevant* (weak successio
 !! Example: persistence
 Venture: top-quartile managers repeat above average; buyouts since 2000: hardly any longer. So past success is worth more in one field than in the other, and never replaces process.
 !!
+
+## Three examinations on one page
+| Investment | Operations | Terms |
+|---|---|---|
+| Explain the strategy in five sentences | Who confirms the assets? | Notice, gates, side pockets |
+| Reproduce the return with factors | Who values, with which prices? | Fees, hurdle, expenses |
+| Worst loss and what was learned | Four-eyes principle for payments | Key person, removal |
+| Capacity | Auditor, administrator, lawyer | Side letters |
+| Leverage and lenders | Technology, emergency plan | Rights to information |
+!! Example: probability helps
+A warning sign appears in 60% of later problem funds, and in 10% of good ones. Problem funds make up 3%. If you see *one*: $\frac{0.03\cdot0.6}{0.03\cdot0.6+0.97\cdot0.1}=16\%$. Two independent ones: 53%. One sign is a reason to ask; two are a reason to leave.
+!!
 ` },
     access: {
       t: 'Direct investing, co-investment, size and continuation funds', d: 'costs, capabilities, evidence, scale, secondary deals, conflicts, value creation of the investor',
       x: String.raw`
+## From the ground up
+A large investor adds up what private equity has cost over the last ten years, and turns pale: 5 to 6% a year. "For this amount we could employ 200 people and do it ourselves!" The idea is correct and has nevertheless failed often. To understand why, it helps to list what the fee buys: finding deals, judging them, negotiating, improving companies, selling, and the credibility that sellers even call.
+
+**Between "buy everything through funds" and "do everything oneself" lies a ladder.** *Fund of funds*: someone chooses for you: diversified, two layers of fees. *Funds*: choose yourself. *Co-investment*: the fund manager offers you to participate directly in an individual company, usually without fees: saving, but you have to decide within weeks. And why is it being offered? Perhaps because it's too big for the fund; perhaps because it isn't good enough (**adverse selection**). *Direct*: find, buy, manage by yourself: requires a team with market salaries, which is hard for a public institution to explain.
+
+**What do studies say?** Solo purchases by large investors did on average better than funds after costs, especially close to home and in simple industries. Co-investments about the same as the funds they came from, but cheaper. The advantage arises almost entirely from saved fees, not from better selection.
+
+**Does size help?** It lowers costs per euro but makes the choice smaller: whoever has to place 500 million at a time can't buy a good company for 30 million. Funds which quadruple their size usually lose return.
+
+**Continuation funds** are the newest variant: the manager sells a company from the old fund to a new one that also belongs to them. Good reason: more time for a winner. Bad reason: new fees. The manager sits on *both* sides of the table; so an independent price, advisory board, and a real choice for investors (cash or roll over) are necessary.
+
+## In detail
 If fees cost 5% a year, why not do it oneself? Because fees also buy something. The question is *what one can do better than those one pays*.
 
 ## The ladder
@@ -437,10 +641,26 @@ Offer 100 for the share. Continuation: expected 180 in four years before 1% fee 
 ## How does the investor create value itself?
 Total return of an institution = reference + strategic allocation + selection + *costs avoided* + *mistakes avoided*. For most, the last two are the surest.
 Ask before every step: What do we do better than others? Who is on the other side? Who decides when it goes wrong? Can we hold on to our people?
+
+## Does an own team pay?
+!! Example
+2 billion in private equity. Through funds: 1.5% management + carry equal to 2.0% + costs 0.7% = 4.2%: 84 million a year. Own team for half: 35 people at 280,000 plus advisers and failed deals 12 million: 22 million on 1 billion = 2.2%; saving 20 million.
+Breakeven: if one's own deals earn 2.0% a year less than those of the funds before fees, the advantage has gone. With 200 million instead of 1 billion the same (minimum) team costs 11%: impossible.
+!!
+Secondaries :: Purchase of existing fund stakes: shorter duration, known contents, no J-curve; price as % of the last net asset value.
 ` },
     tpa: {
       t: 'Total portfolio approach and the task of the CIO', d: 'silos and one portfolio, reference portfolio, competition for capital, governance, diagnosis, change plan',
       x: String.raw`
+## From the ground up
+Imagine a football club with separate departments for defence, midfield and attack, each with its own budget and its own ranking list of the best players. Defence buys the best defender, although the team really needs a goalkeeper. That is how many large investors work: a share department, a bond department, an alternatives department, each measured against its own index. **The total portfolio approach (TPA)** says: there's only *one* team. Every purchase must improve the whole.
+
+**What changes in practice?** Classic: the board decides "55% shares, 25% bonds, 20% alternatives", and everyone fills their box. A toll road belongs to infrastructure; if the box is full, it isn't bought, however good. In TPA the board decides only *how much risk* in total, expressed in a simple reference portfolio (say 70% world shares, 30% bonds, for almost nothing at an index provider). Every idea then has to answer one question: *does it make the whole better than what it replaces?* The toll road is regarded as a mixture: 40% share risk, 60% bond risk. It is financed by selling just that mixture. If it brings more, buy.
+
+**What's the advantage?** Hidden duplication becomes visible: private credit, high-yield bonds and buyouts all depend on the same thing. Good opportunities don't fail because of full boxes. Everyone is responsible for the result of the whole.
+
+**What's the price?** It's harder. One needs a common language for risk (factors), people from different departments who really talk to each other, bonuses tied to the overall result, and a board that delegates and still understands. If something goes wrong, nobody is responsible. In a survey of large funds the TPA users were ahead by 1 to 2% a year, but they were also the better-organised ones: cause and effect are open.
+
 ## Strategic allocation and its limits
 Classic: the board fixes 55% shares, 25% bonds, 20% alternatives; every department fills its *bucket* and is measured against its *own* index. Weaknesses:
 - Buckets overlap: high-yield bonds, private credit and shares are all growth risk.
@@ -476,10 +696,27 @@ Fund 5 billion. Passive instead of active in large caps (1.5 billion, 35 basis p
 
 ## Rules of thumb and models
 Models of tactical allocation (mean, variance, momentum) are only as good as their estimation: a model with uncertain parameters should trade *less*: optimal position $\frac{\hat\mu}{\gamma\sigma^2}$ reduced by a factor for estimation error, $\frac{\hat\mu^2}{\hat\mu^2+SE^2}$. If expected excess return is 4% with standard error 4%: only half. This one line explains why cautious allocation often beats clever allocation.
+
+## An investment competes for capital
+!! Example
+Reference portfolio 70/30, expected 5.8%. Offer: infrastructure at 8.0% after costs, factor exposures 0.5 shares, 0.4 bonds, the rest inflation-linked. Financing: sell 50 shares (expected 7.0%) and 50 bonds (3.0%): 5.0%. Extra return **3.0%** for: illiquidity (own requirement 1.5%), special risk (0.8%). Remaining 0.7%: buy, but moderately.
+In the old system the same offer would have been rejected because "infrastructure is at 10.2% of 10%".
+!!
+Chief investment officer :: Under TPA rather a conductor than head of department: decides what risk is worth where; prepares the board for years in which the fund deviates from the reference portfolio.
 ` },
     replic: {
       t: 'Liquid alternatives and replication', d: 'reasons, factor-based, payoff distribution, algorithmic replication, fund of funds, mutual fund versions, listed alternatives, leveraged and structured products',
       x: String.raw`
+## From the ground up
+A famous restaurant charges 200 for its menu. Somebody analyses the dishes and finds: 80% are good ingredients that can be bought at any market. Cooking it yourself you get 80% of the pleasure for 20 euros. **Replication** of hedge funds follows the same thought: which part of the return is a purchasable ingredient (shares, credit, currencies, volatility), and which part really is the art of the chef?
+
+**Three ways of cooking it.** *Factor-based*: a regression determines which mixture of futures would best have imitated the monthly returns of a hedge fund index, and one buys the mixture. Cheap and liquid, but always a few months behind, since the past is being imitated. *Rule-based (algorithmic)*: one copies the *activity*: buy every announced takeover target, sell the bidder. No genius, but the average of the strategy. *By distribution*: one doesn't try to reproduce the monthly result but the *shape* of the distribution, by dynamic trading. Mathematically pretty, rarely used.
+
+**What are the results?** Copies achieve correlations of 0.7 to 0.9 with the index and after costs have often been equal to it. This is less praise for the copy than criticism of the average original. The best funds can't be copied, but neither can you easily get into them.
+
+**For whom are "liquid alternatives" in a fund with daily redemption?** For people who have no access to the originals. But one should know what is missing: daily liquidity forces one to forgo exactly what is illiquid (and is perhaps paid best); leverage and short selling are restricted. So on average they earn 1 to 2% less than the hedge funds of the same style, and cost less. As *diversification* with moderate expectations: fine. As "hedge fund for everyone": disappointment.
+
+## In detail
 If a large part of hedge fund returns comes from known sources, why pay 2 and 20 for it?
 $$R=\underbrace{\text{traditional beta}}_{\text{0.1\%}}+\underbrace{\text{alternative beta}}_{\text{0.5–1\%}}+\underbrace{\text{alpha}}_{\text{2 and 20}}$$
 The percentages are appropriate prices, not returns.
@@ -517,10 +754,29 @@ Interval funds, evergreen funds, BDCs, non-traded REITs: *semi-liquid*: 5% per q
 
 ## Products with traps
 Leveraged and inverse ETFs (daily reset), autocallables, buffered funds, covered-call ETFs ("12% yield" partly returns your own upside). Take each apart into bond + options and price it.
+
+## A replication
+!! Example
+Regression of a hedge fund index: $R=0.10\%+0.28\,R_{\text{shares}}+0.22\,R_{\text{credit}}+0.10\,R_{\text{small}}-0.05\,R_{\text{dollar}}$ (monthly), $R^2=0.78$.
+Year: shares +10, credit +6, small +8, dollar +4; cash 3% on unused capital of 35%: $2.8+1.3+0.8-0.2+1.1=5.8\%$ minus costs 0.4: **5.4%**. Index after fees: 5.8%. So before luck and time lag only 0.4% was not obtainable cheaply.
+!!
+Structured products with principal protection, leveraged ETFs :: The latter hit the multiple only *daily*: with fluctuations they lose over time: +10%, −10% with factor 2: $1.2\cdot0.8=0.96$: −4% instead of $2\cdot(-1)=-2$.
 ` },
     technical: {
       t: 'Directional strategies and signals', d: 'technical, fundamental, behavioural and factor approaches; moving averages, breakouts, momentum, seasonality, evaluation',
       x: String.raw`
+## From the ground up
+A stone that falls doesn't suddenly stop in mid-air. Do prices behave like that? Whoever believes in *trends* says yes: something that has risen for months tends to go on rising. Whoever believes in *reversal* says no: a rubber band stretched too far snaps back. Surprisingly, both are right, on different time scales: over days and weeks prices tend to swing back, over 3 to 12 months they tend to continue, over 3 to 5 years they swing back again.
+
+**How is that possible without charts being magic?** Trends arise because news reaches people slowly, because large investors buy in instalments, because central banks smooth, and because people jump on after seeing success. Short-term reversals arise because somebody had to sell hastily, and those who took the other side are paid for it. Long-term ones because enthusiasm goes too far. Behind every signal that lasts there is a human reason.
+
+**Technical analysis** uses only price and volume. The simplest tool is a **moving average**: if today's price is above the average of the last 200 days, one is in an upward trend. It doesn't predict anything; it *follows*. So it always comes in too late and goes out too late, and earns only if a trend lasts long enough to compensate for the many small false starts. Typical: 35 to 40% hits, but the average gain is two to three times as large as the average loss.
+
+**Fundamental analysis** asks instead what something is *worth*; **behavioural** what the others are feeling. One can combine all three: buy what is cheap *and* has started to rise.
+
+**The greatest danger** is self-deception: whoever tries 500 rules on past data will find a wonderful one. Costs eat what remains: a rule that trades 40 times a year at 0.1% a time must earn 4% before it earns anything.
+
+## In detail
 A directional strategy takes a view on up or down. Four kinds of reasons can stand behind it.
 
 ## Technical: from prices and volume
@@ -557,6 +813,13 @@ Two strategies with Sharpe 0.4 each and correlation −0.5, equal risk: $\frac{0
 Trend following has earned positive returns in more than a century of data, with gaps of up to ten years. Technical rules on single shares: mostly eaten by costs. Test: out-of-sample, costs, number of rules tried, stability in neighbouring parameters (a rule working with 47 days but not with 45 is chance), capacity.
 
 **Combining signals:** average of standardised scores rather than a "best" one; scale down when correlation between markets rises; maximum per market and sector.
+
+## Two averages, one signal
+!! Example
+Prices of the last ten days: 50, 51, 53, 52, 54, 56, 57, 59, 58, 60. 3-day average $\frac{59+58+60}{3}=59.0$; 10-day average 55.0. Short above long: *long*. The price then falls to 57, 54, 51: 3-day average 54.0; 10-day average 55.8: *sell signal* at 51, although the peak was 60: bought at 53 (when the lines crossed), sold at 51: −2 despite the good direction in between.
+!!
+Weighted and exponential average :: Recent days count for more: react faster, more false signals.
+Breakout (channel) :: Buy if the highest of the last $n$ days is exceeded. Evaluate by hit rate × average gain − miss rate × average loss − costs.
 ` },
   },
 });
