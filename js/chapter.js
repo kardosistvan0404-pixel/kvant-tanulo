@@ -127,6 +127,7 @@
   // TeX-darab -> szabályos kifejezés, hogy a szimbólum más név részeként ne illeszkedjen
   const sym = ([t, k]) => t instanceof RegExp ? [t.source, k]
     : [(/^[A-Za-z]/.test(t) ? '(?<![A-Za-z\\\\])' : '') + esc(t) + (/[A-Za-z]$/.test(t) ? '(?![A-Za-z])' : ''), k];
+  KT.symRule = sym;
   const table = (head, rows) => `<table class="t"><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
   const TEST = {
     I: 'CFA Level I questions have <b>three</b> options, and you have about a minute and a half for each.',

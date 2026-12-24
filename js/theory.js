@@ -67,6 +67,14 @@
       ${M.map((m, i) => `<details class="th" id="th-${i + 1}" data-th="${m.ref}" open><summary><span class="th-n">${i + 1}</span><span><b>${m.t}</b><small>${m.d}</small></span></summary><div class="th-b">${md(m.x)}</div></details>`).join('')}`;
   };
 
+  // kézzel írt fejezetoldalhoz: a szakaszt az első után illeszti be (a KT.chapter oldalai maguk teszik be)
+  KT.theoryInsert = (id, c, glossary) => {
+    const h = KT.theoryHtml(id), first = c.querySelector('.sec'), chip = c.querySelector('.chips a'); if (!h || !first) return;
+    first.insertAdjacentHTML('afterend', `<section class="sec" id="theory-detail"><h2><span class="num">+</span>Theory in detail</h2>${h}</section>`);
+    if (chip) chip.insertAdjacentHTML('afterend', '<a href="#theory-detail">Theory in detail</a>');
+    KT.theoryWire(id, c, glossary, KT.symRule);
+  };
+
   // A modul képletei a saját jelöléseikkel kapnak magyarázatot, nem a fejezetével (ott ugyanaz a betű mást jelenthet).
   KT.theoryWire = (id, c, glossary, sym) => {
     c.querySelectorAll('.th').forEach(el => {

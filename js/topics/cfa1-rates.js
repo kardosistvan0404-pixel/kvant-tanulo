@@ -716,7 +716,7 @@ $$R_L = \frac{rV_0 + rV_B - r_B V_B}{V_0} = r + \frac{V_B}{V_0}(r - r_B)$$
       ],
     },
     render(c) {
-      c.innerHTML = html;
+      c.innerHTML = html; if (KT.theoryInsert) KT.theoryInsert("cfa1/rates", c, this.glossary);
       deals(c, DEALS);
       const V = { prem: vizPrem, drag: vizDrag, harm: vizHarm, mwr: vizMwr, irr: vizIrr, j: vizJ, ann: vizAnn, fall: vizFall, lev: vizLev };
       Object.keys(V).forEach(k => V[k](c.querySelector('#viz-' + k)));
