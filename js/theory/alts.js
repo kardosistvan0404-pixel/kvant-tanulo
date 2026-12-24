@@ -181,7 +181,8 @@ Property fund against shares: $\beta_0=0.10$, $\beta_1=0.15$, $\beta_2=0.12$, $\
 
 ## Indexes
 Appraisal-based (NCREIF NPI) :: Smooth, delayed.
-Transaction-based :: Repeat sales (Case–Shiller), hedonic regression (corrects for characteristics). Noisy, **sample selection** (only what sells). Listed (REITs) :: Immediate, contains stock market noise and leverage.
+Transaction-based :: Repeat sales (Case–Shiller), hedonic regression (corrects for characteristics). Noisy, **sample selection** (only what sells).
+Listed (REITs) :: Immediate, contains stock market noise and leverage.
 In 2022 listed property fell by a quarter, appraised values rose; a year later the latter followed. The market had been the leading indicator.
 
 ## Hedge funds
