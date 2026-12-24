@@ -12,6 +12,15 @@ KT.theory('fsa', {
     process: {
       t: 'How financial statements fit together', d: 'the statements, how they are linked, accruals, audit, sources, IFRS and US GAAP',
       x: String.raw`
+## From the ground up
+Accounting looks like a language of its own, but its whole grammar consists of one sentence: *everything a company has came from somewhere*. Either the owners gave it (equity) or somebody lent it (liabilities). Hence assets = liabilities + equity: not a law of nature that has to be checked, but the same money viewed twice: once by *what it was used for*, once by *who it came from*.
+
+Follow a tiny company for a month. You put 1,000 into a lemonade stand: cash 1,000, equity 1,000. You borrow 500: cash 1,500, debt 500. You buy a stand for 800 and lemons for 200: cash 500, stand 800, stock 200; total still 1,500. You sell all the lemonade for 600, of which 150 on credit: cash 950, receivable 150, stock 0, stand 800: 1,900. Debt is still 500, so equity must be 1,400: you have become 400 richer: *that is the profit*: 600 revenue minus 200 of lemons. But cash rose by only 450. Profit and cash are different things, and with this small example you have already understood why three statements are needed.
+
+**Why accruals?** One could simply record money when it comes and goes. But then a builder who works two years on a house would show an enormous loss in the first year and an enormous profit in the second. **Accrual accounting** assigns revenue to the period in which it is earned, and costs to the revenue they helped generate. This gives a truer picture of performance, at the price of *estimates*: how long will the machine last? Which customers will not pay? In these estimates lies all the information, and all the room for manipulation.
+
+**What does an auditor confirm?** Not "the company is good", nor "there is no fraud", but: with reasonable assurance the statements present a fair view according to the rules. A qualified opinion, or a paragraph on doubts about survival, is therefore rare and serious.
+
 ## Four statements, one company
 Balance sheet :: A photograph at one moment: assets = liabilities + equity.
 Income statement :: A film of the year: revenue − expenses = net income.
@@ -58,10 +67,32 @@ In addition **key audit matters** (where was judgement needed?), and doubts abou
 
 ## Where to look?
 Annual report with **notes** (methods, segments, commitments: often the most important part) and **management commentary**; quarterly reports (usually unaudited); proxy statement (pay, related parties); press releases and calls; industry data; competitors' reports.
+
+## Four kinds of accrual
+| | Cash first | Cash later |
+|---|---|---|
+| **Revenue** | unearned revenue (liability): subscription paid in advance | accrued revenue, receivable (asset) |
+| **Expense** | prepaid expense (asset): insurance | accrued expense (liability): wages, interest |
+!! Example
+A gym receives 1,200 in October for a year. By the end of December: revenue 300, unearned 900. Cash 1,200, profit 300. In the following year profit 900 without a cent coming in. Falling "unearned revenue" is therefore an early sign of falling sales.
+!!
+Reading order for a new company: notes on accounting policies → cash flow statement → income statement → balance sheet → management's commentary last, so as not to be led by its story.
 ` },
     income: {
       t: 'The income statement', d: 'five-step revenue recognition, capitalising or expensing, unusual items, basic and diluted earnings per share',
       x: String.raw`
+## From the ground up
+"Profit" sounds like a fact, such as the temperature. In reality it is an *opinion based on rules*. Two honest accountants can calculate different profits for the same company. The income statement therefore has to be read with two questions: *when* was something counted as revenue, and *what* was counted as an expense?
+
+**When is a sale a sale?** Suppose a telephone company sells a contract over two years for 40 a month together with a "free" phone. When has it earned what? The old answer was: 40 a month. The modern rule asks *what has been promised*: a phone and a service. Both have a price: say 300 and 800. The total of 960 is divided in this proportion: $960\cdot\frac{300}{1100}=262$ for the phone, recognised *today*, although no money has yet come, and 698 over 24 months. So the statement describes the transfer of goods, not the payment.
+
+**What is an expense?** If a company spends 100 on something useful for ten years, it may divide the cost over ten years (**capitalise**). If it benefits only this year, it is an expense at once. In between there is a grey area: is developing software an investment? Whoever capitalises shows a higher profit today and lower ones later, higher operating cash flow (the amount appears under investments!), and higher assets. In a *growing* company the effect never reverses. That is why analysts put two software companies on the same basis before comparing them.
+
+**One-off or not?** Restructuring costs are supposed to be exceptional. If they appear in each of the last six years, they are part of the business. A good habit: average them over several years instead of removing them.
+
+**Why earnings per share?** Owners do not have "the profit", but a share of it. If profit rises by 10% and the number of shares by 12%, each owner is poorer. *Diluted* earnings ask what would remain if all options and convertibles were exercised: the figure for cautious people.
+
+## In detail
 Revenue − cost of goods sold = **gross profit**; − operating costs = **operating profit (EBIT)**; − interest = pre-tax profit; − tax = **net income**. By *function* (cost of sales, administration) or by *nature* (material, staff).
 
 ## When is a sale a sale? Five steps
@@ -115,10 +146,32 @@ Whatever would *raise* EPS is antidilutive and left out. Diluted EPS is never hi
 
 ## Common-size analysis
 Every item in percent of revenue: comparable between small and large, and over time. **Gross margin** shows pricing power, **operating margin** cost control, **net margin** what remains.
+
+## Diluted earnings per share step by step
+!! Example
+Net income 50 million; preference dividend 2; 20 million shares. *Basic:* $\frac{48}{20}=2.40$.
+*Options:* 3 million, strike 15, average price 25: exercise brings 45, with which 1.8 million shares can be bought back: 1.2 million additional.
+*Convertible bond:* 40 million at 5%, convertible into 2 million shares, tax 25%: interest saved $2\cdot0.75=1.5$. *Check for dilution:* $\frac{1.5}{2}=0.75\lt2.40$: dilutive.
+*Diluted:* $\frac{48+1.5}{20+1.2+2}=2.13$.
+!!
+Common size :: Each line in % of revenue: makes companies of different size, and years, comparable.
+Other comprehensive income :: Changes in value that bypass the income statement: currency translation, some bonds, pensions, cash flow hedges. Read them: losses are sometimes parked here.
 ` },
     balance: {
       t: 'The balance sheet', d: 'current and non-current, measurement of financial instruments, intangibles, goodwill, liabilities, equity, ratios',
       x: String.raw`
+## From the ground up
+A balance sheet is like a photo of a kitchen: you see what is there at this moment, but not how much was cooked, nor whether the cook is any good. Anyone reading it should know what it *cannot* show.
+
+**Why are the best things missing?** The Coca-Cola brand is not on Coca-Cola's balance sheet (or only to a tiny extent), because it was built up over a century by advertising that was expensed each year. If another company buys Coca-Cola, the brand appears suddenly at its price. So two companies with identical brands can have completely different balance sheets, depending on whether the brand was *built* or *bought*. Return on equity of the first seems fantastic, that of the second mediocre. Neither is wrong; one simply must know it.
+
+**Three ways to measure.** *Historical cost*: what was paid, less wear: verifiable, but old. *Fair value*: what one would receive today: relevant, but sometimes estimated and fluctuating. *Present value*: what future payments are worth. A balance sheet mixes all three: land from 1960 at the price of 1960 next to shares at yesterday's price. The total is therefore not a value in any strict sense.
+
+**Goodwill** is what a buyer paid over and above all identifiable things. It contains hope: synergies, staff, market position; or simply overpayment. It is not amortised but tested annually. An **impairment** says: "we paid too much". It costs no cash (the money went years ago), but it tells something about management's judgement.
+
+**Look at the other side too.** Liabilities are not all alike. An advance payment by customers is a pleasant debt: it is settled in goods. A bank loan due in four months is a dangerous one. So ask for each: *who* is the creditor, *when* is it due, *how* is it settled?
+
+## In detail
 The balance sheet shows what a company owns and owes, but not what it is worth: many assets stand at cost, and the most valuable (brand, people, customers built up by oneself) are missing altogether.
 
 **Current** means: within a year or an operating cycle. Alternatively arranged by liquidity (banks).
@@ -159,10 +212,33 @@ Equity: paid-in capital, retained earnings, **treasury shares** (deducted), accu
 | Is it solid in the long run? | debt/equity, debt/capital, debt/assets, **financial leverage** = assets/equity |
 
 Common-size: everything in percent of total assets. Weaknesses: values from different years and by different methods are added; the balance sheet date may be favourable (before Christmas or after); off-balance-sheet obligations are missing. **Window dressing**: paying off debts shortly before the date and borrowing again afterwards.
+
+## Financial instruments: three drawers
+| Category | Measured at | Changes in value go to | Example |
+|---|---|---|---|
+| Amortised cost (held to maturity) | cost, moved to par | nowhere (only note) | loan, bond held to maturity |
+| FVOCI (available for sale) | market | other comprehensive income | bond that may be sold |
+| FVTPL (trading) | market | income statement | shares, derivatives |
+!! Example
+Bond bought at 100, market falls to 92. Drawer 1: assets 100, profit unchanged. Drawer 2: assets 92, equity −8, profit unchanged. Drawer 3: assets 92, profit −8. **The same bond, the same loss**: three appearances. Comparing two banks without looking at the drawers is meaningless.
+!!
+Liquidity ladder: cash ratio (cash and securities ÷ current liabilities) ≤ quick ratio (+ receivables) ≤ current ratio (+ stock). The further apart they are, the more depends on stock being sold.
 ` },
     cashflow: {
       t: 'The cash flow statement', d: 'three parts, direct and indirect method, conversion, free cash flow, what patterns mean',
       x: String.raw`
+## From the ground up
+Suppose a friend tells you: "My shop made a profit of 80,000 last year." You ask: "So where are the 80,000?" The friend thinks, and says: "Some of it is on the shelves, some with customers who have not paid, some in the new van, and some I used to pay off the loan." That answer *is* a cash flow statement. It explains the path from profit to the bank account.
+
+**Three doors.** Money can enter or leave through only three doors. *Operations*: the daily business. *Investments*: things for the future. *Financing*: dealings with owners and lenders. A healthy mature company earns money through the first, spends part of it through the second and returns the rest through the third: (+, −, −). A young company: (−, −, +): it lives on investors. A company in difficulties: (−, +, −): sells its machines to repay its loans. Those three signs alone tell a great deal.
+
+**Why start with profit?** The *indirect* method begins with net income and removes everything that is not cash. Two kinds of corrections: *expenses without payment* (depreciation: the money was spent years ago) are added back; and *timing* is corrected: if receivables rise by 10, 10 of revenue has not arrived: subtract; if liabilities to suppliers rise by 10, 10 of costs have not been paid: add. Rule: *increase in an asset costs cash, increase in a liability brings cash*.
+
+**Is depreciation a source of cash?** No! One often reads it. If depreciation were doubled, profit would fall and the add-back would rise by the same amount: cash unchanged (apart from tax). It only corrects something previously deducted.
+
+**Why investors love this statement.** Profit contains estimates, cash can be counted. If profit exceeds operating cash flow year after year, there must be a reason. Either the company is growing quickly, or profits exist only on paper.
+
+## In detail
 "Revenue is vanity, profit is sanity, cash is reality."
 Operating (CFO) :: Customers, suppliers, staff, taxes.
 Investing (CFI) :: Purchase and sale of long-term assets and companies.
@@ -214,10 +290,29 @@ With $CFO=135$, investment 60, interest 20, tax 25%, net borrowing 10: $FCFF=135
 | − | + | − | in difficulties, sells assets to repay debts |
 
 **Warning signs:** profit rises, CFO does not; CFO comes from selling receivables or paying suppliers late; ordinary costs hidden in CFI. **Ratios:** CFO/revenue, CFO/net income (should be about 1 or more over time), debt coverage CFO/debt, interest coverage (CFO + interest + taxes)/interest, reinvestment CFO/capital expenditure.
+
+## From profit to free cash flow
+!! Example
+Net income 80; depreciation 30; gain on sale of a building 12 (belongs to investments: subtract); receivables +18; stock +9; suppliers +14; tax liabilities −3.
+$CFO=80+30-12-18-9+14-3=82$. Investments in machines 45: *free cash flow* $82-45=37$ before considering net borrowing; interest paid 10 at 25% tax: to the firm: $37+7.5=44.5$.
+!!
+**Tricks with cash flow** do exist: selling receivables (a loan that looks like sales); paying suppliers late in December; capitalising costs; classification of interest. So check whether CFO is *repeatable*.
+Cash conversion :: CFO ÷ net income, averaged over five years: below 0.8 requires an explanation.
 ` },
     inventory: {
       t: 'Inventories', d: 'which costs, FIFO, LIFO, average cost, effects of inflation, write-downs, analysis',
       x: String.raw`
+## From the ground up
+A petrol station bought 1,000 litres at 1.40 on Monday and 1,000 litres at 1.60 on Thursday. On Friday it sells 1,000 litres at 1.90. How much did it earn? In the tank everything is mixed; nobody can say which litre was sold. If it was Monday's: 500. If Thursday's: 300. If a mixture: 400. *The same event, three profits*, and none of them is false. That is the entire problem of inventory accounting.
+
+**The three conventions.** *FIFO* (first in, first out): the oldest goods are sold first. Remaining stock is at current prices: a realistic balance sheet; but profit contains the gain from holding the stock. *LIFO* (last in, first out): the most recent are sold first. Profit reflects today's costs: a realistic income statement; but on the balance sheet there may be prices from 1975. *Weighted average*: in between. LIFO is prohibited under IFRS, permitted in the USA.
+
+**Why would anyone choose lower profits?** Because of tax. When prices rise, LIFO shows higher costs, lower profits, *lower taxes*, hence more cash. A company using LIFO appears worse and is better off. A nice example of why profit is not everything.
+
+**When prices do not rise,** all differences vanish; when they fall, everything reverses. In industries with falling prices (electronics), FIFO gives the lower profit.
+
+**What stock tells an analyst.** Suppose sales rise by 5% and stock by 30%. Either the company is preparing for a large launch, or goods are not selling. In the second case write-downs follow. There is even a subtler trick: whoever *produces* more than is sold spreads fixed factory costs over more units; part of them disappears into stock, and profit rises: although nothing more has been sold.
+
 ## Which costs belong?
 Purchase, conversion, transport to the warehouse. **Not**: abnormal waste, selling, administration, storage of finished goods. Those are expenses at once.
 $$\text{opening inventory}+\text{purchases}=\text{cost of goods sold}+\text{closing inventory}$$
@@ -267,10 +362,29 @@ Producers of commodities may value at market price.
 - **Raw materials and work in progress** grow: management expects more orders.
 - Turnover rises: efficient, or too little stock? Compare with growth of sales.
 $$\text{turnover}=\frac{\text{cost of goods}}{\text{average inventory}},\qquad \text{days}=\frac{365}{\text{turnover}}$$
+
+## Production as a source of profit
+!! Example
+Factory: fixed costs 1,000, variable 5 per piece, price 12, sales 200 pieces. Produce 200: cost per piece $5+5=10$: profit $200\cdot2=400$. Produce 400: cost $5+2.5=7.5$: profit $200\cdot4.5=900$; stock 200 pieces at 7.5. Profit more than doubled because the warehouse is full. Cash flow: −1,000 worse than before.
+!!
+LIFO reserve :: FIFO value minus LIFO value. $COGS_{FIFO}=COGS_{LIFO}-\Delta\text{reserve}$. LIFO liquidation: old cheap layers are sold: high profit, not repeatable.
+Net realisable value :: Selling price less costs to complete and sell. Stock is shown at cost or this, whichever is lower. Reversal is allowed under IFRS, not in the USA.
+Perpetual and periodic systems :: Continuous recording, or counting at the end of the period: with LIFO and average cost they give different results.
 ` },
     longlived: {
       t: 'Long-lived assets', d: 'cost, depreciation methods, revaluation, impairment, disposal, age of the machinery',
       x: String.raw`
+## From the ground up
+You buy a delivery van for 40,000 and drive it for eight years. What did it cost in the third year? Nothing was paid in that year. And yet it would be wrong to say "nothing", since the van is used up. **Depreciation** distributes the price over the years of use. It is neither a payment nor a statement about resale value; it is an *allocation*. Whoever expects the book value to equal the market price misunderstands its purpose.
+
+**Straight or steep?** Equal amounts are simple and suit buildings. Accelerated methods charge more in the first years: sensible for things that quickly become outdated, and welcome for tax, because tax is paid later. Or by use: per kilometre. In total everything is the same: 40,000 less residual value. Only the *timing* of profit differs.
+
+**Two small estimates, large effects.** How long does it last? What is it worth at the end? An airline that extends the life of its aircraft from 20 to 25 years reduces depreciation by a fifth and raises profit, without a single passenger more. Such changes are in the notes, and the question must be: was it because the aircraft really last longer, or because the quarter was poor?
+
+**When something breaks: impairment.** If the van can bring in less than its book value, the difference is written off at once. Under IFRS compare with the higher of selling price and value in use, and the loss can be reversed later. In the USA there are two steps and no reversal. Note what happens afterwards: depreciation is lower, profit higher, equity smaller: *return on equity looks excellent after a disaster*. That is why new managers like to write off everything in the first year (**big bath**).
+
+**Intangible assets**: patents have a limited life and are amortised; brands without a foreseeable end are not, but tested annually. Research is always an expense, development may be capitalised under IFRS if technical feasibility and the intention to complete are demonstrated.
+
 ## What belongs to the cost?
 Price, transport, installation, testing, and for constructions also interest during building. Training and advertising do not. Later: what extends life or capacity is capitalised; repair and maintenance are expenses.
 
@@ -312,10 +426,29 @@ Gain = price − carrying amount. **Held for sale**: no more depreciation, lower
 ## How old are the machines?
 $$\text{average age}=\frac{\text{accumulated depreciation}}{\text{annual depreciation}},\qquad \text{total life}=\frac{\text{gross cost}}{\text{annual depreciation}},\qquad \text{remaining life}=\frac{\text{net amount}}{\text{annual depreciation}}$$
 Gross 900, accumulated 600, yearly 60: age 10, total 15, remaining 5 years: great investments are approaching. In addition investment ÷ depreciation: permanently below 1 means living off the substance.
+
+## How old is the machinery?
+$$\text{average age}=\frac{\text{accumulated depreciation}}{\text{annual depreciation}},\qquad\text{remaining life}=\frac{\text{net book value}}{\text{annual depreciation}}$$
+!! Example
+Gross 900, accumulated 630, annual depreciation 60: age 10.5 years, remaining $\frac{270}{60}=4.5$. A competitor: 4 and 11 years. The first firm shows higher returns (small book value) but will soon have to invest heavily: 900 at old prices, perhaps 1,200 at today's. A high return with old machines is a borrowed one.
+!!
+Capex to depreciation :: Below 1 for years: the firm is living off its substance; above 1.5: it is growing.
+Component approach :: IFRS: engine, cabin and hull of an aircraft are depreciated separately.
 ` },
     leases: {
       t: 'Leases, bonds and other long-term liabilities', d: 'bond accounting, lessee and lessor, pensions in brief, share-based pay, provisions',
       x: String.raw`
+## From the ground up
+If you rent a flat for ten years with no right to give notice, is that so different from having bought it on credit? You use it, you must pay, and you cannot leave. For decades companies could do exactly this with aircraft and shops, and show *nothing* of it on the balance sheet. Some retailers had more obligations from rents than from bank loans. Since 2019 the rule has been: a lease over one year is an asset (**right to use**) and a debt.
+
+**How does it work?** The present value of rental payments is entered on both sides. Each payment is then split: part is interest, the rest repays the debt. The right of use is depreciated evenly. In the first years interest + depreciation is *higher* than the rent, later lower, in total the same. Under US rules many leases (operating) keep an even expense: the same contract, a different profile.
+
+**What changes for the analyst?** EBITDA rises, as rent disappears from operating costs and becomes depreciation and interest. Debt rises. Operating cash flow rises, since repayment is in financing. A comparison with years before 2019, or between IFRS and US GAAP, must take this into account: nothing has changed in the *business*.
+
+**Bonds follow the same idea.** Whoever borrows 1,000 at 4% when the market demands 5% receives less, say 957. The missing 43 is interest too, only paid at the end. The **effective interest method** therefore charges each year 5% on the current amount, not the 4% paid in cash. The principle behind everything in this module: *a debt is worth the present value of its payments, and interest is the growth of this value over time*.
+
+**Provisions** are debts of uncertain amount or date: guarantees, lawsuits, dismantling a power station. They must be entered if an outflow is probable and can be estimated; otherwise they are mentioned in the notes (**contingent liability**). Look there: the most unpleasant things are often in small print.
+
 ## Bonds in the books
 Recorded at the amount received and moved towards par by the **effective interest method**: interest expense = carrying amount × market rate at issue; the difference to the coupon changes the carrying amount.
 !! Example
@@ -360,10 +493,36 @@ Fair value on the grant date is spread as an expense over the vesting period; eq
 Provision :: Obligation probable and measurable: recorded (lawsuit, warranty, restructuring).
 Contingent liability :: Possible: only in the notes.
 Solvency: debt/equity, debt/EBITDA, interest coverage, **fixed charge coverage** (EBIT + lease payments)/(interest + lease payments).
+
+## Lease from first to last year
+!! Example
+Rent 100 at the end of each year for four years, rate 6%. Liability = right of use $=100\cdot3.4651=346.5$. Depreciation 86.6 per year.
+| Year | Interest | Repayment | Liability at end | Total expense |
+|---|---|---|---|---|
+| 1 | 20.8 | 79.2 | 267.3 | 107.4 |
+| 2 | 16.0 | 84.0 | 183.3 | 102.7 |
+| 3 | 11.0 | 89.0 | 94.3 | 97.6 |
+| 4 | 5.7 | 94.3 | 0 | 92.3 |
+Total expense 400 = total rent. In the operating model it would be 100 each year.
+!!
+Share-based pay :: Options granted to employees are an expense at their value on grant, spread over the vesting period: no cash flows, but owners pay by dilution.
+Solvency ratios :: Debt/equity, debt/EBITDA, interest cover, fixed-charge cover (with lease payments): always state whether leases are included.
 ` },
     taxes: {
       t: 'Income taxes', d: 'taxable profit and accounting profit, deferred tax, tax rates, changes of rate, valuation allowance',
       x: String.raw`
+## From the ground up
+A company tells its shareholders that a machine lasts ten years, and the tax office that it lasts five. Both are permitted: the state allows faster depreciation to encourage investment. For the first five years the company thus pays less tax than its published profit would suggest. Has it saved tax? No, it has *postponed* it: from year six on it has nothing left to deduct for tax, and pays more. This postponed tax is a debt to the state: a **deferred tax liability** (DTL). It is an interest-free loan.
+
+The reverse also exists. The company expects 10 of warranty costs and records them today. The tax office says: "Come back when you have really paid." So it pays more tax now and less later: a claim: **deferred tax asset** (DTA). The best-known one arises from losses: whoever lost 100 may deduct this from later profits: at 25% a claim of 25. But only if there *are* later profits.
+
+**So the golden question is: will the difference reverse?** If yes, it is *temporary* and produces deferred tax. If no (a fine that is never deductible; tax-free interest), it is *permanent*, produces no deferred tax, and merely alters the **effective tax rate**.
+
+**What should an analyst do with a DTL?** Think! If the company grows and continually buys new machines, new postponements replace the old: the debt is never repaid: treat it as equity. If the business is shrinking, the bill will come: treat it as debt. If neither is clear: ignore. The same line on the balance sheet, three correct treatments, depending on the future.
+
+**And a DTA?** It is worth as much as future profits are certain. A large *valuation allowance* means that management itself does not believe in them. If the allowance is suddenly released, profit jumps, without any cash, and often just in the year in which a target had to be met.
+
+## In detail
 A company keeps two sets of books, quite legally: one for shareholders, one for the tax office. The rules differ, so the *expense* in the income statement differs from the tax *payable*.
 $$\text{tax expense}=\text{tax payable}+\Delta DTL-\Delta DTA$$
 
@@ -404,10 +563,35 @@ Statutory :: Law of the home country.
 Effective :: Tax expense ÷ profit before tax.
 Cash tax rate :: Tax paid ÷ profit before tax: for cash flow forecasts.
 The reconciliation in the notes shows why they differ: foreign rates, permanent differences, one-off effects. In forecasts let the effective rate return slowly towards the statutory one, unless the reason is permanent. A minimum tax of 15% for large international groups limits the advantage of tax havens.
+
+## Machine example over the years
+!! Example
+Machine 100; books: 10 years (10 a year); tax: 5 years (20 a year); tax rate 25%.
+| Year | Book value | Tax value | Difference | DTL |
+|---|---|---|---|---|
+| 1 | 90 | 80 | 10 | 2.5 |
+| 5 | 50 | 0 | 50 | 12.5 |
+| 8 | 20 | 0 | 20 | 5.0 |
+| 10 | 0 | 0 | 0 | 0 |
+If the rate is *cut* to 20% in year 5: DTL $50\cdot0.20=10$: 2.5 profit without doing anything. A company with large DTAs would *lose* from the same tax cut.
+!!
+Reconciliation of the tax rate :: The most informative table in the notes: why 17% instead of 25%? Foreign subsidiaries, research credits, one-off releases. Only what lasts belongs in the forecast.
+Cash tax rate :: Taxes paid ÷ pre-tax profit, over several years: shows whether low taxes are real.
 ` },
     quality: {
       t: 'Quality of financial reporting', d: 'spectrum, motives, techniques, warning signs, accruals, M-score, Z-score, persistence',
       x: String.raw`
+## From the ground up
+Two pupils bring home the same mark. One understood the subject, the other copied it. The mark is identical, its meaning for next year is not. In the same way two companies can report the same profit of 100, and the first will repeat it while the second will not. Analysts speak of the **quality of earnings**.
+
+**It rarely starts with fraud.** The staircase begins with something harmless: a cautious or an optimistic estimate, both permissible. One step further: estimates are selected so that the target is met (**earnings management**). Another: transactions are arranged for the figures (a sale on 30 December with a right to return). And finally: invoices to customers who do not exist. Those who fall down the stairs usually say later that they only wanted to bridge *one* bad quarter.
+
+**Why do people do it?** The three corners of the **fraud triangle**: *pressure* (bonus, expectation of analysts, a loan covenant), *opportunity* (weak controls, complicated structure), *rationalisation* ("everybody does it"). If all three are present, look twice.
+
+**The strongest tool is a comparison.** Profit = cash flow + accruals. Accruals are the estimated part. If they grow steadily, profit is leaving reality behind. Studies show that companies with high accruals earn less in the following years, and their shares do worse, because many investors look only at the bottom line.
+
+**A list of simple checks.** Do receivables grow faster than sales? Stock faster than cost of sales? Are margins rising although competitors' are falling? Is there always just one cent more than expected? Has the auditor or CFO changed? Is there an "exceptional" item each year? Are there sales to related parties? No single one proves anything. Three at the same time are a reason to read the notes with a pencil.
+
 ## Two different things
 Quality of *reporting* :: Are the numbers right and complete?
 Quality of *results* :: Are the profits sustainable? High-quality profits come from the core business, are backed by cash, and exceed the cost of capital.
@@ -447,10 +631,32 @@ Return to the mean: extremely high profits decline, extremely low ones recover; 
 
 ## A procedure for checking
 1. Compare accounting policies with those of competitors. 2. Follow receivables, inventory, payables in days. 3. CFO/net income over five years. 4. Reconcile capital expenditure with depreciation. 5. Read the notes on revenue, related parties, segments. 6. Changes of auditor or chief financial officer, late reports. 7. Is it too good to be true, compared with the industry?
+
+## Accruals measured
+!! Example
+Net operating assets (operating assets without cash − liabilities without debt): start 500, end 590. Average 545. *Balance sheet accrual ratio* $\frac{90}{545}=16.5\%$. Competitors 4%. *From cash flows:* $\frac{NI-CFO-CFI}{545}=\frac{70-25+45}{545}=16.5\%$.
+So of 70 profit little is confirmed by cash. Look for the place: receivables +52. Days of sales outstanding from 48 to 71: sales at the end of the year on generous terms.
+!!
+Mean reversion :: Exceptionally high and exceptionally low returns both drift back towards the average; the *cash* component persists longer than the *accrual* component. A forecast should therefore trust the first more.
+Conservative and aggressive accounting :: Conservative today means higher profits tomorrow (reserves are released): it is a distortion as well, only in the other direction.
 ` },
     ratios: {
       t: 'Ratio analysis', d: 'activity, liquidity, solvency, profitability, DuPont in three and five steps, industry ratios, segments',
       x: String.raw`
+## From the ground up
+A doctor does not diagnose from body temperature alone but combines a dozen values. Each on its own is ambiguous; together they form a picture. Ratios are the laboratory values of a company. The aim is not to calculate as many as possible but to have a *question* that they answer.
+
+**The central question** is: how does the company turn its owners' money into profit? DuPont's answer is as simple as it is brilliant: there are only three levers. *Margin*: how much remains of each euro of sales? *Turnover*: how many euros of sales does each euro of assets generate? *Leverage*: how many euros of assets stand on one euro of equity?
+$$ROE=\frac{NI}{Sales}\cdot\frac{Sales}{Assets}\cdot\frac{Assets}{Equity}$$
+A jeweller and a discount supermarket can both have a return of 15%: the first with 20% margin and slow turnover, the second with 2% margin and stock renewed every two weeks. *Neither is better*. But a jeweller whose margin falls, or a supermarket whose turnover slows, has a problem at its core.
+
+**And leverage?** If the return on equity rises from 12 to 18% merely because equity has halved, the business has not improved: the owners bear more risk. That is why the decomposition is worth more than the number.
+
+**Interpretation needs a yardstick.** A current ratio of 0.8 is alarming for a machine builder, and normal for a supermarket which is paid at once and pays later. A debt ratio of 60% is a lot for a software company and little for a water supplier. So compare: with itself over time, with companies of the same kind, and with common sense.
+
+**Three traps.** The day of the balance sheet is one of 365: a toy manufacturer looks different in October from January. Average values of the balance sheet belong to flows of the year. And negative equity makes ROE meaningless: after large buybacks one has to use return on invested capital.
+
+## In detail
 A single number says nothing. A ratio becomes information through comparison: with previous years (**trend**), with competitors (**cross-section**), with expectations.
 
 ## The families
@@ -499,10 +705,37 @@ Retail: sales per square metre, same-store sales. Airlines: load factor, revenue
 Different accounting methods; different financial years; conglomerates mix industries (use **segment** figures: return and growth of each segment against its investment); inflation; one-off effects; no "right" level; and managers steer precisely the ratio by which they are paid.
 
 **Coefficient of variation** of sales, operating profit and net income over ten years shows business risk and leverage.
+
+## A worked diagnosis
+!! Example
+| | Year 1 | Year 2 | Year 3 |
+|---|---|---|---|
+| Net margin | 6.0% | 5.4% | 4.8% |
+| Turnover | 1.30 | 1.30 | 1.32 |
+| Leverage | 1.9 | 2.3 | 2.9 |
+| ROE | 14.8% | 16.1% | 18.4% |
+The headline: "return on equity up for the third time". The diagnosis: margin has fallen by a fifth; without additional debt ROE would be $4.8\cdot1.32\cdot1.9=12.0\%$. Next question: which costs? Why more debt? Buyback?
+!!
+Five-step version: $\frac{NI}{EBT}\cdot\frac{EBT}{EBIT}\cdot\frac{EBIT}{Sales}\cdot\frac{Sales}{Assets}\cdot\frac{Assets}{Equity}$: tax burden, interest burden, operating margin, turnover, leverage: separates operations from financing and tax.
+Sustainable growth :: $g=\text{retention}\cdot ROE$: how fast a company can grow without new shares and at constant leverage.
 ` },
     model: {
       t: 'Building a financial model', d: 'forecasting revenue, costs, working capital, capital expenditure; statements; biases; horizon and terminal phase',
       x: String.raw`
+## From the ground up
+A forecast is not a prophecy. Nobody knows sales in 2029. A model has another purpose: it forces you to say *what would have to be true* for the share to be worth its price. If this requires doubling sales in a market the company already dominates, you have learned something, even without knowing the future.
+
+**Begin with sales, because everything hangs on them.** Two directions. *Top-down*: how large is the market, how does it grow, what share does the company have? *Bottom-up*: how many shops, how much per shop, how many new ones? Do both, and compare. If bottom-up yields a market share of 60%, someone is dreaming.
+
+**Then costs, and here the crucial question is: which are fixed?** If sales rise by 10% and half the costs are fixed, profit rises far more than 10%. This **operating leverage** works in both directions and is the reason why profits of steelworks fluctuate wildly while sales change little.
+
+**Then the balance sheet.** Growth needs money: more receivables, more stock, new machines. A model with sales +15% a year, but without additional investment, is the classic beginner's error: it creates free growth.
+
+**How far into the future?** As far as you have an idea: usually five to ten years, until the company reaches a normal condition. After that a simple assumption (terminal value) which should not contain any miracles: growth no greater than the economy's, margin no higher than competition allows.
+
+**Our heads work against us.** We extrapolate the last three years. We are too certain. We take the company's guidance as an anchor. We seek confirmation. Antidotes: look at *base rates* (how many firms of this size have grown at over 20% for ten years? about one in fifty), write three scenarios, and note down beforehand what would change your mind.
+
+## In detail
 A model turns a story about a company into numbers, and forces you to make every assumption explicit.
 
 ## Order of construction
@@ -542,10 +775,30 @@ Does the balance sheet balance? Does cash reconcile? Are the ratios in the range
 !! Example: sensitivity
 Terminal growth 2% or 3% with a discount rate of 8%: $\frac{1.02}{0.06}=17.0$ against $\frac{1.03}{0.05}=20.6$: +21% in the terminal value from a single percentage point. Always show such a table.
 !!
+
+## A small forecast
+!! Example
+Sales 500; growth 8%; variable costs 55%, fixed 150 (+3% a year); depreciation 25; capex 6% of sales; net working capital 12% of sales; tax 25%.
+Next year: sales 540; EBITDA $540-297-154.5=88.5$ (margin 16.4% against 15.0%); EBIT 63.5; after tax 47.6. Investment 32.4; working capital +4.8. Free cash flow $47.6+25-32.4-4.8=35.4$.
+If growth is only 3%: sales 515; EBITDA 77.3; FCF 31.5. If a price war takes 2% off the price as well: −10.3 before tax: FCF 25.6. *Two percent of price cost more than five percent of volume.*
+!!
+Cannibalisation, inflation pass-through, learning curves, technological substitution: four subjects to be examined explicitly. When input costs rise by 10%: how much can be passed on, and how many customers go?
 ` },
     intercorp: {
       t: 'Investments in other companies', d: 'from small stakes to full consolidation, equity method, acquisition method, goodwill, special entities',
       x: String.raw`
+## From the ground up
+You own shares of other companies. How should they appear in your books? It depends on *how much you have to say there*. This leads to three stages.
+
+*Spectator.* You hold 3%. You can sell, but not co-determine. Then what counts is the market price, and as income the dividend you receive.
+*Co-pilot.* You hold 30% and sit on the board: **significant influence**. You participate in decisions, even about dividends: so the dividend would be a poor measure of success, since you could influence it yourself. Instead your *share of the profit* is recorded, whether paid out or not. The investment is a single line, which grows with profits and shrinks with dividends: **equity method**.
+*Pilot.* You hold 70% and decide: **control**. Then the two companies are economically one. All assets, debts, sales are added together, 100% of them, not 70%, because you control 100%. The part belonging to others is shown separately as **non-controlling interest**.
+
+**Why does this matter for ratios?** With the same economic facts sales, debt and margins look completely different. Whoever holds 49% instead of 51% shows neither the debt nor the sales of the subsidiary, but the same profit: margin and return on assets appear better, leverage lower. Companies know this. So ask for large stakes just below 50%: what is hidden behind them?
+
+**When you buy**, all identifiable things are valued at today's price, including those not on the seller's balance sheet (customer list, brand). What is paid beyond that is goodwill. Afterwards the old profits and new ones are no longer comparable: higher depreciation on revalued assets reduces profits, and the seller's profit before the purchase is not included. *Growth by purchase* must be separated from *organic growth*.
+
+## In detail
 How an investment is shown depends on **influence**, not only on percentages.
 | Stake (guide) | Influence | Method |
 |---|---|---|
@@ -591,10 +844,38 @@ An entity created for a purpose, for example for securitisation or for leasing. 
 - Growth through acquisitions is not organic growth: look at pro forma figures.
 - Differing depreciation of revalued assets disturbs margins.
 - After a full takeover with payment in shares, EPS can rise without anybody having earned more.
+
+## Equity method and consolidation side by side
+!! Example
+Parent P: sales 1,000, profit 80, assets 900, debt 300, equity 600. Subsidiary S: sales 400, profit 40, assets 500, debt 300, equity 200. Purchase at book value.
+| | 50% equity method | 50% + control |
+|---|---|---|
+| Sales | 1,000 | 1,400 |
+| Net income of the group's owners | 100 | 100 |
+| Net margin (incl. minority) | 10.0% | $\frac{120}{1400}=8.6\%$ |
+| Assets | 900 (including stake of 100) | 1,300 |
+| Debt | 300 | 600 |
+| Equity | 600 | 700 (incl. minority 100) |
+| Debt/equity | 0.50 | 0.86 |
+The same company, one signature of difference.
+!!
+Transactions between the two :: Profits on goods still in the group's warehouse are eliminated: one cannot earn from oneself.
+Variable interest or special purpose entities :: Control without majority of votes, by contract: consolidated by whoever bears the risks and benefits.
 ` },
     pensions: {
       t: 'Pensions and share-based compensation in detail', d: 'obligation, cost components, IFRS and US GAAP, assumptions, cash effects',
       x: String.raw`
+## From the ground up
+"Work for us for thirty years, and we will pay you 60% of your last salary until you die." What a simple sentence, and what an enormous debt! When does the company owe it? Not when you retire but a little more with every year of work. How much? It depends on salary in 2045, on your age at death, and on interest rates for the next fifty years. Pension accounting is the attempt to write a single number for this.
+
+**Two worlds.** In a *defined contribution* plan the company pays 5% of your salary into your account; that is all. Risk of investment and long life: yours. Accounting: one line. In a *defined benefit* plan the company promises the result: all the risks are its own. It sets aside assets in a fund, and the difference between obligation and assets (**funded status**) appears on the balance sheet.
+
+**Why does the obligation change each year?** Think of it as a loan by the employees. It increases as they work another year (**service cost**), as time passes (**interest cost**), when the plan is improved (**past service cost**), and it falls through payments to pensioners. In addition there are changes in *estimates* (**actuarial gains and losses**): people live longer, or the discount rate changes. The last is the most powerful: with a duration of 15 years, a rate 1 percentage point lower raises the debt by about 15%, without anybody having worked an hour more.
+
+**Where do these fluctuations go?** Not into the profit, since it would jump senselessly, but into other comprehensive income. The profit contains only the regular part. One difference is important: IFRS calculates income from assets with the *discount rate*, US GAAP with an **expected return**, chosen by management. An expectation of 7.5% instead of 6% on assets of 2,000 creates 30 of additional profit each year from mere optimism.
+
+**What does the analyst do?** Treat underfunding as debt. Count only service cost as operating expense. Compare assumptions with those of competitors. And look at the actual contributions: they are the cash.
+
 ## The obligation
 A **defined benefit** plan promises for example 1.5% of the final salary per year of service, for life. What does this promise cost?
 $$PBO=\text{present value of the benefits earned so far, with expected salary}$$
@@ -646,10 +927,31 @@ One percentage point less in the discount rate raises an obligation with a durat
 100,000 options with a fair value of 8, vesting over four years: 200,000 per year. If 10% of employees leave: 180,000.
 !!
 For valuation: treat the expense as real (it is pay), and future issues as dilution. Adding it back in "adjusted EBITDA" makes a company with generous options look cheaper than it is.
+
+## One year in a pension fund
+!! Example
+Obligation at the start 1,000, assets 850, rate 5%. Service cost 40, benefits paid 45, contribution 60, actual return on assets 70, actuarial loss 35.
+Obligation: $1{,}000+40+50+35-45=1{,}080$. Assets: $850+70+60-45=935$. Underfunding 145 (previous year 150).
+IFRS: in profit $40+0.05\cdot150=47.5$; in OCI: loss 35, gain on assets $70-42.5=27.5$: net −7.5. Check: $150+47.5+7.5-60=145$ ✓.
+*Economic cost of the year* = 55. The contribution of 60 exceeds it: 5 of the debt has been repaid.
+!!
+Three levers for embellishment: higher discount rate, lower salary growth, higher expected return. In the notes there is a sensitivity table: use it.
 ` },
     multinat: {
       t: 'Multinational companies', d: 'functional currency, transactions, current rate and temporal method, hyperinflation, analysis',
       x: String.raw`
+## From the ground up
+A Hungarian company owns a factory in Mexico. The factory earns 100 million pesos. In the group report there must be one figure in forints. Which exchange rate should be used: today's, that of the day each machine was bought, or the average for the year? Each answer yields a different profit. Behind the technical rules lies one question: **is the subsidiary independent, or merely an extended arm of the parent?**
+
+*Independent*: it buys, produces and sells in pesos, and lives its own life. The parent has invested in a *whole company*. Then all assets and debts are translated at today's rate (**current rate method**), and the fluctuations are parked in equity: they concern the value of the investment, not daily business.
+*Extended arm*: it assembles parts for the parent, and calculates in euros in truth. Then the books should look *as if the parent had done everything itself*: machines at the exchange rate of the day of purchase, money at today's (**temporal method**), and gains or losses go into profit.
+
+**Who suffers when the peso falls?** Under the first method the exposure is *net assets*: whoever owns more than owes loses. Under the second it is *net monetary assets*: usually negative (debts), so that a falling peso produces a *gain*. The same event, opposite sign! Whoever does not know the method cannot interpret the figure.
+
+**Do not confuse three things.** *Transaction* effect: an invoice of 1 million dollars that is paid in three months: real money. *Translation* effect: conversion of the books: no money flows. *Economic* effect: products of a Mexican competitor become cheaper: this appears in no book at all and is often the largest.
+
+**For growth analysis:** if sales rise by 12% but the foreign currency by 9%, the company has hardly grown. Good reports state "currency-adjusted" or "constant currency" growth.
+
 ## Three currencies
 Local :: Of the country in which the subsidiary works.
 Functional :: Of the economic environment in which it mainly earns and spends. It determines the method.
@@ -692,10 +994,28 @@ In inflation, those who owe money win and those who hold money lose.
 !! Example
 Reported growth 8%; foreign currencies rose by 5% on average, share of foreign sales 60%. Currency effect about 3%, organic 5%.
 !!
+
+## The same subsidiary, two methods
+!! Example
+Peso falls from 0.050 to 0.040 (average 0.045). Balance sheet in millions of pesos: cash and receivables 300, stock 200 (bought at 0.045), machines 500 (0.050), debts 600, equity 400.
+*Current rate:* assets $1{,}000\cdot0.040=40$; debts 24; equity 16. Against the 20 invested at the beginning: −4 in equity (**cumulative translation adjustment**).
+*Temporal:* $300\cdot0.040+200\cdot0.045+500\cdot0.050=46$; debts 24; equity 22: **+2** gain in profit: because monetary debts (600) exceed monetary assets (300).
+!!
+Ratios: with the current rate method pure balance sheet ratios and pure income statement ratios keep their local values; mixed ones (turnover) change. With the temporal method nothing remains.
+Hyperinflation :: Above about 100% in three years: IFRS adjusts for prices first, then translates; US GAAP uses the temporal method.
 ` },
     banks: {
       t: 'Analysing banks and insurers', d: 'why they are different, CAMELS in detail, capital, liquidity, insurers, combined ratio',
       x: String.raw`
+## From the ground up
+A shoe factory borrows money *in order to* buy leather. A bank borrows money in order to lend money: debt is not its financing but its *raw material*. That is why almost all the usual ratios fail. Leverage of ten is a catastrophe for the factory and very cautious for a bank. "Free cash flow" has no meaning if money is both raw material and product.
+
+**How does a bank earn money?** It takes deposits at 1.5%, lends at 5%, and pays from the difference for branches, employees and losses. Three things can go wrong, and each has its measure: customers do not repay (**asset quality**), interest rates change (**sensitivity**), depositors want their money (**liquidity**). Against all three there is a cushion: **capital**. Because it is thin, about 8 to 12% of the total, small errors in valuing loans have a large effect: if 2% of the loans are rotten without anyone having said so, a fifth of the capital is missing.
+
+**So look at provisions first.** Management *estimates* future losses, and reduces profit accordingly. In good years it is tempting to estimate low. Compare: provisions against actual write-offs; against non-performing loans; against competitors with similar customers. A sudden release of provisions improves profit just as an accounting change does.
+
+**Insurers** turn time around: they receive money first and learn the cost later. Between premium and claim lie months (car) or decades (life). The money invested in between (**float**) can bring a profit even if claims and costs exceed premiums. Two questions therefore: do they insure at a reasonable price (**combined ratio**), and are the reserves for claims that have not yet been settled large enough? Too small reserves are the insurer's version of embellished profits, and it takes years to notice.
+
 ## Why they are different
 Their assets are financial claims, their raw material is debt, and their failure affects everybody (**systemic importance**). They are therefore strictly supervised. EBITDA, free cash flow or debt/EBITDA make no sense for them.
 
@@ -726,10 +1046,32 @@ $$\text{combined ratio}=\text{loss ratio}+\text{expense ratio}$$
 Loss ratio = (claims + adjustment expenses) ÷ earned premiums; expense ratio = underwriting costs ÷ written premiums. Below 100%: profit from insurance alone. 68 + 29 = 97%. Above 100% only investment income saves. The **reserves** are an estimate: releases raise profit; look at the development of old claims. The industry has a cycle: hard market (high premiums), soft market.
 **Life and health:** long, predictable. Key points: difference between return and guaranteed rate, life expectancy, lapses, matching of maturities.
 Liquidity: for property insurers more important, since catastrophes come suddenly. Capital: risk-based requirement (RBC in the USA, Solvency II in Europe).
+
+## The most important figures of a bank
+!! Example
+Loans 700, securities 200, cash 100; deposits 850, bonds 70, equity 80. Interest income 48, expense 18, fees 12, costs 24, provisions 6, tax 3.
+Net interest margin $\frac{30}{900}=3.3\%$. Cost-income ratio $\frac{24}{42}=57\%$. Profit $30+12-24-6-3=9$: return on assets 0.9%, on equity 11.3%. Provisions 0.86% of loans. Leverage 12.5.
+Non-performing loans 21 (3%), allowance 12: coverage 57%. If only 40% of the remaining 21 is recovered: loss 12.6: slightly more than the allowance of 12.
+!!
+Tier 1, risk-weighted assets, LCR, NSFR :: Regulatory measures; see the chapters on bank regulation.
+Property and casualty :: Loss ratio + expense ratio = combined ratio. 97% means 3 cents of underwriting profit per euro. *Loss reserve development* shows whether earlier estimates were too low.
+Life insurance :: Long contracts, sensitive to interest rates, mortality and cancellation.
 ` },
     integrate: {
       t: 'Putting the analysis together', d: 'from question to decision, adjusting statements, extended DuPont, earnings from associates, segments, off-balance-sheet',
       x: String.raw`
+## From the ground up
+Knowing scales does not make a pianist, and calculating ratios does not make an analyst. The difference lies in having a *question*, following it through the documents, and drawing a conclusion that could turn out to be wrong. This part shows how the pieces come together.
+
+**Start with a doubt, not with a table.** "The return on capital is 22%, double that of competitors. Why?" There are only a few possible answers: the company is really better; it has old, depreciated machines; it has moved debts off the balance sheet; it capitalises less or more; it benefits from a one-off. Each answer leaves traces at a specific place, and you now know where to look. Someone who first calculates 40 ratios sees 40 numbers.
+
+**Make comparable before comparing.** Company A leases, B buys; A uses LIFO, B FIFO; A bought its brands, B built them; A has a 45% stake with debt inside. After adjustment the ranking is often reversed. It need not be exact: a rough correction in the right direction is better than an exact number on the wrong basis.
+
+**Look for contradictions.** Management says "demand is strong": why does stock rise? "Record profits": why is the credit line drawn? "Conservative financing": why are there 300 of guarantees in note 27? In a truthful story profit, cash, balance sheet and words fit together. In an embellished one something always protrudes, because it is difficult to change all four at once.
+
+**Finish with a decision.** The result of an analysis is not "ROE is 14%" but "I expect 11 to 13% in three years, because …; at the present price this means …; I would be wrong if …". Whoever does not state the last part has not finished.
+
+## In detail
 Single techniques are tools. A good analysis follows a question to the end.
 
 ## Six steps applied
@@ -776,6 +1118,15 @@ Example: a company sells receivables of 300 to a bank and is liable for losses. 
 If a standard changes (leases, revenue, credit losses), the figures change although the business does not. Prepare in advance: who is affected, are covenants endangered, how does the market react?
 
 > At the end there should be a recommendation of a few sentences: what I think, why, what it is worth, and what would prove me wrong.
+
+## A case in short
+!! Example
+Two hotel groups, Alpha and Beta. Reported: EBIT margin 18% and 12%; debt/EBITDA 1.5 and 3.4; return on capital 16% and 8%.
+*Adjustments.* Alpha rents its hotels on contracts below the disclosure limit and through a 49% company: imputed debt +900, EBITDA +120. Beta wrote off 200 of goodwill (one-off) and owns buildings bought long ago, worth 500 more than in the books.
+*After:* debt/EBITDA Alpha $\frac{600+900}{400+120}=2.9$; Beta $\frac{1{,}020}{300}=3.4$, but with property worth twice the debt. Return on capital Alpha 9%, Beta 9% before the write-off.
+*Conclusion:* the apparent quality of Alpha was mainly presentation. In a weak year Alpha must pay rent, while Beta can sell a hotel.
+!!
+Balance sheet adjustments most frequently needed: leases and guarantees as debt; excess cash deducted; receivables sold returned; pensions; associates separately; LIFO reserve added; goodwill considered with and without.
 ` },
   },
 });
