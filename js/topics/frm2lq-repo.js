@@ -37,7 +37,7 @@
     const s = slider(f.ctr, { label: 'Special spread (GC less special rate)', min: 0, max: 0.06, step: 0.0005, value: 0.015, format: p2 }, upd);
     const d = slider(f.ctr, { label: 'Days on special', min: 1, max: 120, step: 1, value: 30, format: n0 }, upd);
     function upd() {
-      const v = 100 * s.value * d.value / 360, y = v / 100 / 0.085;
+      const v = 100 * s.value * d.value / 360, y = v / 100 / 8.5;
       f.plot.innerHTML = '<div class="a"></div><div class="b"></div>';
       draw(f.plot.querySelector('.a'), { height: 150, x: { domain: [0, 120], label: 'Days', format: n0 }, y: { domain: [0, Math.max(0.05, 100 * s.value * 120 / 360) * 1.05], label: 'Advantage (million)', format: n1 }, series: [{ type: 'line', data: linspace(0, 120, 30).map(t => [t, 100 * s.value * t / 360]), color: C1, width: 3 }, { type: 'points', data: [[d.value, v]], color: C2, r: 7 }] });
       f.plot.querySelector('.b').innerHTML = table(['', 'Rate', 'Interest over the term'], [['Borrow with GC', p2(g.value), n3(100 * g.value * d.value / 360)], ['Borrow with this bond', p2(g.value - s.value).replace('-', '−'), n3(100 * (g.value - s.value) * d.value / 360).replace('-', '−')], ['Advantage', p2(s.value), n3(v)]], [2]);

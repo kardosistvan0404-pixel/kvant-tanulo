@@ -914,9 +914,9 @@ KT.subjects = [
       { id: 'repo', file: true, title: '14. Repurchase Agreements and Financing', keys: ['Mechanics', 'General and special', 'Haircuts', 'Crisis cases'] },
       { id: 'ltp', file: true, title: '15. Liquidity Transfer Pricing', keys: ['Zero cost', 'Average cost', 'Matched maturity', 'Contingent liquidity'] },
       { id: 'dollar', file: true, title: '16. The US Dollar Shortage in Global Banking', keys: ['Funding gap', 'Cross-currency', 'Crisis', 'Swap lines'] },
-      { id: 'cip', title: '17. Covered Interest Parity Lost', keys: ['FX swaps', 'The basis', 'Hedging demand', 'Limits to arbitrage'] },
-      { id: 'alm', title: '18. Risk Management for Changing Interest Rates', keys: ['Repricing gap', 'Duration gap', 'Net interest margin', 'Limits'] },
-      { id: 'illiquid', title: '19. Illiquid Assets', keys: ['Illiquid markets', 'Biases', 'Premiums', 'Portfolio choice'] },
+      { id: 'cip', file: true, title: '17. Covered Interest Parity Lost', keys: ['FX swaps', 'The basis', 'Hedging demand', 'Limits to arbitrage'] },
+      { id: 'alm', file: true, title: '18. Risk Management for Changing Interest Rates', keys: ['Repricing gap', 'Duration gap', 'Net interest margin', 'Limits'] },
+      { id: 'illiquid', file: true, title: '19. Illiquid Assets', keys: ['Illiquid markets', 'Biases', 'Premiums', 'Portfolio choice'] },
     ],
   },
   {
