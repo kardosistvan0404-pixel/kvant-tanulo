@@ -352,46 +352,6 @@ Securities serve as liquidity reserve, income, diversification, collateral, tax 
 | Rate expectations | shift by forecast: bold |
 Tax-exempt yield compared: $\frac{y}{1-t}$: 3% with tax 25% = 4%. Total return on early sale instead of yield. Duration of the portfolio as a counterweight to the loans.
 ` },
-    dealer: {
-      t: 'Runs: dealer banks, repo, dollar shortage', d: 'how a dealer bank fails, clearing bank, repo mechanics, haircut, special repo, dollar funding gap, swap lines, covered parity deviations',
-      x: String.raw`
-## How does a dealer bank die?
-Large dealer banks intermediate securities, derivatives, repo and act as prime brokers: enormous, collateralised, overnight. Darrell Duffie described the sequence:
-1. Loss or rumour. The bank *helps clients* to signal strength: loses cash.
-2. Derivative counterparties reduce exposure: ask for **novation** to others, more collateral, choose options in the money.
-3. **Prime brokerage** clients withdraw: their assets were used as collateral (*rehypothecation*): this funding vanishes.
-4. **Repo lenders** do not renew: fear of having to sell collateral.
-5. **Clearing bank** refuses intraday credit: payments stop: the end the same day.
-Bear Stearns, March 2008: liquidity from 18 to 2 billion in four days, *with* capital above the requirement.
-**Remedies:** central clearing, limits on rehypothecation, reform of tri-party repo, liquidity rules, resolution (living wills, **stay** on termination of derivatives), convertible capital.
-
-## Repo from the ground up
-Sale of a security with agreed repurchase at a higher price: economically a secured loan.
-$$\text{repurchase price}=\text{price}\cdot\left(1+r\,\frac{d}{360}\right)$$
-!! Example
-Bonds worth 10 million, haircut 2%: 9.8 million cash for 7 days at 4%: interest $9.8\text{m}\cdot0.04\cdot\frac{7}{360}=7{,}622$. If the bond falls by 3%: collateral 9.7: **margin call** of about 0.29 million.
-!!
-General collateral (GC) :: Any government bond: rate near the policy rate.
-Special :: A particular bond in demand (usually on-the-run): lender of the *bond* pays less interest: 2% instead of 4%: whoever is short pays for it. A special spread of 2% over 90 days makes the bond worth $2\%\cdot\frac{90}{360}=0.5$ more in price.
-Bilateral, **tri-party** (custodian manages collateral), cleared. Uses: financing, short selling, cash investment for money funds, collateral transformation, central bank policy.
-**Crises:** in 2008 haircuts on structured products rose from 5 to 45%: a run without queue. In September 2019 the overnight rate jumped from 2 to 10%, as reserves were scarce.
-MF Global (2011): **repo to maturity** with Italian and Spanish bonds: off the balance sheet, but margin on the balance sheet.
-
-## The dollar shortage
-European banks had built up dollar assets of thousands of billions before 2007, financed from three sources: interbank, central banks, and **currency swaps** (borrow in euros, exchange). The assets were long-term, funding short: a **maturity gap** of 1 to 6 trillion dollars.
-When money funds and swaps dried up in 2008: only offers with a high premium.
-**Central bank swap lines:** the Fed gives dollars against euros to the ECB, which lends them to banks: up to 580 billion in 2008, 450 in 2020. The credit risk is borne by the borrowing central bank.
-*Lesson:* measure liquidity **by currency**: a bank rich in euros can fail in dollars.
-
-## Why covered interest parity no longer holds
-$$F\ne S\,\frac{1+r_{USD}}{1+r_{EUR}}\ \Rightarrow\ \text{basis}=\text{cost of dollars via swap}-\text{direct cost}$$
-Before 2007 zero, since then −20 to −60 basis points for euro and yen, larger at quarter-ends.
-**Demand:** banks, insurers, pension funds hedge dollar assets; companies issue where it is cheap. **Limited supply:** arbitrage inflates the balance sheet and costs capital by the leverage ratio: with 3% capital × 10% required return = 30 basis points: below this it is not worth it.
-!! Example
-Basis −35 on 100 million for three months: gross gain $100\text{m}\cdot0.0035\cdot0.25=87{,}500$. Balance sheet cost 30 basis points: 75,000. 12,500 remain: "free lunch" with a bill.
-!!
-Consequence: hedging dollar assets is more expensive for Europeans and Japanese; the basis is a *thermometer* for tightness in dollars.
-` },
     funds: {
       t: 'Liquidity in investment funds', d: 'open-ended funds, first-mover advantage, buckets, redemption modelling, swing pricing, gates, stress tests, governance',
       x: String.raw`
