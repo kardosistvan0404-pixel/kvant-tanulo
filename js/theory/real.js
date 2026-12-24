@@ -10,6 +10,18 @@ KT.theory('real', {
     property: {
       t: 'Property: kinds, quadrants, leases', d: 'four quadrants, property types, lease forms, styles, value drivers, risks, role in the portfolio, due diligence',
       x: String.raw`
+## From the ground up
+Everybody has experience with property: as a tenant, owner, or child in a parental home. That is why it seems familiar, and this familiarity is deceptive. As an *investment* a building is something different from a home: a machine that turns space into rent. Whoever buys it should ask four questions: *Who pays the rent? For how long is it certain? What does it cost to keep the machine running? And who would buy it from me?*
+
+**Each building is unique.** No two are at the same place. From this follows nearly everything: no exchange, each sale negotiated, months to complete, costs of 3 to 8%, appraisals instead of prices. It cannot be divided or moved. If the area deteriorates, the building can't run away. The old saying "location, location, location" means: you can renovate a building, but not its surroundings.
+
+**Between a bond and a share.** A building let for 15 years to a government office is economically a bond with a brick attached. An empty office tower that is to be converted into flats is a start-up. In between lies the whole scale: **core** (let, central, boring: 5 to 7%), **core-plus**, **value-added** (something needs to be done: 10 to 13%), **opportunistic** (development, vacancy, crises: above 15%, or nothing). The return comes in the first case mainly from rent, in the last nearly entirely from the increase in value.
+
+**What does the tenant pay for?** In a *gross lease* the owner pays heating, taxes, repairs; in a *net lease* the tenant. The difference decides who suffers from inflation. In shops part of the rent is often linked to sales: the owner is a silent partner in the business.
+
+**Four ways in:** own building (private equity), listed property company (public equity), mortgage (private debt), mortgage-backed bonds (public debt). The same building, four quite different investments.
+
+## In detail
 Property is the largest asset class in the world and also the oldest. Its special features explain almost everything about it: every building is **unique** and **immovable**, costs a lot per unit, needs management, is traded rarely, with high costs (3 to 8%), and is usually financed with debt.
 
 ## Four quadrants
@@ -53,10 +65,32 @@ Building 100, NOI 6, value +2. Return without debt 8%. With 60 debt at 5%: $6+2-
 ## Due diligence
 Leases (terms, payment record), costs, title and encumbrances, environment (contaminated ground: costs can exceed value), technical condition, permits, taxes, insurance, market, tenants' credit.
 **Indexes:** appraisal-based (smooth), transaction-based, listed: see smoothing. Economic cycle: demand reacts at once, supply years later: hence **property cycles** with exaggerations both ways.
+
+## What moves the value?
+!! Example
+Office building: rent 200 a year, costs 60, net 140; market yield 5.6%: value 2,500. Mortgage 1,500 at 4.5%.
+*Rents +3%, costs +3%:* net 144.2: +75. *Yield +0.5 points:* $\frac{140}{0.061}=2{,}295$: −205: with own capital of 1,000: **−20%**. *A tenant with 15% of the space leaves:* −30: net 110: −536, until re-let.
+Interest rates and vacancy count far more than annual rent increases.
+!!
+Types: offices (long leases, cyclical), retail (threatened by e-commerce), logistics (benefits from it), residential (short leases, stable), hotels (contract for one night: highest cyclicality), special: data centres, student housing, health care.
 ` },
     value: {
       t: 'Valuing property', d: 'income approach, capitalisation rate, discounted cash flow, cost and sales comparison, debt service, development',
       x: String.raw`
+## From the ground up
+What is a block of flats worth? The owner says "2.4 million", the buyer "1.9", the bank "2.0". All three have calculated, and none has lied. A valuation is an opinion with reasons. It helps to know the three kinds of reasons.
+
+**"What does it earn?"** The most important for anything that is let. Take the rent that would be received with full occupancy; deduct expected vacancy; deduct running costs. *Do not* deduct loan interest or income tax: they belong to the owner, not to the house. What remains is the **net operating income (NOI)**. Divide by the yield at which comparable buildings are being sold (**cap rate**). A cap rate of 5% means: buyers pay 20 years' net income. It's low if income is safe and expected to grow, and high if it's uncertain.
+
+**"What would it cost to build it anew?"** Land + construction − wear and tear. Wear isn't only physical: a layout from 1965 is *functionally* obsolete, a motorway next door is *external* obsolescence. This method is suitable for schools and fire stations, for which there is no rent, and sets an upper limit: nobody pays 3 million for something they could build for 2.5.
+
+**"What did the neighbours fetch?"** Take four sales, adjust for size, age, location, date. Best for ordinary houses, useless in a market with no sales.
+
+**The most dangerous line is the last one.** In a ten-year calculation half of the value or more comes from the *sale at the end*. If the exit yield is set at 5.0 instead of 5.5%, value increases by around 5 to 6%, without anything having happened. A sound rule: exit yield somewhat *above* today's, as the building will then be ten years older.
+
+**The bank calculates differently**: not "what is it worth?" but "does the rent cover interest and repayment, even if it falls by 20%?".
+
+## In detail
 Three questions a buyer can ask: *What does it earn? What would it cost to build? What did the neighbours pay?*
 
 ## Income approach
@@ -106,10 +140,30 @@ The bank lends the *smaller* of the amounts from all conditions. $NOI=600$, requ
 
 ## Development
 Value on completion − costs − developer's profit = **residual value of the land**. Leverage in the plain sense: value 100, costs 80, land 10 (profit 10). Value −10% → profit 0.
+
+## Everything on one page
+!! Example
+20 flats at 900 a month: 216,000. Vacancy 5%: −10,800. Other income 4,000. Costs 62,000. **NOI 147,200**. Cap rate 6.0%: **2.45 million**. Per flat 122,667.
+*Bank:* maximum 65% of value: 1.59 million; or debt service coverage 1.30: $\frac{147{,}200}{1.30}=113{,}230$ a year; with 5.5% interest and 25 years: annuity factor 13.41: **1.52 million**: the smaller amount applies.
+*Buyer:* own money 0.93 million; cash flow after debt service $147.2-113.2=34.0$: **3.7%** cash return in the first year. Everything else must come from repayment and appreciation.
+!!
+Net initial yield, equivalent yield, reversionary value :: If current rents are below the market: value today's rent until the lease expires, and the higher one from then on separately.
 ` },
     reit: {
       t: 'REITs and other listed property', d: 'structure, kinds, NAVPS, FFO, AFFO, dividend model, premium to NAV, advantages and disadvantages, choosing a vehicle',
       x: String.raw`
+## From the ground up
+You have 2,000 euros and would like to own a shopping centre. With a million you could at least buy a small building; with 2,000 you can't. Unless 100,000 people like you pool their money. This is the idea of the **REIT** (1960): a listed company that owns property, passes on practically all its profits and in return pays no corporate tax. A property share for everyone, tradable in seconds.
+
+**What rules does the state demand in exchange for the tax privilege?** Most income must come from property, most assets must be property, at least 90% (in some countries less) of taxable profit must be distributed, and there must be many shareholders. This has a consequence: a REIT can hardly retain profit. Every expansion needs fresh money: new shares or loans. A REIT whose shares are expensive can therefore grow cheaply; one with cheap shares is trapped.
+
+**Why isn't net income suitable?** Accountants depreciate buildings over 40 years as though they were lorries. But well-maintained buildings usually don't lose value. Profit thus appears too low. So one adds depreciation back and removes gains from sales: **FFO** (funds from operations). Then deduct what is really needed for maintenance and new tenants: **AFFO**: the amount that could be distributed in the long run.
+
+**Is it property or a share?** In the short run a share: it fluctuates with the stock exchange, twice as strongly as the buildings appear to. In the long run property: over five years and more the results approach those of directly owned buildings, minus smoothing. Listed prices react *first*: when REITs fall by 25%, appraisals follow a year later. Whoever considers one "more volatile" than the other often only compares a fast with a slow thermometer.
+
+**Premium or discount?** If the share trades 20% below the value of the buildings, the exchange says either: "your appraisals are outdated", or "your management costs more than it brings".
+
+## In detail
 A **real estate investment trust** is a company that owns property and passes on almost all profit. In return it pays no corporate tax. Conditions (roughly the same everywhere): at least 75% of assets and income from property, distribution of 90% of taxable profit, dispersed ownership.
 
 ## Kinds
@@ -153,10 +207,30 @@ In the short term REITs behave like shares, over more than three to five years l
 **Risks:** interest (financing and comparison with bonds), little retained profit → dependent on the capital market, concentration in a type, development, leverage (debt/EBITDA 5 to 7), governance (external management paid by size).
 
 **Which vehicle?** Small amount, liquidity, broad → REIT. Control, tax planning, own knowledge → direct. Access to value-added strategies → fund. Debt instead of equity if values seem high: mortgages end with a loss only after equity has been used up.
+
+## From profit to value per share
+!! Example
+REIT: net income 40; depreciation 65; gain on sales 8; FFO $40+65-8=97$; maintenance 14; straight-line rent adjustment 3: AFFO **80**. 50 million shares: 1.60 a share. Peers trade at 17 to 19 times AFFO: 27 to 30.
+*Net asset value:* NOI 150, cap rate 6%: 2,500 + cash 50 − debt 1,000 = 1,550: 31.0 a share. Price 26: 16% discount to NAV, 16.3 times AFFO. Dividend 1.35: yield 5.2%, payout 84% of AFFO: sustainable.
+!!
+Kinds :: Equity REIT (owns buildings), mortgage REIT (owns loans, highly leveraged, sensitive to interest rates), hybrid.
+UPREIT :: Structure allowing owners to contribute buildings for units without immediate tax.
 ` },
     develop: {
       t: 'Land and development as options', d: 'undeveloped land, exchange options, tree valuation, when to build, abandonment, multi-stage projects',
       x: String.raw`
+## From the ground up
+Next to a train station there is an empty plot. Every day thousands of people pass by and shake their heads: "Why does nobody build there?" Perhaps the owner is not stupid but patient. Today a building with 40 flats would be worth it. But if the new university comes, a tower of 200 would be possible, and whoever has built the small one can no longer build the large. **An empty plot is an option:** the right, but not the duty, to build at the moment and in the form which are best.
+
+**Everything familiar from share options returns.** The *underlying* is the value of the finished building. The *strike price* is the construction cost. The *term* is unlimited, or until the permit expires. *Volatility* is uncertainty in the property market. And like every option it gains value from uncertainty: if prices may double or halve, the owner builds in the first case and does nothing in the second.
+
+**When should you build?** Not when the building is worth slightly more than it costs! Through building you give up the option. Only when the gain from building is greater than the value of waiting is it right. With high uncertainty a building should be worth perhaps one and a half times its cost before one starts. What argues against waiting: lost rent, property taxes, a competitor who builds next door first.
+
+**This explains a puzzle:** why booms last so long and then too much is built. As soon as prices exceed the threshold, *all* owners exercise their options at the same time; two years later all the buildings are finished together, and demand has cooled.
+
+**What makes development risky in practice?** Permit, contaminated soil, construction costs, delays, financing costs, tenants. Each stage passed (land secured, permit obtained, let in advance) removes uncertainty and raises value: that is where experienced developers earn their money.
+
+## In detail
 An empty plot earns nothing and costs tax. Why is it worth anything? Because it contains the *right* to build, when it is worthwhile. That is a **call option**: the underlying is the finished building, the exercise price is the cost of construction, and it (almost) never expires.
 
 ## In one step
@@ -197,10 +271,30 @@ Application for permission costs 3, probability of success 60%, after a year. Wi
 ## Caution in application
 The building value is not a traded price: volatility can only be estimated (15 to 25% for individual buildings, more than indexes show). Development needs management; financing costs, delays. Land is **beta-rich**: a call has a multiple of the elasticity of the building: return on land fluctuates 2 to 5 times as much. Long-term returns of pure land speculation are, after taxes and costs, modest: options lose time value.
 Land banking is suitable for those with patience, no debts, and influence over permits.
+
+## Valuing a plot by a tree
+!! Example
+Building worth 100 today, in a year 130 or 80; cost 90 (constant); riskless 4%; rent forgone ignored.
+*Build now:* $100-90=10$. *Wait:* $130-90=40$ or 0. Risk-neutral probability: building value grows at 4%: $\frac{104-80}{50}=0.48$. Value of waiting $\frac{0.48\cdot40}{1.04}=18.5$. So: **wait**; the land is worth 18.5, not 10.
+If the finished building would bring rent of 6 a year: $p=\frac{98-80}{50}=0.36$: 13.8: still waiting. With rent of 12: $p=0.24$: 9.2: build now.
+!!
+Residual land value :: Sales value − construction − financing − developer's profit = maximum price for the land: with 100 sale, 70 costs, 15 profit: 15 for land; if sales prices fall by 10%: 5: **−67%**. Land is a leveraged bet on property prices.
 ` },
     natural: {
       t: 'Timber, farmland and natural resources', d: 'biological growth, valuation, returns, options, risks, carbon, indexes, resource companies, water',
       x: String.raw`
+## From the ground up
+While you sleep, a tree grows. It does that in recessions too, and it doesn't know what an interest rate is. A forest that grows by 3% a year has therefore a source of return that is independent of any human mood. Moreover, thick trunks are worth more per cubic metre than thin ones (paper → pallet → furniture). When the price of timber is low, you simply don't cut: the "stock" in the forest continues to grow. No factory in the world has a warehouse whose contents increase and improve by being stored.
+
+**Three sources** thus make up the return of **timberland**: biological growth (the largest part, about 60%), changes in timber price, and the change in value of the land. **Farmland** is similar, but the harvest can't wait: wheat must be taken in August. In return the soil doesn't wear out if treated well, and food is always needed. Rent (safe) or sharing in the harvest (more chance and risk): the owner chooses.
+
+**What can go wrong?** Fire, storm, beetles, drought: a fire doesn't merely destroy a year's income but forty years of growth. Politics: land belongs to a country, and countries like to protect their soil from foreign owners. Long duration: a planted oak is harvested by the grandchildren. And: hardly anybody buys a forest within a week.
+
+**What new sources are there?** Forests bind CO₂; one can be paid for *not* cutting. Whether the certificates are worth something depends on three questions: would the forest have remained standing anyway (**additionality**)? Will it still be there in 50 years (**permanence**)? Is it simply being felled next door instead (**leakage**)? In addition hunting leases, wind turbines, water rights.
+
+**Raw materials in the ground** (oil, copper) are different: they don't grow. A mine is a warehouse with an option: extract when the price is worthwhile, wait when it isn't.
+
+## In detail
 Trees and wheat grow regardless of the stock market. This **biological growth** is the core of the return, independent of mood.
 
 ## Timberland
@@ -240,10 +334,32 @@ Reported correlations with shares near zero are partly smoothing: appraisals onc
 | Resource shares | dividends | medium | high | company, shares |
 
 Climate change: higher growth from CO₂ in places, more fire and drought elsewhere. **Regional diversification** is the only cheap protection.
+
+## When to cut a tree?
+$$\text{cut when growth in value}\le r\ (\text{plus cost of the occupied land})$$
+!! Example
+A stand grows in value: at age 20: 9% a year; 30: 6%; 40: 3.8%; 50: 2.2%. Required return 5%. Cut at about 35 years, since after that the money would earn more elsewhere. If land for replanting is valuable, a little earlier (Faustmann). If the rate falls to 3%: about 45: *low interest rates make forests older*.
+If the timber price is 20% below normal this year and expected to return: waiting brings $3.8+$ several per cent: an additional option.
+!!
+!! Example: farmland
+Hectare 9,000; yield 7 tonnes at 210 = 1,470; costs 1,130; profit 340: 3.8%. Rent instead: 270: 3.0%, certain. If the price falls by 15%: profit 120: own cultivation is leveraged on the price of grain.
+!!
 ` },
     infra: {
       t: 'Infrastructure', d: 'economic and social, regulation, stages, public–private partnership, project finance, valuation, debt, risks, listed',
       x: String.raw`
+## From the ground up
+Without the water pipe no house is worth anything, without the bridge the village is cut off. **Infrastructure** is what everything else rests on. As an investment its appeal can be explained in one sentence: *people use it in recessions too, and nobody builds a second one next to it.*
+
+**From these two properties** follow the financial ones. Stable demand + monopoly = predictable income, often for decades and frequently linked to inflation. Therefore much debt can be borne (60 to 80%). But a monopoly can't simply charge what it likes: the state sets the rules. *So the most important risk of infrastructure isn't economic but political.*
+
+**Three kinds of income.** *Availability*: the state pays so that the hospital stands there, regardless of how many patients come: close to a government bond. *Regulated*: the authority determines a permitted return on invested capital; every five years new negotiation. *Demand-dependent*: toll road, airport: here the investor bears the economy, and in 2020 airports learned what −90% means.
+
+**Three ages.** *Greenfield*: nothing there yet: construction and permit risk, no income for years: 12 to 15%. *Brownfield*: in operation, needs expansion. *Secondary stage*: finished, runs, brings in money: 6 to 9%. Each step makes the investment safer and the return smaller. Whoever builds and then sells earns the difference.
+
+**Why do states do this at all?** They lack money, or hope that private firms will build more punctually. In a **public–private partnership** a consortium designs, builds, finances and operates for 25 years, and then returns the asset. Good for the state if the risk really passes to the private sector and is priced fairly. Bad if profits are private and, in an emergency, losses public.
+
+## In detail
 Roads, pipelines, power grids, hospitals, data networks: assets without which others cannot function.
 
 ## Features
@@ -286,10 +402,30 @@ Discounted cash flow over the concession: discount rates 7 to 9% for core equity
 Political and regulatory (tariffs, retroactive reductions of subsidies in Spain, 2010 to 2013), construction, demand (toll roads: forecasts on average 20 to 30% too high: **winner's curse** in tenders), refinancing, technology, environment, currency, reputation.
 **Listed infrastructure:** liquid, but share-like in the short run (beta 0.6 to 0.8). Open and closed funds, direct with co-investors.
 **Inflation:** protected only if tariffs are indexed *and* costs do not rise faster.
+
+## A toll road from above
+!! Example
+Construction costs 500; debt 350 at 5% (25 years, annuity 24.8); income from year 1: 55, rising with inflation 2%; operating costs 15 (+2%); concession 30 years.
+First year: $55-15=40$; debt service coverage $\frac{40}{24.8}=1.61$; for owners 15.2 on 150: 10.1%. In year 10: 47.8 − 24.8 = 23.0. After year 25 everything belongs to the owners. Internal rate of return around 14%.
+*Traffic 25% lower:* income 41, $41-15=26$: coverage 1.05: just enough; owners receive almost nothing for years. *That is why banks demand 1.3 to 1.5 in the basic case.*
+!!
+Regulated asset base (RAB) :: Permitted profit = asset base × allowed rate. If the authority lowers it from 6.5 to 5.0%, profit falls by 23%.
+Listed infrastructure :: Shares of operators: liquid, but contains more stock exchange than bridge.
 ` },
     ip: {
       t: 'Intellectual property, art and commodity producers', d: 'exhaustible intangibles, films, patents, music, R&D as option, art as an investment, producers versus commodities',
       x: String.raw`
+## From the ground up
+What is a song worth? It's made of nothing, weighs nothing, and can be copied for free. Without law it would be worth zero to its author. **Intellectual property** is an invention of lawyers: the state grants a temporary monopoly to ideas, so that it's worthwhile having some. Its value is thus *the additional income which the exclusive right brings*, for as long as it lasts.
+
+**The special feature is the ageing.** A patent has an expiry date; the day after, generics cost a tenth. A film earns 80% of its income in the first months. A song by contrast fades: 100 in the first year, 40, 20, and then stays at 8 for decades, because people love the music of their youth. For buyers of music catalogues it is this *long tail* that counts: it depends little on the economy, more on the behaviour of streaming providers.
+
+**Why is it hard to value?** The distribution of successes is extremely lopsided. Of ten films six make a loss, three break even, and one pays for everything. Of ten thousand substances one becomes a medicine. An average value tells you little about an individual one. So buy *portfolios*, or things whose success has already been proven (less upside, more certainty). Research itself is a chain of options: after each phase one may stop.
+
+**Art** is even stranger: it brings no income, costs insurance and storage, and its price depends on two people wanting it on the same evening. Long-term studies show returns of around 3 to 5% above nothing: less than shares, more than inflation, *before* auction costs of 20 to 30% in total. Lists of dazzling results contain only what was sold: what nobody wants doesn't come to auction (**selection**). The additional "return" is hanging on the wall and called joy.
+
+**Shares of mines and oil companies** are only partly a bet on raw materials: they have debts, costs, managers and have often hedged their sales.
+
 ## Intellectual property (IP)
 Intangible assets protected by law: **patents** (20 years), **copyright** (life + 70 years), **trademarks** (renewable), trade secrets. *Unbundled*: separated from the company and traded alone.
 **Life:** most IP is worthless at the start, few items become valuable, and all eventually decline: technology is overtaken, songs are forgotten, protection ends.
@@ -319,6 +455,15 @@ Correlation with the commodity 0.3 to 0.7; with shares likewise. **Midstream** (
 Hedging policy: a producer that has sold forward gives investors no exposure to the price.
 
 > Common to all: the return consists of *income from use* and of *change in price*, and the second is hardly predictable. Who pays for the first?
+
+## What is a catalogue worth?
+!! Example
+Song catalogue: income last year 1.0 million; decline 8% a year for 5 years, then 2%; costs 10%; required return 9%.
+Years 1 to 5: 0.828; 0.762; 0.701; 0.645; 0.593 → present value 2.78. From year 6: $\frac{0.593\cdot0.98}{0.09+0.02}=5.28$ at the end of year 5 → 3.43. Total **6.2 million** = 6.2 times annual income. If streaming grows by 3% instead of −2% later on, the second part becomes $\frac{0.593\cdot1.03}{0.06}=10.2$ → 6.6: total 9.4. The *long-term rate* is worth more than all the hits of the past year.
+!!
+!! Example: patent as an option
+Phase I costs 5, success 60%; phase II 20, 35%; phase III 80, 60%; approval worth 700. Backwards: before III: $0.6\cdot700-80=340$; before II: $0.35\cdot340-20=99$; before I: $0.6\cdot99-5=54$ (without discounting). Overall probability only 12.6%, and yet worthwhile.
+!!
 ` },
   },
 });
