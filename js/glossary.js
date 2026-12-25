@@ -46,6 +46,12 @@
     LOCAL = { own: !!o.lang && o.lang !== 'hu', defs: o.defs || {}, terms: o.terms || [],
       rules: (o.symbols || []).map(([re, key]) => [new RegExp(re, 'g'), () => key]) };
   }
+  // Hatókörök: ha egy oldalon több fejezet szakaszai állnak (js/explore.js), minden blokk a saját magyarázatait mutatja.
+  // scope(név, készlet) eltárolja a készletet; a [data-gscope=név] elemben az érvényes, a vezérlők mozgatásakor is.
+  const SCOPES = {};
+  const scope = (name, o) => { if (!SCOPES[name]) { const prev = LOCAL; setLocal(o); SCOPES[name] = LOCAL; LOCAL = prev; } return name; };
+  function useScope(el) { const s = el && el.closest && el.closest('[data-gscope]'); if (s && SCOPES[s.dataset.gscope]) LOCAL = SCOPES[s.dataset.gscope]; }
+  ['pointerdown', 'mouseover', 'focusin', 'input', 'click', 'keydown'].forEach(e => document.addEventListener(e, ev => useScope(ev.target), true));
   function define(key) {
     if (LOCAL.defs[key]) return LOCAL.defs[key];
     if (LOCAL.own) return null;
@@ -170,5 +176,5 @@
   document.addEventListener('click', e => { const t = findT(e); if (t) show(t); else hide(); });
   window.addEventListener('scroll', hide, { passive: true });
 
-  KT.glossary = { preprocess, decorateTerms, define, setLocal };
+  KT.glossary = { preprocess, decorateTerms, define, setLocal, scope };
 })();

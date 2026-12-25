@@ -1,4 +1,4 @@
-/* Egyoldalas navigáció: #/ főoldal, #/tárgy, #/tárgy/téma */
+/* Egyoldalas navigáció: #/ főoldal, #/tárgy, #/tárgy/téma[/szakasz], és #/topics... a témák szerinti fa (js/explore.js) */
 (function () {
   const $ = id => document.getElementById(id);
   // Egy téma kész, ha a data.js-ben "file: true" jelölést kapott; a fájlja (js/topics/<tárgy>-<téma>.js)
@@ -9,10 +9,12 @@
     const key = s.id + '/' + t.id;
     if (KT.topics[key] || !t.file) return Promise.resolve();
     return loading[key] || (loading[key] = new Promise((res, rej) => {
-      const sc = document.createElement('script'); sc.src = `js/topics/${s.id}-${t.id}.js`;
-      sc.onload = res; sc.onerror = rej; document.body.appendChild(sc);
-    }).then(() => KT.loadTheory && KT.loadTheory(key)));
+      const sc = document.createElement('script'); sc.src = `js/topics/${(KT.topicPacks || {})[key] || s.id + '-' + t.id}.js`;
+      sc.onload = res; sc.onerror = e => { delete loading[key]; rej(e); }; document.body.appendChild(sc);
+    }));
   }
+  // egy fejezet adatainak betöltése a témák szerinti fához
+  KT.loadTopic = (key, sid, tid) => { const s = KT.subjects.find(x => x.id === sid); return loadTopic(s, s.topics.find(x => x.id === tid)); };
   // témaoldalak közös kiegészítő stílusai
   if (!document.querySelector('link[href="css/topics.css"]')) {
     const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/topics.css'; document.head.appendChild(l);
@@ -29,9 +31,14 @@
   }
   KT.renderMath = renderMath;
 
+  // a két navigáció közti váltás oda visz vissza, ahol a felhasználó a másikban utoljára járt
+  const back = { cert: '', topic: 'topics' };
   function sidebar(route) {
     const nav = $('sidebar');
-    nav.innerHTML = KT.subjects.map(s => `
+    const byTopic = route[0] === 'topics', en = document.documentElement.lang === 'en';
+    nav.innerHTML = `<div class="side-mode" role="group"><a href="#/${byTopic ? back.cert : ''}" ${byTopic ? '' : 'aria-current="true"'}>${en ? 'By certificate' : 'Tárgyak szerint'}</a><a href="#/${byTopic ? 'topics' : back.topic}" ${byTopic ? 'aria-current="true"' : ''}>${en ? 'By topic' : 'Témák szerint'}</a></div>`;
+    if (byTopic) { KT.explore.sidebar(nav, route); return; }
+    nav.innerHTML += KT.subjects.map(s => `
       <details ${route[0] === s.id ? 'open' : ''}>
         <summary>${s.title}</summary>
         <ul>${s.topics.map(t => `<li><a href="#/${s.id}/${t.id}" class="${isDone(s, t) ? '' : 'todo'} ${route[0] === s.id && route[1] === t.id ? 'active' : ''}">
@@ -41,14 +48,17 @@
   }
 
   function home(c) {
+    const en = document.documentElement.lang === 'en';
     const total = KT.subjects.reduce((a, s) => a + s.topics.length, 0);
     const done = KT.subjects.reduce((a, s) => a + s.topics.filter(t => isDone(s, t)).length, 0);
     c.innerHTML = `<h1>Kvant tanuló</h1>
-      <p class="lead">Saját vizsgafelkészítő jegyzet: fogalmak, képletek és interaktív ábrák tárgyanként.</p>
-      <p class="meta">${done} / ${total} téma kidolgozva. A zöld pöttyös témák készek, a többinél egyelőre a kulcsfogalmak listája látszik.</p>
+      <p class="lead">${en ? 'Study notes with concepts, formulas and interactive charts. Two ways lead through the same material.' : 'Saját vizsgafelkészítő jegyzet: fogalmak, képletek és interaktív ábrák. Ugyanaz a tananyag kétféle úton járható be.'}</p>
+      <a class="card way" href="#/topics"><h3>${en ? 'By topic' : 'Témák szerint'}</h3><p>${en ? 'One tree of instruments and ideas: every kind of bond, option, fund or risk with its pricing, value, risk and risk management, combined from CFA, FRM, CAIA and the university courses.' : 'Egyetlen fa eszközök és fogalmak szerint: minden kötvényfajta, opció, alap és kockázat a maga árazásával, értékével, kockázatával és kockázatkezelésével, a CFA, FRM, CAIA és az egyetemi anyag összevonásával (angolul).'}</p></a>
+      <h2>${en ? 'By certificate' : 'Tárgyak szerint'}</h2>
+      <p class="meta">${en ? `${done} of ${total} chapters are ready.` : `${done} / ${total} téma kidolgozva. A zöld pöttyös témák készek, a többinél egyelőre a kulcsfogalmak listája látszik.`}</p>
       <div class="cards">${KT.subjects.map(s => {
         const d = s.topics.filter(t => isDone(s, t)).length;
-        return `<a class="card" href="#/${s.id}"><h3>${s.title}</h3><p>${s.desc}</p><div class="meta">${s.topics.length} téma · ${d} kész</div></a>`;
+        return `<a class="card" href="#/${s.id}"><h3>${s.title}</h3><p>${s.desc}</p><div class="meta">${en ? `${s.topics.length} chapters` : `${s.topics.length} téma · ${d} kész`}</div></a>`;
       }).join('')}</div>`;
   }
 
@@ -80,11 +90,14 @@
     const c = $('content');
     const s = KT.subjects.find(x => x.id === r[0]);
     const t = s && s.topics.find(x => x.id === r[1]);
+    if (r[0] === 'topics') { topicTree(c, r); return; }
+    if (KT.explore.leave) KT.explore.leave();
+    back.cert = r.join('/'); shown = '';
     sidebar(r);
     c.lang = (s && s.lang) || 'hu';
-    if (t && t.file && !KT.topics[s.id + '/' + t.id]) {
+    if (t && t.file && !loaded[s.id + '/' + t.id]) {
       c.innerHTML = '<p class="meta">Betöltés…</p>';
-      loadTopic(s, t).then(route, () => { c.innerHTML = '<p>A téma betöltése nem sikerült. Frissítsd az oldalt.</p>'; });
+      loadTopic(s, t).then(() => KT.loadTheory && KT.loadTheory(s.id + '/' + t.id)).then(() => { loaded[s.id + '/' + t.id] = 1; route(); }, () => { c.innerHTML = '<p>A téma betöltése nem sikerült. Frissítsd az oldalt.</p>'; });
       return;
     }
     if (t) topic(c, s, t); else if (s) subject(c, s); else home(c);
@@ -94,6 +107,28 @@
     if (t && KT.glossary) KT.glossary.decorateTerms(c);
     $('sidebar').classList.remove('open');
     window.scrollTo(0, 0);
+    const sec = t && r[2] && document.getElementById(r[2]); if (sec) sec.scrollIntoView();
+    if (t && t.file) treeLinks(c, s.id + '/' + t.id);
+  }
+
+  // a témák szerinti fa (js/explore.js) első megnyitáskor töltődik be
+  const loaded = {}; let shown = '';
+  function topicTree(c, r) {
+    back.topic = r.join('/'); c.lang = 'en'; $('sidebar').classList.remove('open');
+    const key = location.hash; shown = key;
+    if (!KT.explore.worlds.length) c.innerHTML = '<p class="meta">Loading…</p>';
+    KT.explore.load().then(() => shown === key && KT.explore.route(c, r, () => sidebar(r))).then(p => {
+      if (!p || shown !== key) return;
+      $('crumbs').textContent = ['By topic', ...p].join(' › '); document.title = [...p].reverse().concat('Kvant tanuló').join(' · ');
+    }).catch(() => { c.innerHTML = '<p>The topic tree could not be loaded. Please reload the page.</p>'; });
+  }
+  // fejezetoldalon: hol van ugyanez az anyag a témák szerinti fában
+  function treeLinks(c, id) {
+    const key = location.hash;
+    KT.explore.load().then(() => {
+      const at = c.querySelector('.hint') || c.querySelector('.chips') || c.querySelector('.hero'), h = KT.explore.backlinks(id);
+      if (h && at && location.hash === key && !c.querySelector('.x-back')) at.insertAdjacentHTML('afterend', `<p class="x-back"><span>${c.lang === 'hu' ? 'Ugyanez témák szerint' : 'The same by topic'}</span>${h}</p>`);
+    }).catch(() => {});
   }
 
   $('menuBtn').addEventListener('click', () => $('sidebar').classList.toggle('open'));

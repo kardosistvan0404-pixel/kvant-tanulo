@@ -155,13 +155,19 @@
     });
   }
 
+  const fill = h => h.replace(/<viz ([\w-]+)>/g, '<div class="viz" id="viz-$1"></div>').replace(/<deal ([\w-]+)>/g, '<div class="deal" data-deal="$1"></div>');
+  const para = h => /^\s*(<(p|ul|ol|table|div)|\$\$)/.test(h) ? h : `<p>${h}</p>`;
+  const steps = st => `<ol class="steps">${st.map(([t, h]) => `<li><b>${t}</b>${para(h)}</li>`).join('')}</ol>`;
+  const card = (tag, q, sum, body) => `<div class="qa"><div class="qa-q"><span class="qa-n">${tag}</span><div>${q}</div></div><details><summary>${sum}</summary>${body}</details></div>`;
+  const qaCard = ([q, a, k], j) => card('T' + (j + 1), q, 'Sample answer', para(a) + `<ul class="qa-k">${k.map(x => `<li>${x}</li>`).join('')}</ul>`);
+  const probCard = ([t, q, st], j) => card('P' + (j + 1), `<b>${t}.</b> ${q}`, 'Step-by-step solution', steps(st));
+  const mcqCard = ([q, a, ok, e]) => `<div class="mcq" data-ok="${ok}"><p>${q}</p>${a.map(x => `<button>${x}</button>`).join('')}<div class="ans">${e}</div></div>`;
+  // egy szakasz vagy kérdés önállóan is megjeleníthető (js/explore.js)
+  KT.chapterParts = { fill, question: (o, j) => qaCard(o.qa[j], j), problem: (o, j) => probCard(o.probs[j], j), mcq: (o, j) => mcqCard(mixOptions(o.id, o.mcq)[j]) };
+
   function build(o) {
     const S = o.sum;
     const sec = (id, i, h, body) => `<section class="sec" id="${id}"><h2><span class="num">${i}</span>${h}</h2>${body}</section>`;
-    const fill = h => h.replace(/<viz ([\w-]+)>/g, '<div class="viz" id="viz-$1"></div>').replace(/<deal ([\w-]+)>/g, '<div class="deal" data-deal="$1"></div>');
-    const para = h => /^\s*(<(p|ul|ol|table|div)|\$\$)/.test(h) ? h : `<p>${h}</p>`;
-    const steps = st => `<ol class="steps">${st.map(([t, h]) => `<li><b>${t}</b>${para(h)}</li>`).join('')}</ol>`;
-    const card = (tag, q, sum, body) => `<div class="qa"><div class="qa-q"><span class="qa-n">${tag}</span><div>${q}</div></div><details><summary>${sum}</summary>${body}</details></div>`;
     const tail = [['qa', 'Sample answers'], ['calc', 'Worked problems'], ['test', 'Test'], ['sum', 'Summary']].filter(([k]) => k !== 'calc' || o.probs);
     const deep = KT.theoryHtml ? KT.theoryHtml(o.id) : '';  // részletes elmélet a 0. szakasz után (js/theory.js)
     let i = o.secs.length;
@@ -172,12 +178,12 @@
     <p class="hint">Tip: hover over a symbol in a formula or a term with a dotted underline to see its definition. On a phone, tap it.</p>
     ${o.secs.map(([id, , h, body], k) => sec(id, k, h, fill(body)) + (k === 0 && deep ? sec('theory-detail', '+', 'Theory in detail', deep) : '')).join('\n')}
     ${sec('qa', i++, 'Theory questions with sample answers', `<p>Answer in your own words first, then open the sample answer. A good answer has four parts: <b>definition, reason, example, limitation.</b></p>
-      <div class="qa-list">${o.qa.map(([q, a, k], j) => card('T' + (j + 1), q, 'Sample answer', para(a) + `<ul class="qa-k">${k.map(x => `<li>${x}</li>`).join('')}</ul>`)).join('')}</div>`)}
+      <div class="qa-list">${o.qa.map(qaCard).join('')}</div>`)}
     ${o.probs ? sec('calc', i++, o.probTitle || (o.level === 'III' ? 'Constructed response problems' : 'Worked problems'), `<p>${o.probIntro || (o.level === 'III' ? 'At Level III about half of the points come from written answers. Write yours first: do exactly what the command word asks (calculate, determine, justify, discuss), show the calculation, and give one clear reason. The solution shows what earns the points.' : 'Solve each problem on paper first. The solution shows every step and ends with an interpretation.')}</p>
-      <div class="qa-list">${o.probs.map(([t, q, st], j) => card('P' + (j + 1), `<b>${t}.</b> ${q}`, 'Step-by-step solution', steps(st))).join('')}</div>`) : ''}
+      <div class="qa-list">${o.probs.map(probCard).join('')}</div>`) : ''}
     ${sec('test', i++, (/^C/.test(o.level) ? 'CAIA' : /^F/.test(o.level) ? 'FRM' : 'CFA') + '-style test', `<p>${TEST[o.level || 'I']} Click the option you think is right, and the explanation appears at once. <span class="small">(These are original questions, not official exam questions.)</span></p>
       <p class="mcq-score" aria-live="polite"></p>${o.vignette ? `<div class="box">${o.vignette}</div>` : ''}
-      <div class="mcq-list">${mixOptions(o.id, o.mcq).map(([q, a, ok, e]) => `<div class="mcq" data-ok="${ok}"><p>${q}</p>${a.map(x => `<button>${x}</button>`).join('')}<div class="ans">${e}</div></div>`).join('')}</div>`)}
+      <div class="mcq-list">${mixOptions(o.id, o.mcq).map(mcqCard).join('')}</div>`)}
     ${sec('sum', i++, 'Summary before the exam', `${S.formulas ? `<h3>${S.formTitle || 'Which formula, and when?'}</h3>${table(S.formHead || ['The question mentions', 'Formula', 'Watch out for'], S.formulas)}` : ''}
       <h3>Common mistakes</h3><div class="compare">${S.mistakes.map(([a, b]) => `<div><b>✗ ${a}</b><p class="ok">✓ ${b}</p></div>`).join('')}</div>
       <h3>Key terms</h3>${table(['Term', 'In one sentence'], S.terms)}
@@ -189,7 +195,7 @@
     // hover-magyarázatok: a hosszabb kifejezés elsőbbséget kap a benne lévő rövidebbel szemben
     const terms = (o.terms || []).map(t => t.length === 2 ? [t[0], t[0][0].toUpperCase() + t[0].slice(1), t[1]] : t).sort((a, b) => b[0].length - a[0].length);
     KT.topics[o.id] = {
-      lang: 'en',
+      lang: 'en', data: o,
       glossary: { lang: 'en', defs: o.defs || {}, symbols: (o.symbols || []).map(sym), terms },
       render(c) {
         c.innerHTML = build(o);
