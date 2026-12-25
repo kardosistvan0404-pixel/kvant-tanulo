@@ -103,10 +103,12 @@
     });
   }
 
+  // mely forrásokból áll össze a téma
+  const sources = t => { const n = {}; chapters(t).forEach(id => { const p = prog(id)[0]; n[p] = (n[p] || 0) + 1; }); return `<p class="x-src">${['CFA', 'FRM', 'CAIA', 'Course'].filter(p => n[p]).map(p => `<span class="xs xs-${p.toLowerCase()}">${p === 'Course' ? 'University' : p} ${n[p]}</span>`).join('')}</p>`; };
   function world(c, w) {
     c.innerHTML = `<div class="x-world" style="${color(w)}"><section class="hero x-hero"><p class="hero-kicker"><a href="#/topics">Explore by topic</a> · area ${w.n + 1} of ${worlds.length}</p><h1>${w.t}</h1><p class="hero-lead">${w.d}</p></section>
       <p class="hint x-hint">Read the steps from top to bottom. Each card is one topic with its branches; the dots show how deep it goes.</p>
-      <ol class="x-steps">${w.sets.map(s => `<li><h2>${s.t}</h2><p class="x-sd">${s.d}</p><div class="x-cards">${s.topics.map(t => `<article class="x-card"><h3><a href="${url(t)}">${t.t}</a>${dots(t.depth)}</h3><p>${t.d}</p>${branchList(t)}</article>`).join('')}</div></li>`).join('')}</ol>
+      <ol class="x-steps">${w.sets.map(s => `<li><h2>${s.t}</h2><p class="x-sd">${s.d}</p><div class="x-cards">${s.topics.map(t => `<article class="x-card"><h3><a href="${url(t)}">${t.t}</a>${dots(t.depth)}</h3><p>${t.d}</p>${branchList(t)}${sources(t)}</article>`).join('')}</div></li>`).join('')}</ol>
       <nav class="x-pn">${worlds[w.n - 1] ? `<a href="#/topics/${worlds[w.n - 1].id}"><small>Previous area</small>${worlds[w.n - 1].t}</a>` : '<span></span>'}${worlds[w.n + 1] ? `<a href="#/topics/${worlds[w.n + 1].id}"><small>Next area</small>${worlds[w.n + 1].t}</a>` : ''}</nav></div>`;
   }
 
@@ -222,6 +224,25 @@
   };
   X.leave = () => { now = ''; };
   // a hagyományos fejezetoldalról a fába vezető hivatkozások
+  // vizsgafejezethez a legközelebbi egyetemi fejezetek (és fordítva): közös témák, kisebb súllyal a téma halmaza és
+  // előzményei; a ritka téma többet számít. Minden egyetemi fejezet megkapja a hozzá legközelebbi négy vizsgafejezetet is.
+  let pairs = null; X.isCourse = hung; X.badge = badge;
+  X.related = id => {
+    if (!pairs) {
+      const vec = {}, df = {}, L = lines.filter(l => !l.id.includes(':'));
+      L.forEach(l => {
+        const v = vec[l.id] = {}, add = (k, w) => { v[k] = (v[k] || 0) + w; };
+        l.refs.forEach(r => { const t = topics[r.t]; add(r.t, 1); add(t.w.id + '|' + t.s.t, .35); t.need.forEach(n => add(n, .2)); });
+        Object.keys(v).forEach(t => { df[t] = (df[t] || 0) + 1; });
+      });
+      Object.values(vec).forEach(v => { let n = 0; Object.keys(v).forEach(t => { v[t] *= Math.log(1 + L.length / df[t]); n += v[t] ** 2; }); Object.keys(v).forEach(t => { v[t] /= Math.sqrt(n); }); });
+      pairs = {}; const ids = Object.keys(vec), put = (a, b, s) => { (pairs[a] = pairs[a] || []).push([b, s]); };
+      ids.filter(hung).forEach(u => ids.filter(k => !hung(k)).map(k => [k, Object.keys(vec[u]).reduce((s, t) => s + vec[u][t] * (vec[k][t] || 0), 0)]).sort((a, b) => b[1] - a[1])
+        .forEach(([k, s], i) => { if (s > .3 || (i < 4 && s > .05)) { put(u, k, s); put(k, u, s); } }));
+      Object.values(pairs).forEach(P => P.sort((a, b) => b[1] - a[1]));
+    }
+    return pairs[id] || [];
+  };
   X.backlinks = id => {
     const l = lines.find(x => x.id === id); if (!l) return ''; const n = {};
     l.refs.forEach(r => { n[r.t] = (n[r.t] || 0) + (r.main ? 1.1 : 1); });

@@ -373,3 +373,14 @@ ol.steps { grid-template-columns: minmax(0, 1fr); }
   .x-map { flex-direction: column; align-items: stretch; } .x-root { flex: none; } .x-root::after { left: 21px; top: 100%; width: 0; height: 14px; border-top: 0; border-left: 2px solid var(--border); } .x-map ul { padding-top: 12px; } .x-map li:first-child::before { top: 0; }
   .xb > summary { grid-template-columns: minmax(0, 1fr) 16px; gap: 4px 10px; padding: 9px 12px; } .xb > summary .xs { grid-column: 1 / -1; } .xb-b { padding: 4px 12px 10px; } .x-sum { padding: 2px 14px; }
 }
+
+/* a tárgyak csoportjai az oldalsávban és a főoldalon, egyetemi anyag jelölése */
+.sidebar .side-g > summary { font-size: 15.5px; } .sidebar .side-g > summary small { color: var(--text-secondary); font-weight: 500; margin-left: 4px; }
+.sidebar .side-g details { padding: 0 0 0 14px; } .sidebar .side-g details summary { font-weight: 500; font-size: 14px; }
+.sidebar .side-g.uni > summary, .home-g.uni { color: var(--neon-lime, #a3ff7a); }
+.home-g { margin: 26px 0 10px; font-size: 19px; } .home-g small { color: var(--text-secondary); font-weight: 500; font-size: 14px; }
+.card.uni { border-color: rgba(164,255,107,.4); } .x-back.uni a { border-color: rgba(164,255,107,.45); }
+.x-src { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.sidebar .side-g details:not([open]) > summary::before { transform: none; }
+.home-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; } .home-jump .uni { border-color: var(--neon-lime); color: var(--neon-lime); }
+.home-g { scroll-margin-top: 70px; }
