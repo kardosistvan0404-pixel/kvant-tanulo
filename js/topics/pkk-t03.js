@@ -168,7 +168,7 @@ $$\text{VaR}_P = \sum_i v_i\,\frac{\partial\,\text{VaR}_P}{\partial v_i} = \sum_
 <details><summary>GARCH(1,1): ω = 0,000002, α = 0,13, β = 0,86. Mennyi a hosszú távú napi volatilitás?</summary>
 <div class="ans">$V_L = \omega/(1 - \alpha - \beta) = 0{,}000002/0{,}01 = 0{,}0002$, tehát $\sigma_L = 1{,}414\%$ naponta (évesítve kb. 22,4%).</div></details>
 <details><summary>A napi hozamok elsőrendű autokorrelációja 0,2. Hányszorosa a 10 napos szórás a napinak, és mennyit tévedünk a √10-zel?</summary>
-<div class="ans">$\sigma_{10}^2/\sigma^2 = 10 + 2\sum_{k=1}^{9}(10-k)0{,}2^k = 10 + 2\cdot 2{,}438 = 14{,}88$, tehát $\sqrt{14{,}88} = 3{,}86$-szoros, szemben a $\sqrt{10} = 3{,}16$-tal: a √T-szabály kb. 18%-kal alábecsül.</div></details>
+<div class="ans">$\sigma_{10}^2/\sigma^2 = 10 + 2\sum_{k=1}^{9}(10-k)0{,}2^k = 10 + 2\cdot 2{,}188 = 14{,}38$, tehát $\sqrt{14{,}38} = 3{,}79$-szoros, szemben a $\sqrt{10} = 3{,}16$-tal: a √T-szabály kb. 17%-kal alábecsül.</div></details>
 <details><summary>Miért lehet egy pozíció komponens VaR-ja negatív?</summary>
 <div class="ans">Ha a pozíció hozama negatívan korrelál a portfólió hozamával (például short pozíció egy korreláló részvényben, vagy fedezés), akkor a bétája a portfólióhoz negatív, és a növelése csökkenti a VaR-t.</div></details>
 </div>

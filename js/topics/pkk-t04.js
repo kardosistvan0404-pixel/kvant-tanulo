@@ -209,9 +209,9 @@ $$\text{VaR}_{\text{kötvény}} = z_\alpha\cdot D^{*}\cdot P\cdot\sigma(\Delta y
 <p>Az előadás ábrája szerint: egy kötvényt először elemi (zérókupon) kötvényekre bontunk (például 8, 20, 32, 44 hónapos kifizetések), majd az elemi kötvényeket lebontjuk sztenderd pozíciókra (12, 24 hónapos stb.) úgy, hogy <b>az új pénzáramlások jelenértéke és kockázata (szórásnégyzete) se változzon</b>.</p>
 <div class="deal" data-deal="map"></div>
 <div class="fgrid">
-  <div class="fcard"><span class="flabel">1. Interpoláljuk a hozamot és a volatilitást</span>$$r_{6,5} = 6\% + \tfrac{1{,}5}{2}(7\% - 6\%) = 6{,}75\%, \quad \sigma_{6,5} = 0{,}56\%$$</div>
-  <div class="fcard"><span class="flabel">2. A jelenérték</span>$$PV = \frac{10\,000}{1{,}0675^{6,5}} = 6\,540$$</div>
-  <div class="fcard"><span class="flabel">3. A variancia egyezése</span>$$\sigma_{6,5}^2 = \alpha^2\sigma_5^2 + (1 - \alpha)^2\sigma_7^2 + 2\rho\,\alpha(1 - \alpha)\,\sigma_5\sigma_7$$</div>
+  <div class="fcard"><span class="flabel">1. Interpoláljuk a hozamot és a volatilitást</span>$$r_{6{,}5} = 6\% + \tfrac{1{,}5}{2}(7\% - 6\%) = 6{,}75\%, \quad \sigma_{6{,}5} = 0{,}56\%$$</div>
+  <div class="fcard"><span class="flabel">2. A jelenérték</span>$$PV = \frac{10\,000}{1{,}0675^{6{,}5}} = 6\,540$$</div>
+  <div class="fcard"><span class="flabel">3. A variancia egyezése</span>$$\sigma_{6{,}5}^2 = \alpha^2\sigma_5^2 + (1 - \alpha)^2\sigma_7^2 + 2\rho\,\alpha(1 - \alpha)\,\sigma_5\sigma_7$$</div>
 </div>
 <p>A 3. egyenlet $\alpha$-ra másodfokú. Hull számaival ($\sigma_5 = 0{,}50\%$, $\sigma_7 = 0{,}58\%$, $\rho = 0{,}6$) a két gyök 0,074 és 1,288; csak a $[0, 1]$ közötti értelmes, mert a jelenértéket nem akarjuk negatív és 100%-nál nagyobb részekre bontani. Így $6\,540\cdot 0{,}074 = 484$ dollár kerül az 5 éves és $6\,540\cdot 0{,}926 = 6\,056$ dollár a 7 éves pontra. Próbáld ki más időpontokkal és korrelációval:</p>
 <div class="viz" id="viz-cfmap"></div>
@@ -468,7 +468,7 @@ $$\frac{\text{VaR}_{\text{új}}}{\text{VaR}} = \frac{1}{1{,}2} \;\Rightarrow\; \
       });
       const z = 2.326;
       const linA = (b - t) / (b - a);
-      f.out.innerHTML = isFinite(al) ? `<span>Interpolált hozam: <b>${p2(rt)}</b>, volatilitás: <b>${n3(st * 100)}%</b></span><span>PV = <b>${n0(PV)} $</b></span><span>α = <b>${n3(al)}</b>: ${a} évre <b>${n0(al * PV)} $</b>, ${b} évre <b>${n0((1 - al) * PV)} $</b></span><span>1 napos 99% VaR: <b>${n0(z * st * PV)} $</b></span><span>Lineáris (kulcsidőpont) felosztás: ${n0(linA * 100)}% / ${n0(100 - linA * 100)}%</span>`
+      f.out.innerHTML = isFinite(al) ? `<span>Interpolált hozam: <b>${p2(rt)}</b>, volatilitás: <b>${n3(st * 100)}%</b></span><span>PV = <b>${n0(PV)} &#36;</b></span><span>α = <b>${n3(al)}</b>: ${a} évre <b>${n0(al * PV)} &#36;</b>, ${b} évre <b>${n0((1 - al) * PV)} &#36;</b></span><span>1 napos 99% VaR: <b>${n0(z * st * PV)} &#36;</b></span><span>Lineáris (kulcsidőpont) felosztás: ${n0(linA * 100)}% / ${n0(100 - linA * 100)}%</span>`
         : `<span>Ezzel a korrelációval nincs 0 és 1 közötti megoldás: a két pont együtt nem tudja visszaadni a célvolatilitást. Válassz nagyobb ρ-t!</span>`;
       explain(f.calc, null, [
         [`<b>A szomszédos sztenderd pontok</b> a ${n2(t)} éves pénzáramhoz: ${a} és ${b} év. A hozamot és az ár volatilitását lineárisan interpoláljuk (a súly \\(h = (t - ${a})/(${b} - ${a}) = ${F(h, 3)}\\)):`,
@@ -603,7 +603,7 @@ $$\frac{\text{VaR}_{\text{új}}}{\text{VaR}} = \frac{1}{1{,}2} \;\Rightarrow\; \
       const dv01 = del.reduce((a, b) => a + b, 0), vPar = z * Math.abs(dv01) * avg;
       const v = [1, 2, 3, 8].map(K => z * sdK(K)), mx = Math.max(vPar, ...v) * 1.05;
       f.plot.innerHTML = `<div class="dbars">${dbar('Párhuzamos eltolódás (duration, DV01 = ' + n0(dv01) + ')', vPar, mx, n1(vPar))}${dbar('1 főkomponens (szint)', v[0], mx, n1(v[0]))}${dbar('2 főkomponens (Hull)', v[1], mx, n1(v[1]), true)}${dbar('3 főkomponens', v[2], mx, n1(v[2]))}${dbar('Mind a 8 faktor (teljes kovariancia)', v[3], mx, n1(v[3]), true)}</div>`;
-      f.out.innerHTML = `<span>Kitettség PC1-re: <b>${n2(e[0])}</b>, PC2-re: <b>${n2(e[1])}</b>, PC3-ra: <b>${n2(e[2])}</b></span><span>99% 1 napos VaR (2 faktor): <b>${n1(v[1])} M$</b>, ES: <b>${n1(es(sdK(2)))} M$</b></span><span>teljes modellel: <b>${n1(v[3])} M$</b></span>`;
+      f.out.innerHTML = `<span>Kitettség PC1-re: <b>${n2(e[0])}</b>, PC2-re: <b>${n2(e[1])}</b>, PC3-ra: <b>${n2(e[2])}</b></span><span>99% 1 napos VaR (2 faktor): <b>${n1(v[1])} M&#36;</b>, ES: <b>${n1(es(sdK(2)))} M&#36;</b></span><span>teljes modellel: <b>${n1(v[3])} M&#36;</b></span>`;
       explain(f.calc, null, [
         ['<b>Kitettség az első faktorra</b>: a kulcsidőpont-delták a PC1 terheléseivel súlyozva (2, 3, 5, 7, 10 év):',
           String.raw`e_1 = ${idx.map((j, i) => `${FP(del[j], 0)}\\cdot ${F(PCL[j][0], 3)}`).join(' + ')} = ${F(e[0], 3)}`],
