@@ -179,7 +179,7 @@ $$p_u = \frac{1}{6} + \frac{e^2}{6V^2} + \frac{e}{2\sqrt{3}V}, \quad p_d = \frac
   <div class="fcard"><span class="flabel">CIR-fa (x = √r)</span>$$M(x) = x + \Big[\Big(\frac{\alpha}{2} - \frac{\sigma^2}{8}\Big)\frac{1}{x} - \frac{\beta}{2}x\Big]\Delta t, \quad V = \frac{\sigma}{2}\sqrt{\Delta t}$$<p>Euler-lépés; $r_{i,j} = x_{i,j}^2 + \varphi_i$.</p></div>
   <div class="fcard"><span class="flabel">Lépésköz és eltérés</span>$$\Delta x = \sqrt{3}\,V, \qquad e = M(x_{i,j}) - x_{i+1,k}$$<p>k a legközelebbi rácspont (Vasiceknél k = j is elég).</p></div>
 </div>
-<p>A CIR-fa alsó szélén a sodrás $1/x$ tagja nagyon nagy: a feltételes várható érték egy egész lépésközzel a csomópont fölé kerülhet. Ha ilyenkor is a j szintre ágaznánk, $p_m$ negatív lenne (a házi feladat egyes megoldásaiban −0,54-ig). A legközelebbi rácspontra ágazással $|e| \le \Delta x/2$, és minden valószínűség pozitív; István paramétereivel a legkisebb valószínűség ${n3(TC.minp)}$, a legkisebb x pedig ${n4(Math.min(...TC.lv.flatMap((l, i) => l.map(j => TC.X(i, j)))))}$, vagyis a fa sosem ér a 0 alá. Az ár a levágásos megoldásétól csak a 6. tizedesjegyben tér el.</p>
+<p>A CIR-fa alsó szélén a sodrás $1/x$ tagja nagyon nagy: a feltételes várható érték egy egész lépésközzel a csomópont fölé kerülhet. Ha ilyenkor is a j szintre ágaznánk, $p_m$ negatív lenne (a házi feladat egyes megoldásaiban −0,54-ig). A legközelebbi rácspontra ágazással $|e| \le \Delta x/2$, és minden valószínűség pozitív; István paramétereivel a legkisebb valószínűség ${n3(TC.minp)}, a legkisebb x pedig ${n4(Math.min(...TC.lv.flatMap((l, i) => l.map(j => TC.X(i, j)))))}, vagyis a fa sosem ér a 0 alá. Az ár a levágásos megoldásétól csak a 6. tizedesjegyben tér el.</p>
 <div class="viz" id="viz-tree"></div>
 </section>
 
