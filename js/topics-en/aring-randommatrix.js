@@ -653,7 +653,7 @@
       symbols: [
         [String.raw`\\lambda_\\pm|\\lambda_\+|\\lambda_-`, 'lpm'], [String.raw`\\hat\\lambda_1|\\lambda_1(?![0-9])`, 'l1'], [String.raw`\\bar\\lambda`, 'lbar'], [String.raw`\\hat\\lambda(?:_\{?[a-z]+\}?)?|\\lambda(?:_[ilN]|_\{[a-z.0-9]+\})?(?![A-Za-z])`, 'lam'],
         [String.raw`(?<![A-Za-z\\{_^])r(?![A-Za-z_(])`, 'r'], [String.raw`(?<![A-Za-z\\{_])W(?![A-Za-z])`, 'W'], [String.raw`(?<![A-Za-z\\{_])X(?=[_^])`, 'X'],
-        [String.raw`\\kappa`, 'cap'], [String.raw`\\delta_\{ij\}`, 'dij'], [String.raw`\\delta(?=_\{\\lambda)`, 'dir'], [String.raw`\\nu(?:_N)?(?![A-Za-z])`, 'nu'], [String.raw`Y_\{N(?:k|2|,2m)\}`, 'Y'],
+        [String.raw`\\kappa`, 'kap'], [String.raw`\\delta_\{ij\}`, 'dij'], [String.raw`\\delta(?=_\{\\lambda)`, 'dir'], [String.raw`\\nu(?:_N)?(?![A-Za-z])`, 'nu'], [String.raw`Y_\{N(?:k|2|,2m)\}`, 'Y'],
         [String.raw`(?<![A-Za-z\\{_])C_[kmK123](?![A-Za-z0-9])`, 'Ck'], [String.raw`C_\{ij\}`, 'Cij'],
         [String.raw`\\tilde\\Sigma`, 'Sigt'], [String.raw`\\hat\\Sigma`, 'Sigh'], [String.raw`\\Sigma(?![A-Za-z])`, 'Sig'],
         [String.raw`\\tilde\\sigma_\{ij\}`, 'sijt'], [String.raw`\\hat\\sigma_\{ij\}|\\sigma_\{ij\}`, 'sij'], [String.raw`\\sigma\^2(?!\(m\))`, 's2'],

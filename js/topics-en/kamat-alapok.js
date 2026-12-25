@@ -337,7 +337,7 @@ $$p(0,T) = \exp\Big(-r_0T + \frac{\sigma^2T^3}{6}\Big), \qquad y(0,T) = r_0 - \f
       symbols: [
         [String.raw`(?<![A-Za-z\\{_])p\((?:t|0|T|T_0|T_[0-9kn]),\s*(?:T|t|T_[0-9kn]|T_n|T\+h|[0-9]+)\)`, 'p'], [String.raw`(?<![A-Za-z\\{_])p(?=\s*=\s*e)`, 'p'], [String.raw`(?<![A-Za-z\\{_])y\((?:t|0),\s*T\)`, 'y'], [String.raw`(?<![A-Za-z\\{_])f\((?:t|0),\s*(?:T|t|u)\)`, 'f'],
         [String.raw`(?<![A-Za-z\\{_])r\((?:t|s)\)`, 'r'], [String.raw`(?<![A-Za-z\\{_])r_0`, 'r'], [String.raw`(?<![A-Za-z\\{_])B\((?:t|T)\)`, 'B'], [String.raw`\\mathbb\{E\}\^\{?\*\}?`, 'Est'], [String.raw`P\^\{?\*\}?`, 'Pst'], [String.raw`W\^\{?\*\}?`, 'W'],
-        [String.raw`\\mathcal\{F\}_t`, 'HUF'], [String.raw`(?<![A-Za-z\\{_])F\(t,\s*r(?:\(t\))?(?:;\s*T)?\)`, 'F'], [String.raw`\\mu(?![A-Za-z_])`, 'mu'], [String.raw`\\sigma(?![A-Za-z_])`, 'sig'], [String.raw`(?<![A-Za-z\\{_])A\((?:t,T|0|T_0)\)`, 'Ann'],
+        [String.raw`\\mathcal\{F\}_t`, 'Ft'], [String.raw`(?<![A-Za-z\\{_])F\(t,\s*r(?:\(t\))?(?:;\s*T)?\)`, 'F'], [String.raw`\\mu(?![A-Za-z_])`, 'mu'], [String.raw`\\sigma(?![A-Za-z_])`, 'sig'], [String.raw`(?<![A-Za-z\\{_])A\((?:t,T|0|T_0)\)`, 'Ann'],
         [String.raw`(?<![A-Za-z\\{_])S\((?:0|T_0|t)\)`, 'S'], [String.raw`\\tau_k`, 'tau'], [String.raw`(?<![A-Za-z\\{_])L_k`, 'L'],
       ],
       terms: [

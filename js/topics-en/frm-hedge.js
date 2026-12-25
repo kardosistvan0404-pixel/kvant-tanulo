@@ -607,7 +607,7 @@ $$F_1^{\text{open}} + \underbrace{\big(F_2^{\text{open}} - F_1^{\text{close}}\bi
         [String.raw`\\hat\\sigma_S`, 'hsS'], [String.raw`\\hat\\sigma_F`, 'hsF'], [String.raw`\\hat\\rho`, 'hr'], [String.raw`\\hat h`, 'hh'],
         [String.raw`\\sigma_S(?![A-Za-z])`, 'sS'], [String.raw`\\sigma_F(?![A-Za-z])`, 'sF'], [String.raw`\\Delta S`, 'dS'], [String.raw`\\Delta F`, 'dF'],
         [String.raw`\\beta\^\{\*\}`, 'bs'], [String.raw`\\theta`, 'th'],
-        [String.raw`(?<![A-Za-z\\_])F_0`, 'F0'], [String.raw`(?<![A-Za-z\\_])F_t`, 'HUF'], [String.raw`(?<![A-Za-z\\_])S_t\^\{\*\}`, 'Sx'], [String.raw`(?<![A-Za-z\\_])S_t(?!\^)`, 'St'], [String.raw`(?<![A-Za-z\\_])b_t`, 'bt'],
+        [String.raw`(?<![A-Za-z\\_])F_0`, 'F0'], [String.raw`(?<![A-Za-z\\_])F_t`, 'Ft'], [String.raw`(?<![A-Za-z\\_])S_t\^\{\*\}`, 'Sx'], [String.raw`(?<![A-Za-z\\_])S_t(?!\^)`, 'St'], [String.raw`(?<![A-Za-z\\_])b_t`, 'bt'],
         [String.raw`(?<![A-Za-z\\_])h\^\{\*\}`, 'hs'], [String.raw`(?<![A-Za-z\\_])N\^\{\*\}`, 'Ns'],
         [String.raw`(?<![A-Za-z\\_])Q_A`, 'QA'], [String.raw`(?<![A-Za-z\\_])Q_F`, 'QF'], [String.raw`(?<![A-Za-z\\_])V_A`, 'VA'], [String.raw`(?<![A-Za-z\\_])V_F`, 'VF'],
       ],

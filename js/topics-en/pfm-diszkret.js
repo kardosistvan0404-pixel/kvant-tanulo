@@ -327,7 +327,7 @@ $$v \ \ge\ v(\gamma) = \max\Big\{\gamma S_0 + \frac{f_u - \gamma(1+b)S_0}{1+r},\
         [String.raw`V_\pi(?:\(T,\s*\omega\)|\(t\)|\(0\)|\(T\))?|(?<![A-Za-z\\{_])V\((?:t(?:\s*[+-]\s*1)?|\d|T)\)|(?<![A-Za-z\\{_])V_(?:u|d)`, 'V'], [String.raw`(?<![A-Za-z\\{_])v_0|(?<![A-Za-z\\{_])v(?=\s*(?:\\ge|=|\\gt|\(\\gamma))`, 'v0'],
         [String.raw`\\beta\((?:t(?:\s*[+-]\s*1)?|s|\d)\)|\\Delta\\beta\((?:t(?:\s*[+-]\s*1)?)\)|\\beta(?![A-Za-z])`, 'bt'], [String.raw`\\gamma\((?:t(?:\s*[+-]\s*1)?|s|\d)\)|\\Delta\\gamma\((?:t(?:\s*[+-]\s*1)?)\)|\\gamma\^\*|\\gamma(?![A-Za-z])`, 'gm'],
         [String.raw`(?<![A-Za-z\\{_])B\((?:t(?:\s*[+-]\s*1)?|s|\d|T)\)|\\Delta B\((?:t|s)\)`, 'B'], [String.raw`(?<![A-Za-z\\{_])S\((?:t(?:\s*[+-]\s*1)?|s|\d|T)\)|\\Delta S\((?:t|s)\)|(?<![A-Za-z\\{_])S_0`, 'S'],
-        [String.raw`\\rho\((?:t|s|\d)\)|\\rho(?![A-Za-z])`, 'rh'], [String.raw`p\^\*|p\^\{\*\}`, 'ps'], [String.raw`\\mathcal\{F\}_(?:\{t-1\}|\{t-\}|t|0|s)`, 'HUF'],
+        [String.raw`\\rho\((?:t|s|\d)\)|\\rho(?![A-Za-z])`, 'rh'], [String.raw`p\^\*|p\^\{\*\}`, 'ps'], [String.raw`\\mathcal\{F\}_(?:\{t-1\}|\{t-\}|t|0|s)`, 'Ft'],
         [String.raw`f_T|f_\{T\}`, 'fT'], [String.raw`K_1|K_2`, 'K1'], [String.raw`K_T`, 'KT'], [String.raw`M\(T\)`, 'M'], [String.raw`C_\{f_T\}`, 'C'], [String.raw`\\text\{SF\}`, 'SF'], [String.raw`\\pi(?![A-Za-z])`, 'pi'],
         [String.raw`\\mathbb\{E\}`, 'E'], [String.raw`S_u|S_d`, 'Su'], [String.raw`f_u|f_d`, 'fu'], [String.raw`(?<![A-Za-z\\{_])K(?![A-Za-z_])`, 'K'],
       ],

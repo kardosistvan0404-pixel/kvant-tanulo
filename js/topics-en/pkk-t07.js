@@ -618,7 +618,7 @@
         [String.raw`D\^\*(?:_\{[^}]*\})?`, 'Dm'], [String.raw`\\Delta y(?:_\{\\text\{[^}]*\}\})?`, 'dy'], [String.raw`(?:L|S)_s`, 'Ls'], [String.raw`\\Gamma`, 'Gam'], [String.raw`\\mathcal\{V\}`, 'Veg'],
         [String.raw`\\text\{VU\}`, 'VU'], [String.raw`\\text\{PC\}`, 'PC'], [String.raw`\\text\{DE\}`, 'DE'], [String.raw`\\sigma(?![A-Za-z])`, 'sig'], [String.raw`\\text\{PV\}\(K\)`, 'PVK'],
         [String.raw`\\Delta(?=_|\s*[,=)\\]|\\cdot)`, 'Del'], [String.raw`(?<![A-Za-z\\{_])S(?![A-Za-z_])`, 'S'], [String.raw`(?<![A-Za-z\\{_])N(?![A-Za-z_])`, 'N'], [String.raw`(?<![A-Za-z\\{_])f(?![A-Za-z_(])`, 'f'],
-        [String.raw`B_\{\\text\{[^}]*\}\}`, 'B'], [String.raw`\\text\{NyDP\}`, 'NOP'],
+        [String.raw`B_\{\\text\{[^}]*\}\}`, 'B'], [String.raw`\\text\{NOP\}`, 'NyDP'],
       ],
       terms: [
         ['standardised approach', 'Standardised approach', 'Capital requirement calculated with weights and matching rules prescribed by the regulator.'], ['building block', 'Building block approach', 'Capital calculated separately for each category, then simply added up.'],

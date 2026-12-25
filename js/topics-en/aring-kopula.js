@@ -692,7 +692,7 @@
         [String.raw`(?<![A-Za-z\\{_])c(?=\()|(?<![A-Za-z\\{_])c_\\vartheta`, 'cd'], [String.raw`(?<![A-Za-z\\{_])F_[12id](?![0-9])`, 'Fi'],
         [String.raw`\\Phi(?![A-Za-z])`, 'Phi'], [String.raw`\\varphi(?![A-Za-z])`, 'phi'], [String.raw`\\vartheta`, 'th'], [String.raw`\\nu(?![A-Za-z])`, 'nu'],
         [String.raw`\\hat\\tau|\\tau(?![A-Za-z])`, 'tau'], [String.raw`\\hat\\rho_S|\\rho_S`, 'rs'], [String.raw`\\chi_U|\\chi_L|\\chi(?![A-Za-z^])`, 'chi'],
-        [String.raw`K_n`, 'Kn'], [String.raw`(?<![A-Za-z\\{_])K(?=\()`, 'K'], [String.raw`E_j`, 'Ej'], [String.raw`(?<![A-Za-z\\{_])E_i`, 'Ei'], [String.raw`\\kappa_n`, 'cap'], [String.raw`(?<![A-Za-z\\{_])S_n`, 'Sn'],
+        [String.raw`K_n`, 'Kn'], [String.raw`(?<![A-Za-z\\{_])K(?=\()`, 'K'], [String.raw`E_j`, 'Ej'], [String.raw`(?<![A-Za-z\\{_])E_i`, 'Ei'], [String.raw`\\kappa_n`, 'kap'], [String.raw`(?<![A-Za-z\\{_])S_n`, 'Sn'],
         [String.raw`\\hat U(?:_[1i])?|\\hat V(?:_[1i])?`, 'Uh'], [String.raw`\\psi(?![A-Za-z])`, 'psi'], [String.raw`(?<![A-Za-z\\{_])h_\{(?:12|23|13\|2)\}(?:\^\{-1\})?`, 'h'],
         [String.raw`\\ell(?![A-Za-z])`, 'ell'], [String.raw`\\lambda`, 'lam'], [String.raw`\\mathrm\{AIC\}`, 'aic'], [String.raw`g_k`, 'gk'],
       ],

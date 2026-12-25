@@ -584,12 +584,12 @@ $$d\log S = \frac{dS}{S} - \frac{1}{2}\frac{(dS)^2}{S^2} = \Big(\mu - \frac{\sig
       symbols: [
         [String.raw`(?<![A-Za-z\\{_])w(?:_[12])?(?:\([^()]*\))?(?![A-Za-z])`, 'w'], [String.raw`(?<![A-Za-z\\{_])B\((?:t|s)\)`, 'B'], [String.raw`dw(?:_[12])?(?:\((?:t|s)\))?`, 'dw'],
         [String.raw`\\Delta w(?:_i)?`, 'Dw'], [String.raw`\\Delta t(?:_i)?`, 'dt'], [String.raw`\[X(?:_1,\s*X_2|_i,\s*X_j)?\](?:\(t\))?|\[w_1,\s*w_2\]\(t\)`, 'qv'],
-        [String.raw`\\mathcal\{F\}_(?:t|s|\{t_\{i-1\}\})`, 'HUF'], [String.raw`\\mathcal\{M\}_T`, 'MT'], [String.raw`\\mathcal\{P\}_T`, 'PT'],
+        [String.raw`\\mathcal\{F\}_(?:t|s|\{t_\{i-1\}\})`, 'Ft'], [String.raw`\\mathcal\{M\}_T`, 'MT'], [String.raw`\\mathcal\{P\}_T`, 'PT'],
         [String.raw`(?<![A-Za-z\\{_])e\(t(?:,\s*\\omega)?\)`, 'e'], [String.raw`\\alpha_i`, 'al'], [String.raw`\\chi(?:_\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\})?`, 'chi'], [String.raw`I_T\(e\)`, 'IT'],
         [String.raw`\\tau_i`, 'tau'], [String.raw`S_n\^\{\(a\)\}`, 'Sn'], [String.raw`f_\{xx\}|f_\{x_ix_j\}|f_\{x_i\}|f_\{tx\}|f_\{tt\}|f_t|f_x|f''|f'(?!')`, 'f'],
         [String.raw`(?<![A-Za-z\\{_])a\(t(?:,\s*(?:X\(t\)|X|x|y))?\)`, 'a'], [String.raw`\\sigma(?:_[12ij])?(?:\(t(?:,\s*(?:X\(t\)|X\(s\)|X|x|y))?\)|\(s,\s*X(?:\(s\))?\))?(?![A-Za-z])`, 'sig'],
         [String.raw`\\mu(?![A-Za-z])`, 'mu'], [String.raw`(?<![A-Za-z\\{_])X(?:_[12i]|_\{i\+1\})?\((?:t|s|0)\)`, 'X'], [String.raw`(?<![A-Za-z\\{_])S_0|(?<![A-Za-z\\{_])S\((?:t|T|t_i|t_\{i-1\})\)`, 'S'],
-        [String.raw`\\rho(?:_\{ij\})?`, 'rho'], [String.raw`\\kappa`, 'cap'], [String.raw`\\theta`, 'th'], [String.raw`\\xi`, 'xi'],
+        [String.raw`\\rho(?:_\{ij\})?`, 'rho'], [String.raw`\\kappa`, 'kap'], [String.raw`\\theta`, 'th'], [String.raw`\\xi`, 'xi'],
         [String.raw`\\mathbb\{E\}`, 'E'], [String.raw`\\mathbb\{D\}\^2`, 'D2'], [String.raw`\\mathcal\{N\}`, 'N01'], [String.raw`\\Phi`, 'Phi'],
       ],
       terms: [

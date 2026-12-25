@@ -302,7 +302,7 @@
       },
       symbols: [
         [String.raw`\\hat\\theta|\\theta(?![A-Za-z])`, 'th'], [String.raw`\\hat\\sigma|\\sigma(?![A-Za-z_])`, 'sig'], [String.raw`\\hat k|(?<![A-Za-z\\{_])k(?![A-Za-z_^*])`, 'k'], [String.raw`\\hat a`, 'a'], [String.raw`\\hat b`, 'b'], [String.raw`\\hat s`, 's'],
-        [String.raw`\\varepsilon(?![A-Za-z])`, 'eps'], [String.raw`\\Delta(?![A-Za-z])`, 'Dl'], [String.raw`\\alpha(?![A-Za-z])`, 'al'], [String.raw`\\beta(?![A-Za-z])`, 'be'], [String.raw`\\kappa(?![A-Za-z])`, 'cap'], [String.raw`\\nu(?![A-Za-z])`, 'nu'],
+        [String.raw`\\varepsilon(?![A-Za-z])`, 'eps'], [String.raw`\\Delta(?![A-Za-z])`, 'Dl'], [String.raw`\\alpha(?![A-Za-z])`, 'al'], [String.raw`\\beta(?![A-Za-z])`, 'be'], [String.raw`\\kappa(?![A-Za-z])`, 'kap'], [String.raw`\\nu(?![A-Za-z])`, 'nu'],
         [String.raw`(?<![A-Za-z\\{_])X_(?:i|1)`, 'X'], [String.raw`r\^\*`, 'rs'], [String.raw`\\sigma_p`, 'sp'], [String.raw`\\Phi(?![A-Za-z])`, 'Phi'], [String.raw`\\phi(?![A-Za-z])`, 'ph'],
         [String.raw`(?<![A-Za-z\\{_])A\(0\)`, 'A0'], [String.raw`\\sigma_N`, 'sN'], [String.raw`(?<![A-Za-z\\{_])c_i`, 'c'], [String.raw`\\lambda(?![A-Za-z])`, 'lam'], [String.raw`(?<![A-Za-z\\{_])P\((?:0|t|T_0),\s*(?:T_?[0-9i]?|[0-9]|k)\)`, 'P'],
       ],

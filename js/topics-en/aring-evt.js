@@ -569,7 +569,7 @@
       },
       symbols: [
         [String.raw`\\hat\\xi|\\xi(?![A-Za-z])`, 'xi'], [String.raw`\\hat\\mu|\\mu(?![A-Za-z])`, 'mu'], [String.raw`\\hat\{\\tilde\\sigma\}|\\tilde\\sigma(?:_\{?[uv0]+\}?)?`, 'st'], [String.raw`\\hat\\sigma|\\sigma(?![A-Za-z_])`, 'sig'],
-        [String.raw`M_n|M_\{r_n\}`, 'Mn'], [String.raw`(?<![A-Za-z\\{_])a_n`, 'an'], [String.raw`(?<![A-Za-z\\{_])b_n`, 'bn'], [String.raw`\\hat z_\{0\{,\}0?0?1\}|(?<![A-Za-z\\{_])z_p|(?<![A-Za-z\\{_])z_\{0\{,\}0?0?1\}`, 'zp'], [String.raw`(?<![A-Za-z\\{_])y_p`, 'yp'],
+        [String.raw`M_n|M_\{r_n\}`, 'Mn'], [String.raw`(?<![A-Za-z\\{_])a_n`, 'an'], [String.raw`(?<![A-Za-z\\{_])b_n`, 'bn'], [String.raw`\\hat z_\{0\.0?0?1\}|(?<![A-Za-z\\{_])z_p|(?<![A-Za-z\\{_])z_\{0\.0?0?1\}`, 'zp'], [String.raw`(?<![A-Za-z\\{_])y_p`, 'yp'],
         [String.raw`\\hat\\eta|\\eta(?![A-Za-z])`, 'eta'], [String.raw`(?<![A-Za-z\\{_])e\(u\)`, 'e'], [String.raw`H_\{k,n\}`, 'H'], [String.raw`\\hat\\theta|\\theta(?![A-Za-z_])`, 'th'],
         [String.raw`N_n`, 'Nn'], [String.raw`Z_n`, 'Zn'], [String.raw`(?<![A-Za-z\\{_])k_n`, 'kn'], [String.raw`(?<![A-Za-z\\{_])r_n`, 'rn'], [String.raw`(?<![A-Za-z\\{_])A\(t\)`, 'A'], [String.raw`\\chi(?![A-Za-z^_])`, 'chi'],
         [String.raw`\\Phi_\\alpha`, 'Phi'], [String.raw`\\Psi_\\alpha`, 'Psi'], [String.raw`\\Lambda(?![A-Za-z])`, 'Lam'], [String.raw`x_F`, 'xF'], [String.raw`(?<![A-Za-z\\{_])V\(x\)`, 'V'],

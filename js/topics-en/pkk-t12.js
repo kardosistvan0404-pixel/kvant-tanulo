@@ -70,7 +70,7 @@
   <p class="hero-kicker">Financial Risk Management · Topic 12</p>
   <h1>Counterparty risk: central and bilateral clearing, CVA and DVA</h1>
   <p class="hero-lead">CVA</p>
-  <div class="hero-formula">$$\htmlClass{c-beta}{E} = \max(V - C,\ 0), \qquad \htmlClass{c-prem}{\text{DVA}} = (1 - R)\sum_{i = 1}^{n} q_i\,v_i, \qquad f = f_{nd} - \text{DVA} + \text{DVA}$$
+  <div class="hero-formula">$$\htmlClass{c-beta}{E} = \max(V - C,\ 0), \qquad \htmlClass{c-prem}{\text{CVA}} = (1 - R)\sum_{i = 1}^{n} q_i\,v_i, \qquad f = f_{nd} - \text{CVA} + \text{DVA}$$
     <div class="hero-legend"><span><i class="c-beta-bg"></i>exposure: the positive value not covered by collateral</span><span><i class="c-prem-bg"></i>the expected cost of the counterparty's default</span></div>
   </div>
   <ol class="story">
@@ -120,17 +120,17 @@
 
 <details class="derive"><summary>Derivation: the CVA formula, default probabilities from the spread, and why the exposure of a forward is an option</summary>
 <p><b>1. CVA as an expected loss.</b> Divide the period $[0, T]$ into $n$ intervals ($t_0 = 0 &lt; t_1 &lt; \dots &lt; t_n = T$), and suppose that default can occur only in the middle of the intervals. If the counterparty defaults in the $i$-th interval, the loss is $(1 - R)$ times the net exposure, $\max(V - C, 0)$. Its expected value over the possible scenarios, in present value terms, if default and exposure are independent, is:</p>
-$$\text{DVA} = \sum_{i=1}^{n} \underbrace{q_i}_{P(\text{default in interval } i\text{})}\cdot(1 - R)\cdot\underbrace{v_i}_{\text{present value of the expected exposure}}$$
+$$\text{CVA} = \sum_{i=1}^{n} \underbrace{q_i}_{P(\text{default in interval } i\text{})}\cdot(1 - R)\cdot\underbrace{v_i}_{\text{present value of the expected exposure}}$$
 <p>Independence is what splits the expected value into a product. If they are not independent, the expected exposure conditional on default is needed instead of $v_i$: this is wrong-way risk.</p>
 <p><b>2. $q_i$ from the credit spread.</b> Since CVA is a valuation (part of the price of the derivative), a risk-neutral probability of default is needed, which we obtain from the counterparty's spread (Topic 9). If $s_i$ is the spread for maturity $t_i$, then the average hazard rate is $\lambda_i = s_i/(1 - R)$, the probability of survival until $t_i$ is $e^{-\lambda_i t_i}$, and</p>
 $$q_i = e^{-\lambda_{i-1}t_{i-1}} - e^{-\lambda_i t_i} = \exp\Big(-\frac{s_{i-1}t_{i-1}}{1 - R}\Big) - \exp\Big(-\frac{s_i t_i}{1 - R}\Big)$$
 <p><b>3. The exposure of a forward is an option.</b> The value at time $t$ of a forward bought at price $K$ and maturing at $T$ is $(F_t - K)e^{-r(T - t)}$. The exposure is the positive part of this, $e^{-r(T-t)}\max(F_t - K, 0)$: this is the payoff of a call option on the forward price expiring at $t$. By the Black model (lognormal $F_t$, volatility $\sigma$) its present value is</p>
 $$v_i = e^{-rT}\big[F_0 N(d_{1,i}) - K N(d_{2,i})\big], \qquad d_{1,i} = \frac{\ln(F_0/K) + \sigma^2 t_i/2}{\sigma\sqrt{t_i}}, \quad d_{2,i} = d_{1,i} - \sigma\sqrt{t_i}$$
-<p><b>4. A deal with an always positive value (bought option).</b> If there is no intermediate payment, the present value of the expected value is today's value at every time, $v_i = f_0$, so $\text{DVA} = (1 - R)f_0\sum q_i$, and $f^* = f_0\big[1 - (1 - R)\sum q_i\big]$. The same is true for the counterparty's zero-coupon bond of the same ranking: $B_0^* = B_0\big[1 - (1 - R)\sum q_i\big]$. The ratio of the two is $f^*/f_0 = B_0^*/B_0 = e^{-(y^* - y)T}$, that is,</p>
+<p><b>4. A deal with an always positive value (bought option).</b> If there is no intermediate payment, the present value of the expected value is today's value at every time, $v_i = f_0$, so $\text{CVA} = (1 - R)f_0\sum q_i$, and $f^* = f_0\big[1 - (1 - R)\sum q_i\big]$. The same is true for the counterparty's zero-coupon bond of the same ranking: $B_0^* = B_0\big[1 - (1 - R)\sum q_i\big]$. The ratio of the two is $f^*/f_0 = B_0^*/B_0 = e^{-(y^* - y)T}$, that is,</p>
 $$f^* = f_0\,e^{-(y^* - y)T}$$
 <p>A bought option has to be discounted with an interest rate increased by the counterparty's yield spread (Hull's Example 18.2).</p>
 <p><b>5. The spread sensitivity of CVA.</b> If the spread curve shifts in parallel by $\Delta s$ and the $v_i$ do not change, then to first order</p>
-$$\Delta\text{DVA} \approx \sum_{i=1}^{n}\Big[t_i\,e^{-s_i t_i/(1 - R)} - t_{i-1}\,e^{-s_{i-1}t_{i-1}/(1 - R)}\Big]v_i\,\Delta s$$
+$$\Delta\text{CVA} \approx \sum_{i=1}^{n}\Big[t_i\,e^{-s_i t_i/(1 - R)} - t_{i-1}\,e^{-s_{i-1}t_{i-1}/(1 - R)}\Big]v_i\,\Delta s$$
 <p>The regulator also prescribes this formula (together with the second-order term) for calculating the capital for CVA risk.</p>
 </details>
 
@@ -208,13 +208,13 @@ $$\Delta\text{DVA} \approx \sum_{i=1}^{n}\Big[t_i\,e^{-s_i t_i/(1 - R)} - t_{i-1
 <table class="t"><tr><th>Time</th><th>$0$</th><th>$t_1$</th><th>$t_2$</th><th>$t_3$</th><th>…</th><th>$t_n = T$</th></tr>
 <tr><td>Probability of default (from the spread)</td><td></td><td>$q_1$</td><td>$q_2$</td><td>$q_3$</td><td>…</td><td>$q_n$</td></tr>
 <tr><td>Present value of the expected net exposure (from simulation)</td><td></td><td>$v_1$</td><td>$v_2$</td><td>$v_3$</td><td>…</td><td>$v_n$</td></tr></table>
-$$\text{DVA} = (1 - R)\sum_{i=1}^{n} q_i\,v_i$$
+$$\text{CVA} = (1 - R)\sum_{i=1}^{n} q_i\,v_i$$
 <div class="deal" data-deal="fwd"></div>
 <div class="viz" id="viz-cva"></div>
 <div class="fgrid">
   <div class="fcard"><span class="flabel">Bought option (Hull 18.2)</span>$$f^* = 3\,e^{-0.015\cdot 2} = 2.91$$<p>A two-year uncollateralised option, default-free value 3 dollars, the yield spread of the writer's two-year zero-coupon bond is 1.5%. The value of the option with default risk is 2.91 dollars.</p></div>
-  <div class="fcard"><span class="flabel">The effect of a new deal (incremental CVA)</span>$$\Delta\text{DVA} = (1 - R)\sum_{i=1}^{n} q_i\,\Delta v_i$$<p>The paths of the earlier simulation are stored, and only the new deal is revalued on them. Hull's example: on path 545 at 2.5 years the present value of the portfolio is 2.3 million, that of the new gold deal −4.2 million; together −1.9, so the exposure on this path falls to 0.</p></div>
-  <div class="fcard"><span class="flabel">CVA risk</span>$$\text{DVA} = f(\text{market factors},\ \text{spreads})$$<p>CVA is itself a complex derivative (it depends on the net value of all the deals). It changes if the market factors move ($v_i$) and if the counterparty's spread moves ($q_i$). Banks hedge it (for example the spread with CDSs) and calculate Greeks for it; adjoint differentiation is a fast method for this.</p></div>
+  <div class="fcard"><span class="flabel">The effect of a new deal (incremental CVA)</span>$$\Delta\text{CVA} = (1 - R)\sum_{i=1}^{n} q_i\,\Delta v_i$$<p>The paths of the earlier simulation are stored, and only the new deal is revalued on them. Hull's example: on path 545 at 2.5 years the present value of the portfolio is 2.3 million, that of the new gold deal −4.2 million; together −1.9, so the exposure on this path falls to 0.</p></div>
+  <div class="fcard"><span class="flabel">CVA risk</span>$$\text{CVA} = f(\text{market factors},\ \text{spreads})$$<p>CVA is itself a complex derivative (it depends on the net value of all the deals). It changes if the market factors move ($v_i$) and if the counterparty's spread moves ($q_i$). Banks hedge it (for example the spread with CDSs) and calculate Greeks for it; adjoint differentiation is a fast method for this.</p></div>
 </div>
 <p>The business consequence of incremental CVA (Hull): if a company already has a five-year deal with a dealer to buy a foreign currency and asks for another, three-year currency deal, the dealer can offer a better price if in the new deal the company <i>sells</i> the currency (the new deal nets the old one and reduces CVA), and a worse one if it <i>buys</i>. In an uncollateralised, bilateral world a company often gets the best price from the dealer with whom it already has deals.</p>
 </section>
@@ -222,7 +222,7 @@ $$\text{DVA} = (1 - R)\sum_{i=1}^{n} q_i\,v_i$$
 <section class="sec" id="t12-dva">
 <h2><span class="num">7</span>DVA: the value of our own default</h2>
 <p>DVA is the mirror image of CVA: the counterparty's expected loss from <i>our</i> default. Since a derivative is a zero-sum game, what is a cost to the counterparty is a gain to us: at default we avoid the payments that we would owe. The same formula calculates it, but $q_i$ is our own probability of default, $v_i$ is the counterparty's exposure to us (the negative value of the deal for us, reduced by our collateral), and $R$ is the counterparty's recovery in our default. Accounting standards recognise both:</p>
-$$f = f_{nd} - \text{DVA} + \text{DVA}$$
+$$f = f_{nd} - \text{CVA} + \text{DVA}$$
 <p>where $f_{nd}$ (no default) is the value of the deals if neither party can default. According to the lecture, the exposure on a bought option is always positive (there is only CVA), while on a sold option the value is always negative (there is only DVA). For an interest rate swap both appear, because the value can move in either direction.</p>
 <div class="viz" id="viz-cd"></div>
 <p><b>The DVA paradox.</b> If the dealer's own spread rises (its creditworthiness deteriorates), DVA rises, and so do the book value of its derivatives and its profit. According to Hull, in the third quarter of 2011 several banks reported profits of billions from this. Regulators do not accept this: gains and losses from DVA are filtered out of Common Equity Tier 1.</p>
@@ -274,7 +274,7 @@ $$f = f_{nd} - \text{DVA} + \text{DVA}$$
 <tr><td>Simplified SA-CCR</td><td>18,321,703</td><td>13,930,102</td><td>45,152,527</td><td>44,227,150</td></tr>
 <tr><td>SA-CCR</td><td>17,025,904</td><td>4,545,722</td><td>30,200,274</td><td>28,435,835</td></tr></table>
 <p>The statement of the lecture that “SA-CCR almost always gives the lowest capital requirement” is true for the methods that can be chosen under CRR2: here 30.2 million is much less than 45.2 and 55.7 million. The old mark-to-market method gives a smaller exposure in this example, because it has no multiplier of 1.4. The advantage of SA-CCR is the greater, the more counterparties the bank has netting and margin agreements with, because only this method fully recognises collateral and opposite positions within the set.</p>
-<p><b>CVA capital.</b> Since Basel III, banks have to hold capital for the market fluctuation of CVA as well (for changes in the counterparties' spreads), because in the crisis this caused the larger part of the counterparty risk losses. The regulator prescribes the $\Delta\text{DVA}$ formula above (with the second-order term) for including spread risk; in the EU, CRR3 applies the new basic and standardised CVA approaches (BA-CVA, SA-CVA) from 2025.</p>
+<p><b>CVA capital.</b> Since Basel III, banks have to hold capital for the market fluctuation of CVA as well (for changes in the counterparties' spreads), because in the crisis this caused the larger part of the counterparty risk losses. The regulator prescribes the $\Delta\text{CVA}$ formula above (with the second-order term) for including spread risk; in the EU, CRR3 applies the new basic and standardised CVA approaches (BA-CVA, SA-CVA) from 2025.</p>
 </section>
 
 <section class="sec" id="t12-eszkozok">
@@ -330,7 +330,7 @@ $$f = f_{nd} - \text{DVA} + \text{DVA}$$
 <h2><span class="num">14</span>Practice questions</h2>
 <div class="quiz">
 <details><summary>Hull 18.3: the bank buys gold in two years at 1500, the forward price is 1600, σ = 20%, r = 5%, R = 30%, q₁ = 2%, q₂ = 3% (default in the middle of the year). What are the CVA and the value of the deal?</summary>
-<div class="ans">$v_1 = e^{-0.1}[1600 N(0.5271) - 1500 N(0.3856)] = 132.38$, $v_2 = e^{-0.1}[1600N(0.3860) - 1500N(0.1410)] = 186.65$. $\text{DVA} = 0.7\cdot(0.02\cdot 132.38 + 0.03\cdot 186.65) = 5.77$. The default-free value is $100e^{-0.1} = 90.48$, so the value is $90.48 - 5.77 = 84.71$ dollars per ounce.</div></details>
+<div class="ans">$v_1 = e^{-0.1}[1600 N(0.5271) - 1500 N(0.3856)] = 132.38$, $v_2 = e^{-0.1}[1600N(0.3860) - 1500N(0.1410)] = 186.65$. $\text{CVA} = 0.7\cdot(0.02\cdot 132.38 + 0.03\cdot 186.65) = 5.77$. The default-free value is $100e^{-0.1} = 90.48$, so the value is $90.48 - 5.77 = 84.71$ dollars per ounce.</div></details>
 <details><summary>The default-free value of a two-year uncollateralised option is 3 dollars; the yield spread of the writer's two-year bond is 1.5%. What is the option worth?</summary>
 <div class="ans">$3e^{-0.015\cdot 2} = 2.91$ dollars (Hull 18.2). A bought option is always an asset, so it has to be discounted with the counterparty's spread.</div></details>
 <details><summary>A two-way CSA with zero threshold, margin period of risk of 10 days. The value of the deal is −50 at default, −55 ten days earlier. What is the exposure?</summary>
@@ -556,7 +556,7 @@ $$f = f_{nd} - \text{DVA} + \text{DVA}$$
           mode ? String.raw`\lambda = \frac{s}{1 - R} = \frac{${F(sS.value / 10000, 4)}}{${F(1 - R, 2)}} = ${F(lam, 4)}, \qquad q_1 = 1 - e^{-${F(lam, 4)}\cdot ${F(o1.t1, 3)}} = ${F(o1.q, 5)}` : String.raw`q_1 = 0.02 \;(t = 0.5), \qquad q_2 = 0.03 \;(t = 1.5)`],
         ['<b>The exposure at the first default time</b> with the Black formula (a call option on a forward price expiring then, discounted to maturity):', String.raw`d_{1} = \frac{\ln(${F0}/1500) + ${F(s, 2)}^2\cdot ${F(o1.tm, 3)}/2}{${F(s, 2)}\sqrt{${F(o1.tm, 3)}}} = ${F(o1.d1, 4)}, \quad d_2 = ${F(o1.d2, 4)}, \quad v_1 = e^{-0.05\cdot 2}\big[${F0}N(d_1) - 1500N(d_2)\big] = ${F(o1.v, 2)}`],
         ['<b>The last default time</b> in the same way (the exposure grows with time, because the forward price can get further and further away):', String.raw`t = ${F(o2.tm, 3)}: \quad d_1 = ${F(o2.d1, 4)}, \quad d_2 = ${F(o2.d2, 4)}, \quad v_${n} = ${F(o2.v, 2)}`],
-        ['<b>CVA</b> is the sum of the contributions:', n <= 4 ? String.raw`\text{DVA} = ${F(1 - R, 2)}\cdot(${rows.map(o => `${F(o.q, 4)}\\cdot ${F(o.v, 2)}`).join(' + ')}) = ${F(cva, 2)}` : String.raw`\text{DVA} = ${F(1 - R, 2)}\sum_{i=1}^{${n}} q_i v_i = ${F(cva, 2)}`],
+        ['<b>CVA</b> is the sum of the contributions:', n <= 4 ? String.raw`\text{CVA} = ${F(1 - R, 2)}\cdot(${rows.map(o => `${F(o.q, 4)}\\cdot ${F(o.v, 2)}`).join(' + ')}) = ${F(cva, 2)}` : String.raw`\text{CVA} = ${F(1 - R, 2)}\sum_{i=1}^{${n}} q_i v_i = ${F(cva, 2)}`],
         ['<b>The value of the deal</b>: the default-free value minus the CVA (with Hull\'s default settings: 90.48 − 5.77 = 84.71).', String.raw`f_{nd} = (${F0} - 1500)e^{-0.05\cdot 2} = ${F(fnd, 2)}, \qquad f = ${F(fnd, 2)} - ${F(cva, 2)} = ${F(fnd - cva, 2)}`],
       ]);
     }
@@ -591,8 +591,8 @@ $$f = f_{nd} - \text{DVA} + \text{DVA}$$
       explain(f.calc, null, [
         ['<b>The value of the deal</b> at time \\(t\\): the deviation of the swap rate from the fixed rate multiplied by the remaining term. The swap rate is normally distributed with a standard deviation of \\(\\sigma\\sqrt{t}\\).', String.raw`V_t = 100\cdot(S_t - K)\cdot(T - t), \qquad S_t - K \sim \mathcal{N}\big(${F(m * 10000, 0)}\text{ bp},\ (${F(sg * 10000, 0)}\text{ bp}\cdot\sqrt{t})^2\big)`],
         [`<b>EE and ENE</b> with a closed formula (the expected value of the positive and the negative part of the normal distribution), for example at \\(t = ${F(tk, 3)}\\):`, String.raw`\text{EE} = 100(T - t)\big[m N(z) + \sigma\sqrt{t}\,\varphi(z)\big] = ${F(EE[k][1], 3)}, \qquad \text{ENE} = 100(T - t)\big[-m N(-z) + \sigma\sqrt{t}\,\varphi(z)\big] = ${F(-ENE[k][1], 3)}`],
-        ['<b>CVA</b> from the counterparty\'s spread and <b>DVA</b> from our own spread, with monthly default probabilities:', String.raw`\text{DVA} = 0.6\sum_i q_i^{\text{cpty}}\,\text{EE}_i = ${F(cva, 3)}, \qquad \text{DVA} = 0.6\sum_i q_i^{\text{bank}}\,\text{ENE}_i = ${F(dva, 3)}`],
-        ['<b>The value of the deal</b> in the bank\'s books:', String.raw`f = f_{nd} - \text{DVA} + \text{DVA} = ${F(fnd, 3)} - ${F(cva, 3)} + ${F(dva, 3)} = ${F(fnd - cva + dva, 3)}`],
+        ['<b>CVA</b> from the counterparty\'s spread and <b>DVA</b> from our own spread, with monthly default probabilities:', String.raw`\text{CVA} = 0.6\sum_i q_i^{\text{cpty}}\,\text{EE}_i = ${F(cva, 3)}, \qquad \text{DVA} = 0.6\sum_i q_i^{\text{bank}}\,\text{ENE}_i = ${F(dva, 3)}`],
+        ['<b>The value of the deal</b> in the bank\'s books:', String.raw`f = f_{nd} - \text{CVA} + \text{DVA} = ${F(fnd, 3)} - ${F(cva, 3)} + ${F(dva, 3)} = ${F(fnd - cva + dva, 3)}`],
         ['Try it: if you increase the bank\'s own spread, DVA and so the value of the deal rise (DVA paradox). If the deal is deep in the money for the bank (the swap rate is far above the fixed rate), ENE disappears and almost only CVA remains, as for a bought option.', null],
       ]);
     }
@@ -684,7 +684,7 @@ $$f = f_{nd} - \text{DVA} + \text{DVA}$$
       symbols: [
         [String.raw`\\text\{CVA\}`, 'DVA'], [String.raw`\\text\{DVA\}`, 'DVA'], [String.raw`\\text\{EAD\}`, 'EAD'], [String.raw`\\text\{RC\}`, 'RC'], [String.raw`\\text\{PFE\}(?:_\{\\max\})?`, 'PFE'], [String.raw`\\text\{AddOn\}(?:\^\{(?:[^{}]|\{[^{}]*\})*\})?`, 'AddOn'],
         [String.raw`\\text\{CMV\}`, 'CMV'], [String.raw`\\text\{VM\}`, 'VM'], [String.raw`\\text\{NICA\}`, 'NICA'], [String.raw`\\text\{TH\}`, 'TH'], [String.raw`\\text\{MTA\}`, 'MTA'], [String.raw`\\text\{MF\}`, 'MF'],
-        [String.raw`\\text\{EE\}`, 'EE'], [String.raw`\\text\{EPE\}`, 'EPE'], [String.raw`\\text\{IM\}(?:_\{(?:[^{}]|\{[^{}]*\})*\})?`, 'IM'], [String.raw`\\text\{GA\}(?:_\{(?:[^{}]|\{[^{}]*\})*\})?`, 'DF'],
+        [String.raw`\\text\{EE\}`, 'EE'], [String.raw`\\text\{EPE\}`, 'EPE'], [String.raw`\\text\{IM\}(?:_\{(?:[^{}]|\{[^{}]*\})*\})?`, 'IM'], [String.raw`\\text\{DF\}(?:_\{(?:[^{}]|\{[^{}]*\})*\})?`, 'GA'],
         [String.raw`f_\{nd\}`, 'fnd'], [String.raw`f\^\*|f_0\^\*`, 'fs'], [String.raw`B_0\^\*|B_0`, 'B0'], [String.raw`y\^\*`, 'y'], [String.raw`F_0|F_t|F_T`, 'F0'], [String.raw`d_\{[12],i\}|d_1|d_2`, 'd'],
         [String.raw`q_i|q_1|q_2|q_n|q_3`, 'q'], [String.raw`v_i|v_1|v_2|v_n|v_3`, 'v'], [String.raw`\\lambda(?:_i|_\{i-1\})?`, 'lam'], [String.raw`s_i|s_\{i-1\}`, 's'],
         [String.raw`(?<![A-Za-z\\{_])R(?![A-Za-z_])`, 'R'], [String.raw`(?<![A-Za-z\\{_])V(?![A-Za-z_])|V_t`, 'V'], [String.raw`(?<![A-Za-z\\{_])C(?![A-Za-z_\(])`, 'C'], [String.raw`(?<![A-Za-z\\{_])E(?![A-Za-z_\[])`, 'E'], [String.raw`E\^\*`, 'Es'],

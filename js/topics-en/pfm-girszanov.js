@@ -469,7 +469,7 @@ $$dB = B\,r(t)\,dt, \qquad dS_i = S_i\Big[\mu_i(t)\,dt + \sum_{j=1}^d\sigma_{ij}
         [String.raw`(?<![A-Za-z\\{_])v\(t,\s*(?:s|S\(t\))\)|(?<![A-Za-z\\{_])v_(?:t|s|ss)`, 'v'], [String.raw`F\(T - t,\s*S\(t\)\)|F\(\\tau,\s*s\)`, 'Fts'],
         [String.raw`\\Delta(?:_0)?(?![A-Za-z])`, 'D'], [String.raw`\\Gamma`, 'G'], [String.raw`\\Theta`, 'Th'], [String.raw`(?<![A-Za-z\\{_])K(?![A-Za-z_])`, 'K'], [String.raw`\\tau`, 'tau'],
         [String.raw`d_(?:\+|-|\\pm)(?:\^\\mu)?`, 'd'], [String.raw`\\Phi`, 'Phi'], [String.raw`\\varphi(?=\()`, 'phi'], [String.raw`\\varphi(?!\()`, 'phiv'], [String.raw`\\mathbb\{E\}\^(?:Q|P|N)`, 'E'], [String.raw`\\mathbf\{1\}`, 'one'], [String.raw`\\rho`, 'rho'],
-        [String.raw`\\mathcal\{F\}_(?:t|s|T)`, 'HUF'], [String.raw`SF\((?:Z|0)\)`, 'SF'], [String.raw`(?<![A-Za-z\\{_])C(?:_0|_t)?(?:\((?:T,\s*f_T|X)\))?(?![A-Za-z])`, 'C'],
+        [String.raw`\\mathcal\{F\}_(?:t|s|T)`, 'Ft'], [String.raw`SF\((?:Z|0)\)`, 'SF'], [String.raw`(?<![A-Za-z\\{_])C(?:_0|_t)?(?:\((?:T,\s*f_T|X)\))?(?![A-Za-z])`, 'C'],
       ],
       terms: [
         ['Girszanov', 'Girsanov\'s theorem', 'Reweighted with an exponential density, a Wiener process becomes a Wiener process with drift (and vice versa).'], ['Radon–Nikodym', 'Radon–Nikodym derivative', 'dQ/dP: 𝔼^Q X = 𝔼ᴾ[(dQ/dP)X].'],

@@ -458,7 +458,7 @@ $$-\frac{A'}{A} + B'r - (\alpha - \beta r)B + \tfrac{1}{2}\sigma^2rB^2 - r = 0$$
       symbols: [
         [String.raw`\\alpha(?![A-Za-z_])`, 'al'], [String.raw`\\beta(?![A-Za-z_])`, 'be'], [String.raw`\\sigma(?![A-Za-z_])`, 'sig'], [String.raw`(?<![A-Za-z\\{_])r(?:\((?:t|s)\)|_0)`, 'r'], [String.raw`W\^\{?\*\}?`, 'W'],
         [String.raw`(?<![A-Za-z\\{_])B\((?:\\tau|T|t)\)`, 'B'], [String.raw`(?<![A-Za-z\\{_])A\((?:\\tau|T)\)`, 'A'], [String.raw`(?<![A-Za-z\\{_])p\((?:t|0),\s*T\)`, 'p'], [String.raw`\\tau(?![A-Za-z_])`, 'tau'], [String.raw`\\gamma(?![A-Za-z_])`, 'gam'],
-        [String.raw`\\nu(?![A-Za-z_])`, 'nu'], [String.raw`\\kappa(?![A-Za-z_])`, 'cap'], [String.raw`\\eta(?![A-Za-z_])`, 'eta'], [String.raw`\\omega(?![A-Za-z_])`, 'om'],
+        [String.raw`\\nu(?![A-Za-z_])`, 'nu'], [String.raw`\\kappa(?![A-Za-z_])`, 'kap'], [String.raw`\\eta(?![A-Za-z_])`, 'eta'], [String.raw`\\omega(?![A-Za-z_])`, 'om'],
         [String.raw`(?<![A-Za-z\\{_])m\(t\)`, 'm'], [String.raw`(?<![A-Za-z\\{_])v\(t\)`, 'v'], [String.raw`y_\\infty`, 'yinf'], [String.raw`f\^M(?:\(0,t\))?`, 'fM'], [String.raw`f\^x(?:\(0,t\))?`, 'fx'], [String.raw`\\varphi(?:\(t\))?`, 'phi'],
         [String.raw`\\lambda(?:_0)?(?![A-Za-z_])`, 'lam'], [String.raw`(?<![A-Za-z\\{_])Q\((?:T|t_i|t_\{i-1\})\)`, 'Q'], [String.raw`\\Gamma(?![A-Za-z_])`, 'Gam'], [String.raw`\\mathbb\{E\}(?:\^\{?\*\}?)?`, 'E'], [String.raw`P\^\{?\*\}?`, 'Pst'], [String.raw`\\delta(?![A-Za-z_])`, 'del'],
       ],

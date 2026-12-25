@@ -591,7 +591,7 @@
       symbols: [
         [String.raw`\\hat\\alpha|\\alpha(?![A-Za-z])`, 'al'], [String.raw`\\hat\\beta|\\beta(?![A-Za-z^*])`, 'be'], [String.raw`\\hat\\gamma|\\gamma(?![A-Za-z_])`, 'ga'], [String.raw`\\hat\\delta|\\delta(?![A-Za-z_])`, 'de'],
         [String.raw`\\varphi(?![A-Za-z_])`, 'ph'], [String.raw`c_\\alpha`, 'ca'], [String.raw`\\hat\\nu_\\alpha|\\nu_\\alpha`, 'nua'], [String.raw`\\hat\\nu_\\beta|\\nu_\\beta`, 'nub'],
-        [String.raw`\\hat x_\{0\{,\}(?:05|25|5|75|95)\}|(?<![A-Za-z\\{_])x_\{0\{,\}(?:05|25|5|75|95)\}`, 'x'], [String.raw`(?<![A-Za-z\\{_])z_\{0\{,\}(?:25|5|75)\}`, 'z'],
+        [String.raw`\\hat x_\{0\.(?:05|25|5|75|95)\}|(?<![A-Za-z\\{_])x_\{0\.(?:05|25|5|75|95)\}`, 'x'], [String.raw`(?<![A-Za-z\\{_])z_\{0\.(?:25|5|75)\}`, 'z'],
         [String.raw`U_0`, 'U0'], [String.raw`(?<![A-Za-z\\{_])L\(x\)`, 'L'], [String.raw`\\theta_0`, 'th0'], [String.raw`(?<![A-Za-z\\{_])V\(\\theta\)`, 'V'], [String.raw`D_\{SP\}`, 'DSP'],
         [String.raw`\\Phi(?![A-Za-z])`, 'Phi'], [String.raw`\\Gamma(?![A-Za-z])`, 'Gm'], [String.raw`\\tau_p`, 'tau'], [String.raw`\\mu(?![A-Za-z])`, 'mu'],
       ],

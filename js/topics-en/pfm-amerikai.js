@@ -396,7 +396,7 @@ $$\Delta A(t) = \mathbb{E}\big((M(t) - M(t-1))^2 \mid \mathcal{F}_{t-1}\big) = \
         [String.raw`\\tilde\{f\}_(?:t|s|T|\\tau(?:\^\*)?|\{\\tau(?:\^\*)?\})`, 'ftt'], [String.raw`\\tilde\{V\}(?:_\{\\pi\^\*\})?(?:\((?:t(?:\s*-\s*1)?|\\tau)\))?`, 'Vt'], [String.raw`f_(?:t|\\tau(?:\^\*)?|\{\\tau(?:\^\*)?\})`, 'ft'],
         [String.raw`\\varphi_(?:t|\\tau)`, 'phi'], [String.raw`C\(f,\s*T\)`, 'C'], [String.raw`C_\{\\text\{(?:am|eu)\}\}`, 'Cam'], [String.raw`V_(?:\\pi|\{\\pi\^\*\})(?:\((?:t|0|\\tau(?:\^\*)?)\))?|(?<![A-Za-z\\{_])V\((?:t|T|\d)\)`, 'V'],
         [String.raw`(?<![A-Za-z\\{_])B\((?:t|0|T|\\tau\^\*)\)`, 'B'], [String.raw`(?<![A-Za-z\\{_])S\((?:t(?:\s*-\s*1)?|0|T|\\tau)\)`, 'S'], [String.raw`p\^\*`, 'ps'], [String.raw`q\^\*`, 'qs'],
-        [String.raw`\\mathbb\{E\}\^\*`, 'Es'], [String.raw`\\mathbb\{E\}(?!\^)`, 'E'], [String.raw`\\mathcal\{F\}_(?:\{t-1\}|\{t-2\}|t|0|s|T|\{\d+\})`, 'HUF'], [String.raw`\\langle M\\rangle(?:\(t\))?|\\langle m\\rangle(?:\(t\))?|\\langle w\\rangle(?:\(t\))?`, 'QM'],
+        [String.raw`\\mathbb\{E\}\^\*`, 'Es'], [String.raw`\\mathbb\{E\}(?!\^)`, 'E'], [String.raw`\\mathcal\{F\}_(?:\{t-1\}|\{t-2\}|t|0|s|T|\{\d+\})`, 'Ft'], [String.raw`\\langle M\\rangle(?:\(t\))?|\\langle m\\rangle(?:\(t\))?|\\langle w\\rangle(?:\(t\))?`, 'QM'],
         [String.raw`\\alpha\((?:t|s)\)|\\alpha(?![A-Za-z])`, 'al'], [String.raw`\\gamma\(t\)`, 'gm'], [String.raw`\\beta\(t\)`, 'bt'], [String.raw`(?<![A-Za-z\\{_])K(?![A-Za-z_])`, 'K'], [String.raw`(?<![A-Za-z\\{_])H(?![A-Za-z_])`, 'H'],
       ],
       terms: [

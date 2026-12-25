@@ -411,7 +411,7 @@ $$\gamma(t) = \frac{\alpha(t)B(t)}{S(t-1)} = \frac{V_{\text{up}}(t) - V_{\text{d
         [String.raw`\\beta\((?:t(?:\s*[+-]\s*1)?|s|\d)\)|\\beta(?![A-Za-z])`, 'bt'], [String.raw`\\gamma\((?:t(?:\s*[+-]\s*1)?|s|\d)\)|\\gamma(?![A-Za-z])`, 'gm'], [String.raw`\\alpha\((?:t|s|\d)\)|\\alpha(?![A-Za-z])`, 'al'],
         [String.raw`(?<![A-Za-z\\{_])B\((?:t(?:\s*[+-]\s*1)?|s|\d|T|0)\)`, 'B'], [String.raw`(?<![A-Za-z\\{_])S\((?:t(?:\s*[+-]\s*1)?|s|\d|T|0)\)|S_\{\\text\{(?:up|down)\}\}(?:\(t\))?`, 'S'],
         [String.raw`\\rho\((?:t|s|\d)\)|\\rho(?![A-Za-z])`, 'rh'], [String.raw`p\^\*|p\^\{\*\}`, 'ps'], [String.raw`q\^\*`, 'qs'], [String.raw`P\^\*`, 'Ps'],
-        [String.raw`\\mathbb\{E\}\^\*`, 'Es'], [String.raw`\\mathbb\{E\}_p|\\mathbb\{E\}(?!\^)`, 'E'], [String.raw`\\mathcal\{F\}_(?:\{t-1\}|\{s-1\}|\{t-2\}|t|0|s|T)`, 'HUF'],
+        [String.raw`\\mathbb\{E\}\^\*`, 'Es'], [String.raw`\\mathbb\{E\}_p|\\mathbb\{E\}(?!\^)`, 'E'], [String.raw`\\mathcal\{F\}_(?:\{t-1\}|\{s-1\}|\{t-2\}|t|0|s|T)`, 'Ft'],
         [String.raw`\\Delta m\((?:t|s)\)|(?<![A-Za-z\\{_])m\((?:t|s|\d+)\)`, 'm'], [String.raw`(?<![A-Za-z\\{_])M\((?:t(?:\s*[+-]\s*1)?|s|\d|T)\)`, 'M'], [String.raw`M_u|M_d`, 'Mu'],
         [String.raw`h_t|h_\{t-1\}`, 'h'], [String.raw`f_T|f_\{T\}`, 'fT'], [String.raw`C_\{f_T\}`, 'C'], [String.raw`\\text\{SF\}`, 'SF'], [String.raw`\\pi(?:\^\*)?(?![A-Za-z])`, 'pi'],
         [String.raw`w\(s\)|dw\(s\)`, 'w'], [String.raw`(?<![A-Za-z\\{_])X\((?:t(?:\s*-\s*1)?)\)`, 'X'],
