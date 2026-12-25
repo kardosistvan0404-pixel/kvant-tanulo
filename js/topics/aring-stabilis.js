@@ -275,7 +275,7 @@
 
 <section class="sec" id="c-becsles">
 <h2><span class="num">6</span>Paraméterbecslés és illeszkedésvizsgálat</h2>
-<p>Momentumokat nem használhatunk, hiszen α &lt; 2-nél a szórás végtelen. Négy fő módszer van:</p>
+<p>Momentumokat nem használhatunk, hiszen α &lt; 2-nél a szórás végtelen. Három fő módszer van:</p>
 <div class="tiles">
   <div class="tile t1"><strong>Maximum likelihood</strong><p>A leghatékonyabb, konfidenciaintervallum is számolható. A sűrűséget minden lépésben numerikusan kell számolni (FFT vagy Nolan-integrál), ezért lassú.</p></div>
   <div class="tile t2"><strong>Empirikus karakterisztikus függvény</strong><p>$\hat\varphi(t) = \frac{1}{n}\sum e^{itx_j}$ néhány pontban; $\ln(-\ln|\varphi(t)|^2) = \ln(2\gamma^\alpha) + \alpha\ln|t|$ lineáris $\ln|t|$-ben, ebből regresszióval α és γ (Koutrouvelis). Gyors, közepes pontosság.</p></div>
