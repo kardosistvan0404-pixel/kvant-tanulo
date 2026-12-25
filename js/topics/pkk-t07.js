@@ -247,7 +247,7 @@
 <tr><td>Központi kormányzat 4–5. kategória, egyéb (nem minősített) tétel</td><td colspan="3">8%</td></tr>
 <tr><td>6. kategória (spekulatív, nemteljesítéshez közeli)</td><td colspan="3">12%</td></tr>
 </table>
-<p>A forintban kibocsátott és forintból finanszírozott magyar állampapír egyedi súlya 0%, ezért az előadás példájában a 2026/D kötvény csak általános kamatkockázatot okoz. Egy vállalati kötvénynél viszont az egyedi rész gyakran nagyobb, mint az általános: egy 3 éves, befektetési kategóriájú vállalati kötvény 100 millió forintjára 1,6 millió forint egyedi tőke jár, az általános kamatkockázat (1,75% súly, ha egyedül van) 1,75 millió forint.</p>
+<p>A forintban kibocsátott és forintból finanszírozott magyar állampapír egyedi súlya 0%, ezért az előadás példájában a 2026/D kötvény csak általános kamatkockázatot okoz. Egy vállalati kötvénynél viszont az egyedi rész gyakran ugyanakkora nagyságrendű, mint az általános: egy 3 éves, befektetési kategóriájú vállalati kötvény 100 millió forintjára 1,6 millió forint egyedi tőke jár, az általános kamatkockázat (1,75% súly, ha egyedül van) 1,75 millió forint.</p>
 </section>
 
 <section class="sec" id="t7-altalanos">
@@ -336,7 +336,7 @@
 <h2><span class="num">10</span>Az előadás példája: 100 OTP, 2026/D, euró és határidős eladás</h2>
 <p>Az előadás 1. pozíciókockázati példája (2024. október 4.): <b>100 db OTP-részvény</b>, <b>100 db 2026/D államkötvény</b> (2,75%-os kupon, 2026. december 22-i lejárat), <b>1000 EUR</b> készpénz és egy <b>1000 EUR-s határidős eladás forintért 405-ös árfolyamon</b>, 2024. december 31-i lejárattal. Az előadás a lebontott pozíciókat mutatja (lásd a 2. szakasz pénzáram-ábráit); a jelenlegi (CRR szerinti) tőkekövetelményt az FRTB-példánál 315 198 forintban adja meg. Az ábra ezt végigszámolja: a hozamok és az árfolyam a számítás feltevései, ezeket állíthatod.</p>
 <div class="viz" id="viz-pelda"></div>
-<p>Mit tanulunk belőle? A tőke 94%-a a részvényből jön (100 OTP: egyedi 8% + általános 8%), pedig a kötvény a nagyobb pozíció. A forint állampapírnak nincs egyedi kockázata, és az általános kamatkockázata is kicsi, mert a 2,2 éves lejáratra 1,75% a súly. A devizapozíció nulla, mert a határidős eladás pontosan fedezi az 1000 eurót; csak egy kis euró-kamatpozíció marad (a határidős ügylet euró lába). Az FRTB alternatív sztenderd módszerével ugyanez a portfólió 1 606 795 forint lenne (6. tétel), főleg mert az OTP-re 70%-os részvénysúly jutna.</p>
+<p>Mit tanulunk belőle? A tőke 94%-a a részvényből jön (100 OTP: egyedi 8% + általános 8%), pedig a kötvény is jelentős pozíció (nagyjából a részvény értékének a fele). A forint állampapírnak nincs egyedi kockázata, és az általános kamatkockázata is kicsi, mert a 2,2 éves lejáratra 1,75% a súly. A devizapozíció nulla, mert a határidős eladás pontosan fedezi az 1000 eurót; csak egy kis euró-kamatpozíció marad (a határidős ügylet euró lába). Az FRTB alternatív sztenderd módszerével ugyanez a portfólió 1 606 795 forint lenne (6. tétel), főleg mert az OTP-re 70%-os részvénysúly jutna.</p>
 </section>
 
 <section class="sec" id="t7-folyamat">
@@ -358,7 +358,7 @@
   <div class="bad"><b>✗ A devizatőkét csak a 2% feletti részre számolni.</b><p class="ok">✓ Ha a teljes nettó devizapozíció meghaladja a szavatoló tőke 2%-át, a teljes pozíció 8%-a a tőkekövetelmény.</p></div>
   <div class="bad"><b>✗ A határidős ügyletet egyetlen pozícióként kezelni.</b><p class="ok">✓ Lebontani: például a határidős devizaeladás = long HUF-zérókupon + short EUR-zérókupon + short EUR-devizapozíció.</p></div>
   <div class="bad"><b>✗ A forint- és euró-kamatpozíciókat egy létrán beszámítani.</b><p class="ok">✓ Pénznemenként külön létra; a pénznemek között nincs beszámítás.</p></div>
-  <div class="bad"><b>✗ Az 1. és 3. zóna közötti beszámításra kisebb súlyt várni, mint a szomszédosra.</b><p class="ok">✓ 150%: a rövid és hosszú pozíció „fedezése” valójában a görbe meredekségére tett fogadás, ezért drágább, mint ha nyitva hagynánk.</p></div>
+  <div class="bad"><b>✗ Az 1. és 3. zóna közötti beszámításra kisebb súlyt várni, mint a szomszédosra.</b><p class="ok">✓ 150%: a rövid és hosszú pozíció „fedezése” valójában a görbe meredekségére tett fogadás, ezért erre jut a legnagyobb el nem ismert rész.</p></div>
   <div class="bad"><b>✗ Az opciót a teljes névértékével beszámítani a részvénypozícióba.</b><p class="ok">✓ Csak a delta-ekvivalens kerül oda; a gamma- és vegakockázatra külön tőke jár (vagy forgatókönyvmódszer).</p></div>
   <div class="bad"><b>✗ Pozitív gamma után is gammatőkét számolni.</b><p class="ok">✓ Csak a nettó negatív gamma hatás (kiírt opciók) után kell tőke; a vett opció görbülete kedvező.</p></div>
 </div>
@@ -374,7 +374,7 @@
 <details><summary>Long 100 millió Ft 6 éves, 5%-os kuponú kötvény és short 100 millió Ft 3,5 éves, 5%-os kuponú kötvény. Mennyi az általános kamatkockázat a lejárati módszerrel?</summary>
 <div class="ans">Súlyozott: $+100\cdot 3{,}25\% = 3{,}25$ (3. zóna) és $-100\cdot 2{,}25\% = -2{,}25$ (2. zóna). Szomszédos zónák beszámítása: $40\%\cdot 2{,}25 = 0{,}9$. Maradék: $|3{,}25 - 2{,}25| = 1{,}0$. Összesen 1,9 millió Ft (beszámítás nélkül 5,5 lenne).</div></details>
 <details><summary>Hogyan bontanád le egy 3 éves, 1 milliárd forintos kapó (receiver) kamatcsere-ügyletet, ha a változó láb félévente fixál?</summary>
-<div class="ans">Long 3 éves fix kamatozású kötvény (1 milliárd, a swapráta kuponjával) + short változó kamatozású kötvény, amely kamatkockázat szempontjából a következő fixálásig (legfeljebb 6 hónap) tart. A long a 2–3 éves (vagy kupontól függően 1,9–2,8 éves) sávba, a short a 3–6 hónapos sávba kerül.</div></details>
+<div class="ans">Long 3 éves fix kamatozású kötvény (1 milliárd, a swapráta kuponjával) + short változó kamatozású kötvény, amely kamatkockázat szempontjából a következő fixálásig (legfeljebb 6 hónap) tart. A long a 2–3 éves (3% alatti kuponnál a 2,8–3,6 éves) sávba, a short a 3–6 hónapos sávba kerül.</div></details>
 <details><summary>Kiírtunk 1000 db OTP-vételi opciót (S = 18 550 Ft, Γ = 0,00010 darabonként). Mennyi a delta-plusz módszer gammatőkéje?</summary>
 <div class="ans">$\text{VU} = 8\%\cdot 18\,550 = 1\,484$ Ft. Gamma hatás $= \tfrac12\cdot(-1000\cdot 0{,}0001)\cdot 1\,484^2 = -0{,}05\cdot 2\,202\,256 = -110\,113$ Ft. Mivel negatív, a gammatőke 110 113 Ft.</div></details>
 <details><summary>Miért 150% az 1. és 3. zóna közötti beszámítás el nem ismert része, ha a teljesen nyitott pozíció is csak 100%?</summary>
@@ -440,7 +440,7 @@
           if (sameB) steps.push(['<b>Vertikális beszámítás.</b> Azonos sávban vannak, a kiegyenlített rész 10%-a tőkekövetelmény:', String.raw`10\%\cdot\min(${F(w1, 3)};\ ${F(w2, 3)}) = ${F(ch.vert / 1e6, 3)}`]);
           else if (z1 === z2) steps.push([`<b>Horizontális beszámítás zónán belül.</b> Különböző sávban, de ugyanabban a zónában (${ZN[z1 - 1]}) vannak; a kiegyenlített rész ${z1 === 1 ? '40' : '30'}%-a tőke:`, String.raw`${z1 === 1 ? 40 : 30}\%\cdot\min(${F(w1, 3)};\ ${F(w2, 3)}) = ${F((ch.z1 + ch.z2 + ch.z3) / 1e6, 3)}`]);
           else if (Math.abs(z1 - z2) === 1) steps.push([`<b>Szomszédos zónák beszámítása.</b> A long a ${z1}., a short a ${z2}. zónában van; a kiegyenlített rész 40%-a tőke:`, String.raw`40\%\cdot\min(${F(w1, 3)};\ ${F(w2, 3)}) = ${F((ch.a12 + ch.a23) / 1e6, 3)}`]);
-          else steps.push(['<b>Az 1. és 3. zóna beszámítása.</b> A rövid és a hosszú zóna között a kiegyenlített rész 150%-a tőke, többe kerül, mint ha nyitva maradna:', String.raw`150\%\cdot\min(${F(w1, 3)};\ ${F(w2, 3)}) = ${F(ch.a13 / 1e6, 3)}`]);
+          else steps.push(['<b>Az 1. és 3. zóna beszámítása.</b> A rövid és a hosszú zóna között a kiegyenlített rész 150%-a tőke:', String.raw`150\%\cdot\min(${F(w1, 3)};\ ${F(w2, 3)}) = ${F(ch.a13 / 1e6, 3)}`]);
           steps.push(['<b>Nyitott maradék</b>: ami nincs kiegyenlítve, 100%-ban tőkekövetelmény:', String.raw`|${F(w1, 3)} - ${F(w2, 3)}| = ${F(ch.res / 1e6, 3)}`]);
           steps.push(['<b>Összesen</b> (millió Ft):', String.raw`K = ${F(ch.tot / 1e6, 3)} \quad\text{(beszámítás nélkül } ${F(gross / 1e6, 3)}\text{)}`]);
           steps.push([m > 0 ? `A fedezés a beszámítás nélküli tőke ${p0(1 - ch.tot / gross)}-át takarítja meg. Minél közelebb van a két lejárat, annál nagyobb a megtakarítás; ha a fedezést a rövid zónába teszed, a 150%-os szabály miatt a tőke a long pozíció egyedüli tőkéjénél is nagyobb lehet.` : 'Nincs kiegyenlíthető rész.', null]);
