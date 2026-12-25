@@ -8,9 +8,11 @@
   function loadTopic(s, t) {
     const key = s.id + '/' + t.id;
     if (KT.topics[key] || !t.file) return Promise.resolve();
-    return loading[key] || (loading[key] = new Promise((res, rej) => {
-      const sc = document.createElement('script'); sc.src = `js/topics/${(KT.topicPacks || {})[key] || s.id + '-' + t.id}.js`;
-      sc.onload = res; sc.onerror = e => { delete loading[key]; rej(e); }; document.body.appendChild(sc);
+    // több fejezet közös fájlban is lehet (KT.topicPacks), ezért a fájl neve a kulcs
+    const file = (KT.topicPacks || {})[key] || s.id + '-' + t.id;
+    return loading[file] || (loading[file] = new Promise((res, rej) => {
+      const sc = document.createElement('script'); sc.src = `js/topics/${file}.js`;
+      sc.onload = res; sc.onerror = e => { delete loading[file]; rej(e); }; document.body.appendChild(sc);
     }));
   }
   // egy fejezet adatainak betöltése a témák szerinti fához
