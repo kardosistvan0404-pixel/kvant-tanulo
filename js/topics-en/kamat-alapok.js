@@ -325,13 +325,13 @@ $$p(0,T) = \exp\Big(-r_0T + \frac{\sigma^2T^3}{6}\Big), \qquad y(0,T) = r_0 - \f
     upd();
   }
 
-  KT.topics['kamat/alapok'] = {
+  KT.topicsEn['kamat/alapok'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         p: ['p(t, T)', 'The price at t of the zero-coupon bond paying 1 at T; p(T, T) = 1.'], y: ['y(t, T)', 'Continuous yield: −ln p(t, T)/(T − t).'], f: ['f(t, T)', 'Forward rate: −∂ ln p(t, T)/∂T.'],
-        r: ['r(t)', 'Short rate: f(t, t), the instantaneous interest rate.'], B: ['B(t)', 'Bankszámla: e^{∫₀ᵗ r(s) ds}; a kockázatsemleges árazás numeraire-je.'], Est: ['𝔼*', 'Expected value under the risk-neutral measure P*.'], Pst: ['P*', 'Risk-neutral measure: under it prices divided by B are martingales.'],
+        r: ['r(t)', 'Short rate: f(t, t), the instantaneous interest rate.'], B: ['B(t)', 'Bank account: e^{∫₀ᵗ r(s) ds}; the numéraire of risk-neutral pricing.'], Est: ['𝔼*', 'Expected value under the risk-neutral measure P*.'], Pst: ['P*', 'Risk-neutral measure: under it prices divided by B are martingales.'],
         F: ['F(t, r)', 'The bond price as a function of time and the short rate (in a Markov model).'], mu: ['μ(t, r)', 'The drift of the short rate under P*.'], sig: ['σ', 'The volatility of the short rate.'], W: ['W*', 'A Wiener process under the measure P*.'],
-        AB: ['A(t, T), B(t, T)', 'Affin modellben a kötvényár exponensének együtthatói: p = e^{A − B·r}.'], Ann: ['A(t)', 'Annuity: Σ τₖ p(t, Tₖ), the present value of one unit of fixed interest.'], S: ['S(t)', 'Par swap rate: the fixed rate at which the value of the swap is 0.'],
+        AB: ['A(t, T), B(t, T)', 'In an affine model the coefficients in the exponent of the bond price: p = e^{A − B·r}.'], Ann: ['A(t)', 'Annuity: Σ τₖ p(t, Tₖ), the present value of one unit of fixed interest.'], S: ['S(t)', 'Par swap rate: the fixed rate at which the value of the swap is 0.'],
         K: ['K', 'The fixed rate in the swap, and the strike rate of the swaption.'], tau: ['τₖ', 'Year fraction: Tₖ − Tₖ₋₁.'], Tk: ['Tₖ', 'Payment dates; T₀ is the start, Tₙ the end of the swap.'], L: ['Lₖ', 'The (simple) reference rate of the k-th period.'], Ft: ['𝓕ₜ', 'The information available up to t.'], X: ['X(T₀)', 'The payoff of the swaption at exercise.'], V: ['V', 'Value (of a swap or option).'],
       },
       symbols: [

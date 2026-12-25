@@ -368,7 +368,7 @@ $$\Delta\text{Money} = \Delta\text{Loans} + \Delta\text{Government securities} +
     upd();
   }
 
-  KT.topics['bnp/penz'] = {
+  KT.topicsEn['bnp/penz'] = {
     glossary: { lang: 'en', common: true,
       defs: { m1: ['m₁', 'Narrow money multiplier: M1/M0.'], m2: ['m₂', 'Broad money multiplier: M2/M0.'], c: ['c', 'Cash/deposit ratio.'], sd: ['sd', 'Sight deposits / total deposits.'], r: ['r', 'Reserve/deposit ratio (required + excess).'],
         R: ['R', 'The reserves of banks (central bank balances and vault cash), and, in loan pricing, the loan rate.'], C: ['C', 'Cash outside the banking system.'], SD: ['SD', 'Sight deposits.'], D: ['D', 'Total deposits.'] },

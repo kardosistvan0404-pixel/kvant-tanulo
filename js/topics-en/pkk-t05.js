@@ -445,7 +445,7 @@ $$P(S_T > K) = P\Big(Z > \frac{\ln(K/S) - (\mu - \sigma^2/2)T}{\sigma\sqrt T}\Bi
     upd();
   }
 
-  KT.topics['pkk/t05'] = {
+  KT.topicsEn['pkk/t05'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         Delta: ['Delta (Δ)', 'The sensitivity of the option price to the price of the underlying: ∂c/∂S. N(d₁) for a call, N(d₁) − 1 for a put.'],

@@ -439,7 +439,7 @@
         [`We maximise the log-likelihood of the ${m} block maxima with the Nelder–Mead method (started from several values of ξ, with the condition \\(1 + \\xi(z_i - \\mu)/\\sigma \\gt 0\\)):`, String.raw`\hat\mu = ${F(fit.mu, 3)},\quad \hat\sigma = ${F(fit.s, 3)},\quad \hat\xi = ${F(fit.xi, 3)},\qquad \ell(\hat\vartheta) = ${F(-fit.nll, 2)}`],
         ['The estimate of the 100-year level substituted into the formula:', String.raw`\hat z_{0.01} = \hat\mu - \frac{\hat\sigma}{\hat\xi}\big(1 - ${F(yp, 5)}^{-\hat\xi}\big) = ${F(zhat, 3)} \qquad (\text{true: } ${F(ztrue, 3)})`],
         ['Wald interval: the covariance is the inverse of the numerical Hessian of the negative log-likelihood, and the delta method gives the standard deviation of the level:', String.raw`\mathrm{se}(\hat z) = \sqrt{\nabla z^T\hat V\nabla z} = ${F(se, 3)}, \qquad ${F(zhat, 2)} \pm 1.96\cdot ${F(se, 3)} = [${F(wl, 2)};\ ${F(wu, 2)}]`],
-        [`Profil-likelihood: minden rögzített z-re μ = z + (σ/ξ)(1 − y^{−ξ}) behelyettesítéssel (σ, ξ) szerint maximalizálunk, és ott vágjuk el, ahol a deviancia 3,84. ${isNaN(pu) ? 'The upper limit is beyond the examined range: from this many data we can rule out almost nothing upwards.' : `The interval is asymmetric: ${n2(pu - zhat)} units upwards, ${n2(zhat - pl)} units downwards.`}`, String.raw`\{z : 2(\ell(\hat\vartheta) - \ell_p(z)) \le 3.84\} = [${F(pl, 2)};\ ${isNaN(pu) ? '\\infty' : F(pu, 2)}]`],
+        [`Profile likelihood: for every fixed z we substitute μ = z + (σ/ξ)(1 − y^{−ξ}) and maximise over (σ, ξ), then cut the profile where the deviance is 3.84. ${isNaN(pu) ? 'The upper limit is beyond the examined range: from this many data we can rule out almost nothing upwards.' : `The interval is asymmetric: ${n2(pu - zhat)} units upwards, ${n2(zhat - pl)} units downwards.`}`, String.raw`\{z : 2(\ell(\hat\vartheta) - \ell_p(z)) \le 3.84\} = [${F(pl, 2)};\ ${isNaN(pu) ? '\\infty' : F(pu, 2)}]`],
       ]);
     }
     upd();
@@ -551,7 +551,7 @@
     upd();
   }
 
-  KT.topics['aring/evt'] = {
+  KT.topicsEn['aring/evt'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         xi: ['ξ', 'Shape parameter: ξ > 0 power (Fréchet) tail, tail index 1/ξ; ξ = 0 exponential (Gumbel); ξ < 0 finite endpoint (Weibull).'],

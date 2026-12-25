@@ -438,7 +438,7 @@ function dag(el, spec) { el.innerHTML = '<div data-deal="g"></div>'; KTPlot.enc.
     upd();
   }
 
-  KT.topics['oko/panel'] = {
+  KT.topicsEn['oko/panel'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         y: ['yᵢₜ (outcome)', 'The outcome of unit i in period t (for example the waiting time of a branch in a given week).'],
@@ -470,7 +470,7 @@ function dag(el, spec) { el.innerHTML = '<div data-deal="g"></div>'; KTPlot.enc.
         z: ['zᵢ (constant confounder)', 'An unmeasured factor differing by unit but constant in time (for example the quality of management).'],
         k: ['k (strength of the confounder)', 'In the simulation the effect of the confounder on x and y.'],
         c: ['c (the effect of traffic)', 'In the simulation: how much longer the average waiting time of a branch is if its average staff is larger by one person (because it is busier).'],
-        d: ['d_{j,it} (egység-dummy)', '1 if the observation (i, t) belongs to unit j, otherwise 0.'],
+        d: ['d_{j,it} (unit dummy)', '1 if the observation (i, t) belongs to unit j, otherwise 0.'],
         r2w: ['R² within / LSDV', 'Within: the part explained of the variation of the demeaned y. LSDV: of the variation of the total y, together with the effect of the unit dummies.'],
         ssr: ['SSR', 'The sum of squares of the residuals.'],
         var: ['Variance', 'The variance of the estimate.'],

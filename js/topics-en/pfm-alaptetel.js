@@ -373,7 +373,7 @@ $$\mathbb{E}\big(Y(t)\chi_A + Y(T)\chi_{\bar A}\big) = \mathbb{E}Y(\tau_A) = \ma
     upd();
   }
 
-  KT.topics['pfm/alaptetel'] = {
+  KT.topicsEn['pfm/alaptetel'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         S0set: ['Σ₀', 'The set of the final capitals attainable from 0 initial capital with a self-financing strategy; a linear subspace.'], S1set: ['Σ₁', 'The set of non-negative variables with an expected value of at least 1; convex.'], S2set: ['Σ₂', 'The subspace of the variables with expected value 0 under Q*.'],
@@ -404,7 +404,7 @@ $$\mathbb{E}\big(Y(t)\chi_A + Y(T)\chi_{\bar A}\big) = \mathbb{E}Y(\tau_A) = \ma
         ['separating', 'Separation', 'A hyperplane (linear functional) can be placed between a disjoint subspace and convex set.'], ['linear subspace', 'Linear subspace', 'A set through the origin, closed under addition and multiplication by scalars.'],
         ['trinomial', 'Trinomial (ternary) model', 'Three possible returns per step: an incomplete market with one share.'], ['hedging from above', 'Hedging from above (superreplication)', 'A portfolio giving at least the payoff in every state; the cheapest such price is the upper end of the price band.'],
         ['price band', 'Arbitrage-free price band', 'The interval of the possible arbitrage-free prices of a claim that is not attainable.'], ['numéraire', 'Numéraire', 'The asset in whose units we measure prices.'],
-        ['self-financing', 'Self-financing strategy', 'The value of the portfolio does not change when it is rearranged.'], ['predictable', 'Predictable process', 'Minden t-re 𝓕_{t−1}-mérhető.'], ['stopping time', 'Stopping time', '{τ ≤ t} ∈ 𝓕_t for every t.'],
+        ['self-financing', 'Self-financing strategy', 'The value of the portfolio does not change when it is rearranged.'], ['predictable', 'Predictable process', '𝓕_{t−1}-measurable for every t.'], ['stopping time', 'Stopping time', '{τ ≤ t} ∈ 𝓕_t for every t.'],
         ['indicator', 'Indicator', 'χ_A = 1 on the event A, 0 otherwise.'],
       ],
     },

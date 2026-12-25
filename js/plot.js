@@ -245,6 +245,8 @@
   }
   // Ha az ábra egy keskeny .split oszlopban van, a magyarázat a split alá kerül, teljes szélességben,
   // hogy a képletek ne lógjanak ki. Az eredeti calcbox elem marad a hívó azonosítója.
+  // a beépített feliratok nyelve a legközelebbi lang jelölésből
+  const inEn = el => { const l = el.closest('[lang]'); return !!l && l.lang === 'en'; };
   function explainTarget(el) {
     if (el._kt) return el._kt;
     const split = el.closest('.split');
@@ -261,8 +263,9 @@
   function explain(el, title, steps) {
     if (!el) return;
     const host = el; el = explainTarget(host);
-    if (el !== host && !title) title = 'Hogyan jön ki? Lépésről lépésre' + (el.dataset.title ? ` <span class="calc-of">(${el.dataset.title})</span>` : '');
-    el.innerHTML = `<details class="calc" ${el.dataset.open === '0' ? '' : 'open'}><summary>${title || 'Hogyan jön ki? Lépésről lépésre'}</summary><ol>${steps.map(([txt, f]) =>
+    const base = inEn(el) ? 'Where do the numbers come from? Step by step' : 'Hogyan jön ki? Lépésről lépésre';
+    if (el !== host && !title) title = base + (el.dataset.title ? ` <span class="calc-of">(${el.dataset.title})</span>` : '');
+    el.innerHTML = `<details class="calc" ${el.dataset.open === '0' ? '' : 'open'}><summary>${title || base}</summary><ol>${steps.map(([txt, f]) =>
       `<li><div class="calc-t">${inl(txt)}</div>${f ? `<div class="calc-f">${tex(f, true)}</div>` : ''}</li>`).join('')}</ol></details>`;
     const d = el.querySelector('details'); d.addEventListener('toggle', () => { el.dataset.open = d.open ? '1' : '0'; });
   }
@@ -278,7 +281,7 @@
     const W = o.w || 720, H = o.h || 240, NS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('class', 'dealsvg'); svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', o.aria || 'Ügyletábra'); svg.style.minWidth = Math.round(W * (o.minScale || 0.72)) + 'px'; svg.style.maxWidth = Math.round(W * 1.12) + 'px';
+    svg.setAttribute('aria-label', o.aria || (inEn(el) ? 'Deal diagram' : 'Ügyletábra')); svg.style.minWidth = Math.round(W * (o.minScale || 0.72)) + 'px'; svg.style.maxWidth = Math.round(W * 1.12) + 'px';
     const defs = el2('defs', {}, svg);
     const used = new Set((o.edges || []).map(e => e.color || 'c1'));
     used.forEach(c => { const m = el2('marker', { id: 'dm-' + c + o._id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
@@ -381,5 +384,9 @@
     show();
   }
 
-  window.KTPlot = { en, wireMcq, draw, slider, pct, num, niceTicks, rng, normal, normPdf, normCdf, normInv, wireJumps, frame, explain, tex, fmtTex, pTex, deal, cfline, deals };
+  // az egyetemi fejezetek angol változatainak: a magyar segédek ugyanazzal a hívási formával, angol számformátummal
+  const enc = { draw, slider, niceTicks, rng, normal, normPdf, normCdf, normInv, wireJumps, frame, explain, tex, deal, cfline, deals,
+    num: en.num, pct: en.pct, fmtTex: en.fmtTex, pTex: en.pTex };
+
+  window.KTPlot = { en, enc, wireMcq, draw, slider, pct, num, niceTicks, rng, normal, normPdf, normCdf, normInv, wireJumps, frame, explain, tex, fmtTex, pTex, deal, cfline, deals };
 })();

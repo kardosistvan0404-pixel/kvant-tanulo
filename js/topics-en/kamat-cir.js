@@ -445,12 +445,12 @@ $$-\frac{A'}{A} + B'r - (\alpha - \beta r)B + \tfrac{1}{2}\sigma^2rB^2 - r = 0$$
     upd();
   }
 
-  KT.topics['kamat/cir'] = {
+  KT.topicsEn['kamat/cir'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         al: ['α', 'The constant term of the drift; α/β is the long-run mean.'], be: ['β', 'Speed of mean reversion.'], sig: ['σ', 'Volatility parameter; the absolute volatility of the interest rate is σ√r.'], r: ['r(t)', 'Short rate.'], W: ['W*', 'A Wiener process under the measure P*.'],
         B: ['B(τ)', 'The sensitivity of the log bond price to the short rate (Riccati solution).'], A: ['A(τ)', 'The multiplying factor of the bond price.'], p: ['p(t, T)', 'The price of a zero-coupon bond.'], tau: ['τ', 'Remaining time to maturity: T − t.'], gam: ['γ', '√(β² + 2σ²): the auxiliary quantity of the solution of the Riccati equation.'],
-        nu: ['ν', '2α/σ²: Feller ratio, the shape parameter of the stationary gamma distribution.'], kap: ['κ', '2β/(σ²(1 − e^{−βt})): a nem centrális χ²-eloszlás skálázója.'], eta: ['η', 'Nemcentralitási paraméter: 2κ r₀ e^{−βt}.'], om: ['ω', '2β/σ²: the rate parameter of the stationary gamma distribution.'],
+        nu: ['ν', '2α/σ²: Feller ratio, the shape parameter of the stationary gamma distribution.'], kap: ['κ', '2β/(σ²(1 − e^{−βt})): the scaling of the noncentral χ² distribution.'], eta: ['η', 'Noncentrality parameter: 2κ r₀ e^{−βt}.'], om: ['ω', '2β/σ²: the rate parameter of the stationary gamma distribution.'],
         m: ['m(t)', 'The conditional expected value of the short rate.'], v: ['v(t)', 'The conditional variance of the short rate.'], yinf: ['y∞', 'Long-maturity yield: 2α/(β + γ).'], fM: ['f^M', 'The forward curve of the market.'], fx: ['f^x', 'The CIR process\'s own forward curve.'],
         phi: ['φ(t)', 'A deterministic shift (CIR++).'], x: ['x', 'The √r transform (section 4) or the CIR process without the shift (section 5).'], lam: ['λ', 'Default intensity: the instantaneous probability of default per unit of time.'], Q: ['Q(T)', 'Survival probability until T.'], Rr: ['R', 'Recovery rate on default.'],
         Gam: ['Γ', 'Gamma function.'], E: ['𝔼', 'Expected value.'], Pst: ['P*', 'Risk-neutral measure.'], del: ['δ', 'The dimension of the squared Bessel process: 4α/σ².'],
@@ -466,7 +466,7 @@ $$-\frac{A'}{A} + B'r - (\alpha - \beta r)B + \tfrac{1}{2}\sigma^2rB^2 - r = 0$$
         ['level-dependent volatility', 'Level-dependent volatility', 'The fluctuation of the interest rate grows with its level: in CIR σ√r.'], ['square-root diffusion', 'Square-root diffusion', 'A diffusion whose variance is proportional to its level.'], ['Feller condition', 'Feller condition', '2α ≥ σ²: in this case the CIR interest rate never reaches 0.'],
         ['non-central χ²', 'Non-central χ² distribution', 'The distribution of the sum of squares of shifted normals; the conditional distribution of the CIR interest rate (scaled).'], ['Riccati', 'Riccati equation', 'An ordinary differential equation with a quadratic term; it gives the function B(τ) of CIR.'], ['gamma distribution', 'Gamma distribution', 'A positive, right-skewed distribution; the stationary distribution of the CIR interest rate.'],
         ['affin', 'Affine model', 'The log bond price is a linear function of the short rate.'], ['CIR++', 'CIR++', 'A CIR model with a deterministic shift (r = x + φ) that reproduces today\'s curve exactly.'], ['default intensit', 'Default intensity', 'The instantaneous probability of default per unit of time.'],
-        ['survival probabilit', 'Survival probability', 'Annak valószínűsége, hogy T-ig nincs csőd: 𝔼[e^{−∫λ}].'], ['recovery rate', 'Recovery rate', 'The part of the face value recovered on default; it is determined in an auction.'], ['Bessel', 'Squared Bessel process', 'The square of the distance from the origin of a δ-dimensional Brownian motion.'],
+        ['survival probabilit', 'Survival probability', 'The probability of no default until T: 𝔼[e^{−∫λ}].'], ['recovery rate', 'Recovery rate', 'The part of the face value recovered on default; it is determined in an auction.'], ['Bessel', 'Squared Bessel process', 'The square of the distance from the origin of a δ-dimensional Brownian motion.'],
         ['ISDA', 'ISDA', 'International Swaps and Derivatives Association: it provides the standard of derivatives master agreements.'], ['upfront', 'Upfront', 'A one-off immediate payment that settles the difference between the standard and the fair premium.'], ['IMM date', 'IMM dates', 'Standard quarterly dates (20 March, June, September, December).'],
       ],
     },

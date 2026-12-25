@@ -539,7 +539,7 @@
     upd();
   }
 
-  KT.topics['aring/lasso'] = {
+  KT.topicsEn['aring/lasso'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         lam: ['λ', 'Tuning (penalty) parameter: the strength of the penalty. λ = 0 is the OLS, a large λ is strong shrinkage; we choose it with cross-validation.'],

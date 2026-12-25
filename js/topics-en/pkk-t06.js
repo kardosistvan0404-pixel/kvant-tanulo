@@ -398,7 +398,7 @@ $$\text{ES} = \sqrt{\text{ES}_T(P)^2 + \sum_{j \ge 2}\left(\text{ES}_T(P, j)\sqr
     upd();
   }
 
-  KT.topics['pkk/t06'] = {
+  KT.topicsEn['pkk/t06'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         mc: ['Multiplier (m_c)', 'The regulatory multiplier of the internal model VaR: at least 3, at most 4 depending on the backtesting exceedances (1.5 + add-on under the FRTB).'],

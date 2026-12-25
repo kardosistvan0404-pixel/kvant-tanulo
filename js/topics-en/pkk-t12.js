@@ -660,7 +660,7 @@ $$f = f_{nd} - \text{DVA} + \text{DVA}$$
     upd();
   }
 
-  KT.topics['pkk/t12'] = {
+  KT.topicsEn['pkk/t12'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         E: ['Exposure (E)', 'What we lose at the counterparty\'s default: max(V − C, 0).'], V: ['Market value (V)', 'The net market value of the deal(s) to us; positive if the counterparty owes us.'],

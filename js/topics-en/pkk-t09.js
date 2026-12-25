@@ -639,7 +639,7 @@ $$\frac{dV}{dt} = -\lambda(t)\,V(t) \quad\Rightarrow\quad V(t) = \exp\Big(-\int_
       + RECH.map(r => pbar(r[0], r[1], mx, n1(r[1]) + '%', false, 'mut')).join('');
   }
 
-  KT.topics['pkk/t09'] = {
+  KT.topicsEn['pkk/t09'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         lam: ['Default intensity (λ)', 'Hazard rate: the instantaneous, annualised probability of default of a surviving debtor; λΔt is the chance in the next time Δt.'],

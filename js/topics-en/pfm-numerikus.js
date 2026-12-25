@@ -507,7 +507,7 @@ $$\tfrac{1}{2}\sigma^2s^2\hat{v}'' + rs\hat{v}' - (r + \lambda)\hat{v} = -(s - K
   }
   const n6 = num(6);
 
-  KT.topics['pfm/numerikus'] = {
+  KT.topicsEn['pfm/numerikus'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         v: ['vᵢⁿ', 'The approximation of the price at the i-th price point (x = log S), on the n-th time layer.'], dx: ['Δx', 'Space step in the log price.'], dt: ['Δτ', 'Time step (in the remaining time).'],
@@ -517,7 +517,7 @@ $$\tfrac{1}{2}\sigma^2s^2\hat{v}'' + rs\hat{v}' - (r + \lambda)\hat{v} = -(s - K
         ABC: ['A, B, C', 'The lower, main and upper diagonals of the tridiagonal matrix.'], C: ['Ĉ', 'Monte Carlo estimate.'], SE: ['SE', 'Standard error: s/√n.'], s: ['s', 'The standard deviation of the sample; in delta–gamma the standard deviation of the change in price.'],
         rho: ['ρ', 'Correlation (of antithetic pairs, or between the control variate and the payoff).'], b: ['b*', 'The optimal control variate coefficient: Cov(X, Y)/𝔻²X.'], X: ['X', 'Control variate (with a known expected value).'], Y: ['Y', 'Discounted payoff.'],
         D: ['Δ', 'Delta: ∂V/∂S (in delta–gamma); Δx, Δτ, ΔS: increments.'], G: ['Γ', 'Gamma: ∂²V/∂S².'], Th: ['Θ', 'Theta: ∂V/∂t (annualised).'], g1: ['γ₁', 'Skewness.'], z: ['z_α, z_CF', 'Normal and Cornish–Fisher-corrected quantile, respectively.'],
-        Vk: ['V_k', 'Stehfest weights.'], fh: ['Laplace transform of f, F(λ)', 'Laplace-transzformált: ∫₀^∞ e^{−λt} f(t) dt.'], vh: ['Laplace transform of v (λ, s)', 'The Laplace transform of the price of the call with respect to the expiry.'], gam: ['γ±', 'The characteristic roots of the homogeneous equation.'],
+        Vk: ['V_k', 'Stehfest weights.'], fh: ['Laplace transform of f, F(λ)', 'Laplace transform: ∫₀^∞ e^{−λt} f(t) dt.'], vh: ['Laplace transform of v (λ, s)', 'The Laplace transform of the price of the call with respect to the expiry.'], gam: ['γ±', 'The characteristic roots of the homogeneous equation.'],
         sig: ['σ', 'Volatility.'], r: ['r', 'Interest rate.'], K: ['K', 'Strike.'], T: ['T', 'Expiry.'], tau: ['τ', 'Remaining time.'], E: ['𝔼', 'Expected value.'], D2: ['𝔻²', 'Variance.'], Phi: ['Φ', 'Standard normal distribution function.'],
         VaR: ['VaR_α', 'The α quantile of the change in value, with the sign reversed.'],
       },

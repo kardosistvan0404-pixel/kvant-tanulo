@@ -354,11 +354,11 @@ $$D' = G'H^{-1} - GH^{-1}H'H^{-1} = (XG + YH)H^{-1} - GH^{-1}(ZG + UH)H^{-1} = X
     upd();
   }
 
-  KT.topics['kamat/tobbfaktor'] = {
+  KT.topicsEn['kamat/tobbfaktor'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         x: ['x(t)', 'First factor (quickly mean-reverting, or CIR factor).'], y: ['y(t)', 'Second factor (slowly mean-reverting).'], phi: ['φ(t)', 'Deterministic shift for fitting today\'s curve.'], r: ['r(t)', 'Short rate.'],
-        px: ['p_x(t, T)', 'Az x tényező egyfaktoros kötvényára: 𝔼*[e^{−∫x}].'], py: ['p_y(t, T)', 'The one-factor bond price of the factor y.'], fx: ['f_x', 'The own forward curve of the factor x.'], fy: ['f_y', 'The own forward curve of the factor y.'], fM: ['f^M', 'The forward curve of the market.'],
+        px: ['p_x(t, T)', 'The one-factor bond price of factor x: 𝔼*[e^{−∫x}].'], py: ['p_y(t, T)', 'The one-factor bond price of the factor y.'], fx: ['f_x', 'The own forward curve of the factor x.'], fy: ['f_y', 'The own forward curve of the factor y.'], fM: ['f^M', 'The forward curve of the market.'],
         al: ['α', 'The constant term of the CIR drift.'], be: ['β', 'Speed of mean reversion (CIR).'], sig: ['σ', 'Factor volatility.'], th: ['θ', 'Speed of mean reversion (Gaussian factor).'], rho: ['ρ', 'The correlation of the Wiener processes driving the factors.'],
         Th: ['Θ', 'Mean reversion matrix in the quadratic model.'], Sig: ['Σ', 'Diffusion matrix; ΣΣᵀ is the covariance matrix.'], D: ['D(t)', 'The coefficient matrix of the quadratic term (symmetric).'], C: ['C(t)', 'The coefficient vector of the linear term.'], A: ['A(t)', 'The constant term.'],
         G: ['G, H', 'The auxiliary matrices of the linearisation of the Riccati equation: D = GH⁻¹.'], dm: ['d(t)', 'The quadratic coefficient of the interest rate (positive definite).'], cv: ['c(t)', 'The linear coefficient vector of the interest rate.'], kv: ['k(t)', 'The constant part of the drift of the factor.'],

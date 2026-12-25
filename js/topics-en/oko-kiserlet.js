@@ -483,7 +483,7 @@ function dag(el, spec) { el.innerHTML = '<div data-deal="g"></div>'; KTPlot.enc.
     upd();
   }
 
-  KT.topics['oko/kiserlet'] = {
+  KT.topicsEn['oko/kiserlet'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         n: ['n (total subjects)', 'The total number of subjects included in the experiment; of these pn are treated and (1 − p)n controls.'],

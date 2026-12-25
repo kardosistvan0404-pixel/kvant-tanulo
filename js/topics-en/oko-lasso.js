@@ -699,7 +699,7 @@ $$\hat\beta_j^{\text{lasso}} = \mathrm{sign}(b_j)\Big(|b_j| - \frac{\lambda}{2}\
     go();
   }
 
-  KT.topics['oko/lasso'] = {
+  KT.topicsEn['oko/lasso'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         lam: ['λ (penalty parameter)', 'The strength of the penalty. λ = 0: OLS; large λ: every coefficient is close to zero. In the scaling of the course we add it to the sum of squared errors, in glmnet to 1/(2n) times that.'],
@@ -728,7 +728,7 @@ $$\hat\beta_j^{\text{lasso}} = \mathrm{sign}(b_j)\Big(|b_j| - \frac{\lambda}{2}\
         K: ['K (number of folds)', 'In cross-validation we divide the sample into this many parts; typically 5 or 10.'],
         S: ['S (the true model)', 'The set of the variables with a non-zero coefficient; S^c is the other (irrelevant) variables.'],
         Shat: ['estimated set of variables', 'The variables selected by the lasso; S_y from the lasso run for y, S_d from the one for d.'],
-        C: ['C (blocks of the correlation matrix)', 'C_SS a valódi változók egymás közti, C_{S^cS} az irreleváns és a valódi változók közötti korrelációs mátrixa.'],
+        C: ['C (blocks of the correlation matrix)', 'C_SS is the correlation matrix of the true variables among themselves, C_{S^cS} that between the irrelevant and the true variables.'],
         soft: ['S(z, t) (soft thresholding)', 'sign(z)·max(|z| − t, 0): a z with an absolute value smaller than t becomes zero, and the larger ones are pushed by t towards zero.'],
         fhat: ['estimated prediction function', 'The model estimated on the training sample; f^(−k) is estimated without fold k.'],
         f: ['f(x) (true relationship)', 'The conditional expected value E(y | x), which the model tries to approximate.'],
@@ -767,7 +767,7 @@ $$\hat\beta_j^{\text{lasso}} = \mathrm{sign}(b_j)\Big(|b_j| - \frac{\lambda}{2}\
         ['regularisation', 'Regularisation', 'Adding a penalty term to the objective function, which makes large coefficients expensive; it gives a large decrease of the variance for a small bias.'],
         ['sparsity', 'Sparsity', 'The assumption that of the many possible variables only a few have a non-zero coefficient.'],
         ['oracle', 'Oracle property', 'On a large sample it selects the true variables, and estimates their coefficients as if we knew the true model in advance.'],
-        ['irrepresentable', 'Irrepresentable condition', 'Zhao és Yu (2006): ‖C_{S^cS} C_SS⁻¹ sign(β_S)‖∞ < 1. A Lasso szelekciós konzisztenciájának (közel) szükséges feltétele.'],
+        ['irrepresentable', 'Irrepresentable condition', 'Zhao and Yu (2006): ‖C_{S^cS} C_SS⁻¹ sign(β_S)‖∞ < 1. The (nearly) necessary condition of the selection consistency of the lasso.'],
         ['soft thresholding', 'Soft thresholding', 'sign(z)(|z| − t)₊: the one-variable solution of the lasso; it sets small values to zero and shrinks large ones by t.'],
         ['coordinatewise', 'Coordinatewise optimisation', 'It updates one coefficient at a time and fixes the others; the algorithm of glmnet.'],
         ['post-double-selection', 'Post-double-selection', 'Belloni, Chernozhukov and Hansen (2014): lasso for y and for the treatment too, then OLS with the union of the two selected sets; valid inference about the treatment effect.'],

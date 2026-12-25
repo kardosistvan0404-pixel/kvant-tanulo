@@ -471,7 +471,7 @@ function dag(el, spec) { el.innerHTML = '<div data-deal="g"></div>'; KTPlot.enc.
     upd();
   }
 
-  KT.topics['oko/phacking'] = {
+  KT.topicsEn['oko/phacking'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         alpha: ['α (significance level)', 'For one test the permitted probability of the type I error; with multiple testing the target level of the FWER or the FDR.'],

@@ -659,7 +659,7 @@
     upd();
   }
 
-  KT.topics['aring/kopula'] = {
+  KT.topicsEn['aring/kopula'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         C: ['C', 'Copula: a distribution function on [0, 1]ᵈ with uniform marginals; the dependence part of the joint distribution.'],
@@ -685,7 +685,7 @@
         lam: ['λ(p)', 'P(V ≤ p | U ≤ p) = C(p, p)/p: the conditional probability of a joint crash at level p.'],
         aic: ['AIC', 'Akaike criterion: −2ℓ + 2k; the smaller value is the better model.'],
         Ei: ['Eᵢ', 'Independent standard exponential variables (Marshall–Olkin sampling).'],
-        gk: ['g_k', 'Szigorúan növekvő torzítás: (e^{ky} − 1)/k; a rangokat nem változtatja.'],
+        gk: ['g_k', 'A strictly increasing distortion: (e^{ky} − 1)/k; it does not change the ranks.'],
       },
       symbols: [
         [String.raw`C_F`, 'CF'], [String.raw`(?<![A-Za-z\\{_])C(?=\()`, 'C'], [String.raw`(?<![A-Za-z\\{_])C_\\vartheta`, 'C'],

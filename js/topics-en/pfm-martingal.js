@@ -390,7 +390,7 @@ $$\gamma(t) = \frac{\alpha(t)B(t)}{S(t-1)} = \frac{V_{\text{up}}(t) - V_{\text{d
     upd();
   }
 
-  KT.topics['pfm/martingal'] = {
+  KT.topicsEn['pfm/martingal'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         V: ['V(t)', 'The value of the (replicating) portfolio at t: β(t)B(t) + γ(t)S(t).'], Vt: ['Ṽ(t)', 'Discounted value process: V(t)/B(t), the value in units of the bond.'], St: ['S̃(t)', 'Discounted share price: S(t)/B(t). A martingale under P*.'],
@@ -407,9 +407,9 @@ $$\gamma(t) = \frac{\alpha(t)B(t)}{S(t-1)} = \frac{V_{\text{up}}(t) - V_{\text{d
       },
       symbols: [
         [String.raw`\\tilde\{V\}(?:_\\pi)?(?:\((?:t(?:\s*[+-]\s*1)?|\d|T|s)\))?`, 'Vt'], [String.raw`\\tilde\{S\}(?:\((?:t(?:\s*[+-]\s*1)?|\d|T|s)\))?`, 'St'], [String.raw`\\tilde\{f\}_T`, 'ft'],
-        [String.raw`V_\pi(?:\((?:t|T|0)\))?|(?<![A-Za-z\\{_])V\((?:t(?:\s*[+-]\s*1)?|\d|T)\)|V_\{\\text\{(?:fel|le)\}\}(?:\(t\))?`, 'V'],
+        [String.raw`V_\pi(?:\((?:t|T|0)\))?|(?<![A-Za-z\\{_])V\((?:t(?:\s*[+-]\s*1)?|\d|T)\)|V_\{\\text\{(?:up|down)\}\}(?:\(t\))?`, 'V'],
         [String.raw`\\beta\((?:t(?:\s*[+-]\s*1)?|s|\d)\)|\\beta(?![A-Za-z])`, 'bt'], [String.raw`\\gamma\((?:t(?:\s*[+-]\s*1)?|s|\d)\)|\\gamma(?![A-Za-z])`, 'gm'], [String.raw`\\alpha\((?:t|s|\d)\)|\\alpha(?![A-Za-z])`, 'al'],
-        [String.raw`(?<![A-Za-z\\{_])B\((?:t(?:\s*[+-]\s*1)?|s|\d|T|0)\)`, 'B'], [String.raw`(?<![A-Za-z\\{_])S\((?:t(?:\s*[+-]\s*1)?|s|\d|T|0)\)|S_\{\\text\{(?:fel|le)\}\}(?:\(t\))?`, 'S'],
+        [String.raw`(?<![A-Za-z\\{_])B\((?:t(?:\s*[+-]\s*1)?|s|\d|T|0)\)`, 'B'], [String.raw`(?<![A-Za-z\\{_])S\((?:t(?:\s*[+-]\s*1)?|s|\d|T|0)\)|S_\{\\text\{(?:up|down)\}\}(?:\(t\))?`, 'S'],
         [String.raw`\\rho\((?:t|s|\d)\)|\\rho(?![A-Za-z])`, 'rh'], [String.raw`p\^\*|p\^\{\*\}`, 'ps'], [String.raw`q\^\*`, 'qs'], [String.raw`P\^\*`, 'Ps'],
         [String.raw`\\mathbb\{E\}\^\*`, 'Es'], [String.raw`\\mathbb\{E\}_p|\\mathbb\{E\}(?!\^)`, 'E'], [String.raw`\\mathcal\{F\}_(?:\{t-1\}|\{s-1\}|\{t-2\}|t|0|s|T)`, 'HUF'],
         [String.raw`\\Delta m\((?:t|s)\)|(?<![A-Za-z\\{_])m\((?:t|s|\d+)\)`, 'm'], [String.raw`(?<![A-Za-z\\{_])M\((?:t(?:\s*[+-]\s*1)?|s|\d|T)\)`, 'M'], [String.raw`M_u|M_d`, 'Mu'],
@@ -419,7 +419,7 @@ $$\gamma(t) = \frac{\alpha(t)B(t)}{S(t-1)} = \frac{V_{\text{up}}(t) - V_{\text{d
       terms: [
         ['martingale measure', 'Martingale measure', 'The measure P* under which discounted prices (and the discounted value of self-financing strategies) are martingales.'],
         ['basic martingale', 'Basic martingale', 'm(t) = Σ(ρ(s) − r); every martingale of the binary market is an “integral” with respect to it.'],
-        ['supermartingale', 'Supermartingale', 'Várhatóan csökkenő folyamat: 𝔼(X(t) | 𝓕_{t−1}) ≤ X(t − 1).'],
+        ['supermartingale', 'Supermartingale', 'A process that decreases in expectation: 𝔼(X(t) | 𝓕_{t−1}) ≤ X(t − 1).'],
         ['martingale difference', 'Martingale difference', 'The increment of a martingale: its conditional expectation is zero.'],
         ['risk-neutral', 'Risk-neutral measure', 'Another name for the martingale measure: under it the expected return of every asset is the interest rate.'],
         ['conditional expect', 'Conditional expectation', 'The best forecast of a variable on the basis of the available information; it is itself a random variable.'],
@@ -432,7 +432,7 @@ $$\gamma(t) = \frac{\alpha(t)B(t)}{S(t-1)} = \frac{V_{\text{up}}(t) - V_{\text{d
         ['tower rule', 'Tower rule', 'If 𝓕_s ⊆ 𝓕_t: 𝔼(𝔼(X | 𝓕_t) | 𝓕_s) = 𝔼(X | 𝓕_s).'],
         ['risk premium', 'Risk premium', 'The surplus of the expected return of the risky asset over the risk-free interest rate.'],
         ['delta hedg', 'Delta hedging', 'The share position is the sensitivity of the value of the derivative to the change in price: (V_up − V_down)/(S_up − S_down).'],
-        ['predictable', 'Predictable process', 'Minden t-re 𝓕_{t−1}-mérhető: már t − 1-ben ismert.'], ['adapted', 'Adapted process', '𝓕_t-measurable for every t: known at t.'],
+        ['predictable', 'Predictable process', '𝓕_{t−1}-measurable for every t: already known at t − 1.'], ['adapted', 'Adapted process', '𝓕_t-measurable for every t: known at t.'],
         ['self-financing', 'Self-financing strategy', 'The value of the portfolio does not change when it is rearranged: no injection or withdrawal of capital.'], ['fair price', 'Fair price', 'The smallest initial capital with which the claim can be hedged.'],
         ['arbitrage', 'Arbitrage', 'A risk-free, certain profit without initial capital.'], ['binary market', 'Binary market', 'The return of the share is independently a or b in every period.'],
       ],

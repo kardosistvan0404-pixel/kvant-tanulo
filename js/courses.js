@@ -1,6 +1,6 @@
-/* Az egyetemi (magyar nyelvű) tárgyak és fejezetek angol címe, angol felülethez; a fejezetcímek forrása: tools/course-titles.txt */
+/* Az egyetemi tárgyak és fejezetek angol címe, angol felülethez; a fejezetcímek forrása: tools/course-titles.txt */
 KT.courses = {
-  "frm": "FRM Part I: Hedging, first version (in Hungarian)",
+  "frm": "FRM Part I: Hedging, first version",
  "bnp": "Introduction to Numerical Finance",
  "pkk": "Financial Risk Management",
  "pfm": "Mathematics of Financial Processes I",
@@ -66,5 +66,5 @@ KT.courses = {
  "oko/ic": "AIC, BIC and model choice",
  "oko/bootstrap": "Bootstrap inference",
  "oko/dy": "Diebold–Yilmaz connectedness",
- "frm/hedge": "Hedging with futures (in Hungarian)"
+ "frm/hedge": "Hedging with futures"
 };

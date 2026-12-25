@@ -391,7 +391,7 @@ $$\text{estimated loss}_A = \text{observed loss}_B\cdot\Big(\frac{\text{income}_
     upd();
   }
 
-  KT.topics['pkk/t13'] = {
+  KT.topicsEn['pkk/t13'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         K: ['Capital requirement (K)', 'The own funds to be held for operational risk.'], al: ['α (BIA)', 'The multiplier of the basic indicator approach: 15%.'], GI: ['Gross income (GI)', 'Net interest income + non-interest income.'],

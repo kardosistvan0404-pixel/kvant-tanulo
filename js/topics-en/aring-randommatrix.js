@@ -621,7 +621,7 @@
     upd();
   }
 
-  KT.topics['aring/randommatrix'] = {
+  KT.topicsEn['aring/randommatrix'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         lam: ['λ', 'Eigenvalue; for a covariance matrix the variance of the portfolio given by the eigenvector belonging to it.'],

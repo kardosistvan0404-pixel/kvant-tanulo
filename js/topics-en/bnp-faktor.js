@@ -443,7 +443,7 @@ $$\hat b = (X^\top X)^{-1}X^\top y, \qquad \widehat{\text{Var}}(\hat b) = \hat\s
     upd();
   }
 
-  KT.topics['bnp/faktor'] = {
+  KT.topicsEn['bnp/faktor'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         SMB: ['SMB (Small Minus Big)', 'Size factor: the return on the portfolio of small companies minus that of large ones.'],

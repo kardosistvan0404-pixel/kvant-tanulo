@@ -293,7 +293,7 @@ $$dB = B\,r(t)\,dt, \qquad dS_i = S_i\Big[\mu_i(t)\,dt + \sum_{j=1}^d\sigma_{ij}
 
   // ---------- 2. P és Q: a részvényár eloszlása, az ár ----------
   function vizMPR(root) {
-    const f = frame(root, 'Real (P) and risk-neutral (Q) distribution: which one gives the price?', 'Bal oldalon S(T) lognormális sűrűsége P szerint (μ sodrás, kék) és Q szerint (r sodrás, rózsaszín); a sárga vonal a kötési ár. Jobb oldalon a call árának „összetevői”: e^{−rT}(s − K)⁺ szorozva a sűrűséggel; a görbe alatti terület a diszkontált várható kifizetés. Csak a Q szerinti terület egyezik a replikációs költséggel (a Black–Scholes-árral). S₀ = 100, T = 1.');
+    const f = frame(root, 'Real (P) and risk-neutral (Q) distribution: which one gives the price?', 'On the left the lognormal density of S(T) under P (drift μ, blue) and under Q (drift r, pink); the yellow line is the strike. On the right the “components” of the call price: e^{−rT}(s − K)⁺ multiplied by the density; the area under the curve is the discounted expected payoff. Only the area under Q equals the cost of replication (the Black–Scholes price). S₀ = 100, T = 1.');
     const sM = slider(f.ctr, { label: 'Real expected return μ', min: -0.1, max: 0.3, step: 0.01, value: 0.12, format: p0 }, upd);
     const sS = slider(f.ctr, { label: 'Volatility σ', min: 0.05, max: 0.6, step: 0.01, value: 0.25, format: p0 }, upd);
     const sK = slider(f.ctr, { label: 'Strike K', min: 60, max: 160, step: 1, value: 110, format: n0 }, upd);
@@ -441,17 +441,17 @@ $$dB = B\,r(t)\,dt, \qquad dS_i = S_i\Big[\mu_i(t)\,dt + \sum_{j=1}^d\sigma_{ij}
     upd();
   }
 
-  KT.topics['pfm/girszanov'] = {
+  KT.topicsEn['pfm/girszanov'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         P: ['P', 'The real (physical, historical) probability measure.'], Q: ['Q, Q^μ', 'The risk-neutral (equivalent martingale) measure: discounted prices are martingales.'],
         PN: ['P^N', 'The martingale measure belonging to the numéraire N.'], Z: ['Z(t)', 'The density process of the change of measure: exp(−∫θ dw − ½∫θ² ds).'], L: ['L(t)', 'Density process: 𝔼ᴾ(dQ/dP | 𝓕ₜ).'],
-        dQdP: ['dQ/dP', 'Radon–Nikodym derivative: the weight of the outcomes under Q compared with P.'], Ex: ['𝓔(X)', 'Sztochasztikus (Doléans) exponenciális: e^{X − ½[X]}.'],
+        dQdP: ['dQ/dP', 'Radon–Nikodym derivative: the weight of the outcomes under Q compared with P.'], Ex: ['𝓔(X)', 'Stochastic (Doléans) exponential: e^{X − ½[X]}.'],
         th: ['θ', 'The market price of risk (MPR): (μ − r)/σ; with several shares the solution of σθ = μ − r𝟏.'], w: ['w(t)', 'Wiener process under P.'], wt: ['w̃, w^μ', 'The Wiener process under Q: w + ∫θ ds.'],
         mu: ['μ', 'The real expected rate of return of the share (the drift under P).'], sig: ['σ', 'Volatility (diffusion coefficient); with several shares an n × d matrix.'], r: ['r', 'Risk-free interest rate (continuous).'],
-        B: ['B(t)', 'Bankszámla (kötvény): B₀e^{rt}.'], S: ['S(t), S₀', 'Share price.'], St: ['S̃(t)', 'Diszkontált részvényár: e^{−rt}S(t).'], Sr: ['S^(r)', 'The “risk-neutral” share price: a GBM with drift r under P.'],
+        B: ['B(t)', 'Bank account (bond): B₀e^{rt}.'], S: ['S(t), S₀', 'Share price.'], St: ['S̃(t)', 'Discounted share price: e^{−rt}S(t).'], Sr: ['S^(r)', 'The “risk-neutral” share price: a GBM with drift r under P.'],
         V: ['V(t)', 'The value of the strategy (portfolio).'], Vt: ['Ṽ(t)', 'Discounted value: V/B.'], be: ['β(t)', 'The quantity of the bond in the portfolio.'], ga: ['γ(t)', 'The quantity of the share in the portfolio (delta).'],
-        N: ['N(t)', 'Ármérce (numéraire), illetve a levezetésben az 𝔼^Q(e^{−rT}f_T | 𝓕ₜ) martingál.'], b: ['b(t)', 'The integrand of the martingale representation.'], f: ['f, f_T', 'The payoff of the claim.'],
+        N: ['N(t)', 'Numéraire (the unit of prices), and in the derivation the martingale 𝔼^Q(e^{−rT}f_T | 𝓕ₜ).'], b: ['b(t)', 'The integrand of the martingale representation.'], f: ['f, f_T', 'The payoff of the claim.'],
         v: ['v(t, s)', 'The price at time t with S = s; the solution of the BS equation.'], Fts: ['F(τ, s)', 'The expected value of the payoff with remaining time τ, from S = s, with drift r.'],
         D: ['Δ', 'Delta: ∂v/∂s.'], G: ['Γ', 'Gamma: ∂²v/∂s².'], Th: ['Θ', 'Theta: ∂v/∂t, the change in value from the passing of time.'],
         K: ['K', 'Strike.'], T: ['T', 'Expiry.'], tau: ['τ', 'Remaining time: T − t.'], d: ['d±', '(log(S/K) + (r ± σ²/2)τ)/(σ√τ).'], Phi: ['Φ', 'Standard normal distribution function.'], phi: ['φ', 'Standard normal density.'],
@@ -474,8 +474,8 @@ $$dB = B\,r(t)\,dt, \qquad dS_i = S_i\Big[\mu_i(t)\,dt + \sum_{j=1}^d\sigma_{ij}
       terms: [
         ['Girszanov', 'Girsanov\'s theorem', 'Reweighted with an exponential density, a Wiener process becomes a Wiener process with drift (and vice versa).'], ['Radon–Nikodym', 'Radon–Nikodym derivative', 'dQ/dP: 𝔼^Q X = 𝔼ᴾ[(dQ/dP)X].'],
         ['equivalent measure', 'Equivalent measure', 'It has the same null sets: P(A) = 0 ⇔ Q(A) = 0.'], ['equivalent martingale measure', 'Equivalent martingale measure', 'A measure equivalent to P under which discounted prices are martingales.'],
-        ['density process', 'Density process', 'L(t) = 𝔼ᴾ(dQ/dP | 𝓕ₜ), a non-negative martingale.'], ['Doléans', 'Doléans exponential', '𝓔(X) = e^{X − ½[X]}, a dY = Y dX megoldása.'], ['stochastic exponential', 'Stochastic exponential', '𝓔(X) = e^{X − ½[X]}.'],
-        ['Novikov', 'Novikov condition', '𝔼 exp(½[X](T)) < ∞ ⇒ 𝓔(X) is a true martingale.'], ['Kazamaki', 'Kazamaki condition', 'sup 𝔼 e^{X/2} < ∞ ⇒ 𝓔(X) martingál; gyengébb a Novikovnál.'],
+        ['density process', 'Density process', 'L(t) = 𝔼ᴾ(dQ/dP | 𝓕ₜ), a non-negative martingale.'], ['Doléans', 'Doléans exponential', '𝓔(X) = e^{X − ½[X]}, the solution of dY = Y dX.'], ['stochastic exponential', 'Stochastic exponential', '𝓔(X) = e^{X − ½[X]}.'],
+        ['Novikov', 'Novikov condition', '𝔼 exp(½[X](T)) < ∞ ⇒ 𝓔(X) is a true martingale.'], ['Kazamaki', 'Kazamaki condition', 'sup 𝔼 e^{X/2} < ∞ ⇒ 𝓔(X) is a martingale; a weaker condition than Novikov.'],
         ['market price of risk', 'Market price of risk (MPR)', 'θ = (μ − r)/σ: excess return per unit of risk.'], ['risk-neutral', 'Risk-neutral measure', 'Under it the expected return of every asset is r.'],
         ['unit of account', 'Numéraire (unit of account)', 'A self-financing portfolio with a positive price, in whose units we measure prices.'], ['numéraire', 'Numéraire', 'The asset used as the unit of measurement of prices.'],
         ['self-financing', 'Self-financing strategy', 'dV = β dB + γ dS: there is no external cash flow.'], ['admissible', 'Admissible strategy', 'A self-financing strategy whose loss is bounded from below.'], ['doubling', 'Doubling strategy', 'Doubling the stake after a loss: a sure gain, but with an unlimited risk of loss.'],

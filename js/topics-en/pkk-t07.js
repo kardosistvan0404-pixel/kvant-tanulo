@@ -600,7 +600,7 @@
     upd();
   }
 
-  KT.topics['pkk/t07'] = {
+  KT.topicsEn['pkk/t07'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         K: ['Capital requirement (K)', 'The minimum own funds to be held for the given risk under the regulation (in forints).'], x: ['Net position (x_i)', 'The net position in the i-th issuer (or currency) at market value; long +, short −.'],

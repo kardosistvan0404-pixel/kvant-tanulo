@@ -325,11 +325,11 @@ $$A(\tau) = -\frac{k}{\theta}(\tau - B) + \frac{\sigma^2}{2\theta^2}\Big(\tau - 
     upd();
   }
 
-  KT.topics['kamat/vasicek'] = {
+  KT.topicsEn['kamat/vasicek'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         k: ['k', 'The constant term of the drift; k/θ is the long-run mean.'], th: ['θ', 'Speed of mean reversion; the half-life is ln 2/θ.'], sig: ['σ', 'The volatility of the short rate (absolute, in interest rate points).'], r: ['r(t)', 'Short rate.'], W: ['W*', 'A Wiener process under the measure P*.'],
-        B: ['B(τ)', '(1 − e^{−θτ})/θ: a log-kötvényár érzékenysége a rövid kamatra.'], A: ['A(τ)', 'The constant term of the exponent of the bond price.'], p: ['p(t, T)', 'The price of a zero-coupon bond.'], tau: ['τ', 'Remaining time to maturity: T − t.'],
+        B: ['B(τ)', '(1 − e^{−θτ})/θ: the sensitivity of the log bond price to the short rate.'], A: ['A(τ)', 'The constant term of the exponent of the bond price.'], p: ['p(t, T)', 'The price of a zero-coupon bond.'], tau: ['τ', 'Remaining time to maturity: T − t.'],
         m: ['m(t)', 'The conditional expected value of the short rate.'], v: ['v(t)', 'The conditional variance of the short rate.'], yinf: ['y∞', 'Long-maturity yield: k/θ − σ²/(2θ²).'], f: ['f(0, T)', 'Forward rate.'], fM: ['f^M', 'The forward curve of the market.'], fx: ['f^x', 'The Vasicek process\'s own forward curve.'],
         phi: ['φ(t)', 'A deterministic shift that fits the model to today\'s curve.'], vth: ['ϑ(t)', 'The time-dependent drift of the Hull–White model.'], x: ['x(t)', 'The Vasicek process without the shift.'], h: ['h', 'Hedge ratio.'], lam: ['λ', 'The market price of risk.'], Phi: ['Φ', 'Standard normal distribution function.'],
         E: ['𝔼', 'Expected value.'], Pst: ['P*', 'Risk-neutral measure.'],

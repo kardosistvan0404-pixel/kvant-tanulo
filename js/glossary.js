@@ -37,13 +37,75 @@
     'Er-M': ['Piaci várható hozam E(r_M)', 'A piaci portfólió várható hozama. E(r_M) − r_f a piaci kockázati prémium.'],
     'beta-M': ['Piaci béta', 'A piaci portfólió bétája definíció szerint 1.'],
   };
+  // Ugyanez angolul, az egyetemi fejezetek angol változataihoz (glossary: { lang: 'en', common: true, ... })
+  const EN = {
+    SUB: {
+      M: 'of the market portfolio', i: 'of security i', j: 'of security j', P: 'of the portfolio',
+      D: 'of the bond fund (D)', E: 'of the equity fund (E)', C: 'of the complete portfolio (risky part + risk-free)',
+      L: 'levered (with debt)', U: 'unlevered (of the debt-free company)',
+      iM: 'between security i and the market', DE: 'between the bond and the equity fund', T: 'for the horizon T',
+    },
+    BASE: {
+      beta: ['Beta (β)', 'The sensitivity to market risk: Cov(rᵢ, r_M) / σ_M². If the market rises by 1%, the asset is expected to rise by β%.'],
+      betahat: ['Estimated beta (β̂)', 'The beta obtained from a regression on past data. It has a sampling error.'],
+      sigma: ['Standard deviation (σ)', 'The measure of the fluctuation of the return, the square root of the variance. It measures total risk.'],
+      sigmae: ['Idiosyncratic risk σ(e)', 'The standard deviation of the regression residual: the firm-specific, diversifiable risk.'],
+      rho: ['Correlation (ρ)', 'The strength of the joint movement of two returns, between −1 and +1. Cov / (σ₁σ₂).'],
+      alpha: ['Alpha (α)', 'The return in excess of what the CAPM justifies. α > 0: underpriced, α < 0: overpriced.'],
+      alphahat: ['Estimated alpha (α̂)', 'The intercept of the regression line: the excess return when the excess return of the market is zero.'],
+      Er: ['Expected return E(r)', 'The expected value of the return: what we expect on average over one period.'],
+      r: ['Return (r)', 'The percentage change in value over one period, including dividends.'],
+      R: ['Excess return (R)', 'The return above the risk-free rate: R = r − r_f.'],
+      Rbar: ['Average excess return', 'The arithmetic mean of the excess returns in the sample.'],
+      w: ['Weight (w)', 'The proportion of wealth held in the given asset. The weights add up to 1; a negative weight is a short position.'],
+      cov: ['Covariance', 'The joint movement of two returns: E[(r₁ − E r₁)(r₂ − E r₂)]. Positive if they typically rise together.'],
+      corr: ['Correlation', 'The standardised covariance, between −1 and +1.'],
+      r2: ['R² (coefficient of determination)', 'The proportion of the variance of the share explained by the movement of the market: β²σ_M² / σᵢ².'],
+      S: ['Sharpe ratio', 'Risk premium per unit of total risk: (E(r) − r_f) / σ.'],
+      N: ['N', 'The number of shares in the portfolio.'],
+      A: ['Risk aversion coefficient (A)', 'How much the investor dislikes risk. A larger A means less of the risky asset.'],
+      y: ['Risky proportion (y)', 'The proportion of wealth invested in the risky portfolio; the rest is risk-free.'],
+      T: ['Corporate tax rate (T)', 'The rate of tax on profit; the interest on debt gives a tax shield.'],
+      DE: ['D/E (leverage)', 'The ratio of the market values of debt and equity.'],
+    },
+    SPECIAL: {
+      'r-f': ['Risk-free rate (r_f)', 'The return of a safe investment, for example a short-term government security. Its beta is 0.'],
+      'Er-M': ['Expected market return E(r_M)', 'The expected return of the market portfolio. E(r_M) − r_f is the market risk premium.'],
+      'beta-M': ['Market beta', 'The beta of the market portfolio is 1 by definition.'],
+    },
+    TERMS: [
+      ['systematic risk', 'Systematic (market) risk', 'Risk that affects the whole economy (interest rates, inflation, the business cycle). It cannot be removed by diversification, so it earns a risk premium.'],
+      ['idiosyncratic risk', 'Idiosyncratic (firm-specific) risk', 'Risk that comes from the affairs of a single company. With many shares it averages out, so it earns no premium.'],
+      ['firm-specific risk', 'Firm-specific (idiosyncratic) risk', 'Risk that comes from the affairs of a single company. With many shares it averages out, so it earns no premium.'],
+      ['diversification', 'Diversification', 'Spreading wealth over many assets that do not move together perfectly, which reduces the risk of the portfolio.'],
+      ['risk premium', 'Risk premium', 'The expected return in excess of the risk-free rate that investors require for taking risk.'],
+      ['excess return', 'Excess return', 'The return above the risk-free rate: r − r_f.'],
+      ['market portfolio', 'Market portfolio (M)', 'The portfolio containing every risky asset in proportion to its market value. In practice a broad index approximates it.'],
+      ['efficient frontier', 'Efficient frontier', 'The portfolios for which no higher expected return can be reached at the given risk.'],
+      ['Sharpe ratio', 'Sharpe ratio', 'Risk premium per unit of total risk: (E(r) − r_f) / σ. The slope of the capital allocation line.'],
+      ['SML', 'SML (Security Market Line)', 'Expected return as a function of beta. It holds for every asset.'],
+      ['CML', 'CML (Capital Market Line)', 'Expected return as a function of standard deviation, for efficient portfolios only.'],
+      ['SCL', 'SCL (Security Characteristic Line)', 'The regression line of the excess return of a share on that of the market; its slope is beta, its intercept alpha.'],
+      ['capital allocation line', 'Capital allocation line (CAL)', 'The mixtures of the risk-free asset and a risky portfolio in the plane of standard deviation and return.'],
+      ['covariance', 'Covariance', 'The measure of the joint movement of two returns. The numerator of beta.'],
+      ['correlation', 'Correlation', 'The covariance divided by the product of the two standard deviations; a number between −1 and +1.'],
+      ['underpriced', 'Underpriced', 'Its price is too low for its risk, so its expected return is above the SML (α > 0).'],
+      ['overpriced', 'Overpriced', 'Its price is too high for its risk, so its expected return is below the SML (α < 0).'],
+      ['index model', 'Index model', 'The single-factor model of Sharpe: Rᵢ = αᵢ + βᵢR_M + eᵢ. Shares are correlated only through the market.'],
+      ['adjusted beta', 'Adjusted beta', 'The estimated beta pulled towards 1: ⅔β̂ + ⅓. Betas tend towards 1 over time.'],
+      ['leverage', 'Leverage', 'Using debt for financing. It increases the risk and the beta of the shares.'],
+      ['separation theorem', 'Separation theorem', 'The choice of the optimal risky portfolio does not depend on the risk tolerance of the investor, which decides only the mixing proportion.'],
+      ['standard error', 'Standard error', 'The sampling standard deviation of an estimate: how much it would vary from sample to sample.'],
+    ],
+  };
   // Témánkénti kiegészítés: egy téma saját jelöléseit (pl. G, P, y) és fogalmait itt adja meg.
   // KT.glossary.setLocal({ defs: { kulcs: [cím, magyarázat] }, symbols: [[regex-szöveg, kulcs]], terms: [[szótő, cím, magyarázat]] })
-  // lang: 'en' esetén csak a téma saját (angol) meghatározásai élnek, a közös magyar lista nem.
+  // lang: 'en' esetén csak a téma saját (angol) meghatározásai élnek, a közös lista csak common: true mellett (EN).
   let LOCAL = { defs: {}, rules: [], terms: [] };
   function setLocal(o) {
     o = o || {};
-    LOCAL = { own: !!o.lang && o.lang !== 'hu', defs: o.defs || {}, terms: o.terms || [],
+    const en = !!o.lang && o.lang !== 'hu';
+    LOCAL = { en, own: en && !o.common, defs: o.defs || {}, terms: o.terms || [],
       rules: (o.symbols || []).map(([re, key]) => [new RegExp(re, 'g'), () => key]) };
   }
   // Hatókörök: ha egy oldalon több fejezet szakaszai állnak (js/explore.js), minden blokk a saját magyarázatait mutatja.
@@ -55,10 +117,11 @@
   function define(key) {
     if (LOCAL.defs[key]) return LOCAL.defs[key];
     if (LOCAL.own) return null;
-    if (SPECIAL[key]) return SPECIAL[key];
+    const D = LOCAL.en ? EN : { SPECIAL, BASE, SUB };
+    if (D.SPECIAL[key]) return D.SPECIAL[key];
     const [base, sub] = key.split('-');
-    const b = BASE[base]; if (!b) return null;
-    const s = sub && SUB[sub];
+    const b = D.BASE[base]; if (!b) return null;
+    const s = sub && D.SUB[sub];
     return [b[0] + (s ? ' · ' + s : ''), b[1]];
   }
 
@@ -122,9 +185,10 @@
   ];
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   function decorateTerms(root) {
-    const ALL = LOCAL.own ? LOCAL.terms : LOCAL.terms.concat(TERMS);
+    const ALL = LOCAL.own ? LOCAL.terms : LOCAL.terms.concat(LOCAL.en ? EN.TERMS : TERMS);
     if (!ALL.length) return;
-    const termRe = new RegExp('(' + ALL.map(t => esc(t[0])).join('|') + ')[a-záéíóöőúüű]*', 'gi');
+    // angolul csak szó elején kezdődhet a találat (autocorrelation ≠ correlation)
+    const termRe = new RegExp((LOCAL.en ? '(?<![A-Za-z])(' : '(') + ALL.map(t => esc(t[0])).join('|') + ')[a-záéíóöőúüű]*', 'gi');
     root.querySelectorAll('p, li, td, .tile, .fcard p').forEach(el => {
       if (el.closest('.viz, .quiz summary, h1, h2, h3, .chips, .glossary')) return;
       const seen = new Set();

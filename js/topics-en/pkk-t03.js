@@ -287,7 +287,7 @@ $$\text{VaR}_P = \sum_i v_i\,\frac{\partial\,\text{VaR}_P}{\partial v_i} = \sum_
     upd();
   }
 
-  KT.topics['pkk/t03'] = {
+  KT.topicsEn['pkk/t03'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         w: ['Weight vector (w)', 'The shares of the positions in the value of the portfolio: wᵢ = Vᵢ/V.'], Sigma: ['Covariance matrix (Σ)', 'Σᵢⱼ = ρᵢⱼσᵢσⱼ; the variances are on its diagonal.'],

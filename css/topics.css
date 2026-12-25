@@ -384,3 +384,8 @@ ol.steps { grid-template-columns: minmax(0, 1fr); }
 .sidebar .side-g details:not([open]) > summary::before { transform: none; }
 .home-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; } .home-jump .uni { border-color: var(--neon-lime); color: var(--neon-lime); }
 .home-g { scroll-margin-top: 70px; }
+
+/* nyelvváltó az egyetemi fejezeteken */
+.ch-lang { display: flex; justify-content: flex-end; gap: 6px; margin: 0 0 10px; }
+.ch-lang button { font: inherit; font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); cursor: pointer; }
+.ch-lang button[aria-pressed="true"] { color: var(--text-primary); border-color: currentColor; }

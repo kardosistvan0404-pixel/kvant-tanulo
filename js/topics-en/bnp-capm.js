@@ -612,7 +612,8 @@ $$E(r_i) - E(r_M) = \big(E(r_M) - r_f\big)\Big(\frac{\operatorname{Cov}(r_i,r_M)
     upd();
   }
 
-  KT.topics['bnp/capm'] = {
+  KT.topicsEn['bnp/capm'] = {
+    glossary: { lang: 'en', common: true },
     render(c) {
       c.innerHTML = html;
       vizDiversification(c.querySelector('#viz-div'));

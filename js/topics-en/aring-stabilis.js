@@ -560,14 +560,14 @@
     upd();
   }
 
-  KT.topics['aring/stabilis'] = {
+  KT.topicsEn['aring/stabilis'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         al: ['α', 'Index of stability (characteristic exponent), 0 < α ≤ 2: the fatness of the tail. The tail decays at the rate of x^(−α); α = 2 is the normal.'],
         be: ['β', 'Skewness parameter, −1 ≤ β ≤ 1: the ratio of the weights of the right and the left tail is (1 + β)/(1 − β).'],
         ga: ['γ', 'Scale parameter (γ > 0): it takes over the role of the standard deviation; in a sum γ^α is additive.'],
         de: ['δ', 'Location parameter. In S0 it is near the peak; in S1 (α > 1) it is the expected value.'],
-        ph: ['φ(t)', 'Karakterisztikus függvény: E e^{itX}, a sűrűség Fourier-transzformáltja.'],
+        ph: ['φ(t)', 'Characteristic function: E e^{itX}, the Fourier transform of the density.'],
         ca: ['c_α', 'Tail constant: Γ(α) sin(πα/2)/π. P(X > x) ≈ γ^α c_α (1 + β) x^(−α).'],
         nua: ['ν_α', 'Quantile ratio: (x₀.₉₅ − x₀.₀₅)/(x₀.₇₅ − x₀.₂₅). It depends only on α (and slightly on β); 2.439 for the normal.'],
         nub: ['ν_β', 'Quantile ratio: (x₀.₉₅ + x₀.₀₅ − 2x₀.₅)/(x₀.₇₅ − x₀.₂₅). It measures the asymmetry, and increases in β.'],
@@ -598,7 +598,7 @@
       terms: [
         ['stable distribution', 'Stable distribution', 'The sum of its independent copies has a distribution of the same type (rescaled, shifted).'],
         ['domain of attraction', 'Domain of attraction', 'The distributions whose normalised independent sums tend to a given limiting distribution.'],
-        ['characteristic function', 'Characteristic function', 'φ(t) = E e^{itX}; független összegé a szorzat.'],
+        ['characteristic function', 'Characteristic function', 'φ(t) = E e^{itX}; for a sum of independent variables it is the product.'],
         ['fat tail', 'Fat tail', 'The tail decays more slowly than that of the normal, typically as a power.'],
         ['tail index', 'Tail index', 'α in the power tail P(X > x) ≈ C x^(−α); moments of order below α are finite.'],
         ['slowly varying', 'Slowly varying function', 'L(cx)/L(x) → 1 for every c > 0 as x → ∞.'],

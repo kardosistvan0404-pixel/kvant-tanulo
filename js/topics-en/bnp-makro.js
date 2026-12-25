@@ -594,7 +594,7 @@ $$X - IM + \Delta FL = \Delta FA + \Delta RES \quad\Longrightarrow\quad X - IM =
     upd();
   }
 
-  KT.topics['bnp/makro'] = {
+  KT.topicsEn['bnp/makro'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         Y: ['Y', 'GDP, which is also the income of the national economy: the value of the final goods produced.'], C: ['C', 'Consumption.'], I: ['I', 'Investment: the expansion of physical capital plus the change in inventories.'],

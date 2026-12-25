@@ -446,7 +446,7 @@
     upd();
   }
 
-  KT.topics['oko/kauzalitas'] = {
+  KT.topicsEn['oko/kauzalitas'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         y1: ['y¹ (potential outcome with treatment)', 'The outcome of the subject in the case of receiving treatment. If in reality it did not receive it, this is the counterfactual (unobservable) value.'],
@@ -475,7 +475,7 @@
         [String.raw`y\^1(?:_[i1])?`, 'y1'], [String.raw`y\^0(?:_[i1])?`, 'y0'], [String.raw`(?<![A-Za-z\\{_^])y(?:_[i1])?(?![A-Za-z^])`, 'y'],
         [String.raw`(?<![A-Za-z\\{_^(])x(?:_[i1])?(?![A-Za-z^])|(?<=\()x(?=[,)| ])`, 'x'], [String.raw`(?<![A-Za-z\\{_^])z(?![A-Za-z^])`, 'z'],
         [String.raw`\\beta_[0-2]`, 'beta'], [String.raw`\\beta(?![A-Za-z_])`, 'beff'], [String.raw`\\gamma(?![A-Za-z])`, 'gm'], [String.raw`\\hat\\delta|\\delta(?![A-Za-z])`, 'delta'],
-        [String.raw`\\hat b_(?:\{\\text\{rövid\}\}|[0-4])`, 'b'], [String.raw`\\varepsilon`, 'eps'], [String.raw`\\hat p(?:_i)?(?:\(z\))?|(?<![A-Za-z\\])p\(z\)`, 'ps'], [String.raw`\\Lambda`, 'Lam'], [String.raw`n_c`, 'nc'],
+        [String.raw`\\hat b_(?:\{\\text\{short\}\}|[0-4])`, 'b'], [String.raw`\\varepsilon`, 'eps'], [String.raw`\\hat p(?:_i)?(?:\(z\))?|(?<![A-Za-z\\])p\(z\)`, 'ps'], [String.raw`\\Lambda`, 'Lam'], [String.raw`n_c`, 'nc'],
         [String.raw`\\mathrm\{Cov\}`, 'cov'], [String.raw`\\mathrm\{Var\}`, 'var'],
       ],
       terms: [

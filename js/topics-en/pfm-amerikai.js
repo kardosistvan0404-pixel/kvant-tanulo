@@ -374,7 +374,7 @@ $$\Delta A(t) = \mathbb{E}\big((M(t) - M(t-1))^2 \mid \mathcal{F}_{t-1}\big) = \
     upd();
   }
 
-  KT.topics['pfm/amerikai'] = {
+  KT.topicsEn['pfm/amerikai'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         tau: ['τ', 'Stopping time (exercise time): {τ ≤ t} ∈ 𝓕_t for every t.'], taus: ['τ*', 'Optimal (rational) exercise time: the first time the exercise region is reached, min{s : Z(s) = f̃_s}.'],
@@ -385,13 +385,13 @@ $$\Delta A(t) = \mathbb{E}\big((M(t) - M(t-1))^2 \mid \mathcal{F}_{t-1}\big) = \
         C: ['C(f, T)', 'The fair price of the American option: the smallest initial capital with which an American-type hedge exists.'], V: ['V(t), V_π(t)', 'The value of the (hedging) portfolio at t.'], Vt: ['Ṽ(t)', 'Discounted value process: V(t)/B(t).'],
         B: ['B(t)', 'The price of the bond: (1 + r)ᵗB(0).'], S: ['S(t)', 'The price of the share at t.'], K: ['K', 'Strike.'], H: ['H', 'A price level (in the examples of the first/last time it is reached).'], r: ['r', 'Interest rate per period.'],
         ps: ['p*', 'The probability of an up step under the martingale measure: (r − a)/(b − a).'], qs: ['q*', '1 − p*.'], Es: ['𝔼*', 'Expected value under the martingale measure P*.'], E: ['𝔼', 'Expected value.'],
-        Ft: ['𝓕_t', 'The information known up to t (σ-algebra).'], QM: ['⟨M⟩(t)', 'Kvadratikus karakterisztika: M² Doob–Meyer-felbontásának növekvő része; Δ⟨M⟩ = 𝔼((ΔM)² | 𝓕_{t−1}).'],
+        Ft: ['𝓕_t', 'The information known up to t (σ-algebra).'], QM: ['⟨M⟩(t)', 'Quadratic characteristic: the increasing part of the Doob–Meyer decomposition of M²; Δ⟨M⟩ = 𝔼((ΔM)² | 𝓕_{t−1}).'],
         al: ['α(t)', 'The coefficient of the martingale representation (previous chapter); γ(t) = α(t)B(t)/S(t − 1).'], gm: ['γ(t)', 'The number of shares held in period t.'], bt: ['β(t)', 'The number of bonds held in period t.'],
         m: ['m(t)', 'Basic martingale: Σ(ρ(s) − r).'], w: ['w', 'Wiener process.'], D: ['Δ', 'Differencia: ΔX(t) = X(t) − X(t − 1).'], Cam: ['C_am, C_eu', 'The price of the American and of the European option.'],
       },
       symbols: [
         [String.raw`\\tau\^\*|\\tau\^\{\*\}`, 'taus'], [String.raw`\\tau(?![A-Za-z])`, 'tau'], [String.raw`\\nu_(?:t|0|\{t-1\})|\\nu(?![A-Za-z])`, 'nu'], [String.raw`\\mathcal\{T\}(?:_t|_\{t-1\})?`, 'Tset'],
-        [String.raw`(?<![A-Za-z\\{_])Z(?:_\{\\text\{(?:fel|le)\}\})?\((?:t(?:\s*[+-]\s*1)?|s(?:\s*\+\s*1)?|\d|T|\\tau\^\*|\\tau)\)`, 'Z'], [String.raw`(?<![A-Za-z\\{_])X\((?:t(?:\s*[+-]\s*1)?|s|\d|T|\\tau|\\nu_t|\\nu_0|\\nu_\{t-1\})\)`, 'X'],
+        [String.raw`(?<![A-Za-z\\{_])Z(?:_\{\\text\{(?:up|down)\}\})?\((?:t(?:\s*[+-]\s*1)?|s(?:\s*\+\s*1)?|\d|T|\\tau\^\*|\\tau)\)`, 'Z'], [String.raw`(?<![A-Za-z\\{_])X\((?:t(?:\s*[+-]\s*1)?|s|\d|T|\\tau|\\nu_t|\\nu_0|\\nu_\{t-1\})\)`, 'X'],
         [String.raw`(?<![A-Za-z\\{_])M(?:'|\^2)?\((?:t(?:\s*[+-]\s*1)?|s(?:\s*\+\s*1)?|\d|T|\\tau\^\*)\)`, 'M'], [String.raw`(?<![A-Za-z\\{_])A(?:')?\((?:t(?:\s*[+-]\s*1)?|s(?:\s*\+\s*1)?|\d|T|\\tau\^\*)\)`, 'A'],
         [String.raw`\\tilde\{f\}_(?:t|s|T|\\tau(?:\^\*)?|\{\\tau(?:\^\*)?\})`, 'ftt'], [String.raw`\\tilde\{V\}(?:_\{\\pi\^\*\})?(?:\((?:t(?:\s*-\s*1)?|\\tau)\))?`, 'Vt'], [String.raw`f_(?:t|\\tau(?:\^\*)?|\{\\tau(?:\^\*)?\})`, 'ft'],
         [String.raw`\\varphi_(?:t|\\tau)`, 'phi'], [String.raw`C\(f,\s*T\)`, 'C'], [String.raw`C_\{\\text\{(?:am|eu)\}\}`, 'Cam'], [String.raw`V_(?:\\pi|\{\\pi\^\*\})(?:\((?:t|0|\\tau(?:\^\*)?)\))?|(?<![A-Za-z\\{_])V\((?:t|T|\d)\)`, 'V'],
@@ -412,7 +412,7 @@ $$\Delta A(t) = \mathbb{E}\big((M(t) - M(t-1))^2 \mid \mathcal{F}_{t-1}\big) = \
         ['quadratic characteristic', 'Quadratic characteristic', 'The increasing part of the Doob–Meyer decomposition of M², ⟨M⟩.'],
         ['bermudan', 'Bermudan option', 'An option that can be exercised at times fixed in advance.'], ['majoris', 'Majorant', 'Z majorises X if Z(t) ≥ X(t) for every t.'],
         ['critical price', 'Critical price', 'The price level below which (for a put) immediate exercise is optimal.'], ['clearing house', 'Clearing house', 'Central counterparty: it is the partner of both parties and guarantees performance.'],
-        ['martingale measure', 'Martingale measure', 'The measure P* under which discounted prices are martingales.'], ['predictable', 'Predictable process', 'Minden t-re 𝓕_{t−1}-mérhető.'], ['adapted', 'Adapted process', '𝓕_t-measurable for every t.'],
+        ['martingale measure', 'Martingale measure', 'The measure P* under which discounted prices are martingales.'], ['predictable', 'Predictable process', '𝓕_{t−1}-measurable for every t.'], ['adapted', 'Adapted process', '𝓕_t-measurable for every t.'],
         ['self-financing', 'Self-financing strategy', 'The value of the portfolio does not change when it is rearranged.'], ['fair price', 'Fair price', 'The smallest initial capital with which the claim can be hedged.'],
       ],
     },

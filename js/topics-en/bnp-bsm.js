@@ -447,7 +447,7 @@ $$c = S\,N(d_1) - K e^{-rT} N(d_2)$$
     upd();
   }
 
-  KT.topics['bnp/bsm'] = {
+  KT.topicsEn['bnp/bsm'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         S: ['Price of the underlying (S)', 'Today\'s (spot) price of the share or currency.'], ST: ['Price at expiry (S_T)', 'The price of the underlying at expiry; lognormal under GBM.'],

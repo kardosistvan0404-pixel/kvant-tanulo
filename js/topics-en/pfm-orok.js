@@ -487,7 +487,7 @@ $$g(\pi) = r + \pi(\mu - r) - \tfrac{1}{2}\gamma\sigma^2\pi^2$$
   }
   const p2 = pct(2), pTex = (v, d = 2) => fmtTex(v * 100, d) + '\\%';
 
-  KT.topics['pfm/orok'] = {
+  KT.topicsEn['pfm/orok'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         V: ['V(x)', 'Value function: the value of the problem from state x with optimal behaviour.'], VL: ['V_L', 'The value if we exercise at the threshold L (not necessarily optimal).'], g: ['g(x)', 'Reward (payoff) if we stop now.'],
@@ -496,7 +496,7 @@ $$g(\pi) = r + \pi(\mu - r) - \tfrac{1}{2}\gamma\sigma^2\pi^2$$
         psi: ['ψ', 'ψ = M/S: how far the price is below its peak (Russian option); ψ* is the exercise boundary.'], M: ['M', 'The running maximum (peak) of the share price from the given initial value.'], vpsi: ['v(ψ)', 'The value of the Russian option measured in the share price: V = S·v(M/S).'],
         q: ['q', 'Continuous dividend yield.'], r: ['r', 'Risk-free interest rate.'], sig: ['σ', 'Volatility.'], K: ['K', 'Strike.'], mu: ['μ', 'The expected return of the share.'], nu: ['ν', 'The rate of consumption in the Merton problem (c* = νx); for the perpetual option the drift of the log price.'],
         pi: ['π', 'Proportion of shares: the part of wealth invested in shares; π* = (μ − r)/(γσ²) is the optimum.'], gam: ['γ', 'Relative risk aversion (the parameter of CRRA utility).'], rho: ['ρ', 'Rate of impatience: the discount rate of utility.'],
-        th: ['θ', 'Sharpe ratio: (μ − r)/σ.'], X: ['X', 'Wealth (Merton); in a general stopping problem the state process.'], c: ['c', 'Rate of consumption (per unit of time).'], U: ['U(c)', 'Hasznosságfüggvény; CRRA: c^{1−γ}/(1−γ).'],
+        th: ['θ', 'Sharpe ratio: (μ − r)/σ.'], X: ['X', 'Wealth (Merton); in a general stopping problem the state process.'], c: ['c', 'Rate of consumption (per unit of time).'], U: ['U(c)', 'Utility function; CRRA: c^{1−γ}/(1−γ).'],
         E: ['𝔼', 'Expected value.'], Q: ['Q, Q̃', 'Risk-neutral measure, and the measure with the share as numéraire.'], w: ['w', 'Wiener process.'], gpi: ['g(π)', 'Certainty equivalent return with a constant proportion of shares π.'], AB: ['A, B', 'The constants of the value function.'],
       },
       symbols: [
@@ -514,7 +514,7 @@ $$g(\pi) = r + \pi(\mu - r) - \tfrac{1}{2}\gamma\sigma^2\pi^2$$
         ['perpetual', 'Perpetual option', 'An option without an expiry that can be exercised at any time.'], ['russian option', 'Russian option', 'A perpetual American option that pays the running maximum (Shepp–Shiryaev).'], ['lookback', 'Lookback option', 'The payoff depends on the maximum or minimum of the share price during the term.'],
         ['secretary problem', 'Secretary problem', 'Choosing the best candidate with irrevocable decisions; optimum: skip the first n/e candidates.'], ['dynamic programming', 'Dynamic programming', 'Bellman\'s principle: the remainder of the optimal strategy is also optimal.'],
         ['Hamilton–Jacobi–Bellman', 'Hamilton–Jacobi–Bellman equation', 'The differential equation of the value function in stochastic control, with a maximum over the control.'], ['HJB', 'HJB equation', 'Hamilton–Jacobi–Bellman equation.'],
-        ['value function', 'Value function', 'The optimal value of the problem as a function of the state.'], ['stochastic control', 'Stochastic control', 'The optimal steering of the dynamics of a random process.'], ['CRRA', 'CRRA utility', 'Állandó relatív kockázatkerülésű hasznosság: c^{1−γ}/(1−γ).'],
+        ['value function', 'Value function', 'The optimal value of the problem as a function of the state.'], ['stochastic control', 'Stochastic control', 'The optimal steering of the dynamics of a random process.'], ['CRRA', 'CRRA utility', 'Utility with constant relative risk aversion: c^{1−γ}/(1−γ).'],
         ['risk aversion', 'Relative risk aversion', 'γ = −cU″(c)/U′(c): how much proportional fluctuation hurts.'], ['certainty equivalent', 'Certainty equivalent', 'The sure value with the same utility as the risky outcome.'], ['Merton ratio', 'Merton ratio', 'π* = (μ − r)/(γσ²): the optimal proportion of shares.'],
         ['Kelly', 'Kelly criterion', 'The optimal proportion with log utility: (μ − r)/σ².'], ['real option', 'Real option', 'Valuing a real investment decision (start, postponement, expansion) as an option.'], ['numeraire', 'Numeraire', 'The positive price used to measure prices (bank account, share, etc.).'],
         ['verification', 'Verification theorem', 'If a smooth enough function satisfies the HJB equation or the variational inequality, then it is the value function.'], ['Sharpe ratio', 'Sharpe ratio', '(μ − r)/σ: excess return per unit of risk.'], ['impatien', 'Rate of impatience', 'ρ: the discount rate of future utility.'],

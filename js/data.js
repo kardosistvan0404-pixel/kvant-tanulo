@@ -1,6 +1,8 @@
 /* A tárgyak és témák listája. Egy téma akkor "kész", ha a js/topics mappában regisztrált tartalma van
    (KT.topics[tárgy/téma]). A többinél a kulcsfogalmak listája jelenik meg, amíg el nem készül. */
 window.KT = window.KT || { topics: {} };
+// az egyetemi fejezetek angol változatai (js/topics-en/), ugyanazokkal a szakaszazonosítókkal
+KT.topicsEn = {};
 KT.subjects = [
   {
     id: 'bnp', title: 'Bevezetés a Numerikus Pénzügyekbe', short: 'BNP',

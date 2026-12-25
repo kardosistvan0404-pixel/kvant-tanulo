@@ -645,7 +645,7 @@ $$\det R = 1 + 2\rho_{12}\rho_{13}\rho_{23} - \rho_{12}^2 - \rho_{13}^2 - \rho_{
     upd();
   }
 
-  KT.topics['pkk/t16'] = {
+  KT.topicsEn['pkk/t16'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         CFaR: ['CFaR', 'Cash flow at risk: in relative form the difference between the expected cash flow and the lower (1−α) quantile; in absolute form the quantile itself.'],
@@ -690,7 +690,7 @@ $$\det R = 1 + 2\rho_{12}\rho_{13}\rho_{23} - \rho_{12}^2 - \rho_{13}^2 - \rho_{
         [String.raw`(?<![A-Za-z\\{_])r_k(?:\^\{\\text\{trendmentes\}\})?|r_\{k_m\}`, 'rk'], [String.raw`\\bar r`, 'rbar'],
         [String.raw`k\^\{\*\}|k\^\*`, 'ks'], [String.raw`k_\{\\text\{EUR\}\}`, 'kE'], [String.raw`r_\{\\text\{(?:HUF|EUR)\}\}`, 'rc'],
         [String.raw`\\text\{WACC\}`, 'WACC'], [String.raw`K_e`, 'Ke'], [String.raw`K_d`, 'Kd'], [String.raw`\\frac\{E\}\{V\}`, 'EV'], [String.raw`\\frac\{D\}\{V\}`, 'DV'], [String.raw`\\frac\{D\}\{E\}`, 'DE'], [String.raw`\\text\{ERP\}`, 'ERP'],
-        [String.raw`\(1-t\)`, 't'], [String.raw`\\text\{felár\}_(?:\{n-1\}|n|\{\d\})`, 'spr'], [String.raw`\\mathbb\{1\}_\{t=5\}`, 'I'],
+        [String.raw`\(1-t\)`, 't'], [String.raw`\\text\{spread\}_(?:\{n-1\}|n|\{\d\})`, 'spr'], [String.raw`\\mathbb\{1\}_\{t=5\}`, 'I'],
       ],
       terms: [
         ['corporate risk management', 'Corporate risk management', 'Identifying, measuring and managing the financial risks of non-financial companies that arise from their operations.'],

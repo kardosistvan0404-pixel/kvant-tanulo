@@ -548,10 +548,10 @@ $$\ln p(y|M) = \ln\hat L - \frac{k}{2}\ln n + O(1) \quad\Longrightarrow\quad -2\
 <table class="t">
   <thead><tr><th>Criterion</th><th>Penalty per parameter</th><th>Consistent</th><th>Efficient</th><th>When we use it</th></tr></thead>
   <tbody>
-    <tr><td>AIC</td><td>2</td><td>no</td><td>igen</td><td>prediction, the true model is probably not among the candidates</td></tr>
-    <tr><td>AICc</td><td>2 + small-sample correction</td><td>no</td><td>igen</td><td>small sample, many parameters (k/n &gt; about 1/40)</td></tr>
-    <tr><td>BIC</td><td>ln n</td><td>igen</td><td>no</td><td>identifying the relevant variables, the true order; sparse models</td></tr>
-    <tr><td>Hannan–Quinn</td><td>2·ln ln n</td><td>igen</td><td>no</td><td>choosing a VAR or ARMA order (intermediate penalty)</td></tr>
+    <tr><td>AIC</td><td>2</td><td>no</td><td>yes</td><td>prediction, the true model is probably not among the candidates</td></tr>
+    <tr><td>AICc</td><td>2 + small-sample correction</td><td>no</td><td>yes</td><td>small sample, many parameters (k/n &gt; about 1/40)</td></tr>
+    <tr><td>BIC</td><td>ln n</td><td>yes</td><td>no</td><td>identifying the relevant variables, the true order; sparse models</td></tr>
+    <tr><td>Hannan–Quinn</td><td>2·ln ln n</td><td>yes</td><td>no</td><td>choosing a VAR or ARMA order (intermediate penalty)</td></tr>
     <tr><td>Cross-validation</td><td>no formula, direct measurement</td><td>leave-one-out: no</td><td>yes (asymptotically equivalent to AIC)</td><td>any model, methods not based on likelihood (lasso, trees)</td></tr>
     <tr><td>Validation sample</td><td>no formula</td><td>no</td><td>approximately</td><td>large data, many models; noisy on a small sample</td></tr>
   </tbody>
@@ -596,7 +596,7 @@ $$\ln p(y|M) = \ln\hat L - \frac{k}{2}\ln n + O(1) \quad\Longrightarrow\quad -2\
 </section>
 `;
 
-  KT.topics['oko/ic'] = {
+  KT.topicsEn['oko/ic'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         aic: ['AIC (Akaike information criterion)', '2k − 2 ln L (L is the maximised likelihood). An estimate of (−2 times) the expected out-of-sample log-likelihood; we choose the model with the smallest value. Efficient, but not consistent.'],

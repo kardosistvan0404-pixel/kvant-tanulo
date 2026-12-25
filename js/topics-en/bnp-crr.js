@@ -322,7 +322,7 @@ $$V_0 = \frac{1}{1+r}\Big[\underbrace{\frac{1 + r - d}{u - d}}_{q}\,V_u + \under
     upd();
   }
 
-  KT.topics['bnp/crr'] = {
+  KT.topicsEn['bnp/crr'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         q: ['Risk-neutral probability (q)', 'The probability of an up step with which the expected return of the share is the risk-free rate: q = (1 + r − d)/(u − d).'],

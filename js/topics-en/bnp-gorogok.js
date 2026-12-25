@@ -441,7 +441,7 @@ $$\Gamma = \frac{\varphi(d_1)}{S\sigma\sqrt{T}}, \qquad \mathcal{V} = S\sqrt{T}\
     upd();
   }
 
-  KT.topics['bnp/gorogok'] = {
+  KT.topicsEn['bnp/gorogok'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         Delta: ['Delta (Δ)', 'The sensitivity of the option value to the share price, ∂V/∂S. Call: N(d₁), put: N(d₁) − 1.'],

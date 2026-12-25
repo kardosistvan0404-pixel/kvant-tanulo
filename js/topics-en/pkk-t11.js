@@ -482,7 +482,7 @@ $$\text{WCDR}(T, X) = N\Big(\frac{N^{-1}(\text{PD}) + \sqrt{\rho}\,N^{-1}(X)}{\s
     upd();
   }
 
-  KT.topics['pkk/t11'] = {
+  KT.topicsEn['pkk/t11'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         P: ['Transition matrix (P)', 'The matrix of one-year rating change probabilities; Pⁿ is the n-year one.'], pij: ['p_ij', 'The probability that a company rated i is rated j in one year.'],

@@ -561,7 +561,7 @@ $$d\log S = \frac{dS}{S} - \frac{1}{2}\frac{(dS)^2}{S^2} = \Big(\mu - \frac{\sig
     upd();
   }
 
-  KT.topics['pfm/wiener'] = {
+  KT.topicsEn['pfm/wiener'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         w: ['w(t)', 'Standard Wiener process (Brownian motion): w(0) = 0, independent N(0, t − s) increments, continuous paths.'],
@@ -604,12 +604,12 @@ $$d\log S = \frac{dS}{S} - \frac{1}{2}\frac{(dS)^2}{S^2} = \Big(\mu - \frac{\sig
         ['elementary process', 'Elementary process', 'A process constant on each interval, whose value is known at the beginning of the interval.'], ['Itô-formula', 'Itô-formula', 'The stochastic chain rule: df = f′dX + ½f″d[X].'],
         ['Itô process', 'Itô process', 'A process of the form dX = a dt + σ dw.'], ['stochastic differential equation', 'Stochastic differential equation (SDE)', 'dX = a(t, X)dt + σ(t, X)dw, interpreted as an integral equation.'],
         ['strong solution', 'Strong solution', 'An adapted, continuous solution satisfied path by path for a given Wiener process.'], ['Lipschitz', 'Lipschitz condition', '|g(x) − g(y)| ≤ c|x − y|.'],
-        ['linear growth', 'Linear growth condition', '|a| + |σ| ≤ K(1 + |x|²)^{1/2}: kizárja a véges idejű felrobbanást.'], ['geometric Brownian motion', 'Geometric Brownian motion', 'dS = μS dt + σS dw; megoldása S₀e^{(μ − σ²/2)t + σw}.'],
+        ['linear growth', 'Linear growth condition', '|a| + |σ| ≤ K(1 + |x|²)^{1/2}: it rules out explosion in finite time.'], ['geometric Brownian motion', 'Geometric Brownian motion', 'dS = μS dt + σS dw; its solution is S₀e^{(μ − σ²/2)t + σw}.'],
         ['Euler–Maruyama', 'Euler–Maruyama scheme', 'Xᵢ₊₁ = Xᵢ + a(Xᵢ)Δt + σ(Xᵢ)Δwᵢ; its strong order is 1/2.'], ['Milstein', 'Milstein scheme', 'The Euler–Maruyama scheme supplemented with the term ½σσ′((Δw)² − Δt); its strong order is 1.'],
         ['self-similar', 'Self-similarity', 'w(ct)/√c is again a Wiener process.'], ['heat equation', 'Heat (diffusion) equation', '∂p/∂t = ½ ∂²p/∂x²; its solution is the density of Brownian motion.'],
         ['modification', 'Modification', 'A process that agrees with probability 1 for every t.'], ['iterated logarithm', 'Law of the iterated logarithm', 'limsup w(t)/√(2t log log t) = 1.'],
         ['reflection principle', 'Reflection principle', 'P(max w ≥ a) = 2P(w(T) ≥ a).'], ['Ornstein–Uhlenbeck', 'Ornstein–Uhlenbeck process', 'dX = κ(θ − X)dt + σ dw: mean-reverting (Vasicek).'],
-        ['volatility drag', 'Volatility drag', 'The return of the median is μ − σ²/2, smaller than the expected μ.'], ['exponential martingale', 'Exponential martingale', 'e^{θw − θ²t/2}: dt-s tag nélküli Itô-differenciál.'],
+        ['volatility drag', 'Volatility drag', 'The return of the median is μ − σ²/2, smaller than the expected μ.'], ['exponential martingale', 'Exponential martingale', 'e^{θw − θ²t/2}: an Itô differential without a dt term.'],
         ['multiplication table', 'Itô multiplication table', 'dt·dt = dt·dw = 0, dw·dw = dt, dw₁dw₂ = ρdt.'], ['strong order', 'Strong order', 'γ if 𝔼|X_n(T) − X(T)| ≤ C·n^(−γ).'],
       ],
     },

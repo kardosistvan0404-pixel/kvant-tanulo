@@ -326,14 +326,14 @@ $$d_\pm = \frac{\log\frac{S_0}{K} + \big(r \pm \frac{\sigma^2}{2}\big)T}{\sigma\
     upd();
   }
 
-  KT.topics['pfm/crr'] = {
+  KT.topicsEn['pfm/crr'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         ps: ['p*', 'The probability of an up step under the martingale measure: (r − a)/(b − a).'], pp: ["p′", 'The probability of an up step under the “share measure”: p*(1 + b)/(1 + r).'],
         Psi: ['Ψ(s₀; T, p)', 'Binomial tail probability: P(s ≥ s₀) if s ~ Bin(T, p).'], s0: ['s₀', 'The threshold: the smallest number of up steps for which the call is in the money.'],
-        s: ['s', 'The number of up steps (binomial).'], S: ['S(T), S_t, S₀', 'Share price.'], St: ['S̃', 'Discounted share price.'], K: ['K', 'Strike.'], Kt: ['K̃', 'Diszkontált kötési ár: K(1 + r)^{−T}.'],
+        s: ['s', 'The number of up steps (binomial).'], S: ['S(T), S_t, S₀', 'Share price.'], St: ['S̃', 'Discounted share price.'], K: ['K', 'Strike.'], Kt: ['K̃', 'Discounted strike: K(1 + r)^{−T}.'],
         r: ['r', 'Interest rate (annual and continuous in the refinement).'], rN: ['r_N', 'The interest rate of one step: rT/N.'], a: ['a, a_N', 'The return of the down step.'], b: ['b, b_N', 'The return of the up step.'], h: ['h', 'Step size: T/N.'],
-        N: ['N', 'The number of steps in the interval [0, T].'], sig: ['σ', 'Volatility: the annualised standard deviation of the log return.'], Y: ['Y_N,k', 'The discounted log return of step k: ±σ√h.'], Z: ['Z_N', 'A diszkontált loghozamok összege: Σ_k Y_{N,k}.'],
+        N: ['N', 'The number of steps in the interval [0, T].'], sig: ['σ', 'Volatility: the annualised standard deviation of the log return.'], Y: ['Y_N,k', 'The discounted log return of step k: ±σ√h.'], Z: ['Z_N', 'The sum of the discounted log returns: Σ_k Y_{N,k}.'],
         Phi: ['Φ', 'The standard normal distribution function.'], phi: ['φ', 'Normal density function.'], d: ['d±', 'd± = (log(S/K) + (r ± σ²/2)T)/(σ√T).'], gam: ['γ', 'The lower limit of the integration: −d₋.'],
         C: ['C', 'The price of the option.'], q: ['q', 'Continuous dividend yield.'], E: ['𝔼*', 'Expected value under the martingale measure.'], D2: ['𝔻²', 'Variance.'], fT: ['f_T', 'Claim (payoff).'], Vt: ['V_π(t)', 'The value of the replicating portfolio at t.'],
         N01: ['𝒩(m, σ²)', 'Normal distribution with expected value m and variance σ².'], c: ['c', 'c = e^{σ√h}.'],

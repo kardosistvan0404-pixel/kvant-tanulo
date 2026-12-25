@@ -597,7 +597,7 @@
     upd();
   }
 
-  KT.topics['aring/bootstrap'] = {
+  KT.topicsEn['aring/bootstrap'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         th: ['ϑ', 'The parameter to be estimated (a characteristic of the population, for example expected value, median, correlation).'],
@@ -608,7 +608,7 @@
         Gn: ['Gₙ', 'The sampling distribution of Tₙ; the bootstrap estimates this.'], Gh: ['Ĝ', 'The bootstrap distribution: the estimate of Gₙ.'],
         z0: ['z₀', 'BCa bias correction: Φ(z₀) = P(estimate < ϑ), estimated from the proportion of the replicates below the estimate.'], za: ['z_α', 'The α-quantile of the standard normal distribution.'],
         Phi: ['Φ', 'The standard normal distribution function.'], bopt: ['b_opt', 'Optimal block size (Politis–White): (2G²n/D)^(1/3).'],
-        Rk: ['R(k)', 'Autokovariancia-függvény: Cov(X_t, X_{t+k}).'], g0: ['g(0)', 'The spectral density at zero (here Σ R(k)): the long-run variance of the mean.'],
+        Rk: ['R(k)', 'Autocovariance function: Cov(X_t, X_{t+k}).'], g0: ['g(0)', 'The spectral density at zero (here Σ R(k)): the long-run variance of the mean.'],
         sm: ['σ_m²', 'The asymptotic variance of the mean of an m-dependent sequence: Var(X₁) + 2ΣCov(X₁, X₁₊ᵢ).'], sig: ['σ', 'Standard deviation; the version with a hat is its plug-in estimate (divided by n).'], mu: ['μ', 'Expected value.'],
         mix: ['α_X(k)', 'Strong mixing coefficient: the degree of dependence of the past and the future k steps apart.'],
         phi: ['φ', 'Autoregressive coefficient (AR model).'], ph: ['Estimated AR order', 'The chosen order of the AR-sieve (on the basis of AIC).'], eps: ['ε', 'Innovation (error term); ε* is drawn from the centred residuals.'],

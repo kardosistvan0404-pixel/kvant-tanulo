@@ -664,7 +664,7 @@ $$\text{score} = \sum_{\text{category}} 20\%\cdot \sum_{\text{indicator}} w\cdot
     upd();
   }
 
-  KT.topics['pkk/t14'] = {
+  KT.topicsEn['pkk/t14'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         A: ['Adjacency matrix (A)', 'A_ij = 1 if there is a link (exposure) between banks i and j, otherwise 0.'], k: ['Degree (k_i)', 'The number of links (partners) of bank i.'],
@@ -682,7 +682,7 @@ $$\text{score} = \sum_{\text{category}} 20\%\cdot \sum_{\text{indicator}} w\cdot
       },
       symbols: [
         [String.raw`(?<![A-Za-z\\{_])A_\{ij\}`, 'A'], [String.raw`(?<![A-Za-z\\{_])k_(?:i|1|\{i-1\})(?![A-Za-z_])`, 'k'], [String.raw`\\bar k`, 'kbar'], [String.raw`(?<![A-Za-z\\{_])L_i(?![A-Za-z_])`, 'Li'], [String.raw`(?<![A-Za-z\\{_])L(?![A-Za-z_\\])`, 'L'],
-        [String.raw`(?<![A-Za-z\\{_])C(?:_i|_\{\\text\{vél\}\}|\(k\))?(?![A-Za-z_])|\\bar C`, 'C'], [String.raw`d_\{ij\}`, 'd'], [String.raw`\\ell`, 'ell'], [String.raw`(?<![A-Za-z\\{_])Z_(?:\{(?:[^{}]|\{[^{}]*\})*\}|[0-9i])`, 'Z'],
+        [String.raw`(?<![A-Za-z\\{_])C(?:_i|_\{\\text\{rand\}\}|\(k\))?(?![A-Za-z_])|\\bar C`, 'C'], [String.raw`d_\{ij\}`, 'd'], [String.raw`\\ell`, 'ell'], [String.raw`(?<![A-Za-z\\{_])Z_(?:\{(?:[^{}]|\{[^{}]*\})*\}|[0-9i])`, 'Z'],
         [String.raw`(?<![A-Za-z\\{_])c_(?:i|j|\{\\text\{[A-Z]\}\})(?![A-Za-z_])`, 'c'], [String.raw`(?<![A-Za-z\\{_])u_i(?![A-Za-z_])`, 'u'], [String.raw`(?<![A-Za-z\\{_])v_j(?![A-Za-z_])`, 'v'], [String.raw`\\delta_\{ij\}`, 'dl'], [String.raw`\\sigma_\{st\}(?:\(i\))?`, 'sg'],
         [String.raw`\\rho`, 'rho'], [String.raw`\\sigma(?:_i|_\{\\text\{rsz\}\})?`, 'sig'], [String.raw`\\Delta\\text\{CoVaR\}`, 'dCoVaR'], [String.raw`\\text\{CoVaR\}(?:\^\{(?:[^{}]|\{[^{}]*\})*\})?(?:_q)?`, 'CoVaR'], [String.raw`\\text\{VaR\}(?:\^i)?(?:_q)?`, 'VaR'],
         [String.raw`\\text\{LRMES\}(?:_i)?`, 'LRMES'], [String.raw`\\text\{MES\}(?:_i)?`, 'MES'], [String.raw`\\text\{SRISK\}(?:_i)?`, 'SRISK'], [String.raw`(?<![A-Za-z\\{_])D_i(?![A-Za-z_])`, 'D'], [String.raw`(?<![A-Za-z\\{_])W(?:_i)?(?![A-Za-z_])`, 'W'], [String.raw`\\kappa`, 'cap'],

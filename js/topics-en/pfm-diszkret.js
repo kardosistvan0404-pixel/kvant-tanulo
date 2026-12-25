@@ -308,7 +308,7 @@ $$v \ \ge\ v(\gamma) = \max\Big\{\gamma S_0 + \frac{f_u - \gamma(1+b)S_0}{1+r},\
     upd();
   }
 
-  KT.topics['pfm/diszkret'] = {
+  KT.topicsEn['pfm/diszkret'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         V: ['V(t)', 'The value process: the value of the portfolio after trading round t, β(t)B(t) + γ(t)S(t).'], v0: ['v₀, v', 'Initial capital: the value of the strategy at time 0.'],
@@ -333,7 +333,7 @@ $$v \ \ge\ v(\gamma) = \max\Big\{\gamma S_0 + \frac{f_u - \gamma(1+b)S_0}{1+r},\
       ],
       terms: [
         ['filtration', 'Filtration', 'A sequence of σ-algebras growing with time; 𝓕_t is the information known up to t.'], ['adapted', 'Adapted process', '𝓕_t-measurable for every t: known at t.'],
-        ['predictable', 'Predictable process', 'Minden t-re 𝓕_{t−1}-mérhető: már t − 1-ben ismert.'], ['value process', 'Value process', 'The value of the portfolio: V(t) = β(t)B(t) + γ(t)S(t).'],
+        ['predictable', 'Predictable process', '𝓕_{t−1}-measurable for every t: already known at t − 1.'], ['value process', 'Value process', 'The value of the portfolio: V(t) = β(t)B(t) + γ(t)S(t).'],
         ['self-financing', 'Self-financing strategy', 'The value of the portfolio does not change when it is rearranged: no injection or withdrawal of capital.'], ['injection', 'Injection of capital', 'We put money into the portfolio when rearranging it.'],
         ['withdrawal', 'Withdrawal of capital', 'Money leaves the portfolio when it is rearranged (dividend, transaction cost).'], ['contingent claim', 'Contingent claim', 'A payoff at expiry given as a function of the path of the share price (derivative).'],
         ['path-dependent', 'Path-dependent claim', 'The payoff depends on the whole price path, not only on the price at expiry.'], ['hedging strateg', 'Hedging strategy (hedge)', 'A self-financing strategy whose value at expiry is at least the payoff in every outcome.'],

@@ -386,7 +386,7 @@ $$p_u = \frac{1}{6} + \frac{e^2}{6V^2} + \frac{e}{2\sqrt{3}V}, \quad p_d = \frac
     upd();
   }
 
-  KT.topics['kamat/fa'] = {
+  KT.topicsEn['kamat/fa'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         pu: ['p_u, p_m, p_d', 'Branching probabilities (up, middle, down).'], e: ['e', 'The deviation of the conditional expected value from the middle child node.'], V: ['V', 'The conditional standard deviation of the state variable over one step.'], dx: ['Δx', 'The step size of the tree: √3·V.'],

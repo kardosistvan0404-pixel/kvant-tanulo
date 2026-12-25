@@ -5,18 +5,24 @@
   // csak megnyitáskor töltődik be, így az index.html-t nem kell témánként módosítani.
   const isDone = (s, t) => !!(t.file || KT.topics[s.id + '/' + t.id]);
   const loading = {};
-  function loadTopic(s, t) {
+  // en: az egyetemi fejezet angol változata (js/topics-en/)
+  function loadTopic(s, t, en) {
     const key = s.id + '/' + t.id;
-    if (KT.topics[key] || !t.file) return Promise.resolve();
+    if ((en ? KT.topicsEn : KT.topics)[key] || !t.file) return Promise.resolve();
     // több fejezet közös fájlban is lehet (KT.topicPacks), ezért a fájl neve a kulcs
-    const file = (KT.topicPacks || {})[key] || s.id + '-' + t.id;
+    const file = (en ? 'topics-en/' : 'topics/') + (((en ? KT.topicPacksEn : KT.topicPacks) || {})[key] || s.id + '-' + t.id);
     return loading[file] || (loading[file] = new Promise((res, rej) => {
-      const sc = document.createElement('script'); sc.src = `js/topics/${file}.js`;
+      const sc = document.createElement('script'); sc.src = `js/${file}.js`;
       sc.onload = res; sc.onerror = e => { delete loading[file]; rej(e); }; document.body.appendChild(sc);
     }));
   }
   // egy fejezet adatainak betöltése a témák szerinti fához
-  KT.loadTopic = (key, sid, tid) => { const s = KT.subjects.find(x => x.id === sid); return loadTopic(s, s.topics.find(x => x.id === tid)); };
+  KT.loadTopic = (key, sid, tid) => { const s = KT.subjects.find(x => x.id === sid); return loadTopic(s, s.topics.find(x => x.id === tid), isCourse(s)); };
+  // az egyetemi tárgyak két nyelven olvashatók; a választást megjegyezzük, alapból a felület nyelve számít
+  const isCourse = s => s.lang !== 'en';
+  let courseLang = null; try { courseLang = localStorage.getItem('kt-course-lang'); } catch (e) { /* tiltott tároló */ }
+  const langOf = s => !isCourse(s) ? 'en' : courseLang || (isEn() || viaTree ? 'en' : 'hu');
+  let viaTree = false;
   // témaoldalak közös kiegészítő stílusai
   if (!document.querySelector('link[href="css/topics.css"]')) {
     const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/topics.css'; document.head.appendChild(l);
@@ -74,7 +80,7 @@
       <h2>${en ? 'By certificate' : 'Tárgyak szerint'}</h2>
       <p class="meta">${en ? `${done} of ${total} chapters are ready.` : `${done} / ${total} téma kidolgozva. A zöld pöttyös témák készek, a többinél egyelőre a kulcsfogalmak listája látszik.`}</p>
       <p class="home-jump">${groups().map((g, i) => `<button type="button" class="btn${g.uni ? ' uni' : ''}" data-g="${i}">${g.t}</button>`).join('')}</p>
-      ${groups().map(g => `<h3 class="home-g${g.uni ? ' uni' : ''}">${g.t}${g.uni && en ? ' <small>in Hungarian</small>' : ''}</h3><div class="cards">${g.L.map(s => {
+      ${groups().map(g => `<h3 class="home-g${g.uni ? ' uni' : ''}">${g.t}</h3><div class="cards">${g.L.map(s => {
         const d = s.topics.filter(t => isDone(s, t)).length;
         return `<a class="card" href="#/${s.id}"><h3>${short(s)}</h3>${en && g.uni ? '' : `<p>${s.desc}</p>`}<div class="meta">${en ? `${s.topics.length} chapters` : `${s.topics.length} téma · ${d} kész`}</div></a>`;
       }).join('')}</div>`).join('')}`;
@@ -89,20 +95,29 @@
   const str = s => STR[isEn() ? 'en' : s.lang] || STR.hu;
 
   function subject(c, s) {
-    c.innerHTML = `<h1>${sName(s)}</h1><p class="lead">${isEn() && s.lang !== 'en' ? 'University course material, in Hungarian.' : s.desc}</p>
+    c.innerHTML = `<h1>${sName(s)}</h1><p class="lead">${isEn() && isCourse(s) ? 'University course material, in English and in the Hungarian original.' : s.desc}</p>
       <div class="cards">${s.topics.map(t => `<a class="card" href="#/${s.id}/${t.id}"><h3>${tName(s, t)}</h3>
         <div class="meta">${isDone(s, t) ? str(s).done : str(s).soon}</div></a>`).join('')}</div>`;
     related(c, s);
   }
 
   function topic(c, s, t) {
-    const impl = KT.topics[s.id + '/' + t.id];
+    const key = s.id + '/' + t.id, impl = (c.lang === 'en' && KT.topicsEn[key]) || KT.topics[key];
     if (KT.glossary) KT.glossary.setLocal(impl ? impl.glossary : { lang: s.lang });
-    if (impl) { impl.render(c); return; }
+    if (impl) { impl.render(c); if (isCourse(s)) langSwitch(c); return; }
     c.innerHTML = `<p class="meta">${s.title}</p><h1>${t.title}</h1>
       <p><span class="badge">${str(s).soon}</span></p>
       <div class="box"><p>${str(s).plan}</p>
       <ul>${(t.keys.length ? t.keys : [str(s).none]).map(k => `<li>${k}</li>`).join('')}</ul></div>`;
+  }
+
+  function langSwitch(c) {
+    c.insertAdjacentHTML('afterbegin', `<div class="ch-lang" role="group" aria-label="${c.lang === 'en' ? 'Language of the chapter' : 'A fejezet nyelve'}">${[['en', 'English'], ['hu', 'Magyar']].map(([l, n]) => `<button type="button" lang="${l}" aria-pressed="${c.lang === l}">${n}</button>`).join('')}</div>`);
+    c.querySelectorAll('.ch-lang button').forEach(b => b.addEventListener('click', () => {
+      if (b.lang === c.lang) return;
+      courseLang = b.lang; try { localStorage.setItem('kt-course-lang', b.lang); } catch (e) { /* tiltott tároló */ }
+      route();
+    }));
   }
 
   function route() {
@@ -114,10 +129,11 @@
     if (KT.explore.leave) KT.explore.leave();
     back.cert = r.join('/'); shown = '';
     sidebar(r);
-    c.lang = (s && s.lang) || 'hu';
-    if (t && t.file && !loaded[s.id + '/' + t.id]) {
-      c.innerHTML = '<p class="meta">Betöltés…</p>';
-      loadTopic(s, t).then(() => KT.loadTheory && KT.loadTheory(s.id + '/' + t.id)).then(() => { loaded[s.id + '/' + t.id] = 1; route(); }, () => { c.innerHTML = '<p>A téma betöltése nem sikerült. Frissítsd az oldalt.</p>'; });
+    const lang = s ? (t && t.file ? langOf(s) : isEn() ? 'en' : s.lang || 'hu') : isEn() ? 'en' : 'hu', lk = s && t && s.id + '/' + t.id + ':' + lang;
+    c.lang = lang;
+    if (t && t.file && !loaded[lk]) {
+      c.innerHTML = `<p class="meta">${lang === 'en' ? 'Loading…' : 'Betöltés…'}</p>`;
+      loadTopic(s, t, isCourse(s) && lang === 'en').then(() => KT.loadTheory && KT.loadTheory(s.id + '/' + t.id)).then(() => { loaded[lk] = 1; route(); }, () => { c.innerHTML = `<p>${lang === 'en' ? 'The chapter could not be loaded. Please reload the page.' : 'A téma betöltése nem sikerült. Frissítsd az oldalt.'}</p>`; });
       return;
     }
     if (t) topic(c, s, t); else if (s) subject(c, s); else home(c);
@@ -134,6 +150,7 @@
   // a témák szerinti fa (js/explore.js) első megnyitáskor töltődik be
   const loaded = {}; let shown = '';
   function topicTree(c, r) {
+    viaTree = true;
     back.topic = r.join('/'); c.lang = 'en'; $('sidebar').classList.remove('open');
     const key = location.hash; shown = key;
     if (!KT.explore.worlds.length) c.innerHTML = '<p class="meta">Loading…</p>';
@@ -150,7 +167,7 @@
       const n = {}; s.topics.forEach(t => KT.explore.related(s.id + '/' + t.id).forEach(([id, v]) => { n[id] = (n[id] || 0) + v; }));
       const L = Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 12).map(x => x[0]); if (!L.length || location.hash !== key) return;
       const uni = KT.explore.isCourse(L[0]), en = isEn() || s.lang === 'en';
-      c.insertAdjacentHTML('beforeend', `<h2>${uni ? (en ? 'University chapters on the same subjects' : 'Egyetemi fejezetek ugyanerről') : en ? 'The same in the certificates' : 'Ugyanez a vizsgaanyagokban'}</h2>${uni && en ? '<p class="meta">From the uploaded course material, in Hungarian.</p>' : ''}<div class="cards">${L.map(id => `<a class="card${uni ? ' uni' : ''}" href="#/${id}"><h3>${KT.chapterName(id)}</h3><div class="meta">${sName(KT.subjects.find(x => x.id === id.split('/')[0]))}</div></a>`).join('')}</div>`);
+      c.insertAdjacentHTML('beforeend', `<h2>${uni ? (en ? 'University chapters on the same subjects' : 'Egyetemi fejezetek ugyanerről') : en ? 'The same in the certificates' : 'Ugyanez a vizsgaanyagokban'}</h2>${uni && en ? '<p class="meta">From the uploaded course material.</p>' : ''}<div class="cards">${L.map(id => `<a class="card${uni ? ' uni' : ''}" href="#/${id}"><h3>${KT.chapterName(id)}</h3><div class="meta">${sName(KT.subjects.find(x => x.id === id.split('/')[0]))}</div></a>`).join('')}</div>`);
       renderMath(c);
     }).catch(() => {});
   }
@@ -158,8 +175,8 @@
   function treeLinks(c, id) {
     const key = location.hash;
     KT.explore.load().then(() => {
-      const at = c.querySelector('.hint') || c.querySelector('.chips') || c.querySelector('.hero'), h = KT.explore.backlinks(id), R = KT.explore.related(id).slice(0, 4).map(x => x[0]), hu = c.lang === 'hu' && !isEn();
-      if (h && at && location.hash === key && !c.querySelector('.x-back')) at.insertAdjacentHTML('afterend', `<p class="x-back"><span>${hu ? 'Ugyanez témák szerint' : 'The same by topic'}</span>${h}</p>${R.length ? `<p class="x-back uni"><span>${KT.explore.isCourse(R[0]) ? (hu ? 'Egyetemi fejezetek ugyanerről' : 'University chapters, in Hungarian') : hu ? 'Ugyanez a vizsgaanyagokban' : 'The same in the certificates'}</span>${chList(R)}</p>` : ''}`);
+      const at = c.querySelector('.hint') || c.querySelector('.chips') || c.querySelector('.hero'), h = KT.explore.backlinks(id), R = KT.explore.related(id).slice(0, 4).map(x => x[0]), hu = c.lang === 'hu';
+      if (h && at && location.hash === key && !c.querySelector('.x-back')) at.insertAdjacentHTML('afterend', `<p class="x-back"><span>${hu ? 'Ugyanez témák szerint' : 'The same by topic'}</span>${h}</p>${R.length ? `<p class="x-back uni"><span>${KT.explore.isCourse(R[0]) ? (hu ? 'Egyetemi fejezetek ugyanerről' : 'University chapters on the same subjects') : hu ? 'Ugyanez a vizsgaanyagokban' : 'The same in the certificates'}</span>${chList(R)}</p>` : ''}`);
     }).catch(() => {});
   }
 

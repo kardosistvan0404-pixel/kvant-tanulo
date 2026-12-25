@@ -327,8 +327,8 @@ $$V = 986.89 - \frac{898.79}{0.9295} = 986.89 - 966.98 = 19.90\ \text{EUR thousa
   function vizComp(root) {
     const f = frame(root, 'Designing a swap from comparative advantage', 'A would like a floating (in the currency swap a dollar) loan, B a fixed (forint) loan. With the sliders you can set the loan rates, the commission and the sharing of the gain.');
     let mode = 'interest';
-    const modes = { kamat: { X: 'fixed', Y: 'floating', fy: v => 'B+' + p2(v), fx: p2, v: [0.10, 0.014, 0.097, 0.007, 0.001] },
-      deviza: { X: 'forint', Y: 'dollar', fy: p2, fx: p2, v: [0.08, 0.02, 0.10, 0.01, 0.006] } };
+    const modes = { interest: { X: 'fixed', Y: 'floating', fy: v => 'B+' + p2(v), fx: p2, v: [0.10, 0.014, 0.097, 0.007, 0.001] },
+      currency: { X: 'forint', Y: 'dollar', fy: p2, fx: p2, v: [0.08, 0.02, 0.10, 0.01, 0.006] } };
     const btns = document.createElement('div'); btns.className = 'controls';
     [['interest', 'Interest rate swap (problem 1)'], ['currency', 'Currency swap (problem 7)']].forEach(([k, l]) => {
       const b = document.createElement('button'); b.className = 'btn'; b.textContent = l;
@@ -441,7 +441,7 @@ $$V = 986.89 - \frac{898.79}{0.9295} = 986.89 - 966.98 = 19.90\ \text{EUR thousa
     upd();
   }
 
-  KT.topics['bnp/swap'] = {
+  KT.topicsEn['bnp/swap'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         Bfix: ['Value of the fixed bond', 'The present value of the payments of the fixed leg (coupons and principal).'],
@@ -456,8 +456,8 @@ $$V = 986.89 - \frac{898.79}{0.9295} = 986.89 - 966.98 = 19.90\ \text{EUR thousa
         tau: ['τ', 'The time until the next payment, in years.'],
       },
       symbols: [
-        [String.raw`B_\{\\text\{fix\}\}`, 'Bfix'], [String.raw`B_\{\\text\{változó\}\}`, 'Bfl'], [String.raw`V_\{\\text\{fix fizető\}\}`, 'V'],
-        [String.raw`L_\{\\text\{rögz\}\}`, 'L'], [String.raw`L_\{k-1\}`, 'L'], [String.raw`\\delta`, 'delta'], [String.raw`\\tau`, 'tau'],
+        [String.raw`B_\{\\text\{fixed\}\}`, 'Bfix'], [String.raw`B_\{\\text\{float(?:ing)?\}\}`, 'Bfl'], [String.raw`V_\{\\text\{fixed payer\}\}`, 'V'],
+        [String.raw`L_\{\\text\{fixed\}\}`, 'L'], [String.raw`L_\{k-1\}`, 'L'], [String.raw`\\delta`, 'delta'], [String.raw`\\tau`, 'tau'],
         [String.raw`P\((?:k|n|t)\)`, 'Pk'], [String.raw`c_n`, 'c'],
       ],
       terms: [

@@ -113,11 +113,13 @@
   }
 
   // ---- egy blokk megjelenítése: fejezetszakasz vagy elméleti rész
+  // az egyetemi fejezetekből itt mindig az angol változat jelenik meg
+  const implOf = id => (hung(id) && KT.topicsEn[id]) || KT.topics[id];
   const chapter = id => { const [s, t] = id.split('/'); return KT.loadTopic(id, s, t); };
   function chapterSection(el, id, i) {
-    const impl = KT.topics[id], o = impl.data; el.dataset.gscope = KT.glossary.scope(id, impl.glossary); KT.glossary.setLocal(impl.glossary);
+    const impl = implOf(id), o = impl.data; el.dataset.gscope = KT.glossary.scope(id, impl.glossary); KT.glossary.setLocal(impl.glossary);
     if (!o) { // kézzel írt oldal: a teljes oldalból csak a kért szakasz marad látható
-      const sec = titles[id].h[i], box = document.createElement('div'); box.lang = hung(id) ? 'hu' : 'en'; el.appendChild(box); impl.render(box); KT.renderMath(box); KT.glossary.decorateTerms(box);
+      const sec = titles[id].h[i], box = document.createElement('div'); box.lang = 'en'; el.appendChild(box); impl.render(box); KT.renderMath(box); KT.glossary.decorateTerms(box);
       box.querySelectorAll('.sec').forEach(s => { if (s.id !== sec) s.remove(); }); [...box.children].forEach(x => { if (!x.matches('.sec') && !x.querySelector('.sec')) x.remove(); });
       const h = box.querySelector('h2'); if (h) h.remove();
     } else {
@@ -155,7 +157,7 @@
       ${F.map(f => { const g = groups(t, f); return `<section class="x-sec xc${f}" id="b${f}"><h2><span class="num">${F.indexOf(f) + 1}</span>${w.labels[f - 1]}</h2>${S[f] ? `<div class="x-sum">${md(S[f])}</div>` : ''}
         ${g.th.map(([ref, idx]) => `<div class="x-th" data-ref="${ref}" data-i="${idx.join(' ')}"></div>`).join('')}
         ${g.ch.length ? `<div class="x-more"><p><b>${g.ch.length === 1 ? 'One section' : g.ch.length + ' sections'}</b> from the chapters, with charts and calculations, from basic to advanced</p>${g.ch.length > 1 ? `<button type="button" class="btn" data-open="b${f}">Open all</button>` : ''}</div>
-        ${g.ch.map(r => `<details class="xb" data-id="${r.id}" data-i="${r.i}"><summary>${badge(r.id)}<span><b>${titles[r.id].s[r.i]}</b><small>${titles[r.id].t}${hung(r.id) ? ' (course chapter, in Hungarian)' : ''}</small></span></summary><div class="xb-b"></div></details>`).join('')}` : ''}</section>`; }).join('')}
+        ${g.ch.map(r => `<details class="xb" data-id="${r.id}" data-i="${r.i}"><summary>${badge(r.id)}<span><b>${titles[r.id].s[r.i]}</b><small>${titles[r.id].t}${hung(r.id) ? ' (university course)' : ''}</small></span></summary><div class="xb-b"></div></details>`).join('')}` : ''}</section>`; }).join('')}
       <section class="x-sec xc0" id="practice"><h2><span class="num">✓</span>Practice</h2><div id="x-prac"></div></section>
       <nav class="x-pn">${all[k - 1] ? `<a href="${url(all[k - 1])}"><small>Previous</small>${all[k - 1].t}</a>` : `<a href="#/topics/${w.id}"><small>Back to</small>${w.t}</a>`}${all[k + 1] ? `<a href="${url(all[k + 1])}"><small>Next</small>${all[k + 1].t}</a>` : worlds[w.n + 1] ? `<a href="#/topics/${worlds[w.n + 1].id}"><small>Next area</small>${worlds[w.n + 1].t}</a>` : ''}</nav></div>`;
     KT.glossary.setLocal({ lang: 'en' });
@@ -174,7 +176,7 @@
   X.jump = (c, fid) => { const s = c.querySelector('#b' + fid); if (s) s.scrollIntoView(); };
   function openBlock(d) {
     const b = d.querySelector('.xb-b'), id = d.dataset.id; if (b.dataset.on) return; b.dataset.on = 1; b.innerHTML = '<p class="meta">Loading…</p>';
-    chapter(id).then(() => { b.innerHTML = ''; chapterSection(b, id, +d.dataset.i); const o = KT.topics[id].data, sec = o ? o.secs[+d.dataset.i][0] : titles[id].h[+d.dataset.i]; b.insertAdjacentHTML('beforeend', `<p class="x-full"><a href="${chUrl(id, sec)}">Open the full chapter: ${titles[id].t}</a></p>`); d.dataset.ready = 1; })
+    chapter(id).then(() => { b.innerHTML = ''; chapterSection(b, id, +d.dataset.i); const o = implOf(id).data, sec = o ? o.secs[+d.dataset.i][0] : titles[id].h[+d.dataset.i]; b.insertAdjacentHTML('beforeend', `<p class="x-full"><a href="${chUrl(id, sec)}">Open the full chapter: ${titles[id].t}</a></p>`); d.dataset.ready = 1; })
       .catch(() => { delete b.dataset.on; b.innerHTML = '<p>This section could not be loaded. Close and open it again.</p>'; });
   }
 
@@ -198,7 +200,7 @@
         if (my !== turn) return;
         box.innerHTML = P.map((x, n) => `<div class="x-q" data-n="${n}"></div>`).join('') + `<div class="x-nav"><button type="button" class="btn" data-d="-1"${page ? '' : ' disabled'}>Previous</button><span>${page * 5 + 1} to ${Math.min(L.length, page * 5 + 5)} of ${L.length}</span><button type="button" class="btn" data-d="1"${(page + 1) * 5 < L.length ? '' : ' disabled'}>Next</button></div>`;
         P.forEach((x, n) => {
-          const q = box.children[n], impl = KT.topics[x.id], o = impl.data, C = KT.chapterParts; if (!o) return; q.dataset.gscope = KT.glossary.scope(x.id, impl.glossary);
+          const q = box.children[n], impl = implOf(x.id), o = impl.data, C = KT.chapterParts; if (!o) return; q.dataset.gscope = KT.glossary.scope(x.id, impl.glossary);
           const from = `<p class="x-from">${badge(x.id)} <a href="${chUrl(x.id)}">${titles[x.id].t}</a></p>`;
           q.innerHTML = from + (kind === 'm' ? (o.vignette ? `<details class="derive"><summary>The case this question belongs to</summary>${o.vignette}</details>` : '') + `<div class="mcq-list">${C.mcq(o, x.j)}</div>` : kind === 'p' ? C.problem(o, x.j) : C.question(o, x.j));
           KT.glossary.setLocal(impl.glossary); KT.renderMath(q); KT.glossary.decorateTerms(q); KTPlot.wireMcq(q); localLinks(q, x.id);

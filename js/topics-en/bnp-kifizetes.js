@@ -431,7 +431,7 @@ $$c + \frac{K}{(1+r)^T} = p + S \quad\Longleftrightarrow\quad c - p = S - \frac{
     upd();
   }
 
-  KT.topics['bnp/kifizetes'] = {
+  KT.topicsEn['bnp/kifizetes'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         K: ['Strike (K)', 'The price fixed in advance at which the holder of the option can buy or sell.'],
@@ -446,7 +446,7 @@ $$c + \frac{K}{(1+r)^T} = p + S \quad\Longleftrightarrow\quad c - p = S - \frac{
       },
       symbols: [
         [String.raw`S_T`, 'ST'], [String.raw`(?<![A-Za-z\\{_])K(?![A-Za-z_])`, 'K'], [String.raw`(?<![A-Za-z\\{_])S(?![A-Za-z_^])`, 'S'],
-        [String.raw`r_\{\\text\{Ft\}\}`, 'rFt'], [String.raw`r_\{\\\$\}`, 'rUsd'], [String.raw`PV\(K\)`, 'PVK'],
+        [String.raw`r_\{\\text\{HUF\}\}`, 'rFt'], [String.raw`r_\{\\\$\}`, 'rUsd'], [String.raw`PV\(K\)`, 'PVK'],
         [String.raw`(?<![A-Za-z\\{])c(?![A-Za-z_])`, 'c'], [String.raw`(?<![A-Za-z\\{])p(?![A-Za-z_])`, 'p'],
         [String.raw`(?<![A-Za-z\\{])F(?![A-Za-z_])`, 'Fw'], [String.raw`(?<![A-Za-z\\{])f(?![A-Za-z_])`, 'f'],
       ],

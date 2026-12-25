@@ -444,7 +444,7 @@ $$\text{WCDR} = N\!\left(\frac{N^{-1}(\text{PD}) + \sqrt{w}\,N^{-1}(0.999)}{\sqr
     upd();
   }
 
-  KT.topics['pkk/t08'] = {
+  KT.topicsEn['pkk/t08'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         PD: ['PD', 'Probability of default within one year.'], LGD: ['LGD', 'Loss given default: 1 − recovery rate.'], EAD: ['EAD', 'Exposure at the time of default.'],

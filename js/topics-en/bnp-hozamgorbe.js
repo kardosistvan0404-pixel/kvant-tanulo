@@ -318,7 +318,7 @@ $$f(t) = \frac{d}{dt}\big(t\,r_t\big) = r_t + t\,\frac{dr_t}{dt}$$
     upd();
   }
 
-  KT.topics['bnp/hozamgorbe'] = {
+  KT.topicsEn['bnp/hozamgorbe'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         rt: ['Spot log rate (r_t)', 'The yield of a zero-coupon bond with maturity t: the average annual log rate over the period from 0 to t.'],

@@ -461,7 +461,7 @@ $$\text{VaR}_q = \min\Big\{L_{(m)} : \sum_{j \le m} \pi_{(j)} > 1 - q\Big\}, \qq
     upd();
   }
 
-  KT.topics['pkk/t15'] = {
+  KT.topicsEn['pkk/t15'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         V: ['V', 'The value of the portfolio; ΔV: the change in value in the scenario.'], x: ['x', 'The vector of risk factors (market variables); Δx: the shock.'], y: ['y', 'A peripheral variable, which we estimate from the core variable.'],

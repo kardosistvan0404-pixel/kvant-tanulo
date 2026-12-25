@@ -616,7 +616,7 @@ $$\frac{\text{VaR}_{\text{new}}}{\text{VaR}} = \frac{1}{1.2} \;\Rightarrow\; \te
     upd();
   }
 
-  KT.topics['pkk/t04'] = {
+  KT.topicsEn['pkk/t04'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         D: ['Macaulay-duration (D)', 'The average of the times of the cash flows weighted by present value, in years. For a zero-coupon bond it is the maturity.'],

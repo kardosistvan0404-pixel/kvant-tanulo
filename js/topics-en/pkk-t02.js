@@ -305,7 +305,7 @@ $$ES = \mu - \sigma\,\frac{e^{-Y^2/2}}{\sqrt{2\pi}\,(1-\alpha)}, \qquad Y = N^{-
     upd();
   }
 
-  KT.topics['pkk/t02'] = {
+  KT.topicsEn['pkk/t02'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         VaR: ['Value at risk (VaR)', 'The loss that we do not exceed over time τ with probability α.'],

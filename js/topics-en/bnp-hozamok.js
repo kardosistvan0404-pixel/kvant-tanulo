@@ -471,7 +471,7 @@ $$r = G_\tau^{1/\tau} - 1, \qquad y = \frac{\ln G_\tau}{\tau}, \qquad r_{\text{l
     upd();
   }
 
-  KT.topics['bnp/hozamok'] = {
+  KT.topicsEn['bnp/hozamok'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         G: ['Growth factor (G)', 'The factor by which the invested amount grew: G = V_T / V_0. Independent of the convention.'],

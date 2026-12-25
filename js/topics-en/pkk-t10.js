@@ -467,7 +467,7 @@ $$\sigma_E E_0 = \frac{\partial E}{\partial V}\,\sigma_V V_0 = N(d_1)\,\sigma_V 
     upd();
   }
 
-  KT.topics['pkk/t10'] = {
+  KT.topicsEn['pkk/t10'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         V0: ['Asset value (V₀, V_t)', 'The market value of the company\'s assets today (at time t); it cannot be observed directly.'], VT: ['Asset value at maturity (V_T)', 'The value of the assets when the debt matures; lognormally distributed.'],

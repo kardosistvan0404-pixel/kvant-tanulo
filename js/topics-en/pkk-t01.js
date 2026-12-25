@@ -426,10 +426,10 @@ $$l_{jj} = \sqrt{\Sigma_{jj} - \sum_{k \lt j} l_{jk}^2}, \qquad l_{ij} = \frac{1
     upd();
   }
 
-  KT.topics['pkk/t01'] = {
+  KT.topicsEn['pkk/t01'] = {
     glossary: { lang: 'en', common: true,
       defs: {
-        mu: ['Drift (μ)', 'A várható hozam időegységre: a várható árfolyam növekedési üteme, E(S_T) = S₀e^{μT}.'],
+        mu: ['Drift (μ)', 'The expected return per unit of time: the growth rate of the expected price, E(S_T) = S₀e^{μT}.'],
         S: ['Price (S)', 'The price of the risk factor (share, currency); the index marks the point in time.'],
         dw: ['Wiener increment (dw, Δw)', 'Independent, normally distributed random increment: Δw = ε√Δt, ε ~ N(0,1).'],
         Y: ['Log price (Y)', 'Y = ln S; in GBM it is an arithmetic Brownian motion.'], y: ['Log return (y)', 'ln(S_T / S₀); normally distributed in GBM.'],
@@ -452,7 +452,7 @@ $$l_{jj} = \sqrt{\Sigma_{jj} - \sum_{k \lt j} l_{jk}^2}, \qquad l_{ij} = \frac{1
         ['Wiener process', 'Wiener process', 'A continuous process with independent, normal increments, Δw ~ N(0, √Δt).'],
         ['lognormal', 'Lognormal distribution', 'The logarithm of the variable is normal; positive, skewed to the right.'],
         ['volatility', 'Volatility', 'The standard deviation of the log return, typically annualised.'],
-        ['log return', 'Log return', 'ln(S_t/S_{t−1}); időben összeadható.'],
+        ['log return', 'Log return', 'ln(S_t/S_{t−1}); additive over time.'],
         ['Cholesky', 'Cholesky decomposition', 'Writing a positive definite matrix in the form LLᵀ, where L is a lower triangular matrix.'],
         ['risk factor', 'Risk factor', 'A market variable whose movement changes the value of the position.'],
         ['fat-tailed', 'Fat-tailed distribution', 'Extreme values are more frequent than in the normal distribution (excess kurtosis > 0).'],

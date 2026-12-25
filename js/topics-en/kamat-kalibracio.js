@@ -292,10 +292,10 @@
     upd();
   }
 
-  KT.topics['kamat/kalibracio'] = {
+  KT.topicsEn['kamat/kalibracio'] = {
     glossary: { lang: 'en', common: true,
       defs: {
-        th: ['θ', 'Speed of mean reversion.'], sig: ['σ', 'Volatility parameter.'], k: ['k', 'The constant term of the Vasicek drift.'], a: ['a', 'Az AR(1) regresszió konstansa: (k/θ)(1 − e^{−θΔ}).'], b: ['b', 'Az AR(1) együttható: e^{−θΔ}.'], s: ['s', 'The standard deviation of the regression error.'],
+        th: ['θ', 'Speed of mean reversion.'], sig: ['σ', 'Volatility parameter.'], k: ['k', 'The constant term of the Vasicek drift.'], a: ['a', 'The intercept of the AR(1) regression: (k/θ)(1 − e^{−θΔ}).'], b: ['b', 'The AR(1) coefficient: e^{−θΔ}.'], s: ['s', 'The standard deviation of the regression error.'],
         eps: ['ε', 'Regression error (normal).'], Dl: ['Δ', 'Sampling interval (1/12 for monthly data).'], al: ['α', 'The constant term of the CIR drift.'], be: ['β', 'The speed of mean reversion of CIR.'], kap: ['κ', 'The scaling factor of the non-central χ² distribution.'], nu: ['ν', 'Feller ratio: 2α/σ².'],
         X: ['X_i', 'The strikes of the Jamshidian decomposition: P(T₀, T_i) at the critical interest rate r*.'], rs: ['r*', 'Critical interest rate: where the price of the coupon bond is exactly 1.'], sp: ['σ_p', 'The standard deviation of the log price of the zero-coupon bond until exercise.'], Phi: ['Φ', 'Standard normal distribution function.'], ph: ['φ', 'Standard normal density.'],
         A0: ['A(0)', 'Annuity: the sum of the discount factors of the fixed payment dates.'], S: ['S', 'Forward swap rate.'], sN: ['σ_N', 'Normal (Bachelier) implied volatility.'], c: ['c_i', 'The payments of the coupon bond: K, the last one 1 + K.'], lam: ['λ', 'The market price of risk.'], P: ['P(t, T)', 'The price of a zero-coupon bond.'],
@@ -307,7 +307,7 @@
         [String.raw`(?<![A-Za-z\\{_])A\(0\)`, 'A0'], [String.raw`\\sigma_N`, 'sN'], [String.raw`(?<![A-Za-z\\{_])c_i`, 'c'], [String.raw`\\lambda(?![A-Za-z])`, 'lam'], [String.raw`(?<![A-Za-z\\{_])P\((?:0|t|T_0),\s*(?:T_?[0-9i]?|[0-9]|k)\)`, 'P'],
       ],
       terms: [
-        ['calibration', 'Calibration', 'Choosing the parameters so that the model reproduces observed prices or data.'], ['AR(1)', 'AR(1) process', 'y_{t+1} = a + b y_t + ε: elsőrendű autoregresszív folyamat.'], ['OLS', 'Ordinary least squares (OLS)', 'Regression minimising the sum of squared errors.'],
+        ['calibration', 'Calibration', 'Choosing the parameters so that the model reproduces observed prices or data.'], ['AR(1)', 'AR(1) process', 'y_{t+1} = a + b y_t + ε: first-order autoregressive process.'], ['OLS', 'Ordinary least squares (OLS)', 'Regression minimising the sum of squared errors.'],
         ['maximum likelihood', 'Maximum likelihood', 'It chooses the parameter under which the observed data are the most likely.'], ['bias', 'Bias', 'The expected value of the estimator differs from the true parameter.'], ['implied volatility', 'Implied volatility', 'The volatility which, put into the standard formula, gives the market price.'],
         ['Bachelier', 'Bachelier formula', 'An option price with normal (absolute) volatility.'], ['Jamshidian', 'Jamshidian decomposition', 'In a one-factor model the option on a coupon bond is a sum of options on zero-coupon bonds.'], ['coterminal', 'Coterminal swaptions', 'Swaptions with the same final maturity.'],
         ['identifi', 'Identifiability', 'A parameter can be determined well if another value of it gives a noticeably worse fit.'], ['profile objective function', 'Profile objective function', 'The objective function minimised over the other parameters, as a function of one parameter.'], ['annuity', 'Annuity', 'The sum of the discount factors of the payment dates of the fixed leg.'],

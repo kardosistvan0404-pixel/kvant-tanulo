@@ -595,7 +595,7 @@
     upd();
   }
 
-  KT.topics['aring/varcvar'] = {
+  KT.topicsEn['aring/varcvar'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         al: ['α (confidence level)', 'According to the convention of the lecture a number close to 1 (0.95, 0.99): the loss does not exceed the VaR with probability α. 1 − α is the probability of the tail.'],
@@ -632,7 +632,7 @@
         J: ['J (information matrix)', 'The expected value of the second derivative of the (negative) log-likelihood at the true parameter; the asymptotic covariance of the QML estimator is (κ_ε − 1)J⁻¹/n.'],
         ell: ['ℓ_t', 'The (negative) log-likelihood contribution of the t-th observation: ½(log σ_t² + x_t²/σ_t²).'],
         thp: ['θ (GARCH parameter vector)', 'θ = (ω, α₁, …, α_q, β₁, …, β_p)ᵀ. θ₀ is the true value, the one with a hat the QML estimate.'],
-        the: ['θ (extremal index)', '0 < θ ≤ 1; P(max X_t ≤ u_n) ≈ F(u_n)^{nθ}. 1/θ az átlagos klaszterméret: független sorra θ = 1, GARCH-ra θ < 1.'],
+        the: ['θ (extremal index)', '0 < θ ≤ 1; P(max X_t ≤ u_n) ≈ F(u_n)^{nθ}. 1/θ is the average cluster size: θ = 1 for an independent series, θ < 1 for GARCH.'],
         un: ['u_n', 'The sequence of thresholds depending on n, compared with which we examine the distribution of the maximum.'],
         us: ['u_s (auxiliary variable)', 'In the LP the excess loss above C in the s-th scenario: u_s ≥ L_s(w) − C, u_s ≥ 0. At the optimum u_s = (L_s − C)⁺.'],
         Ls: ['L_s(w)', 'The loss of the portfolio in the s-th scenario with the weights w: −Σ w_i r_is.'],
@@ -651,7 +651,7 @@
         [String.raw`\\mathrm\{VaR\}(?:_\{(?:[^{}]|\{[^{}]*\})*\}|_\\[a-z]+|_[A-Za-z0-9])?`, 'VaR'],
         [String.raw`\\mathrm\{CVaR\}(?:_\{(?:[^{}]|\{[^{}]*\})*\}|_\\[a-z]+|_[A-Za-z0-9])?`, 'CVaR'],
         [String.raw`C\^-(?:_\\alpha)?`, 'Cm'], [String.raw`C\^\+(?:_\\alpha)?`, 'Cp'], [String.raw`C\^\\pm(?:_\\alpha)?`, 'Cpm'],
-        [String.raw`\\alpha_\{\\text\{farok\}\}`, 'atail'], [String.raw`\\alpha_(?:1|i|q)(?![0-9])`, 'ga'], [String.raw`\\alpha(?![A-Za-z_])`, 'al'],
+        [String.raw`\\alpha_\{\\text\{tail\}\}`, 'atail'], [String.raw`\\alpha_(?:1|i|q)(?![0-9])`, 'ga'], [String.raw`\\alpha(?![A-Za-z_])`, 'al'],
         [String.raw`\\beta_(?:1|j|p)(?![0-9])`, 'gb'], [String.raw`\\beta(?![A-Za-z_])`, 'bl'],
         [String.raw`\\sigma(?=\\\{)`, 'sigalg'], [String.raw`\\tilde\\sigma_(?:0|\{1-p\})`, 's0'], [String.raw`\\sigma_(?:t|\{t-[1j]\})(?![A-Za-z])`, 'st'], [String.raw`\\sigma_d`, 'sd'], [String.raw`\\sigma(?![A-Za-z_])`, 'sig'],
         [String.raw`\\Omega_(?:t|\{t-1\})`, 'Om'], [String.raw`\\omega(?![A-Za-z])`, 'om'], [String.raw`\\varepsilon(?:_t)?(?![A-Za-z])`, 'eps'],
@@ -691,7 +691,7 @@
         ['stylised fact', 'Stylised facts', 'The general empirical characteristics of financial return series: no autocorrelation, the squares are autocorrelated, volatility clustering, fat tail.'],
         ['volatility cluster', 'Volatility clustering', 'Large moves are followed by large ones, small ones by small ones (regardless of direction); the autocorrelation of the squared returns is positive.'],
         ['GARCH', 'GARCH model', 'Generalised ARCH (Bollerslev, 1986): the conditional variance is a linear function of past squared returns and past conditional variances.'],
-        ['ARCH model', 'ARCH model', 'Autoregresszív feltételesen heteroszkedasztikus modell (Engle, 1982): σ_t² = ω + Σαᵢ X²_{t−i}.'],
+        ['ARCH model', 'ARCH model', 'Autoregressive conditional heteroscedasticity model (Engle, 1982): σ_t² = ω + Σαᵢ X²_{t−i}.'],
         ['quasi-maximum', 'Quasi-maximum likelihood (QML)', 'Estimation by maximising the normal conditional likelihood even if the innovations are not normal; consistent and asymptotically normal.'],
         ['QML', 'Quasi-maximum likelihood (QML)', 'Estimation by maximising the normal conditional likelihood even if the innovations are not normal.'],
         ['extremal index', 'Extremal index', '0 < θ ≤ 1; it measures the clustering of extreme values, and 1/θ is the average cluster size.'],

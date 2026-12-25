@@ -581,12 +581,12 @@ function dag(el, spec) { el.innerHTML = '<div data-deal="g"></div>'; KTPlot.enc.
 </section>
 `;
 
-  KT.topics['oko/granger'] = {
+  KT.topicsEn['oko/granger'] = {
     glossary: { lang: 'en', common: true,
       defs: {
-        y: ['y (time series)', 'y_{i,t}: az i-edik idősor értéke a t időpontban; y_{i,t−s} az s periódussal korábbi érték. A példákban y₁, y₂, y₃ a megfigyelt sorok.'],
+        y: ['y (time series)', 'y_{i,t}: the value of time series i at time t; y_{i,t−s} is the value s periods earlier. In the examples y₁, y₂, y₃ are the series observed.'],
         Y: ['Yₜ (vector of the variables)', 'The vector containing the value of every time series at time t in the VAR model.'],
-        B: ['B (VAR coefficient matrix)', 'B_{ij}: a j-edik változó egy periódussal korábbi értékének hatása az i-edik változóra. Ha nem nulla (i ≠ j), j Granger-okozza i-t; B_s az s-edik késleltetés mátrixa.'],
+        B: ['B (VAR coefficient matrix)', 'B_{ij}: the effect of the value of variable j one period earlier on variable i. If it is not zero (i ≠ j), j Granger-causes i; B_s is the matrix of lag s.'],
         Sigma: ['Σ (covariance matrix of the errors)', 'The contemporaneous covariance matrix of the VAR errors; it carries the contemporaneous joint movement, which the Granger test does not measure. The determinant of the estimated Σ is in the AIC.'],
         eps: ['ε (error term)', 'The unpredictable part of the given equation (innovation); ε₁ is the error of the unrestricted, ε₂ of the restricted model.'],
         c: ['c (intercept, or strength of the relationship)', 'The intercept of the VAR equations (c₁ in the unrestricted, c₂ in the restricted model); in the simulation examples the strength of the links of the chain and of the effect of the common cause.'],
@@ -594,17 +594,17 @@ function dag(el, spec) { el.innerHTML = '<div data-deal="g"></div>'; KTPlot.enc.
         gamma: ['γ (coefficient of the lag of the other variable)', 'The effect of the past of y_j on y_i in the unrestricted model. H₀: every γ_s = 0, that is, there is no Granger causality.'],
         alphas: ['α_s (coefficients of the restricted model)', 'The coefficients of the restricted regression, which contains only the own lags.'],
         alpha: ['α (significance level)', 'The permitted probability of the type I error, typically 5%.'],
-        eta: ['η (significance level)', 'Az órai jelölésben a próba szignifikanciaszintje; χ²_{1−η}(M) a kritikus érték.'],
+        eta: ['η (significance level)', 'In the notation from class the significance level of the test; χ²_{1−η}(M) is the critical value.'],
         M: ['M (number of lags)', 'The number of lags in the test, which is also the number of coefficients tested and the degrees of freedom of the χ² distribution.'],
         T: ['T (length of the time series)', 'The number of points in time used in the estimation.'],
         N: ['N (number of time series)', 'The number of time series in the VAR or in the network.'],
         K: ['K (number of variables)', 'The number of variables of the VAR model (in the formula of the AIC).'],
         p: ['p (lag order, or p-value)', 'The lag order of the VAR (M in the test); beside the result of a test p is the p-value: the probability that under H₀ we get a statistic at least as extreme.'],
-        U: ['U (the test statistic used in class)', 'U_{ji} = T·ln(szűkebb hibavariancia / bővebb hibavariancia). H₀ mellett aszimptotikusan χ²(M) eloszlású.'],
-        sig: ['estimated error variance', 'A bővebb (σ²_{i,1}) és a szűkebb (σ²_{i,2}) modell maradék varianciája (RSS/T).'],
-        chi: ['χ² (chi-squared distribution)', 'M független standard normális négyzetösszegének eloszlása; χ²_{1−η}(M) a (1 − η) kvantilise, a próba kritikus értéke.'],
+        U: ['U (the test statistic used in class)', 'U_{ji} = T·ln(error variance of the restricted model / error variance of the unrestricted model). Under H₀ it has asymptotically a χ²(M) distribution.'],
+        sig: ['estimated error variance', 'The residual variance (RSS/T) of the unrestricted (σ²_{i,1}) and the restricted (σ²_{i,2}) model.'],
+        chi: ['χ² (chi-squared distribution)', 'The distribution of the sum of squares of M independent standard normal variables; χ²_{1−η}(M) is its (1 − η) quantile, the critical value of the test.'],
         F: ['F (F-statistic)', 'The difference of the sums of squared errors scaled with the degrees of freedom; under H₀ it has an F(M, T − k) distribution. On a small sample it is more accurate than the χ² version.'],
-        I: ['I(t − 1) (information set)', 'A t − 1-ig megfigyelt összes figyelembe vett adat; I_{−y_j} ugyanez y_j nélkül.'],
+        I: ['I(t − 1) (information set)', 'All data taken into account that were observed up to t − 1; I_{−y_j} is the same without y_j.'],
         H0: ['H₀ (null hypothesis)', 'Here: there is no Granger causality, and the coefficient of every lag tested is zero.'],
         rss: ['RSS', 'Residual sum of squares: that of the restricted model is never smaller than that of the unrestricted one.'],
         aic: ['AIC (Akaike)', 'For the VAR: ln det(estimated Σ) + 2·(number of parameters)/T; we choose the lag order with the smallest value. It optimises for prediction, and tends to choose too many lags.'],
@@ -616,11 +616,11 @@ function dag(el, spec) { el.innerHTML = '<div data-deal="g"></div>'; KTPlot.enc.
         beta: ['βᵢ (coefficients of equation i)', 'The coefficient vector of equation i of the lasso-VAR: the effect of the lags of all variables on yᵢ.'],
         bhat: ['estimated coefficient vector', 'The lasso estimate for equation i.'],
         w: ['ŵᵢⱼ (adaptive weight)', 'The weight of the adaptive lasso, 1/|initial estimate|: coefficients that are small initially get a stronger penalty.'],
-        x: ['x', 'A közös okos példában megfigyelt idősor; a Lasso-VAR-ban x_{t−1} az összes változó késleltetett értékeinek vektora.'],
+        x: ['x', 'In the example with a common cause an observed time series; in the lasso-VAR x_{t−1} is the vector of the lagged values of all variables.'],
         z: ['z (common cause)', 'The unobserved (omitted) third time series, which moves both x and y.'],
         uv: ['u, v (error terms)', 'The noises of the equations of x and y, independent of each other.'],
         Phi: ['Φ (normal distribution function)', 'The standard normal distribution function.'],
-        zq: ['z_{1−α/2} (normális kvantilis)', 'The 1 − α/2 quantile of the standard normal distribution; for α = 5% it is 1.96.'],
+        zq: ['z_{1−α/2} (normal quantile)', 'The 1 − α/2 quantile of the standard normal distribution; for α = 5% it is 1.96.'],
       },
       symbols: [
         [String.raw`\\hat\\Sigma(?:_M)?|\\Sigma(?![A-Za-z])`, 'Sigma'], [String.raw`\\hat\\sigma(?:\^2)?(?:_\{(?:[^{}]|\{[^{}]*\})*\})?`, 'sig'],

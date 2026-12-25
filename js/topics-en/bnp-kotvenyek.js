@@ -428,7 +428,7 @@ $$W_H(y) = P(y)\,(1+y)^{H} \quad\Rightarrow\quad \frac{d\ln W_H}{dy} = \frac{1}{
     upd();
   }
 
-  KT.topics['bnp/kotvenyek'] = {
+  KT.topicsEn['bnp/kotvenyek'] = {
     glossary: { lang: 'en', common: true,
       defs: {
         P: ['Bond price (P)', 'The present value of the payments; the (dirty) price actually payable.'],
@@ -447,7 +447,7 @@ $$W_H(y) = P(y)\,(1+y)^{H} \quad\Rightarrow\quad \frac{d\ln W_H}{dy} = \frac{1}{
       },
       symbols: [
         [String.raw`D\^\{\*\}`, 'Dm'], [String.raw`D_P`, 'DP'], [String.raw`D_[AB]`, 'D'], [String.raw`(?<![A-Za-z\\])D(?![A-Za-z_^])`, 'D'],
-        [String.raw`\\Delta y`, 'dy'], [String.raw`P_\{\\text\{bruttó\}\}`, 'Pb'], [String.raw`P_\{\\text\{nettó\}\}`, 'Pn'],
+        [String.raw`\\Delta y`, 'dy'], [String.raw`P_\{\\text\{dirty\}\}`, 'Pb'], [String.raw`P_\{\\text\{clean\}\}`, 'Pn'],
         [String.raw`CF_\{t_k\}`, 'CF'], [String.raw`P\(t_k\)`, 'Pt'], [String.raw`t_k`, 'tk'],
         [String.raw`(?<![A-Za-z\\])P(?![A-Za-z_(])`, 'P'], [String.raw`(?<![A-Za-z\\{])C(?![A-Za-z_F])`, 'C'],
         [String.raw`(?<![A-Za-z\\{])y(?![A-Za-z])`, 'y'], [String.raw`(?<![A-Za-z\\])H(?![A-Za-z])`, 'H'],
