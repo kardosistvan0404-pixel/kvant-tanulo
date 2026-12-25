@@ -119,7 +119,7 @@ $$C = S_0\,\Psi(s_0; T, p') - K(1+r)^{-T}\,\Psi(s_0; T, p^*)$$
 <p><b>2. A követelés európai és csak S(T)-től függ.</b> Ekkor elég a felfelé lépések számát követni (a fa összevonható), és az ár egy binomiális összeg. Útfüggő vagy amerikai követelésnél ez nem így van (lásd a 3. fejezetet).</p>
 <p><b>3. A besűrítésnél a kamat egyenletesen oszlik el: $r_N = rT/N$.</b> Így $(1 + r_N)^N \to e^{rT}$: a határban folytonos kamatozást kapunk.</p>
 <p><b>4. A hozamokat a lépésköz négyzetgyökével skálázzuk: $1 + b_N = (1+r_N)e^{\sigma\sqrt{h}}$, $1 + a_N = (1+r_N)e^{-\sigma\sqrt{h}}$.</b> Ettől marad véges és pozitív az összegzett szórásnégyzet. Lineáris (h-val arányos) skálázásnál a szórás eltűnne, és a részvény kötvénnyé válna; ennél durvább skálázásnál felrobbanna. A szimmetrikus alak egy kis megszorítás: más választás csak egy lineáris sodrást adna, ami az árat nem változtatja meg.</p>
-<p><b>5. A határátmenetnél a várható érték és a határeloszlás felcserélhető (egyenletes integrálhatóság).</b> A CHT csak az eloszlások konvergenciáját adja; a jegyzet ezt a technikai lépést nem bizonyítja, de a call kifizetése legfeljebb lineárisan nő, ami ezt biztosítja.</p>
+<p><b>5. A határátmenetnél a várható érték és a határeloszlás felcserélhető (egyenletes integrálhatóság).</b> A CHT csak az eloszlások konvergenciáját adja; a jegyzet ezt a technikai lépést nem bizonyítja, de a put kifizetése korlátos, ezért ott azonnal teljesül, a callra pedig a put–call paritásból következik.</p>
 <p><b>6. A volatilitás és a kamat állandó.</b> A Black–Scholes-képlet ezen alapul. A valóságban a piac minden kötési árhoz más (implikált) volatilitást használ: ez a volatilitásmosoly.</p>
 </div>
 </section>

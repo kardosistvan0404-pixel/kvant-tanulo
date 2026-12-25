@@ -176,7 +176,7 @@
 <div class="fgrid">
   <div class="fcard"><span class="flabel">GEV</span>$$G(z) = \exp\Big\{-\Big(1 + \xi\frac{z - \mu}{\sigma}\Big)^{-1/\xi}\Big\}, \quad 1 + \xi\tfrac{z - \mu}{\sigma} \gt 0$$<p>ξ → 0 határesetben Gumbel: $\exp\{-e^{-(z - \mu)/\sigma}\}$. ξ &gt; 0 Fréchet ($\alpha = 1/\xi$), ξ &lt; 0 Weibull, felső végpont $\mu - \sigma/\xi$.</p></div>
   <div class="fcard"><span class="flabel">Visszatérési szint</span>$$z_p = \mu - \frac{\sigma}{\xi}\big(1 - y_p^{-\xi}\big), \quad y_p = -\ln(1 - p)$$<p>$G(z_p) = 1 - p$: a blokkmaximum p valószínűséggel lépi túl, átlagosan 1/p blokkonként egyszer. ξ = 0-nál $z_p = \mu - \sigma\ln y_p$.</p></div>
-  <div class="fcard"><span class="flabel">Visszatérésiszint-ábra</span>$$z_p \text{ a } \ln y_p \approx \ln p \text{ függvényében}$$<p>ξ = 0: egyenes; ξ &lt; 0: konkáv, a végponthoz simul; ξ &gt; 0: konvex, egyre meredekebb. A modell ellenőrzésének fő grafikus eszköze.</p></div>
+  <div class="fcard"><span class="flabel">Visszatérésiszint-ábra</span>$$z_p \ \ (\ln y_p \approx \ln p \text{ függvényében})$$<p>ξ = 0: egyenes; ξ &lt; 0: konkáv, a végponthoz simul; ξ &gt; 0: konvex, egyre meredekebb. A modell ellenőrzésének fő grafikus eszköze.</p></div>
 </div>
 <details class="derive"><summary>Levezetés: max-stabilitás, a visszatérési szint képlete, és miért „hamarabb jön”, mint gondolnánk</summary>
 <p><b>1. Max-stabilitás.</b> $G^n(z) = \exp\{-n(1 + \xi s)^{-1/\xi}\}$, ahol $s = (z - \mu)/\sigma$. Mivel $n(1 + \xi s)^{-1/\xi} = \big(n^{-\xi}(1 + \xi s)\big)^{-1/\xi}$, és $n^{-\xi}(1 + \xi s) = 1 + \xi s'$ egy s-ben lineáris s'-vel, $G^n$ ugyanolyan GEV, csak más μ-vel és σ-val (ξ nem változik). Ezért lehet a blokkméretet váltani: a havi maximum GEV-je és az éves maximum GEV-je ugyanazt a ξ-t adja.</p>
