@@ -145,7 +145,7 @@ function dag(el, spec) { el.innerHTML = '<div data-deal="g"></div>'; KTPlot.deal
   <div class="fcard"><span class="flabel">Šidák-korrekció</span>$$\alpha_{\text{Šidák}} = 1 - (1 - \alpha)^{1/K}$$<p>Független próbáknál pontosan α a FWER. Alig enyhébb a Bonferroninál: K = 20-nál 0,00256 a 0,0025 helyett.</p></div>
 </div>
 <div class="viz" id="viz-fwer"></div>
-<p>A pénzügyben a legismertebb formája a befektetési alapok értékelése. Ha valaki tíz évig minden évben megverte a piacot, egyetlen alapkezelőként vizsgálva ez $0{,}5^{10} \approx 0{,}001$ valószínűségű volna puszta szerencsével. Csakhogy több tízezer alapkezelő van, és közülük utólag választjuk ki a legjobbakat. Harvey, Liu és Saretto példája: 10 000 képességek nélküli alapkezelő közül várhatóan kilencnek lesz tízéves hibátlan sorozata.</p>
+<p>A pénzügyben a legismertebb formája a befektetési alapok értékelése. Ha valaki tíz évig minden évben megverte a piacot, egyetlen alapkezelőként vizsgálva ez $0{,}5^{10} \approx 0{,}001$ valószínűségű volna puszta szerencsével. Csakhogy több tízezer alapkezelő van, és közülük utólag választjuk ki a legjobbakat. Harvey, Liu és Saretto példája: 10 000 képességek nélküli alapkezelő közül várhatóan közel tíznek lesz tízéves hibátlan sorozata.</p>
 <div class="viz" id="viz-fund"></div>
 </section>
 

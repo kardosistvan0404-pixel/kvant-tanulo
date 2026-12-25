@@ -172,7 +172,7 @@ $$p(0,T) = \exp\Big(-r_0T + \frac{\sigma^2T^3}{6}\Big), \qquad y(0,T) = r_0 - \f
 <h2><span class="num">4</span>Swaption és cap: itt kell a modell</h2>
 <p>A payer swaption jog arra, hogy $T_0$-ban beléphessünk egy K fix kamatú payer swapba. Lehívásakor a swap értéke $A(T_0)\,(S(T_0) - K)$, ezért a kifizetés $A(T_0)\,(S(T_0) - K)^+$: egy opció a jövőbeli swaprátára. Az ára már attól függ, mennyire ingadozik a kamat, vagyis modell kell hozzá. A piacon a Black-féle (lognormális) vagy a Bachelier-féle (normális) képlettel jegyzik, implikált volatilitásban; a bermudai swaptionhöz (több lehívási nap) rövid kamat-modell és fa kell (5. fejezet).</p>
 <div class="fgrid">
-  <div class="fcard"><span class="flabel">Európai payer swaption kifizetése</span>$$X(T_0) = A(T_0)\big(S(T_0) - K\big)^+ = \Big(1 - p(T_0,T_n) - K\sum_k\tau_kp(T_0,T_k)\Big)^+$$<p>Ugyanez: egy put opció egy kuponos kötvényre K kuponnal és 1 lejáratkori kifizetéssel.</p></div>
+  <div class="fcard"><span class="flabel">Európai payer swaption kifizetése</span>$$X(T_0) = A(T_0)\big(S(T_0) - K\big)^+ = \Big(1 - p(T_0,T_n) - K\sum_k\tau_kp(T_0,T_k)\Big)^+$$<p>Ugyanez: egy put opció egy K kuponú, 1 névértékű kuponos kötvényre, 1 kötési árral.</p></div>
   <div class="fcard"><span class="flabel">Bermudai swaption</span>$$V(t) = \max\Big(\mathrm{IRS}(t),\ \mathbb{E}^*\big[e^{-\int_t^{t'}r}V(t')\mid\mathcal{F}_t\big]\Big)$$<p>Minden lehívási napon összevetjük az azonnali lehívást a várakozással: ez az amerikai opció optimális megállása (PFM 3. fejezet) a kamatfán.</p></div>
   <div class="fcard"><span class="flabel">Cap = caplet-ek összege</span>$$\text{caplet}_k = \tau_k\,p(0,T_k)\,\mathbb{E}^{T_k}\big[(L_k - K)^+\big]$$<p>Minden caplet egy opció a periódus $L_k$ referenciakamatára. Ekvivalensen egy put a zérókupon-kötvényre, ezért affin modellekben zárt képlete van.</p></div>
 </div>
@@ -186,7 +186,7 @@ $$p(0,T) = \exp\Big(-r_0T + \frac{\sigma^2T^3}{6}\Big), \qquad y(0,T) = r_0 - \f
   <li><span class="who">Bank</span><b>Árajánlat.</b> Az árjegyző a mai swapgörbéből kiszámolja a par swap rátát, és hozzáteszi a felárát (partnerkockázat, tőkeköltség). Például: „7 éves payer swap: 4,30%”.</li>
   <li><span class="who">Vállalat, bank</span><b>Kötés és visszaigazolás.</b> Telefonon vagy elektronikus platformon megkötik az ügyletet; a bank írásos visszaigazolást (confirmation) küld a névértékkel, a fix kamattal, a referenciakamattal, a fizetési napokkal és a napszámlálással.</li>
   <li><span class="who">Bank, CCP</span><b>Elszámolás.</b> Bankközi ügyleteknél a swapot központi szerződő fél (például az LCH) számolja el; a felek napi változó letétet fizetnek a piaci érték változása szerint.</li>
-  <li><span class="who">Kalkulációs ügynök</span><b>Kamatfixálás és fizetés.</b> Minden periódus elején rögzítik a referenciakamatot (BUBOR, €STR); a fizetési napon a két láb különbségét egy összegben, nettósítva fizetik meg.</li>
+  <li><span class="who">Kalkulációs ügynök</span><b>Kamatfixálás és fizetés.</b> A BUBOR-t minden periódus elején rögzítik, az €STR-t a periódus napjaiból számolják össze a végére; a fizetési napon a két láb különbségét egy összegben, nettósítva fizetik meg.</li>
   <li><span class="who">Bank</span><b>Fedezés és lezárás.</b> Az árjegyző a kamatkockázatot más swapokkal vagy állampapír-határidős ügyletekkel fedezi. Lejárat előtt a swap a piaci értékén (a fenti képlettel) visszavásárolható vagy átruházható.</li>
 </ol>
 </section>
@@ -199,7 +199,7 @@ $$p(0,T) = \exp\Big(-r_0T + \frac{\sigma^2T^3}{6}\Big), \qquad y(0,T) = r_0 - \f
   <div class="bad"><b>✗ A kamatcsere értékeléséhez kamatmodell kell.</b><p class="ok">✓ A swap lineáris: értéke csak a mai diszkontfaktoroktól függ. Modell az opciós termékekhez (swaption, cap) kell.</p></div>
   <div class="bad"><b>✗ A payer swap a fix kamatot kapja.</b><p class="ok">✓ A payer fizeti a fixet és kapja a változót; kamatemelkedéskor nyer.</p></div>
   <div class="bad"><b>✗ A swapban a névértéket is kicserélik.</b><p class="ok">✓ Kamatcserében csak a kamatok mozognak. A devizacserében (cross-currency swap) cserélik a tőkét is.</p></div>
-  <div class="bad"><b>✗ A határidős kamat a jövőbeli rövid kamat legjobb előrejelzése.</b><p class="ok">✓ $f(0,T)$ a $P^*$-várható érték (pontosabban a T-forward mérték szerinti), nem a valós várakozás: kockázati prémiumot és konvexitási hatást is tartalmaz.</p></div>
+  <div class="bad"><b>✗ A határidős kamat a jövőbeli rövid kamat legjobb előrejelzése.</b><p class="ok">✓ $f(0,T)$ a T-forward mérték szerinti várható érték (ez a $P^*$ szerintitől is különbözik), nem a valós várakozás: kockázati prémiumot és konvexitási hatást is tartalmaz.</p></div>
 </div>
 </section>
 

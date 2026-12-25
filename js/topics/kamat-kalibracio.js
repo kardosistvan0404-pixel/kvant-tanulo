@@ -125,7 +125,7 @@
 <div class="assume">
 <p><b>1. Az idősor a modellből származik, állandó paraméterekkel.</b> Csak ekkor értelmes egyetlen θ, σ párt becsülni. A valóságban a monetáris politika rendszerei váltakoznak (például 2008 előtt és után), és a becsült paraméterek a mintaidőszaktól függenek.</p>
 <p><b>2. A megfigyelt kamat a modell rövid kamata.</b> A modell r-je pillanatnyi kamat, amely nem kereskedett; helyette egynapos vagy egyhónapos kamatot használunk. Ez mérési hibát visz be, ami főleg a visszahúzás becslését torzítja.</p>
-<p><b>3. A hibák függetlenek és normálisak.</b> Ettől lesz az OLS a maximum likelihood becslő. Vastag farkú vagy ugrásos kamatváltozásoknál (jegybanki döntések) az OLS még torzítatlan lehet, de a standard hibák alulbecsültek.</p>
+<p><b>3. A hibák függetlenek és normálisak.</b> Ettől lesz az OLS a maximum likelihood becslő. Vastag farkú vagy ugrásos kamatváltozásoknál (jegybanki döntések) az OLS továbbra is konzisztens, de a szokásos standard hibák és próbák véges mintán félrevezethetnek.</p>
 <p><b>4. A piaci árak arbitrázsmentesek és egyidejűek.</b> A kalibráló swaptionöket ugyanabban a pillanatban jegyzett árakból vesszük, ugyanazzal a hozamgörbével. Ha az árak régiek vagy a görbe más, a kalibráció a hibát a paraméterekbe tolja.</p>
 <p><b>5. A modell elég rugalmas a kalibráló árakhoz, de nem túl rugalmas.</b> Két paraméterrel (θ, σ) négy árat csak közelítőleg lehet visszaadni; időfüggő σ(t)-vel pontosan, de akkor a paraméterek naponta ugrálhatnak. A kettő közti egyensúly a gyakorlat egyik fő kérdése.</p>
 </div>
@@ -196,7 +196,7 @@
   <div class="bad"><b>✗ A reziduumok szórása maga σ.</b><p class="ok">✓ $\hat s = \sigma\sqrt{(1 - e^{-2\theta\Delta})/(2\theta)}$; kis Δ-nál $\approx \sigma\sqrt{\Delta}$, ezért évesíteni kell.</p></div>
   <div class="bad"><b>✗ A kalibráció akkor jó, ha a hiba nulla.</b><p class="ok">✓ Kevés paraméterrel nem nulla; a fontos, hogy a releváns eszközök (coterminal swaptionök) jól illeszkedjenek, és a paraméterek stabilak legyenek napról napra.</p></div>
   <div class="bad"><b>✗ θ-t is mindig szabadon kalibráljuk.</b><p class="ok">✓ A profil-célfüggvény θ-ban lapos: sok θ ugyanolyan jól illeszt (a hozzá tartozó σ-val). Szabad θ instabil paramétereket és ugráló fedezeti arányokat ad.</p></div>
-  <div class="bad"><b>✗ A CIR-t ugyanazzal a sima OLS-sel becsüljük, mint a Vasiceket.</b><p class="ok">✓ A hiba szórása $\sigma\sqrt{r}$, ezért $\sqrt{r_t}$-vel súlyozott regresszió (vagy pontos ML) kell.</p></div>
+  <div class="bad"><b>✗ A CIR-t ugyanazzal a sima OLS-sel becsüljük, mint a Vasiceket.</b><p class="ok">✓ A hiba szórása ezzel arányos: $\sigma\sqrt{r}$, ezért $\sqrt{r_t}$-vel súlyozott regresszió (vagy pontos ML) kell.</p></div>
 </div>
 </section>
 

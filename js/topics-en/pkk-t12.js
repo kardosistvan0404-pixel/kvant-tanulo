@@ -69,7 +69,7 @@
 <section class="hero">
   <p class="hero-kicker">Financial Risk Management · Topic 12</p>
   <h1>Counterparty risk: central and bilateral clearing, CVA and DVA</h1>
-  <p class="hero-lead">CVA</p>
+  <p class="hero-lead">The value of an interest rate swap or a forward fluctuates for years, and either party can default before the contract ends. Counterparty risk is the danger of this. This topic shows how large the exposure on a derivative is, how netting and collateral reduce it, what a central counterparty (CCP) does, how the counterparty's default (CVA) and our own default (DVA) are priced, and how the regulator calculates the capital (SA-CCR).</p>
   <div class="hero-formula">$$\htmlClass{c-beta}{E} = \max(V - C,\ 0), \qquad \htmlClass{c-prem}{\text{CVA}} = (1 - R)\sum_{i = 1}^{n} q_i\,v_i, \qquad f = f_{nd} - \text{CVA} + \text{DVA}$$
     <div class="hero-legend"><span><i class="c-beta-bg"></i>exposure: the positive value not covered by collateral</span><span><i class="c-prem-bg"></i>the expected cost of the counterparty's default</span></div>
   </div>
