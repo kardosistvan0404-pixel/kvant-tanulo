@@ -170,7 +170,7 @@ $$S_T^{(1-\alpha)} = S_0 \exp\!\left(\left(\mu - \frac{\sigma^2}{2}\right)T + \s
 </div>
 <details class="derive"><summary>Levezetés: a Cholesky-mátrix elemei általánosan</summary>
 <p>Az $L L^{\top} = \Sigma$ egyenletet elemenként, sorról sorra megoldva:</p>
-$$l_{jj} = \sqrt{\Sigma_{jj} - \sum_{k<j} l_{jk}^2}, \qquad l_{ij} = \frac{1}{l_{jj}}\left(\Sigma_{ij} - \sum_{k<j} l_{ik}\,l_{jk}\right) \quad (i > j)$$
+$$l_{jj} = \sqrt{\Sigma_{jj} - \sum_{k \lt j} l_{jk}^2}, \qquad l_{ij} = \frac{1}{l_{jj}}\left(\Sigma_{ij} - \sum_{k \lt j} l_{ik}\,l_{jk}\right) \quad (i \gt j)$$
 <p>Két tényezőre a korrelációs mátrixszal ($\Sigma = R$): $l_{11} = 1$, $l_{21} = \rho$, $l_{22} = \sqrt{1 - \rho^2}$, és ez éppen a fenti képlet. A gyök alatt csak akkor nem áll negatív szám, ha a mátrix pozitív definit: egymásnak ellentmondó korrelációk (például $\rho_{12} = 0{,}9$, $\rho_{13} = 0{,}9$, $\rho_{23} = -0{,}9$) esetén a felbontás nem létezik. A gyakorlatban ilyenkor a mátrixot a legközelebbi érvényes mátrixra korrigálják.</p>
 </details>
 <div class="viz" id="viz-chol"></div>

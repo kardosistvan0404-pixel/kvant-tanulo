@@ -32,7 +32,9 @@
     }));
     lines.push({ id, base, d: digits.length, refs });
   });
-  KT.exploreTitles = o => { titles = X.titles = o; };
+  // more: ágak, amelyekhez csak összefoglaló van (a fa így a szövegek betöltése előtt is teljes)
+  let more = {};
+  KT.exploreTitles = (o, m) => { titles = X.titles = o; more = m || {}; };
   // „@@ téma” után a bevezető, majd „1 :: szöveg” soronként az ágak
   KT.exploreText = src => src.split(/^@@ /m).slice(1).forEach(b => {
     const [k, ...L] = b.split('\n'), o = text[k.trim()] = {}; let c = 0;
@@ -57,7 +59,7 @@
   const order = r => prog(r.id)[1] * 100 + (r.main ? 0 : 50) + (/27\//.test(r.id) ? 20 : 0) + (hung(r.id) ? 40 : 0) + r.i;
   const url = (t, f) => `#/topics/${t.w.id}/${t.id}${f ? '/' + f : ''}`;
   const chUrl = (id, sec) => `#/${id}${sec ? '/' + sec : ''}`;
-  const facets = t => [1, 2, 3, 4, 5, 6, 7, 8].filter(f => t.f[f] || (text[t.id] || {})[f]);
+  const facets = t => [1, 2, 3, 4, 5, 6, 7, 8].filter(f => t.f[f] || (text[t.id] || {})[f] || (more[t.id] || '').includes(f));
   const chapters = t => [...new Set(Object.values(t.f).flat().filter(r => !r.id.includes(':')).map(r => r.id))];
   const link = (t, cls = '') => `<a class="${cls}" href="${url(t)}">${t.t}</a>`;
   const md = s => KT.theoryMd(s.replace(/\[\[(\w+)(?:\|([^\]]+))?\]\]/g, (_, k, n) => topics[k] ? `[${n || topics[k].t}](${url(topics[k])})` : n || k));
@@ -87,14 +89,15 @@
     const nT = Object.keys(topics).length, nC = lines.filter(l => !l.id.includes(':')).length;
     c.innerHTML = `<section class="hero x-hero"><p class="hero-kicker">The second way through the material</p><h1>Explore by topic</h1>
       <p class="hero-lead">One tree of financial instruments and ideas, from the simplest to the deepest. Every topic opens into the same branches, such as pricing, value, risk and risk management, and each branch brings together what CFA, FRM, CAIA and the university courses say about it.</p>
-      <p class="x-count"><b>${worlds.length}</b> areas <b>${nT}</b> topics <b>${Object.values(topics).reduce((s, t) => s + Object.keys(t.f).length, 0).toLocaleString('en')}</b> branches <b>${nC}</b> chapters combined</p>
+      <p class="x-count"><b>${worlds.length}</b> areas <b>${nT}</b> topics <b>${Object.values(topics).reduce((s, t) => s + facets(t).length, 0).toLocaleString('en')}</b> branches <b>${nC}</b> chapters combined</p>
       <label class="x-find"><span>Find a topic</span><input id="x-q" type="search" placeholder="callable bond, duration, VaR, hedge fund" autocomplete="off"></label><div id="x-hits" class="x-hits" aria-live="polite"></div></section>
       <p class="hint x-hint">Areas are in learning order: later ones use earlier ones. The dots show the depth of a topic: ${[1, 2, 3, 4].map(i => dots(i) + ' ' + DEPTH[i].toLowerCase()).join(', ')}. Click an area, then a topic, to unfold its branches.</p>
       <ul class="xt">${worlds.map(w => `<li class="xt-w" style="${color(w)}"><details data-w="${w.id}"><summary><span class="num">${w.n + 1}</span><span><b>${w.t}</b><small>${w.d}</small></span><em>${w.sets.reduce((s, x) => s + x.topics.length, 0)} topics</em></summary><div class="xt-b"><a class="x-open" href="#/topics/${w.id}">Open this area as a page</a><ul>${w.sets.map(setNode).join('')}</ul></div></details></li>`).join('')}</ul>`;
     const q = c.querySelector('#x-q'), hits = c.querySelector('#x-hits');
     q.addEventListener('input', () => {
       const W = q.value.toLowerCase().split(/\s+/).filter(x => x.length > 1); if (!W.length) { hits.innerHTML = ''; return; }
-      const score = t => W.reduce((s, x) => { const a = t.t.toLowerCase(), b = (t.d + ' ' + t.s.t + ' ' + t.w.t).toLowerCase(), h = Object.values(t.f).flat().some(r => !r.id.includes(':') && titles[r.id] && titles[r.id].s[r.i].toLowerCase().includes(x)); const v = a.includes(x) ? 10 - a.indexOf(x) / 20 : b.includes(x) ? 4 : h ? 1 : -99; return s + v; }, 0);
+      const word = (s, x) => new RegExp('(^|[^\\p{L}])' + x.replace(/[^\p{L}\d]/gu, '.') + 's?($|[^\\p{L}])', 'u').test(s);
+      const score = t => W.reduce((s, x) => { const a = t.t.toLowerCase(), b = (t.d + ' ' + t.s.t + ' ' + t.w.t).toLowerCase(), h = Object.values(t.f).flat().some(r => !r.id.includes(':') && titles[r.id] && titles[r.id].s[r.i].toLowerCase().includes(x)); const v = a.includes(x) ? (word(a, x) ? 14 : 8) - a.indexOf(x) / 20 : b.includes(x) ? (word(b, x) ? 6 : 3) : h ? 1 : -99; return s + v; }, 0);
       const L = Object.values(topics).map(t => [score(t), t]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0] || a[1].depth - b[1].depth).slice(0, 12);
       hits.innerHTML = L.length ? L.map(([, t]) => `<a href="${url(t)}" style="${color(t.w)}"><b>${t.t}</b><span>${t.w.t}</span></a>`).join('') : '<p>No topic found. Try a shorter word.</p>';
     });
@@ -180,7 +183,7 @@
     Object.entries(t.f).forEach(([f, R]) => R.filter(r => !r.id.includes(':')).sort((a, b) => order(a) - order(b)).forEach(r => { const x = titles[r.id]; Object.keys(pool).forEach(k => [...(x[k] || '')].forEach((c, j) => { const key = `${r.id}|${k}|${j}`; if (parseInt(c, 36) === r.i && !seen.has(key)) { seen.add(key); pool[k].push({ id: r.id, j, f: +f, o: order(r) }); } })); }));
     if (!pool.m.length && !pool.p.length && !pool.q.length) { el.innerHTML = '<p>The questions for this topic are in the branches above.</p>'; return; }
     Object.values(pool).forEach(L => L.sort((a, b) => Math.floor(a.o / 100) - Math.floor(b.o / 100) || a.j - b.j));
-    let kind = Object.keys(pool).find(k => pool[k].length), branch = 0, page = 0;
+    let kind = Object.keys(pool).find(k => pool[k].length), branch = 0, page = 0, turn = 0;
     const F = [...new Set(Object.values(pool).flat().map(x => x.f))].sort(), list = () => pool[kind].filter(x => !branch || x.f === branch);
     el.innerHTML = `<p>Questions from all sources that belong to this topic, from basic to advanced.</p><div class="x-tabs" role="group" aria-label="Kind">${Object.keys(KINDS).filter(k => pool[k].length).map(k => `<button type="button" data-k="${k}">${KINDS[k]} <span>${pool[k].length}</span></button>`).join('')}</div>
       <div class="x-tabs x-small" role="group" aria-label="Branch"><button type="button" data-f="0">All branches</button>${F.map(f => `<button type="button" data-f="${f}">${t.w.labels[f - 1]}</button>`).join('')}</div><div class="x-list"></div>`;
@@ -188,8 +191,9 @@
     const mark = () => { el.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === kind)); el.querySelectorAll('[data-f]').forEach(b => { b.setAttribute('aria-pressed', +b.dataset.f === branch); b.hidden = +b.dataset.f > 0 && !pool[kind].some(x => x.f === +b.dataset.f); }); };
     const start = () => { mark(); const n = list().length; box.innerHTML = `<button type="button" class="btn x-go">Show ${n > 5 ? 'the first 5 of ' + n : n === 1 ? 'the question' : 'all ' + n}</button>`; box.firstChild.addEventListener('click', show); };
     function show() {
-      const L = list(), P = L.slice(page * 5, page * 5 + 5); box.innerHTML = '<p class="meta">Loading…</p>';
+      const L = list(), P = L.slice(page * 5, page * 5 + 5), my = ++turn; box.innerHTML = '<p class="meta">Loading…</p>';
       Promise.all([...new Set(P.map(x => x.id))].map(chapter)).then(() => {
+        if (my !== turn) return;
         box.innerHTML = P.map((x, n) => `<div class="x-q" data-n="${n}"></div>`).join('') + `<div class="x-nav"><button type="button" class="btn" data-d="-1"${page ? '' : ' disabled'}>Previous</button><span>${page * 5 + 1} to ${Math.min(L.length, page * 5 + 5)} of ${L.length}</span><button type="button" class="btn" data-d="1"${(page + 1) * 5 < L.length ? '' : ' disabled'}>Next</button></div>`;
         P.forEach((x, n) => {
           const q = box.children[n], impl = KT.topics[x.id], o = impl.data, C = KT.chapterParts; if (!o) return; q.dataset.gscope = KT.glossary.scope(x.id, impl.glossary);
@@ -201,7 +205,7 @@
         box.dataset.ready = kind + page;
       }).catch(() => { box.innerHTML = '<p>The questions could not be loaded. Please try again.</p>'; });
     }
-    el.addEventListener('click', e => { const b = e.target.closest('.x-tabs button'); if (!b) return; if (b.dataset.k) { kind = b.dataset.k; branch = 0; } else branch = +b.dataset.f; page = 0; start(); });
+    el.addEventListener('click', e => { const b = e.target.closest('.x-tabs button'); if (!b) return; if (b.dataset.k) { kind = b.dataset.k; branch = 0; } else branch = +b.dataset.f; page = 0; mark(); show(); });
     start();
   }
 

@@ -99,7 +99,9 @@ How many days would we survive if deposits left, markets closed and customers dr
 Why must a bank have equity, and how much? Basel I answered in 1988 with one simple number: 8% of risk-weighted assets. Basel II made it more precise, and thus more vulnerable to optimism.
 1 :: Capital absorbs losses so that depositors don't have to. International rules prevent a race for the lowest requirement.
 2 :: Basel I: four weights (0, 20, 50, 100%). Amendment 1996: market risk. Basel II (2004): three pillars: minimum capital, supervisory review, disclosure. Credit: standard, foundation and advanced internal ratings.
-3 :: IRB: $K=LGD\left[N\!\left(\frac{N^{-1}(PD)+\sqrt\rho\,N^{-1}(0.999)}{\sqrt{1-\rho}}\right)-PD\right]\cdot MA$, $RWA=12.5\cdot K\cdot EAD$. The model behind it: [[cport]].
+3 :: Internal ratings: the formula takes the default rate of a very bad year (one in a thousand), multiplies it by the loss rate and subtracts the expected loss.
+$$K=LGD\left[N\!\left(\frac{N^{-1}(PD)+\sqrt\rho\,N^{-1}(0.999)}{\sqrt{1-\rho}}\right)-PD\right]\cdot MA$$
+Then $RWA=12.5\cdot K\cdot EAD$. The model behind it: [[cport]].
 5 :: Weak points: weights invite shifting, ratings outsourced, procyclical (capital requirement rises in recession), liquidity forgotten altogether.
 6 :: Pillar 2 closes gaps: interest risk in the banking book, concentration. Solvency II transfers the pillars to insurers.
 8 :: Read a capital ratio in both parts: 12% can mean a lot of capital or simply low risk weights. Therefore look at unweighted too.

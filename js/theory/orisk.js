@@ -73,7 +73,9 @@ Those who take risks are paid for profits; those who warn are not popular in goo
 ## Expected and unexpected loss
 $$EL=PD\cdot LGD\cdot EAD,\qquad UL=EAD\sqrt{PD\,\sigma_{LGD}^2+LGD^2\,PD(1-PD)}$$
 !! Example
-Loan 1 million, PD 2%, LGD 40% (deviation 20%). $EL=8{,}000$. $UL=1{,}000{,}000\sqrt{0.02\cdot0.04+0.16\cdot0.0196}=62{,}700$: nearly *eight times* the expected loss.
+Loan 1 million, PD 2%, LGD 40% (deviation 20%). $EL=8{,}000$. The unexpected loss:
+$$UL=1{,}000{,}000\sqrt{0.02\cdot0.04+0.16\cdot0.0196}=62{,}700$$
+This is nearly *eight times* the expected loss.
 100 such loans, correlation of defaults 3%: EL 0.8 million; UL $62{,}700\sqrt{100+9900\cdot0.03}=1.25$ million, not 6.27: diversification. With correlation 0: 0.63.
 !!
 Types: market, credit, liquidity, operational, business and strategic, reputation. They merge into each other: a market loss becomes a liquidity problem, this a loss of reputation, this a bankruptcy.

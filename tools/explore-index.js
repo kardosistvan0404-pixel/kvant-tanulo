@@ -59,7 +59,9 @@ Object.values(X.topics).forEach(t => {
   Object.values(s).forEach(x => (x.match(/\[\[(\w+)/g) || []).forEach(m => { if (!known(m.slice(2))) errors.push(`${t.id}: rossz hivatkozás ${m}`); }));
 });
 Object.keys(X.text).forEach(k => { if (!known(k)) errors.push('Összefoglaló ismeretlen témához: ' + k); });
-const js = '/* Előállított fájl: node tools/explore-index.js. Szakaszcímek (s), kézzel írt oldalnál a DOM-azonosítók (h),\n   és kérdésenként a hozzá tartozó szakasz sorszáma: q elméleti kérdés, p feladat, m teszt. */\nKT.exploreTitles({\n' + Object.entries(index).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(',\n') + '\n});\n';
+const more = {};
+Object.values(X.topics).forEach(t => { const m = Object.keys(X.text[t.id] || {}).filter(f => +f && !t.f[f]).join(''); if (m) more[t.id] = m; });
+const js = '/* Előállított fájl: node tools/explore-index.js. Szakaszcímek (s), kézzel írt oldalnál a DOM-azonosítók (h),\n   és kérdésenként a hozzá tartozó szakasz sorszáma: q elméleti kérdés, p feladat, m teszt. */\nKT.exploreTitles({\n' + Object.entries(index).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(',\n') + '\n}, ' + JSON.stringify(more) + ');\n';
 fs.writeFileSync(R + 'explore/titles.js', js);
 console.log(`${Object.keys(X.topics).length} téma, ${X.lines.length} forrás, ${X.lines.reduce((s, l) => s + l.refs.length, 0)} besorolás, titles.js ${Math.round(js.length / 1024)} kB, összefoglaló: ${Object.keys(X.text).length}`);
 console.log(errors.length ? errors.length + ' hiba\n' + errors.slice(0, +process.argv[2] || 40).join('\n') : 'Nincs hiba');
