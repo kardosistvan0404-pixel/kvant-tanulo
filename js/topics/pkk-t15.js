@@ -304,7 +304,7 @@ $$\text{VaR}_q = \min\Big\{L_{(m)} : \sum_{j \le m} \pi_{(j)} > 1 - q\Big\}, \qq
         ['<b>Normális eloszlás</b>: a kétoldali farokvalószínűség, majd az évi 252 napból a várható visszatérési idő.', String.raw`P(|Z| > ${F(k, 1)}) = 2\big(1 - N(${F(k, 1)})\big) = ${sci(pn)}, \qquad \frac{1}{252\cdot P} = ${F(yn, yn < 10 ? 2 : 0)}\ \text{év}`],
         [`<b>Student-t</b>: a t-eloszlás szórása \\(\\sqrt{\\nu/(\\nu-2)}\\), ezért egységnyi szórásúra skálázva a küszöb \\(k\\sqrt{\\nu/(\\nu-2)}\\).`, String.raw`P\big(|T_{${nu}}| > ${F(k, 1)}\cdot ${F(sc, 3)}\big) = ${sci(pt)}, \qquad \frac{1}{252\cdot P} = ${F(yt, yt < 10 ? 2 : 0)}\ \text{év}`],
         ['<b>Hull 8.1. táblázata</b>: árfolyamoknál az öt szórásnyi napi mozgás a valóságban kb. ötévente fordul elő, a normális eloszlás szerint nagyjából hétezer évente.', String.raw`\frac{1}{252\cdot 2(1 - N(5))} = \frac{1}{252\cdot 5{,}73\cdot 10^{-7}} \approx 6900\ \text{év}`],
-        ['Próbáld ki: állítsd k = 5-re és ν = 3-ra vagy 4-re: a vastag farkú eloszlás évtizedes nagyságrendet ad a hétezer év helyett. A normális eloszlásra épülő VaR ezért a szélsőséges napokat drámaian alábecsüli, és ezért kell a stresszteszt.', null],
+        ['Próbáld ki: állítsd k = 5-re és ν = 3-ra vagy 4-re: a vastag farkú eloszlás szerint egy-két évente fordul elő ilyen mozgás, nem hétezer évente. A normális eloszlásra épülő VaR ezért a szélsőséges napokat drámaian alábecsüli, és ezért kell a stresszteszt.', null],
       ]);
     }
     upd();
