@@ -127,9 +127,11 @@
     // lépésenként egymásra épülő görbék: ax = { x: [tól, ig, felirat], y: [...], vline }, C = [[név, f(x), cím, magyarázat]]
     curves(root, title, note, ax, C) {
       const { draw, linspace, stepper, C1, C2, C3, C4, MUTED, n0 } = KT.tools, col = [C1, C2, C4, C3 || MUTED, MUTED], X = linspace(ax.x[0], ax.x[1], 160);
+      // egész osztásnál egész szám, köztes osztásnál egy-két tizedes (különben a rövid tengelyen ismétlődne a felirat)
+      const nt = v => Math.abs(v - Math.round(v)) < 1e-6 ? n0(v) : v.toFixed(Math.abs(v * 10 - Math.round(v * 10)) < 1e-6 ? 1 : 2);
       stepper(root, title, note, C.map(c => [c[2], c[3]]), (i, box) => {
         const S = C.slice(0, i + 1).map((c, k) => ({ c, k })).filter(({ c, k }) => c[1] && (!c[4] || k === i || c[4] !== 'only'));
-        draw(box, { height: 250, x: { domain: [ax.x[0], ax.x[1]], label: ax.x[2], format: ax.fx || n0 }, y: { domain: [ax.y[0], ax.y[1]], label: ax.y[2], format: ax.fy || n0 },
+        draw(box, { height: 250, x: { domain: [ax.x[0], ax.x[1]], label: ax.x[2], format: ax.fx || nt }, y: { domain: [ax.y[0], ax.y[1]], label: ax.y[2], format: ax.fy || nt },
           legend: S.map(({ c, k }) => ({ label: c[0], color: col[k % 5] })), series: [...(ax.zero === false ? [] : [{ type: 'line', data: [[ax.x[0], 0], [ax.x[1], 0]], color: MUTED, width: 1 }]), ...S.map(({ c, k }) => ({ type: 'line', data: X.map(x => [x, c[1](x)]).filter(p => isFinite(p[1]) && p[1] >= ax.y[0] && p[1] <= ax.y[1]), color: col[k % 5], width: k === i ? 3 : 2 })), ...(ax.vline ? [{ type: 'vline', value: ax.vline, color: MUTED }] : [])] });
       });
     },

@@ -736,7 +736,7 @@ Selling losers for tax reasons is always right :: Saving tax is a benefit, but o
 3. Taxes reduce risk as well as return, so a taxed share counts for less.
 4. Liquidity is a relationship between an investment and what one may have to pay.
 5. A longer horizon makes the average more certain and the final amount less certain.`,
-      viz: { poHor: root => { const m = .055, s = .16; G(root, 'Does time make shares safe?', 'Range of two thirds of all cases, starting with 1', { x: [0, 25, 'Years'], y: [0, 10, 'Final amount'], fy: v => v.toFixed(0) }, [
+      viz: { poHor: root => { const m = .055, s = .16; G(root, 'Does time make shares safe?', 'Range of two thirds of all cases, starting with 1', { x: [0, 25, 'Years'], y: [0, 10, 'Final amount'] }, [
         ['Typical result', t => E(m * t), 'The middle', 'Growth of about 5.5% a year.'],
         ['Good luck', t => E(m * t + s * sq(t)), 'The upper edge', 'After 25 years almost 9 times the amount.'],
         ['Bad luck', t => E(m * t - s * sq(t)), 'The lower edge', 'After 25 years 1.8. The probability of a loss falls, but the distance between good and bad luck grows with each year.']]); } }
@@ -1623,7 +1623,7 @@ Costs are small, one can forget them :: A strategy that turns over its portfolio
 3. Look-ahead, survivorship and revised data let the future slip into the past.
 4. The past is only one path, so complement it with simulations, scenarios and sensitivity.
 5. A backtest can refute an idea but not prove it, and every shown return deserves a haircut.`,
-      viz: { poBest: root => { const n = k => x => k * N(x, 0, .316) * (.5 * (1 + ((z) => { const t = 1 / (1 + .3275911 * Math.abs(z)); const e = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * E(-z * z); return z < 0 ? -e : e; })(x / .316 / sq(2)))) ** (k - 1); G(root, 'What the best worthless rule looks like', 'Distribution of the observed Sharpe ratio over ten years', { x: [-1, 1.6, 'Observed Sharpe ratio'], y: [0, 4, 'How often'], fx: v => v.toFixed(1), fy: v => v.toFixed(0), vline: 1 }, [
+      viz: { poBest: root => { const n = k => x => k * N(x, 0, .316) * (.5 * (1 + ((z) => { const t = 1 / (1 + .3275911 * Math.abs(z)); const e = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * E(-z * z); return z < 0 ? -e : e; })(x / .316 / sq(2)))) ** (k - 1); G(root, 'What the best worthless rule looks like', 'Distribution of the observed Sharpe ratio over ten years', { x: [-1, 1.6, 'Observed Sharpe ratio'], y: [0, 4, 'How often'], fx: v => v.toFixed(1), vline: 1 }, [
         ['One attempt', n(1), 'An honest single test', 'Centred at zero. A value of 1.0 (dashed) would be a sensation.'],
         ['Best of 10', n(10), 'Ten attempts', 'Half a point has been won by selection alone.'],
         ['Best of 100', n(100), 'A hundred attempts', 'Values around 0.8.'],

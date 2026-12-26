@@ -592,7 +592,7 @@ Growing companies are worth more :: Only if they earn more on new money than it 
 3. High returns last only if a mechanism such as costs, brand, switching costs, network or law protects them.
 4. Fixed costs and interest make profits fluctuate more than sales.
 5. How management uses the money over many years is the most important track record.`,
-      viz: { eqGrow: root => { const v = roi => g => 100 * (1 - g / roi) / (8 - g) ; G(root, 'What is growth worth?', 'Value of a company with a profit of 100 and capital costs of 8%', { x: [0, 6.5, 'Growth, % a year'], y: [0, 45, 'Value, hundreds'], fx: x => x.toFixed(0) }, [
+      viz: { eqGrow: root => { const v = roi => g => 100 * (1 - g / roi) / (8 - g) ; G(root, 'What is growth worth?', 'Value of a company with a profit of 100 and capital costs of 8%', { x: [0, 6.5, 'Growth, % a year'], y: [0, 45, 'Value, hundreds'] }, [
         ['Return on new money 8%', g => v(8)(g), 'Otto', 'A horizontal line at 1,250. He may grow or not, it is all the same.'],
         ['24%', g => v(24)(g), 'Lena', 'With growth of 6% the value triples.'],
         ['6.7%', g => Math.max(0, v(6.7)(g)), 'Someone worse than Otto', 'The more this company grows, the less it is worth. At 6% more than half of its value is gone.']]); } }
@@ -1035,7 +1035,7 @@ B_0 | Book value today | What the owners have put in and left in it. Here 100.
 RI_t | Residual income in year t | Profit minus the required return on the book value.
 r | Required return r | What owners demand per year. Here 10%.
 t | Year t | Number of years from now.`,
-      viz: { eqRi: root => G(root, 'How long does the excess last?', 'Residual income in each year, 5 in the first', { x: [1, 15, 'Year'], y: [0, 6, 'Residual income'], fy: v => v.toFixed(0) }, [
+      viz: { eqRi: root => G(root, 'How long does the excess last?', 'Residual income in each year, 5 in the first', { x: [1, 15, 'Year'], y: [0, 6, 'Residual income'] }, [
         ['ω = 1', () => 5, 'For ever', 'Nobody ever copies the business. Value 150.'],
         ['ω = 0.6', t => 5 * .6 ** (t - 1), 'The average', 'After three years only 1.8 are left. Value 110.'],
         ['ω = 0.9', t => 5 * .9 ** (t - 1), 'A strong brand', 'It takes seven years until half has gone. Value 125.']]) }
