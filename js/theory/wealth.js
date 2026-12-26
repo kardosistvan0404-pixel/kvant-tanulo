@@ -135,7 +135,7 @@ Mortality table :: Weight each future expense by the probability of still being 
       t: 'Taxes and investing', d: 'kinds of taxes, after-tax returns, accounts, asset location, loss harvesting, withdrawal order, tax efficiency measures',
       x: String.raw`
 ## From the ground up
-Two sisters invest 100,000 for thirty years at 6%. One pays 25% tax on the gain every year, the other only at the end. The first has 374,000, the second 456,000. They had the same investment and the same tax rate. The difference of 82,000 comes solely from *when* tax is paid. The deferred tax remains in the account and works: an interest-free loan from the state. This is the heart of tax-aware investing: **not avoiding, but postponing and placing cleverly**.
+Two sisters invest 100,000 for thirty years at 6%. One pays 25% tax on the gain every year, the other only at the end. The first has 375,000, the second 456,000. They had the same investment and the same tax rate. The difference of 81,000 comes solely from *when* tax is paid. The deferred tax remains in the account and works: an interest-free loan from the state. This is the heart of tax-aware investing: **not avoiding, but postponing and placing cleverly**.
 
 **Which gains are taxed how?** Interest and rents usually fully and every year. Dividends often at a reduced rate, but also every year. Price gains only on sale. So a bond fund with 5% interest and a share that rises 5% without a dividend are two completely different investments after tax.
 
