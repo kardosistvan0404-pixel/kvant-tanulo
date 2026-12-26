@@ -7,6 +7,11 @@
    Lecke (lesson: true a modulban): egyetlen, elejétől végéig olvasható magyarázat. További mezői:
      parts { kulcs: [név, magyarázat] }: a képletekben @{kulcs|tex} alakban jelölt tagok, a példa számai is
      terms [[szó, magyarázat] vagy [szó, cím, magyarázat]]: a szövegben rámutatásra megjelenő fogalmak
+   Vezetett lecke: js/lessons/<család>.js, KT.lessons('család', { kulcs: { … } }) egy modul köré írja a tanulási ívet.
+   Mezői szövegként: before (előismeretek), ask (a kérdés), idea (hétköznapi kép; ha nincs, a modul „From the ground up” része),
+   steps (végigvitt számpélda), check (?? kérdések), traps („tévhit :: helyesen”), try (feladat, ++ Solution), sum (öt mondat),
+   sym és terms soronként „jel | név | magyarázat”, illetve „szó | magyarázat”; viz { név: fn(elem, eszközök) }.
+   A modul többi szakasza a lépések után, „The full picture” címmel következik. Kész családok: GUIDED.
    A szöveg egyszerű jelölőnyelv: ## alcím, - felsorolás, 1. számozott lépések, | táblázat |, > kiemelés,
    „Fogalom :: meghatározás” fogalomlista, !! Cím ... !! példa, ++ Cím ... ++ lenyitható levezetés, $$...$$ képlet,
    %% Cím ... %% levezetés soronként „tex || indoklás”, ?? kérdés ... ?? megálló kérdés: „+ jó”, „- rossz” válaszok és „= magyarázat”. */
@@ -15,17 +20,42 @@
   KT.theory = (fam, o) => { FAM[fam] = o; };
   KT.theoryMap = {};
   const list = id => (KT.theoryMap[id] || '').split(/\s+/).filter(Boolean);
-  const get = ref => { const [f, k] = ref.split(':'), F = FAM[f], m = F && F.mods[k]; return m ? { ref, f, k, F, ...m } : null; };
+  const LES = {}, GUIDED = new Set('options'.split(' ')), rows = (t, n) => (t || '').split('\n').filter(l => l.trim()).map(l => { const p = l.split(' | '); return [...p.slice(0, n - 1), p.slice(n - 1).join(' | ')].map(x => x.trim()); });
+  KT.lessons = (fam, o) => { LES[fam] = o; };
+  // a modul a köré írt leckével együtt: front (a lépésekig), body (részletek), tail (ellenőrzéstől)
+  const get = ref => {
+    const [f, k] = ref.split(':'), F = FAM[f], m = F && F.mods[k]; if (!m) return null;
+    const g = (LES[f] || {})[k], o = { ref, f, k, F, ...m }; if (!g || m.lesson) return o;
+    const S = KT.explore.split(m.x), part = (h, t) => t ? `## ${h}\n${t.trim()}\n` : '';
+    o.front = part('Before you start', g.before) + '\n' + part('The question', g.ask) + '\n' + part('The idea in everyday words', g.idea || S.ground) + '\n' + part('Step by step', g.steps);
+    o.tail = part('Stop and check', g.check) + '\n' + part('Where people get stuck', g.traps) + '\n' + part('Now do it yourself', g.try) + '\n' + part('The lesson in five sentences', g.sum);
+    o.x = [o.front, '## The full picture', 'You now have the core of the subject. This part collects everything around it: exact definitions, further kinds, rules and special cases. On a first reading you may jump to **Stop and check** and come back here afterwards.', S.intro, ...S.parts.map(p => p.replace(/^## /, '### ')), o.tail].join('\n\n');
+    o.sym = rows(g.sym, 3).concat(m.sym || []); o.terms = rows(g.terms, 2).concat(m.terms || []); o.viz = { ...F.viz, ...g.viz }; o.parts = { ...m.parts, ...g.parts }; o.guided = true;
+    return o;
+  };
+  KT.theoryGet = get;
   KT.theoryRefs = list;
   KT.theoryFams = FAM;
 
   // a fejezethez tartozó családfájlok betöltése
   const loadFile = f => loading[f] || (loading[f] = new Promise(res => {
-    const s = document.createElement('script'); s.src = `js/theory/${f}.js`; s.onload = res;
+    const s = document.createElement('script'); s.src = `js/theory/${f}.js`; s.onload = () => GUIDED.has(f) ? loadLessons(f).then(res) : res();
     s.onerror = () => { delete loading[f]; res(); }; document.body.appendChild(s);
   }));
+  const loadLessons = f => new Promise(res => { const s = document.createElement('script'); s.src = `js/lessons/${f}.js`; s.onload = s.onerror = res; document.body.appendChild(s); });
   KT.loadFamily = f => FAM[f] ? Promise.resolve() : loadFile((KT.theoryPacks || {})[f] || f);
   KT.loadTheory = id => Promise.all([...new Set(list(id).map(r => r.split(':')[0]))].map(KT.loadFamily));
+
+  // hivatkozás másik leckére: [szöveg](@család:kulcs); ahhoz a fejezethez visz, amelyikben a legelöl áll
+  const where = ref => {
+    let best = null; Object.keys(KT.theoryMap).forEach(id => { const L = list(id), i = L.indexOf(ref); if (i >= 0 && (!best || i * 10 + L.length < best[1])) best = [id, i * 10 + L.length]; });
+    return best ? '#/' + best[0] : '#/topics';
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a.th-link'); if (!a) return;
+    const here = document.querySelector(`.th[data-th="${a.dataset.to}"]`); if (!here) { KT.theoryGoal = a.dataset.to; return; }
+    e.preventDefault(); here.open = true; here.scrollIntoView({ behavior: 'smooth' });
+  });
 
   // szövegközi jelölések; a képleteket előbb kivesszük, hogy a csillag és a kisebb-jel ne zavarja a HTML-t
   function inline(s) {
@@ -34,7 +64,8 @@
     s = s.replace(/"([^"]*)"/g, '“$1”').replace(/'/g, '’');
     s = s.replace(/&(?!\w+;|#)/g, '&amp;').replace(/<(?=[\s\d=])/g, '&lt;')
       .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[\s(“])\*([^\s*][^*]*?)\*/g, '$1<i>$2</i>')
-      .replace(/\[([^\]]+)\]\((#[^)]+)\)/g, '<a href="$2">$1</a>');
+      .replace(/\[([^\]]+)\]\((#[^)]+)\)/g, '<a href="$2">$1</a>')
+      .replace(/\[([^\]]+)\]\(@(\w+:\w+)\)/g, (_, t, r) => `<a class="th-link" data-to="${r}" href="${where(r)}">${t}</a>`);
     return s.replace(/\u0001(\d+)\u0001/g, (_, i) => math[i]);
   }
   function md(src) {
@@ -46,7 +77,7 @@
     while (i < L.length) {
       const l = L[i];
       if (!l.trim()) { i++; continue; }
-      if (/^#{2,3} /.test(l)) { out.push(`<h4>${inline(l.replace(/^#+ /, ''))}</h4>`); i++; }
+      if (/^#{2,3} /.test(l)) { const h = l[2] === '#' ? 'h5' : 'h4'; out.push(`<${h}>${inline(l.replace(/^#+ /, ''))}</${h}>`); i++; }
       else if (l.startsWith('!! ')) out.push(`<div class="th-ex"><b class="th-ext">${inline(l.slice(3))}</b>${md(until('!!'))}</div>`);
       else if (l.startsWith('++ ')) out.push(`<details class="derive"><summary>${inline(l.slice(3))}</summary>${md(until('++'))}</details>`);
       else if (l.startsWith('%% ')) { const t = inline(l.slice(3)), r = until('%%').split('\n').filter(x => x.trim()).map(x => { const k = x.indexOf(' || '); return `<li><div class="ls-m">$$${x.slice(0, k).replace(/&/g, '&amp;').replace(/</g, '&lt;')}$$</div><div class="ls-what">${inline(x.slice(k + 4))}</div></li>`; }); out.push(`<div class="ls-der"><b>${t}</b><ol>${r.join('')}</ol></div>`); }
@@ -69,8 +100,8 @@
 
   KT.theoryHtml = id => {
     const M = list(id).map(get).filter(Boolean); if (!M.length) return '';
-    if (M.length === 1 && M[0].lesson) return `<div class="th ls" id="th-1" data-th="${M[0].ref}"><div class="th-b">${md(M[0].x)}</div></div>`;
-    return `<p>This section teaches the subject from the ground up: what each thing is, which kinds exist, how it is priced or calculated, and why. You can read it without the exam in mind. ${M.length > 1 ? 'Click a heading to fold a part away.' : ''}</p>
+    if (M.length === 1 && (M[0].lesson || M[0].guided)) return `<div class="th ls" id="th-1" data-th="${M[0].ref}"><div class="th-b">${md(M[0].x)}</div></div>`;
+    return `<p>${M.every(m => m.lesson || m.guided) ? 'These are guided lessons. Each one starts with a question, carries one example with numbers through every step, and ends with a check of what you have understood. Read them in this order.' : 'This section teaches the subject from the ground up: what each thing is, which kinds exist, how it is priced or calculated, and why. You can read it without the exam in mind.'} ${M.length > 1 ? 'Click a heading to fold a part away.' : ''}</p>
       ${M.length > 1 ? `<ol class="th-toc">${M.map((m, i) => `<li><a href="#th-${i + 1}">${m.t}</a><span>${m.d}</span></li>`).join('')}</ol>` : ''}
       ${M.map((m, i) => `<details class="th" id="th-${i + 1}" data-th="${m.ref}" open><summary><span class="th-n">${i + 1}</span><span><b>${m.t}</b><small>${m.d}</small></span></summary><div class="th-b">${md(m.x)}</div></details>`).join('')}`;
   };
@@ -95,8 +126,8 @@
   };
   // képletek, fogalmak, ábrák és megálló kérdések életre keltése a már beállított készlettel
   KT.theoryDress = (el, m) => {
-    KT.renderMath(el); if (m.terms) KT.glossary.decorateTerms(el);
-    Object.keys(m.F.viz || {}).forEach(k => { const v = el.querySelector('#viz-' + k); if (v) m.F.viz[k](v, KT.tools); });
+    const V = m.viz || m.F.viz || {}; KT.renderMath(el); if (m.terms) KT.glossary.decorateTerms(el);
+    Object.keys(V).forEach(k => { const v = el.querySelector('#viz-' + k); if (v) V[k](v, KT.tools); });
     el.querySelectorAll('.ls-chk').forEach(q => { const B = [...q.querySelectorAll('button')], ok = +q.dataset.ok, w = q.querySelector('.case-w');
       B.forEach((b, i) => b.addEventListener('click', () => {
         B.forEach((x, j) => { x.disabled = true; if (j === ok) x.classList.add('right'); }); if (i !== ok) b.classList.add('wrong');
@@ -112,5 +143,7 @@
       KT.glossary.setLocal(g); KT.theoryDress(el, m);
     });
     KT.glossary.setLocal(glossary);
+    const go = KT.theoryGoal && c.querySelector(`.th[data-th="${KT.theoryGoal}"]`); KT.theoryGoal = null;
+    if (go) setTimeout(() => go.scrollIntoView(), 120);
   };
 })();

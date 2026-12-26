@@ -1,0 +1,735 @@
+/* Vezetett leckék az opciós modulok köré (mezők leírása: js/theory.js eleje). */
+(() => {
+  const R = String.raw, max = Math.max;
+  const N = x => { const t = 1 / (1 + .2316419 * Math.abs(x)), p = Math.exp(-x * x / 2) / 2.506628 * t * (.31938153 + t * (-.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))); return x > 0 ? 1 - p : p; };
+  const bs = (S, K = 100, T = 1, s = .2, r = .05) => { const v = s * Math.sqrt(T), d = (Math.log(S / K) + r * T) / v + v / 2; return S * N(d) - K * Math.exp(-r * T) * N(d - v); };
+  KT.lessons('options', {
+    types: {
+      before: R`- You know what a **share** is and that its price changes every day.
+- You know that money can be borrowed and invested at an interest rate.
+
+Nothing else is needed. This is the first lesson on options.`,
+      ask: R`A share costs 100 today. A bank shows you eight contracts on this same share, all running for one year. Their prices lie between 5.32 and 17.22. It is the same share, the same year and the same bank. **Why does one contract cost three times as much as another?**
+
+By the end of the lesson you can answer this for every line of the bank's list, without any formula, just by asking what the contract lets you do.`,
+      steps: R`We take one ordinary contract, learn to read it, and then change **one** property at a time. After each change we ask a single question: did the holder gain or lose something?
+
+### Step 1. Read the contract
+The first line of the list says: *European call, exercise price 100, one year, 10.45*. In words: you pay 10.45 today. In one year, and only then, you may buy the share for 100. You do not have to.
+- The share costs 130 then: you buy for 100 something that is worth 130. The right brings you 30.
+- The share costs 80 then: you would not pay 100 for it. You let the right lapse. It brings you 0, never less.
+
+### Step 2. Find the other side
+Your 10.45 went to somebody. This person, the writer, has to deliver the share for 100 if you ask for it. If the share costs 130, the writer loses exactly the 30 that you receive. The writer never has a choice. **The holder decides, the writer obeys**, and the premium is the pay for obeying.
+
+### Step 3. Split the price in two
+Suppose the share already stands at 112 and the contract costs 18.
+%% What are you paying 18 for?
+112-100=12 || What the right would bring if you could use it right now. This is the **intrinsic value**.
+18-12=6 || The rest. You pay it for what may still happen until the end: the **time value**.
+\text{price}=\text{intrinsic value}+\text{time value} || True for every option. On the last day nothing can happen any more, so the time value is zero.
+%%
+
+### Step 4. Change one property at a time
+Now go through the figure. Every step changes one thing in the ordinary contract. Cover the explanation, and guess first whether the price goes up or down.
+
+<viz optTypes>
+
+### Step 5. The rule behind the list
+You have used the same thought eight times:
+
+> Every additional freedom of the holder makes an option dearer or leaves its price unchanged. Every additional condition makes it cheaper or leaves it unchanged.
+
+With this rule you can place a contract that you have never seen. What does it let you do that the ordinary one does not? What does it take away?`,
+      check: R`?? You have sold a put with an exercise price of 100. The share falls to 70. What happens?
+- You may sell the share for 100.
+- Nothing, because you can let the right lapse.
++ You have to buy the share for 100, although it is worth 70.
+= The holder of the put has the right to sell for 100, and uses it. You are the writer, so you must buy. You lose 30 minus the premium that you received.
+??
+?? An American and a European call have the same exercise price and the same expiration date. Which statement is always true?
++ The American one costs at least as much.
+- The American one costs more.
+- They cost the same.
+= Freedom can never hurt, so it cannot be cheaper. But it need not be dearer either: for a call on a share without dividends the additional freedom is worth nothing.
+??
+?? The share is at 95, the call with exercise price 100 costs 7. How large is its time value?
+- 2
++ 7
+- 12
+= Using the right now would bring nothing, because the share is cheaper in the market. The intrinsic value is 0 (never negative), so the whole price of 7 is time value.
+??`,
+      traps: R`"Short call" means a right to sell :: No. It means that you have *sold* somebody the right to buy. The right to sell is a put. *Call* and *put* name the right, *long* and *short* tell on which side of it you are.
+American options are traded in America, European ones in Europe :: The names only tell when the right may be used: at any time, or only at the end.
+Out of the money means worthless :: It means only that using it now would bring nothing. There is still time, so the price is positive.
+A warrant is just an option with another name :: If the company itself wrote it, new shares are created at exercise and each old share is worth a little less. With an ordinary option nothing changes for the company.`,
+      try: R`A bank offers you this contract on a share at 100: *on four fixed dates during the year you may buy at 100; but if the share ever costs 130 or more, the contract ends without payment.* Name the two changes compared with the ordinary call. In which direction does each push the price?
+++ Solution
+1. Four exercise dates instead of one make it a **Bermudan** option. This is an additional freedom, so the price does not fall. Without dividends the freedom is worth nothing for an ordinary call. Here it is worth something, because you can take your money before the barrier is reached.
+2. The end at 130 is a **knock-out barrier**. It takes away the best outcomes and makes the contract much cheaper. With a single date at the end, the contract would cost only 3.33 instead of 10.45.
+3. Together: a calculation gives about 7.70, clearly more than 3.33 and still less than 10.45. The two changes pull in opposite directions, and you could name both directions without calculating.
+++`,
+      sum: R`1. An option is a right for the holder and a duty for the writer, and the premium pays for the duty.
+2. A call is the right to buy, a put the right to sell, and each of them can be bought or sold.
+3. The price consists of intrinsic value, which exercise would bring now, and time value, which pays for what may still happen.
+4. Kinds of options differ in the right, the date, the underlying, the settlement, the writer and the importance of the path.
+5. More freedom for the holder never makes an option cheaper, and more conditions never make it dearer.`,
+      terms: R`writer | The seller of an option. Receives the premium and must do what the holder decides.
+premium | The price of the option, paid once at the start.
+intrinsic value | What exercise would bring right now. Never below zero.
+time value | The part of the price above the intrinsic value. It pays for what may still happen until expiration.`,
+      viz: { optTypes: root => KT.tools.walk(root, 'One property changes, everything else stays the same', 'Share 100, exercise price 100, one year, interest 5%, volatility 20%', [
+        ['The ordinary call', 'The right to buy at 100 after exactly one year. This is our yardstick.', 'European call', '10.45', 61],
+        ['Turn the right around', 'The right to <b>sell</b> at 100. It is cheaper, because a share grows on average (at least with the interest), which helps the buyer and hurts the seller.', 'European put', '5.57', 32],
+        ['More freedom in time', 'The same put, but it can be used on any day. If the share falls very low early, you take the money at once and earn interest on it. This freedom costs 0.52 more.', 'American put', '6.09', 35],
+        ['A step instead of a slope', 'You receive 10 if the share ends above 100, and nothing otherwise. The large gains are missing, and so the price is low.', 'Digital call, pays 10', '5.32', 31],
+        ['Average instead of the last price', 'What counts is the average price during the year. An average fluctuates less than a single price, so large gains are rarer.', 'Asian call', '5.78', 34],
+        ['An additional condition', 'The contract dies as soon as the share touches 90. A condition takes something away, so it must be cheaper than the ordinary call.', 'Knock-out call at 90', '8.67', 50],
+        ['A look back', 'You may buy at the <b>lowest</b> price of the whole year. No regret about the wrong moment any more, and this is by far the dearest contract.', 'Lookback call', '17.22', 100],
+        ['The whole list', 'Now read the list once more from top to bottom. For each line you can say what the holder gained or lost against the first line. That is the answer to the question from the beginning.', 'Both rights together (straddle)', '16.02', 93]]) }
+    },
+    payoff: {
+      before: R`- The four positions: call and put, each bought or sold. See [the kinds of options](@options:types).
+- You can read a simple diagram: a value on the horizontal axis, a result on the vertical one.`,
+      ask: R`A share costs 50. Two contracts are offered, both with an exercise price of 50 and three months to run:
+
+| Contract | Price today |
+|---|---|
+| Call: the right to buy at 50 | 4 |
+| Put: the right to sell at 50 | 3 |
+
+**From which share price on do you really earn money, and how much can go wrong?** The question has four answers, one for each position. We work out the first one in full, and the other three then follow almost by themselves.`,
+      steps: R`### Step 1. Go through some final prices
+Do not start with a formula. Ask what a sensible holder of the **call** does at different final prices.
+| Share at the end | What do you do? | Payoff | Minus premium | Profit |
+|---|---|---|---|---|
+| 40 | let it lapse | 0 | −4 | **−4** |
+| 50 | makes no difference | 0 | −4 | **−4** |
+| 52 | buy at 50, worth 52 | 2 | −4 | **−2** |
+| 54 | buy at 50, worth 54 | 4 | −4 | **0** |
+| 60 | buy at 50, worth 60 | 10 | −4 | **+6** |
+
+Look at the line with 52. You use the right although you end with a loss. This is correct: without using it, you would lose 4 instead of 2. The premium is gone in any case, so it must not influence the decision.
+
+### Step 2. Turn the table into a formula
+%% From the table to one line
+S_T>K:\ \ S_T-K || Above the exercise price you buy for K and own something worth the final price.
+S_T\le K:\ \ 0 || Otherwise you do nothing.
+\text{payoff}=\max(S_T-K,\,0) || Both lines at once: take the larger of the two numbers. The sign "max" does nothing else.
+\text{profit}=\max(S_T-K,\,0)-c || The premium is paid in every case, so it is deducted in every case.
+S_T-K-c=0\ \Rightarrow\ S_T=K+c || Break-even: set the profit to zero. Here 50 + 4 = 54.
+%%
+
+### Step 3. Draw it, then mirror it, then turn it
+<viz optFour>
+
+### Step 4. Check with one number
+Take a final price of 44 and read all four positions: long call −4, short call +4, long put 6 − 3 = +3, short put −3. The two call results add up to zero, and so do the two put results. This must be so at every price, because the money only moves between buyer and writer.`,
+      check: R`?? A put with exercise price 50 was bought for 3. At the end the share costs 48. What is right?
+- Do not use it, because you make a loss anyway.
++ Use it: the payoff is 2 and the loss shrinks to 1.
+- Use it: the profit is 2.
+= Payoff 50 − 48 = 2. Minus the premium of 3 this is −1. Without exercise you would lose 3.
+??
+?? Which position can lose more than any amount you name in advance?
+- Long put
+- Short put
++ Short call without owning the share
+= A share price has no upper limit, and the writer of the call must deliver at 50. The short put can lose at most 47, because a price cannot fall below zero: 50 − 3.
+??
+?? The call costs 6 instead of 4. What happens to the diagram of the profit?
++ The whole line moves down by 2, and the break-even point moves from 54 to 56.
+- The kink moves to 52.
+- The slope becomes flatter.
+= The kink lies at the exercise price, which has not changed. The premium only shifts the height.
+??`,
+      traps: R`If the share rises, the call earns money :: Only if it rises by more than the premium. With a rise from 50 to 53 the holder still loses 1.
+I should not exercise, because the option cost more than it brings :: Past costs are gone. Compare only what happens *from now on* with and without exercise.
+The writer of a put bets on rising prices :: It is enough if the price does not fall much. The writer earns the same 3 whether the share stands still or doubles.`,
+      try: R`A share costs 20. You **sell** a put with exercise price 18 for 1.20. (a) Where is your break-even point? (b) What do you earn at 25, at 17 and at 10? (c) What is your largest loss?
+++ Solution
+1. Profit of the short put: $1.20-\max(18-S_T,\,0)$.
+2. Break-even: $18-1.20=16.80$.
+3. At 25: +1.20. At 17: $1.20-1=+0.20$. At 10: $1.20-8=-6.80$.
+4. Largest loss: the share becomes worthless, $1.20-18=-16.80$.
+++`,
+      sum: R`1. The payoff is what the option brings at the end, and it is never negative for the holder.
+2. The profit is the payoff minus the premium, so the whole line moves down by the premium.
+3. The kink always lies at the exercise price, the break-even point is the premium further out.
+4. Buyer and writer have mirror images, and their results add up to zero at every price.
+5. Whether to exercise depends only on the payoff, never on the premium already paid.`,
+      viz: { optFour: root => KT.tools.curves(root, 'Four positions, one after the other', 'Exercise price 50, call premium 4, put premium 3', { x: [30, 70, 'Share price at expiration'], y: [-20, 20, 'Result'] }, [
+        ['Payoff of the call', S => max(S - 50, 0), 'What the call brings at the end', 'Flat up to 50, because you do not use the right. From 50 on it rises by 1 for every 1 of the share.'],
+        ['Profit, long call', S => max(S - 50, 0) - 4, 'Deduct the premium', 'The whole line moves down by 4. It crosses zero at 54: this is the break-even point. The kink is still at 50.'],
+        ['Profit, short call', S => 4 - max(S - 50, 0), 'Turn it upside down: the writer', 'What you win, the writer loses. At most 4 are earned, and to the right the loss has no end.'],
+        ['Profit, long put', S => max(50 - S, 0) - 3, 'The right to sell', 'Now the slope lies on the left: the put earns when the share falls below 47. If the share rises, the 3 are lost and nothing more.'],
+        ['Profit, short put', S => 3 - max(50 - S, 0), 'And its mirror image', 'The writer of the put earns 3 as long as the share stays above 50, and has to pay when it falls. This is the business of an insurance company.']]) }
+    },
+    bounds: {
+      before: R`- Payoffs of call and put: [payoff and profit](@options:payoff).
+- **Present value**: 1 paid in a year at a rate of 5% is worth $e^{-0.05}=0.9512$ today.
+- **Selling short**: you borrow a share, sell it, and must give it back later.`,
+      ask: R`A share costs 100, the riskless rate is 5%. Somebody offers you a call with an exercise price of 90 and one year to run, **for 12**. You have no model, no forecast, and no idea how much the share fluctuates.
+
+**Can you still say whether 12 is a sensible price?** Yes. You can even earn money with it that nobody can take from you.`,
+      steps: R`### Step 1. A first try
+The right to buy at 90 something that costs 100 seems to be worth at least 10. So 12 looks fine. But the thought forgets something: you pay the 90 only **in a year**.
+
+### Step 2. The exercise price in today's money
+To have 90 ready in a year, you need $90\cdot0.9512=85.61$ today. Compare two ways to own the share at the end:
+%% Two baskets
+\text{A: one share, cost }100 || At the end you own the share, whatever it is worth.
+\text{B: call}+85.61\text{ in the bank} || At the end the bank account holds 90. If the share costs more than 90, use the call and pay with it: you own the share. If it costs less, keep the 90, which is more than the share.
+\text{B}\ \ge\ \text{A at the end} || In no case is B worse. Sometimes it is better.
+c+85.61\ge100 || What is never worse later cannot be cheaper today.
+c\ge14.39 || The lower bound. The offer of 12 lies below it.
+%%
+The general form is the same sentence with letters: $c\ge S_0-Ke^{-rT}$.
+
+### Step 3. Take the money
+A price below the bound is not just "cheap". It can be turned into a certain profit. You buy the cheap basket B and sell the dear basket A.
+| Today | Cash |
+|---|---|
+| Sell the share short | +100.00 |
+| Buy the call | −12.00 |
+| Put into the bank | −85.61 |
+| **Left over** | **+2.39** |
+
+In one year the bank account holds 90. If the share costs 130, use the call, pay 90 and give the share back. If the share costs 70, buy it for 70, give it back, and 20 are left in addition. **You keep 2.39 in every case.** Many people would do this at once, the call would become dearer, and the offer would disappear.
+
+### Step 4. The upper bound
+Nobody pays more than 100 for the right to *buy* something that costs 100. So the price lies between 14.39 and 100. The fair price with a volatility of 20% is 16.70, not far above the lower bound.
+
+<viz optBounds>
+
+### Step 5. What follows for early exercise
+Now use the bound for a new question. You hold an **American** call and could exercise it today. It would bring $100-90=10$. But the bound says that the call is worth at least 14.39. Whoever exercises throws away at least 4.39: the interest on the 90, which you would pay a year too early. So an American call on a share without dividends is never exercised early. If you no longer want it, sell it.
+
+With a **put** it is the other way round, because there you *receive* the exercise price. Waiting costs interest. If the share has fallen almost to zero, take the money.`,
+      check: R`?? What is the lower bound for a European put with exercise price 110 on the same share (100, 5%, one year)?
+- 10
++ 4.64
+- 0
+= The exercise price in today's money is 110 · 0.9512 = 104.64. Minus the share price of 100 this gives 4.64. It is less than 10, because the holder of the put receives the 110 only in a year.
+??
+?? Volatility rises, everything else stays the same. What happens to the prices?
++ Call and put both become dearer.
+- The call becomes dearer, the put cheaper.
+- Both bounds rise.
+= Both holders take part only in the good half of the fluctuation. The bounds contain no volatility at all, so they do not move.
+??
+?? When can it be right to exercise an American call early?
+- When the share has risen strongly.
+- When you expect the share to fall.
++ Just before a dividend that is larger than the interest and the insurance you give up.
+= A strong rise is no reason, because selling the call brings more. Only a dividend, which the holder of the option does not get, can be worth more than waiting.
+??`,
+      traps: R`A deep in-the-money European put is worth at least K − S :: Not if it is European. You get K only at the end, so the bound is the present value of K minus S. A European put can be worth less than exercise would bring.
+Early exercise secures the gain :: Selling the option secures it as well, and brings at least as much.
+The bounds are the price :: They only say what is impossible. Where between them the price lies depends on volatility.`,
+      try: R`A share without dividends costs 60. A European put with exercise price 70, half a year to run, costs 7. The rate is 4%. Is there a certain profit?
+++ Solution
+1. Present value of the exercise price: $70e^{-0.02}=68.61$.
+2. Lower bound: $68.61-60=8.61$. The put at 7 is too cheap by 1.61.
+3. Today: borrow 68.61, buy the share for 60 and the put for 7. Left over: 1.61.
+4. In half a year you owe 70. If the share costs less than 70, use the put and receive exactly 70. If it costs 85, sell it, pay 70, and keep 15 in addition.
+++`,
+      sum: R`1. Some prices are impossible, because they would allow a profit without risk, and this can be shown without any model.
+2. A call is worth at least the share price minus the exercise price in today's money, and at most the share price.
+3. A put is worth at least the exercise price in today's money minus the share price, and at most the exercise price.
+4. Without dividends an American call is never exercised early, because selling it brings more.
+5. An American put can be worth exercising early, because the holder receives the money sooner.`,
+      viz: { optBounds: root => KT.tools.curves(root, 'Where the price of the call can lie', 'Exercise price 90, one year, interest 5%', { x: [50, 130, 'Share price today'], y: [0, 100, 'Price of the call'] }, [
+        ['Upper bound: the share', S => S, 'The ceiling', 'The right to buy the share can never cost more than the share itself.'],
+        ['Exercise now: S − 90', S => max(S - 90, 0), 'A floor that is too low', 'What immediate exercise would bring. It is a floor for the American call, but not the best one.'],
+        ['Lower bound: S − 85.61', S => max(S - 85.61, 0), 'The real floor', 'The exercise price is paid later, so it costs only 85.61 in today’s money. The floor lies 4.39 higher than before.'],
+        ['Fair price, volatility 20%', S => bs(S, 90), 'The price itself', 'It floats above the floor. The distance is the insurance: it is largest near the exercise price, where the outcome is most uncertain.']]) }
+    },
+    parity: {
+      before: R`- Payoffs of call and put, see [payoff and profit](@options:payoff).
+- Two things that are worth the same in every possible future must cost the same today.`,
+      ask: R`A share costs 100. A call with exercise price 100 and one year to run costs 10.45. The riskless rate is 5%. **What must the put with the same exercise price and date cost?**
+
+You are not told how much the share fluctuates. Still the answer is a single number, correct to the cent.`,
+      steps: R`### Step 1. Two people with different baskets
+**Anna** owns the share and buys the put. The put is her insurance: she can always sell for 100.
+**Ben** owns no share. He puts $100\cdot0.9512=95.12$ into the bank, which will be 100 in a year, and buys the call.
+
+### Step 2. What do they have in a year?
+| Share at the end | Anna: share + put | Ben: bank + call |
+|---|---|---|
+| 60 | 60 + 40 = **100** | 100 + 0 = **100** |
+| 90 | 90 + 10 = **100** | 100 + 0 = **100** |
+| 100 | 100 + 0 = **100** | 100 + 0 = **100** |
+| 130 | 130 + 0 = **130** | 100 + 30 = **130** |
+
+Line by line the same. Try any other number yourself. Both have the larger of 100 and the share price.
+
+<viz optParity>
+
+### Step 3. So they cost the same today
+%% From the picture to the price of the put
+\underbrace{p+100}_{\text{Anna}}=\underbrace{10.45+95.12}_{\text{Ben}} || Same result in every future, therefore the same price today.
+p=10.45+95.12-100 || Bring the share to the other side.
+p=5.57 || The answer to our question.
+p+S_0=c+Ke^{-rT} || The same with letters: **put–call parity**.
+%%
+Nowhere did we need a probability, a volatility or an opinion about the share.
+
+### Step 4. What if the market says something else?
+The put is quoted at 6.50. Then Anna's basket costs 106.50 and Ben's 105.57. Sell the dear one, buy the cheap one: sell the put (+6.50), sell the share short (+100), buy the call (−10.45), put 95.12 into the bank. **0.93 is left today**, and in a year everything cancels.
+
+### Step 5. Read the equation in other ways
+Bring the terms to other sides, and each time a new sentence appears.
+- $S_0=c-p+Ke^{-rT}$: a share can be rebuilt from a bought call, a sold put and money in the bank.
+- $p=c-S_0+Ke^{-rT}$: whoever can price calls can also price puts.
+- $c-p=S_0-Ke^{-rT}$: call minus put is a contract to buy the share at $K$ in every case, that is, a **forward**.`,
+      check: R`?? In the example the call becomes dearer by 1, share and rate stay the same. What happens to the put?
+- It becomes cheaper by 1.
++ It becomes dearer by 1.
+- That depends on volatility.
+= In p = c − S₀ + Ke^(−rT) only c has changed. If the market expects larger fluctuations, both rise together and by the same amount.
+??
+?? The share pays a dividend with a present value of 3 before expiration. What must be changed?
++ Use 97 instead of 100 for the share.
+- Use 103 instead of 100 for the share.
+- Nothing.
+= Anna receives the dividend in addition, Ben does not. To compare equal things, deduct the present value of the dividend from the share price. The put then costs 8.57.
+??
+?? Why does the equation hold only for European options?
+- American options have other payoffs at the end.
++ With American options one of them can be used up before the end, and then the two baskets are no longer equal.
+- American options are not traded on shares.
+= The table compares the final date. If the put you sold is exercised in March, your basket has changed.
+??`,
+      traps: R`Parity tells whether the call is fairly priced :: It only links call and put. Both can be too dear at the same time.
+If the equation fails, there is free money :: First look for a dividend, for the fee for borrowing the share, and for an American right. Only then look for the free money.
+The bond in the equation is worth K :: It is worth K *at the end*. Today it is the present value of K. Forgetting the discount is the most common mistake.`,
+      try: R`A share costs 48, exercise price 50, half a year, rate 6%. The put costs 4.10. (a) What must the call cost? (b) Which basket copies a bought share?
+++ Solution
+1. Present value of the exercise price: $50e^{-0.03}=48.52$.
+2. $c=p+S_0-Ke^{-rT}=4.10+48-48.52=3.58$.
+3. Share: buy the call, sell the put, put 48.52 into the bank. Cost: $3.58-4.10+48.52=48.00$.
+++`,
+      sum: R`1. Share plus put and bank account plus call bring the same in every possible future.
+2. Therefore they cost the same today: p + S₀ = c + Ke^(−rT).
+3. If you know three of the four prices, you know the fourth, without any assumption about volatility.
+4. Call minus put with the same exercise price is a forward purchase of the share.
+5. Dividends are deducted from the share price, and with American options only an interval remains.`,
+      viz: { optParity: root => KT.tools.curves(root, 'Two baskets, one line', 'Values in one year, exercise price 100', { x: [50, 150, 'Share price at the end'], y: [0, 160, 'Value'] }, [
+        ['Share', S => S, 'Anna’s share', 'It is worth what it is worth: a straight line.'],
+        ['Put', S => max(100 - S, 0), 'Anna’s put', 'It pays what is missing up to 100.'],
+        ['Share + put', S => max(S, 100), 'Anna’s basket', 'Add the two heights at every price. Below 100 the put fills the gap exactly, so the sum is flat at 100.'],
+        ['Call', S => max(S - 100, 0), 'Ben’s call', 'It pays what lies above 100. Ben’s bank account always holds 100.'],
+        ['Bank 100 + call', S => 100 + max(S - 100, 0) - .8, 'Ben’s basket', 'Lift the call by 100. The line falls exactly on Anna’s line. (It is drawn a hair lower so that you can see both.)']]) }
+    },
+    binomial: {
+      before: R`- Payoff of a call and of a put, see [payoff and profit](@options:payoff).
+- **Discounting**: at 2% interest, 1 paid in a year is worth $1/1.02$ today.
+- Two unknown numbers can be found from two equations.`,
+      ask: R`A share costs 100. In a year it will cost either **110** or **90**, nothing else is possible. The bank pays and charges 2%. **What is a call with exercise price 100 worth today?**
+
+It pays 10 in the good case and 0 in the bad one. Most people ask first: how likely is the good case? You will see that this question is not needed.`,
+      steps: R`### Step 1. Copy the call with things that have a price
+We look for a basket of shares and bank money that brings 10 in the good case and 0 in the bad one. How many shares?
+%% Find the basket
+10-0=10 || The call differs by 10 between the two cases.
+110-90=20 || One share differs by 20.
+\Delta=\frac{10}{20}=0.5 || So half a share moves exactly as much as one call. This number is called **delta**.
+0.5\cdot110-10=45 || In the good case half a share is worth 55, which is 45 too much.
+0.5\cdot90-0=45 || In the bad case it is worth 45, again 45 too much. The same amount in both cases!
+\frac{45}{1.02}=44.12 || So borrow 44.12 today. You owe exactly 45 in a year.
+%%
+Half a share, bought partly with a loan of 44.12, brings 10 or 0, exactly like the call.
+
+### Step 2. What does the copy cost?
+Half a share costs 50. The loan pays 44.12 of it. The rest, **5.88**, comes from you. Since the copy brings the same as the call, the call must also cost 5.88. If it costs 7, sell it, build the copy for 5.88, and keep 1.12 without risk.
+
+Nobody asked how likely the good case is. If it is very likely, this is already contained in the share price of 100.
+
+### Step 3. A shortcut that gives the same number
+Copying at every point would be tedious. Ask instead: with which probability $\pi$ would the **share** earn exactly the bank rate?
+%% The risk-neutral probability
+\pi\cdot110+(1-\pi)\cdot90=102 || On average the share should bring 102, like 100 in the bank.
+\pi=\frac{102-90}{110-90}=0.6 || Solve for π.
+\frac{0.6\cdot10+0.4\cdot0}{1.02}=5.88 || Average payoff of the call with this probability, brought to today. The same 5.88!
+\pi=\frac{(1+r)-d}{u-d} || With letters: u = 1.1 is the factor for a rise, d = 0.9 the factor for a fall.
+%%
+The 0.6 is **not** a forecast. It is a calculating tool, the only probability that agrees with today's share price.
+
+### Step 4. Two years
+Let the share move by +10% or −10% again in the second year. The end prices are 121, 99 and 81. Work from the back to the front, one small tree at a time.
+
+<viz optTree>
+
+### Step 5. A put that may be used early
+Turn to an **American put** with exercise price 100. At the end it pays 0, 1 or 19. Look at the lower point after one year, where the share costs 90.
+- Waiting is worth $(0.6\cdot1+0.4\cdot19)/1.02=8.04$.
+- Using the put now brings $100-90=10$.
+
+Ten is more than 8.04, so you use it, and you write **10** at this point. At the upper point waiting is worth $0.4\cdot1/1.02=0.39$. Today: $(0.6\cdot0.39+0.4\cdot10)/1.02=4.15$. The European put, which has to wait, is worth 3.38. The freedom to act early costs 0.77.
+
+> This comparison at every point is the whole method for American options. No formula can do it, a tree can.`,
+      check: R`?? The good case becomes much more likely, but the share still costs 100 and still goes to 110 or 90. What happens to the call?
+- It becomes dearer.
++ Its price stays 5.88.
+- It becomes cheaper.
+= The basket that copies the call has not changed, and neither has its price. An option is priced *relative* to the share.
+??
+?? The possible prices are 120 and 80 instead of 110 and 90. What happens to the call?
++ It becomes dearer, because its payoff in the good case is 20.
+- It stays the same, because the average is the same.
+- It becomes cheaper, because the share can fall further.
+= The bad case still brings 0. Delta is again 0.5, the loan is 40/1.02 = 39.22, and the price is 10.78. More fluctuation, dearer option.
+??
+?? You write the value at a point of the tree for an American option. Which number is right?
+- The value of exercising now.
+- The average of the two values that follow, discounted.
++ The larger of the two.
+= The holder chooses what is better at this moment.
+??`,
+      traps: R`The risk-neutral probability is the true one :: It is the probability in an imaginary world where nobody asks for a reward for risk. The true probability is usually higher, because shareholders want such a reward.
+Delta stays the same for the whole life :: After every move a new small tree begins with a new delta. The basket must be adjusted, which is why traders speak of dynamic hedging.
+Two possible prices are nonsense, so the model is useless :: With 50 or 500 small steps there are many possible prices, and the result approaches the Black–Scholes–Merton value.`,
+      try: R`A share costs 40 and will cost 46 or 36 in three months. Interest for the three months is 1%. Price a call with exercise price 42 by copying, then check with the risk-neutral probability.
+++ Solution
+1. Payoffs 4 and 0. Delta: $\frac{4-0}{46-36}=0.4$.
+2. In the bad case $0.4\cdot36=14.40$. Loan today: $14.40/1.01=14.26$.
+3. Price: $0.4\cdot40-14.26=1.74$.
+4. Check: $\pi=\frac{40.40-36}{46-36}=0.44$, and $0.44\cdot4/1.01=1.74$.
+++`,
+      sum: R`1. With two possible prices, shares and a loan can copy an option exactly, and the option costs what the copy costs.
+2. Delta, the number of shares in the copy, is the difference of the option values divided by the difference of the share prices.
+3. The same price is the discounted average with the risk-neutral probability, at which the share earns the riskless rate.
+4. The true probability of a rise plays no part.
+5. Longer trees are solved from back to front, and for American options you take the larger of waiting and exercising at each point.`,
+      sym: R`\Delta | Delta: shares in the copy | How many shares move exactly like one option. In the first tree 0.5.
+\pi | Risk-neutral probability π | The probability with which the share earns exactly the bank rate. In the example 0.6. Not a forecast.
+u | Factor for a rise | The share price is multiplied by it in the good case. In the example 1.1.
+d | Factor for a fall | The share price is multiplied by it in the bad case. In the example 0.9.`,
+      viz: { optTree: root => KT.tools.walk(root, 'From the back to the front', 'Call with exercise price 100, probability 0.6 up and 0.4 down, interest 2% a year', [
+        ['The last column', 'After two years the share costs 121, 99 or 81. The call pays only at 121.', 'End: payoffs at 121 / 99 / 81', '21 / 0 / 0', 100],
+        ['The upper point', 'The share stands at 110. From here it goes to 121 or 99. Discounted average: (0.6 · 21 + 0.4 · 0) / 1.02.', 'After one year, share at 110', '12.35', 59],
+        ['The lower point', 'The share stands at 90. From here it goes to 99 or 81, and the call pays nothing in either case.', 'After one year, share at 90', '0.00', 0],
+        ['Today', 'Now one more small tree with the values 12.35 and 0: (0.6 · 12.35 + 0.4 · 0) / 1.02.', 'Today, share at 100', '7.27', 35],
+        ['And the copy?', 'Delta today is (12.35 − 0) / 20 = 0.62. If the share rises to 110, delta becomes 21 / 22 = 0.95, so you buy more shares with borrowed money. If it falls, you sell all of them. Every purchase is paid with the loan, never with new money of your own.', 'Delta today, then after a rise', '0.62 → 0.95', 45]]) }
+    },
+    greeks: {
+      before: R`- What a call costs and why it can be copied with shares: [the binomial tree](@options:binomial) or [the Black–Scholes–Merton model](@options:bsm).
+- The **slope** of a curve: by how much the height changes if you go one step to the right.`,
+      ask: R`A trader has **sold 1,000 calls** at 10.45 each (share 100, exercise price 100, one year, 5% interest, 20% volatility). The trader does not want to bet on the share. Tomorrow the share may cost 98 or 102.
+
+**What must the trader do today so that tomorrow does not matter, and which dangers remain?** Every Greek is the answer to one part of this question.`,
+      steps: R`### Step 1. Delta: how much does one call move?
+Put 101 instead of 100 into the formula: the call costs 11.10 instead of 10.45, about 0.64 more. This number is **delta**. If the share rises by 1, a thousand sold calls cost the trader about 637. A thousand *shares* would bring 1,000, so 637 shares bring exactly 637. The trader buys **637 shares**.
+
+### Step 2. Is that enough? Test it
+| Share tomorrow | 1,000 sold calls | 637 shares | Together |
+|---|---|---|---|
+| 98 | +1,236 | −1,274 | **−38** |
+| 100 | 0 | 0 | **0** |
+| 102 | −1,311 | +1,274 | **−37** |
+| 110 | −7,212 | +6,370 | **−842** |
+
+For a move of 2 the damage shrinks from 1,311 to 37. But something strange remains: the trader loses a little in **both** directions, and with a large move quite a lot. Why?
+
+### Step 3. Gamma: delta itself moves
+The price of the call is not a straight line. It bends upwards. At 102 delta is already 0.673 and no longer 0.637. The number that measures the change of delta is **gamma**, here 0.0188 per 1 of share price.
+%% Where the loss of 37 comes from
+\text{delta part: }0.637\cdot2=1.27 || What the straight line explains. The shares cover it.
+\text{gamma part: }\tfrac12\cdot0.0188\cdot2^2=0.038 || What the bend adds. The half appears because delta grows gradually: on the way it is on average only half as far as at the end.
+1{,}000\cdot0.038\approx38 || For all calls. This is the loss in the table.
+\text{for a move of 10: }\tfrac12\cdot0.0188\cdot10^2=0.94 || Five times the move, twenty-five times the damage, because the move is squared.
+%%
+<viz optGreek>
+
+### Step 4. Theta: why would anybody accept this?
+If the trader loses whenever something moves, where is the profit? In the quiet days. Each day without movement the call loses about **0.018** of its value, that is 18 for a thousand. This is **theta**. The seller earns it, the buyer pays it. So the business of the trader is: *collect 18 a day and pay for the movements.* With daily movements of about 1.4 both sides are equal.
+
+### Step 5. Vega and rho: the other two dangers
+The share does not move at all, but the market becomes nervous and calculates with a volatility of 21% instead of 20%. Now each call costs 10.83 instead of 10.45. The trader loses **375**, and the shares do not help. This sensitivity is **vega**. **Rho** does the same for the interest rate: one point more makes the call 0.53 dearer.
+
+### Step 6. All in one line
+$$\Delta V\approx \Delta\,\delta S+\tfrac12\Gamma\,(\delta S)^2+\Theta\,\delta t+\nu\,\delta\sigma+\rho\,\delta r$$
+Read it slowly: the change in value is the straight part, plus the bend, plus the time, plus the mood, plus the interest. Nothing more is in it than the steps you have just done.`,
+      check: R`?? Tomorrow the share stands at 102. What does the trader do to be safe again?
++ Buy about 36 more shares.
+- Sell about 36 shares.
+- Nothing, the hedge is finished.
+= Delta has risen from 0.637 to 0.673, so 673 shares are needed. The trader who sold options always buys after a rise and sells after a fall, which costs money each time.
+??
+?? You have *bought* a call and hedged it with shares sold short. What is good for you?
+- A quiet market.
++ Large movements, in whichever direction.
+- Falling volatility.
+= Your gamma is positive, so both directions bring a gain. You pay for it with theta on every quiet day.
+??
+?? Can gamma be removed by trading the share?
+- Yes, with a larger number of shares.
++ No, only with other options.
+- Yes, by trading more often.
+= A share is a straight line, so it has no bend. Only something that is itself bent can cancel a bend.
+??`,
+      traps: R`Delta-neutral means riskless :: Only for small moves of the share. Gamma, vega and time remain.
+Delta is the probability of ending in the money :: It is close to it, but not the same. In the example delta is 0.637 and the risk-neutral probability 0.560.
+Theta is a loss that good traders avoid :: It is the price of gamma. Whoever wants to gain from movement must pay for time.
+Vega is largest for short options :: Vega grows with the time to run. Gamma is the one that is largest shortly before the end, at the exercise price.`,
+      try: R`You own 200 puts with delta −0.40, gamma 0.05 and theta −0.02 a day. (a) How many shares do you need for a delta of zero? (b) The share jumps by 3 on the same day. What is your approximate result, including one day of theta?
+++ Solution
+1. Delta of the puts: $200\cdot(-0.40)=-80$. So buy 80 shares.
+2. After the hedge the straight part cancels.
+3. Gamma part: $200\cdot\tfrac12\cdot0.05\cdot3^2=45$.
+4. Theta: $200\cdot(-0.02)=-4$.
+5. Together about **+41**, and it would be the same for a fall by 3.
+++`,
+      sum: R`1. Each Greek says how much the option value changes if one input moves a little and all others stay the same.
+2. Delta is the number of shares that hedge one option, and it is right only for small moves.
+3. Gamma measures the bend: the buyer of options gains from it in both directions, the seller loses.
+4. Theta is the price of gamma, paid by the buyer for each day.
+5. Vega and rho measure the danger from volatility and interest, and shares cannot hedge them.`,
+      viz: { optGreek: root => KT.tools.curves(root, 'Why a straight hedge cannot cover a bent price', 'Call with exercise price 100, one year', { x: [80, 120, 'Share price'], y: [-5, 30, 'Price of the call'] }, [
+        ['Price of the call', S => bs(S), 'The curve', 'This is what one call costs at different share prices. It bends upwards.'],
+        ['Hedge: 0.637 shares', S => 10.4506 + .6368 * (S - 100), 'The straight line', 'The shares move along a straight line that touches the curve at 100. Near this point you can hardly see a difference.'],
+        ['What the seller loses', S => bs(S) - 10.4506 - .6368 * (S - 100), 'The gap', 'The distance between the two. It is zero at 100 and grows on both sides. This is gamma.'],
+        ['Price after half a year', S => bs(S, 100, .5), 'Time passes', 'The curve sinks from day to day. At 100 it has fallen from 10.45 to 6.89 after half a year. This is theta, the income of the seller.'],
+        ['Volatility 30%', S => bs(S, 100, 1, .3), 'The market becomes nervous', 'The whole curve rises, at 100 to 14.23, although the share has not moved. This is vega.']]) }
+    },
+    vol: {
+      before: R`- The Black–Scholes–Merton formula and its five inputs: share price, exercise price, time, interest rate, volatility.
+- **Standard deviation**: the typical distance of numbers from their average.
+- **Vega**: how much an option price changes when volatility rises by one point.`,
+      ask: R`A share costs 100. A call with exercise price 100 and one year to run is traded at **11.20**. Over the last weeks the share has fluctuated in a way that corresponds to 20% a year, and with 20% the formula gives only 10.45.
+
+**Is the option too dear, or does the market know something?** To answer, you need two different numbers that are both called volatility.`,
+      steps: R`### Step 1. Measure the past
+Six daily returns of another share, in percent: +1.0, −2.0, +1.5, −0.5, −1.0, +1.0. How strongly does it fluctuate?
+%% From six days to a yearly number
+1.0-2.0+1.5-0.5-1.0+1.0=0 || The average is zero, so each number is already its distance from the average.
+1+4+2.25+0.25+1+1=9.5 || Square each one, so that falls and rises both count, and add.
+\frac{9.5}{6-1}=1.90 || The average square. Divide by 5 instead of 6, because the average was estimated from the same data.
+\sqrt{1.90}=1.38 || Back from squares: a typical day moves by 1.38%.
+1.38\cdot\sqrt{252}=21.9 || From a day to a year with 252 trading days. The root appears because rises and falls partly cancel.
+%%
+This is the **historical volatility**: 21.9% a year. With six days it is very inaccurate. In practice one takes 30 to 250 days.
+
+### Step 2. Ask the market instead
+Now turn the formula around. We know the price, 11.20, and look for the volatility that gives it. There is no formula for this, but there is a simple way: guess, look, correct.
+%% Searching for the volatility
+\sigma=20\%:\ 10.45 || First guess. The price is 0.75 too low.
+\frac{0.75}{0.375}=2 || Vega says: one point more of volatility brings 0.375. So 2 points are missing.
+\sigma=22\%:\ 11.20 || Second guess. It fits.
+%%
+The **implied volatility** is 22%. This is what the price says about the coming year. The past said 20%.
+
+### Step 3. Read the difference
+Now you can answer the first question. The market expects 22% or is ready to pay for safety. Usually it is both: options are insurance, and insurance costs more than the average damage. For share indices the implied number has on average been a few points above what then happened. So 11.20 is not simply too dear. It is a bet with a price: a buyer who hedges earns only if the share fluctuates by *more than 22%*.
+
+### Step 4. Repeat it for other exercise prices
+Take options on the same share with the same date, but with other exercise prices. If the model were right, each would give 22%. In reality you find something like this:
+
+<viz optSmile>
+
+### Step 5. Why is the curve not flat?
+The formula assumes that log returns follow a bell curve. A bell curve practically excludes a crash. Buyers remember 1987 and 2008 and pay more for puts far below the price than the formula says. The only number in the formula that can absorb this surcharge is volatility. So the skew does not say that the share has several volatilities. It says **how the market corrects a model that is too simple.**`,
+      check: R`?? The implied volatility of an option is 30%, the share has fluctuated by 20% so far. What do you know for certain?
+- The option is too dear.
+- The share will fluctuate by 30%.
++ With 30% in the formula you get the market price.
+= Everything else is interpretation. The higher number may be a forecast, a premium for risk, or a coming event such as results.
+??
+?? A put with exercise price 80 has a higher implied volatility than one at 100. Is the put at 80 dearer in money?
++ No. It costs less money, but more than the formula with the lower volatility would say.
+- Yes, always.
+- They cost the same.
+= Implied volatility compares prices with the model. In money a put far below the share price is cheap, because it is rarely used.
+??
+?? The index volatility is 16% a year. How large is a typical daily move?
+- 0.06%
++ about 1%
+- 4%
+= Divide by the root of 252, which is about 16. So 16% a year is about 1% a day.
+??`,
+      traps: R`To get the yearly number, multiply by 252 :: Multiply by the *root* of 252, about 15.9. Variances add up over time, volatilities do not.
+Implied volatility is the best forecast :: It contains a forecast and a premium for risk, so on average it is too high.
+Call and put with the same exercise price have different implied volatilities :: Then put–call parity would be violated. If you find a difference, the dividend or the rate used is wrong.`,
+      try: R`A share costs 50. Its daily returns have a standard deviation of 1.5%. An at-the-money call for three months costs 2.60. Interest is zero. (a) What is the historical volatility? (b) Estimate the implied one with the rule of thumb $c\approx0.4\,S_0\,\sigma\sqrt T$.
+++ Solution
+1. Historical: $1.5\%\cdot\sqrt{252}=23.8\%$.
+2. $2.60=0.4\cdot50\cdot\sigma\cdot\sqrt{0.25}=10\,\sigma$.
+3. Implied: $\sigma=26\%$, about two points above the past.
+++`,
+      sum: R`1. Historical volatility is measured from past returns, and a daily number becomes a yearly one with the root of 252.
+2. Implied volatility is the number that makes the formula give the market price, and it is found by guessing and correcting.
+3. The implied number contains a forecast and a premium for risk, so it is usually above what then happens.
+4. Different exercise prices give different implied volatilities: a skew for shares, a smile for currencies.
+5. The smile shows where the bell curve of the model is wrong, above all in the case of a crash.`,
+      viz: { optSmile: root => KT.tools.curves(root, 'One share, many implied volatilities', 'Implied volatility in percent for options with the same date', { x: [70, 130, 'Exercise price (share at 100)'], y: [10, 40, 'Implied volatility, %'], zero: false }, [
+        ['What the model says', () => 22, 'The model', 'One share, one volatility. The line is flat at 22%.'],
+        ['Shares: skew', k => 22 - .22 * (k - 100) + .0022 * (k - 100) ** 2, 'What the share market says', 'Low exercise prices have higher volatilities: protection against a crash is in demand. The line falls to the right.'],
+        ['Currencies: smile', k => 22 + .011 * (k - 100) ** 2, 'What the currency market says', 'Here large moves in both directions are feared, so both ends rise.'],
+        ['Shares after a fall', k => 28 - .3 * (k - 100) + .0022 * (k - 100) ** 2, 'And in a crisis', 'The whole curve rises and becomes steeper. The curve is alive: traders draw it again every day.']]) }
+    },
+    exotics: {
+      before: R`- Payoffs of ordinary calls and puts, see [payoff and profit](@options:payoff).
+- The price of an option is a discounted average of its payoffs in the risk-neutral world.`,
+      ask: R`A share starts at 100. During the year it is recorded four times. We look at two possible years:
+
+| | Start | March | June | September | December |
+|---|---|---|---|---|---|
+| **Year A** (rough) | 100 | 88 | 104 | 96 | 116 |
+| **Year B** (smooth) | 100 | 106 | 112 | 118 | 104 |
+
+Seven contracts, all with an exercise price of 100, run through these two years. **Which contract pays how much, and why do they not agree which year was better?** If you can do this with two years, you can also do it with 100,000 simulated ones, and then you have their price.`,
+      steps: R`### Step 1. The ordinary call looks only at the end
+Year A: $116-100=16$. Year B: $104-100=4$. For this contract A was the better year, and what happened on the way does not matter.
+
+### Step 2. Change what is measured
+%% The same years, other measures
+\text{Asian A: }\frac{88+104+96+116}{4}=101\ \Rightarrow\ 1 || What counts is the average price. In the rough year it is hardly above 100.
+\text{Asian B: }\frac{106+112+118+104}{4}=110\ \Rightarrow\ 10 || The smooth year was high most of the time. Now B is better.
+\text{Lookback A: }116-88=28 || You may buy at the lowest price of the year, which was 88.
+\text{Lookback B: }104-100=4 || The lowest price was the start.
+\text{Digital: }10\text{ and }10 || Above 100 at the end, so the fixed amount is paid. How far above does not matter.
+%%
+
+### Step 3. Add a condition
+A **barrier** at 90. The *knock-out* call dies when the share touches it, the *knock-in* call only comes to life then.
+| Contract | Year A | Year B |
+|---|---|---|
+| Down-and-out call, barrier 90 | 0 (dead since March) | 4 |
+| Down-and-in call, barrier 90 | 16 | 0 (never born) |
+| **Sum** | **16** | **4** |
+
+Look at the sum: in both years it is exactly the ordinary call. This must be so in *every* year, because either the barrier is touched or it is not. So the two prices must also add up to the price of the ordinary call: $8.67+1.79\approx10.45$.
+
+### Step 4. From two years to a price
+<viz optExo>
+
+### Step 5. Understand a new contract
+For each contract you meet, ask three questions.
+1. **Only the end, or also the way?** If the way counts, you need simulation or a special formula.
+2. **How many things does it depend on?** With two shares the correlation becomes an input.
+3. **Can I build it from known pieces?** Then you know the price at once, as with knock-in and knock-out.`,
+      check: R`?? Why is the Asian call cheaper than the ordinary one, although it did better in year B?
+- Because it pays later.
++ Because an average fluctuates less than a single price, and options live from fluctuation.
+- Because the average is always below the last price.
+= Sometimes it brings more, sometimes less. Over all years the large payoffs are missing. In the example 5.78 instead of 10.45.
+??
+?? Volatility rises. What happens to an up-and-out call?
+- It always becomes dearer, like every option.
++ It may become cheaper, because the barrier is touched more often.
+- Nothing, the barrier protects it.
+= Two effects work against each other: larger gains, but also a greater chance of losing everything.
+??
+?? A chooser lets you decide after six months whether it is a call or a put. Compared with buying both (a straddle) it costs
+- the same.
+- more, because you can decide.
++ less, because in the end you keep only one of them.
+= The holder of the straddle keeps both rights until the end. In the example 13.85 against 16.02.
+??`,
+      traps: R`Exotic means dear :: Most exotics are *cheaper* than the ordinary option, because they contain an additional condition. That is why they are sold.
+A cheap knock-out is a bargain :: It dies exactly in the situations you often wanted it for. Read which paths have been cut off.
+If it can be priced, it can be hedged :: Close to a barrier delta jumps from one value to another. The calculated price then says little about the real costs of the hedge.`,
+      try: R`A third year: start 100, then 95, 89, 92, 98. What do the ordinary call, the Asian call, the lookback call, the digital (10) and the down-and-in **put** with barrier 90 pay? The exercise price is 100.
+++ Solution
+1. Ordinary call: the end is 98, so 0. Digital: 0.
+2. Average: $(95+89+92+98)/4=93.5$, so the Asian call pays 0.
+3. Lookback: lowest price 89, so $98-89=9$.
+4. The barrier 90 was touched in June (89), so the put is alive: $100-98=2$.
+++`,
+      sum: R`1. An exotic option changes at least one thing: what is measured, which condition applies, when one may act, or how many underlyings count.
+2. Averages make options cheaper, looking back makes them dearer, and additional conditions make them cheaper.
+3. A knock-in and a knock-out with the same data together are the ordinary option.
+4. Every contract that can be described can be priced by simulation: many paths, average payoff, discount.
+5. A calculated price is no promise that the contract can be hedged, especially close to a barrier.`,
+      terms: R`barrier | A price level. If the share touches it, the contract comes to life (knock-in) or ends (knock-out).
+simulation | Letting the computer draw very many random price paths and averaging what the contract pays.`,
+      viz: { optExo: root => { let p = null; const m = 60, runs = 2000; const sim = () => { let s = 7; const u = () => (s = (s * 16807) % 2147483647) / 2147483647, g = () => Math.sqrt(-2 * Math.log(u())) * Math.cos(2 * Math.PI * u()); const o = []; for (let i = 0; i < runs; i++) { let S = 100, a = 0, lo = 100; for (let j = 0; j < m; j++) { S *= Math.exp(.03 / m + .2 / Math.sqrt(m) * g()); a += S; lo = Math.min(lo, S); } o.push([max(S - 100, 0), max(a / m - 100, 0), S - lo, S > 100 ? 10 : 0, lo > 90 ? max(S - 100, 0) : 0]); } return o; };
+        const L = ['Ordinary call', 'Asian call', 'Lookback call', 'Digital, pays 10', 'Knock-out call, 90'], NN = [1, 10, 100, 2000];
+        KT.tools.stepper(root, 'More and more simulated years', 'Average payoff in today’s money, 60 observations a year', NN.map((n, i) => [`${n === 1 ? 'One simulated year' : n + ' simulated years'}`, ['A single year says nothing about the price. It is one ticket of a lottery.', 'Ten years already show an order, but it would look different with ten other years.', 'With a hundred years the averages come close to the prices of the list.', 'With two thousand years they are close to the calculated prices 10.45, 5.78, 17.22, 5.32 and 8.67. Small differences remain, because the computer looks only 60 times a year at the barrier and at the lowest price.'][i]]), (i, box) => { p = p || sim(); const n = NN[i], av = L.map((_, k) => p.slice(0, n).reduce((t, r) => t + r[k], 0) / n * .9512), M = max(...av, 1); box.innerHTML = `<div class="ls-walk">${L.map((l, k) => `<div class="${i === 3 ? 'on' : ''}"><span>${l}</span><i style="width:${av[k] / M * 100}%"></i><b>${av[k].toFixed(2)}</b></div>`).join('')}</div>`; }); } }
+    },
+    strategies: {
+      before: R`- The four basic positions and their diagrams, see [payoff and profit](@options:payoff).
+- Put–call parity helps, but is not required.`,
+      ask: R`You own a share that costs 100. You are worried about the coming year, but you do not want to sell. The option prices (one year, 5%, 20%) are:
+
+| Exercise price | Call | Put |
+|---|---|---|
+| 90 | 16.70 | 2.31 |
+| 100 | 10.45 | 5.57 |
+| 110 | 6.04 | 10.68 |
+
+**What can you do, what does it cost, and what do you give up?** From this one situation we build, step by step, all important strategies.`,
+      steps: R`### Step 1. The only technique you need
+A strategy is a sum. Write the result of each piece for some final prices and **add the lines**. As an example, share plus a put at 90:
+| Share at the end | Share | Put 90 (cost 2.31) | Together |
+|---|---|---|---|
+| 70 | −30 | +20 − 2.31 = +17.69 | **−12.31** |
+| 90 | −10 | −2.31 | **−12.31** |
+| 100 | 0 | −2.31 | **−2.31** |
+| 130 | +30 | −2.31 | **+27.69** |
+
+Below 90 the loss no longer grows. This is the **protective put**: insurance with a deductible of 10 and a premium of 2.31.
+
+### Step 2. Let somebody else pay the premium
+Sell a call at 110 in addition and receive 6.04. Now you have a **collar**.
+%% The collar
+6.04-2.31=3.73 || You receive more than you pay. This is income today.
+\text{worst case: }90-100+3.73=-6.27 || The share falls below 90, and you sell for 90 with your put.
+\text{best case: }110-100+3.73=+13.73 || The share rises above 110, and you must deliver for 110.
+%%
+You have exchanged the part above 110 for protection below 90. This is no gift: whoever buys your call gets the good years.
+
+<viz optStrat>
+
+### Step 3. Without the share: a view with a limit
+You do not own the share but expect a moderate rise. The call at 100 costs 10.45. Sell the call at 110 for 6.04, and the package costs only **4.41**. Above 110 the two calls cancel, so at most $10-4.41=5.59$ can be earned. This is the **bull spread**.
+
+### Step 4. A view without a direction
+Something will happen, but you do not know what. Buy call *and* put at 100: $10.45+5.57=16.02$. This **straddle** earns below 83.98 and above 116.02. In between you lose. So it is not enough that the share moves. It must move by **more than the market already expects and has priced**.
+
+### Step 5. Choose by opinion, not by name
+Ask two questions: do I expect the price to go up, down or nowhere? And do I expect more or less fluctuation than the market? The answer to both leads to the strategy. No strategy is better in itself. In each possible future another one wins.`,
+      check: R`?? You own the share and sell the call at 110 for 6.04 (covered call). The share falls to 60. What is your result?
+- +6.04
++ −33.96
+- 0, because the call protects you
+= The share loses 40, the premium remains: −40 + 6.04. A covered call lowers the loss a little, but it is no insurance.
+??
+?? The day after good company results the share has risen by 3%, and your straddle has lost value. Why?
+- The put is worth nothing now.
++ The large move was already in the price, and implied volatility has fallen.
+- A straddle only gains when prices fall.
+= Before results options are dear, because everyone expects a move. When the uncertainty is over, both options lose time value.
+??
+?? Buy one call at 90 and one at 110, sell two at 100. Cost 1.84. When does this butterfly bring the most?
++ If the share ends exactly at 100.
+- If the share moves far in one direction.
+- If the share ends at 90 or 110.
+= At 100 the call at 90 pays 10 and the others nothing: profit 8.16. At 90 and below, and at 110 and above, the payoff is zero.
+??`,
+      traps: R`A covered call is additional income without risk :: You sell the good years for cash and keep the bad ones. The payoff is that of a sold put.
+A zero-cost collar is free :: You pay with the gains above the upper limit.
+Selling options with a high chance of success is a safe business :: Many small gains and a rare very large loss. The high chance of success is already contained in the price.`,
+      try: R`Buy the put at 100 and sell the put at 90 (**bear spread**). (a) What does it cost? (b) Largest profit, largest loss, break-even? (c) Check with a final price of 94.
+++ Solution
+1. Cost: $5.57-2.31=3.26$.
+2. Below 90 the payoff is 10, so the largest profit is $10-3.26=6.74$. The largest loss is 3.26, at 100 and above.
+3. Break-even: $100-3.26=96.74$.
+4. At 94: the put at 100 pays 6, the other nothing: $6-3.26=+2.74$.
+++`,
+      sum: R`1. Every strategy is a sum: add the results of the pieces at each final price.
+2. A protective put is insurance, a covered call sells the good years, and a collar does both.
+3. Spreads limit cost and gain, so they fit moderate opinions.
+4. Straddles and strangles bet on the size of the move, and it must be larger than the market expects.
+5. No strategy is best in itself: choose the one that expresses your opinion and whose loss you can bear.`,
+      viz: { optStrat: root => KT.tools.curves(root, 'From the share to the collar', 'Profit compared with a share price of 100', { x: [60, 140, 'Share price at expiration'], y: [-40, 40, 'Profit'] }, [
+        ['Share alone', S => S - 100, 'Where you start', 'Every 1 up is a gain of 1, every 1 down a loss of 1.'],
+        ['With a put at 90', S => S - 100 + max(90 - S, 0) - 2.31, 'Protective put', 'The loss stops at 12.31. On the right you are always 2.31 below the share alone: this is the premium.'],
+        ['With a sold call at 110', S => S - 100 - max(S - 110, 0) + 6.04, 'Covered call', 'On the left 6.04 better than the share alone, on the right the gain stops at 16.04.'],
+        ['Collar 90/110', S => S - 100 + max(90 - S, 0) - 2.31 - max(S - 110, 0) + 6.04, 'Both together', 'Floor at −6.27, ceiling at +13.73. The future has become a corridor.'],
+        ['Straddle at 100', S => Math.abs(S - 100) - 16.02, 'For comparison: a bet on movement', 'The straddle needs no share. It earns only outside 83.98 and 116.02.']]) }
+    },
+  });
+})();

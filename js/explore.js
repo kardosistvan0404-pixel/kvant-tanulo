@@ -41,7 +41,7 @@
     L.forEach(l => { const m = /^([1-8]) :: (.*)/.exec(l); if (m) { c = +m[1]; o[c] = m[2]; } else o[c] = ((o[c] || '') + '\n' + l); });
     Object.keys(o).forEach(i => { o[i] = o[i].trim(); });
   });
-  // elméleti modul szétbontása: ground = „From the ground up”, intro = „In detail” eleje, parts = a többi alcím
+  // modul szövegének bontása: ground = „From the ground up”, intro = „In detail” eleje, parts = a többi alcím
   X.split = x => {
     const o = { ground: '', intro: '', parts: [] };
     ('\n' + x).split(/\n(?=## )/).forEach(p => {
@@ -132,9 +132,9 @@
   // az oldalon belüli (#szakasz) hivatkozások az eredeti fejezet megfelelő szakaszára visznek
   const localLinks = (el, id) => el.querySelectorAll('a[href^="#"]').forEach(a => { const h = a.getAttribute('href'); if (!h.startsWith('#/') && h.length > 1) a.setAttribute('href', chUrl(id, h.slice(1))); });
   function theoryPart(el, ref, idx) {
-    const [f, k] = ref.split(':'), F = KT.theoryFams[f], m = F.mods[k], S = X.split(m.x), g = KT.theoryGloss(ref, KT.symRule);
+    const [f, k] = ref.split(':'), m = KT.theoryGet(ref), S = X.split(KT.theoryFams[f].mods[k].x), g = KT.theoryGloss(ref, KT.symRule);
     el.dataset.gscope = KT.glossary.scope(ref, g); KT.glossary.setLocal(g);
-    el.innerHTML = md(idx.map(i => i < 0 ? [S.ground, S.intro].filter(Boolean).join('\n\n') : S.parts[i]).join('\n\n')); KT.theoryDress(el, { ...m, F });
+    el.innerHTML = md(idx.map(i => i < 0 ? [m.front || S.ground, S.intro, m.tail].filter(Boolean).join('\n\n') : S.parts[i]).join('\n\n')); KT.theoryDress(el, m); if (idx[0] < 0 && m.guided) el.classList.add('gd');
   }
 
   // ---- témaoldal

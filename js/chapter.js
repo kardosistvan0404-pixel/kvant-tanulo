@@ -124,6 +124,19 @@
       const go = i => { at = i; show(i, plot); cap.innerHTML = `<b>${i + 1}. ${frames[i][0]}</b><p>${frames[i][1]}</p>`; KT.renderMath(cap); KT.glossary.decorateTerms(cap); D.forEach((d, k) => { d.className = k === i ? 'on' : k < i ? 'was' : ''; }); back.disabled = !i; next.disabled = i === frames.length - 1; };
       D.forEach((d, i) => d.addEventListener('click', () => go(i))); back.addEventListener('click', () => go(at - 1)); next.addEventListener('click', () => go(at + 1)); go(0);
     },
+    // lépésenként egymásra épülő görbék: ax = { x: [tól, ig, felirat], y: [...], vline }, C = [[név, f(x), cím, magyarázat]]
+    curves(root, title, note, ax, C) {
+      const { draw, linspace, stepper, C1, C2, C3, C4, MUTED, n0 } = KT.tools, col = [C1, C2, C4, C3 || MUTED, MUTED], X = linspace(ax.x[0], ax.x[1], 160);
+      stepper(root, title, note, C.map(c => [c[2], c[3]]), (i, box) => {
+        const S = C.slice(0, i + 1).map((c, k) => ({ c, k })).filter(({ c, k }) => c[1] && (!c[4] || k === i || c[4] !== 'only'));
+        draw(box, { height: 250, x: { domain: [ax.x[0], ax.x[1]], label: ax.x[2], format: ax.fx || n0 }, y: { domain: [ax.y[0], ax.y[1]], label: ax.y[2], format: ax.fy || n0 },
+          legend: S.map(({ c, k }) => ({ label: c[0], color: col[k % 5] })), series: [...(ax.zero === false ? [] : [{ type: 'line', data: [[ax.x[0], 0], [ax.x[1], 0]], color: MUTED, width: 1 }]), ...S.map(({ c, k }) => ({ type: 'line', data: X.map(x => [x, c[1](x)]).filter(p => isFinite(p[1]) && p[1] >= ax.y[0] && p[1] <= ax.y[1]), color: col[k % 5], width: k === i ? 3 : 2 })), ...(ax.vline ? [{ type: 'vline', value: ax.vline, color: MUTED }] : [])] });
+      });
+    },
+    // lépésenként épülő számolás vagy folyamat: R = [[cím, magyarázat, felirat, érték, sáv (0–100, elhagyható)]]
+    walk(root, title, note, R) {
+      KT.tools.stepper(root, title, note, R.map(r => [r[0], r[1]]), (i, box) => { box.innerHTML = `<div class="ls-walk">${R.slice(0, i + 1).map((r, k) => `<div class="${k === i ? 'on' : ''}"><span>${r[2]}</span>${r[4] === undefined ? '' : `<i style="width:${r[4]}%"></i>`}<b>${r[3]}</b></div>`).join('')}</div>`; });
+    },
     // vízszintes sávok; off = a sáv kezdete, w = szélessége a teljes szélesség százalékában
     bars: rows => `<div class="hbars">${rows.map(r => `<div class="hbar"><span>${r.label}</span><div class="hb-t"><i style="margin-left:${r.off || 0}%;width:${Math.max(0, r.w)}%;background:${r.color}"></i></div><span class="hb-v">${r.text}</span></div>`).join('')}</div>`,
     // számtáblázat az ábra helyére; hot = a kiemelt sorok sorszáma
@@ -180,13 +193,14 @@
     const tail = [['qa', 'Sample answers'], ['calc', 'Worked problems'], ['test', 'Test'], ['sum', 'Summary']].filter(([k]) => k !== 'calc' || o.probs);
     const lesson = o.lesson && KT.theoryHtml && KT.theoryHtml(o.id);  // a lecke maga a 0. szakasz
     const deep = !lesson && KT.theoryHtml ? KT.theoryHtml(o.id) : '';  // részletes elmélet a 0. szakasz után (js/theory.js)
+    const deepT = KT.theoryRefs && KT.theoryRefs(o.id).every(r => { const m = KT.theoryGet(r); return !m || m.guided || m.lesson; }) ? 'The lesson step by step' : 'Theory in detail';
     let i = o.secs.length;
     return `<section class="hero"><p class="hero-kicker">${o.kicker}</p><h1>${o.title}</h1><p class="hero-lead">${o.lead}</p>
       ${o.tex ? `<div class="hero-formula">$$${o.tex}$$${o.legend ? `<div class="hero-legend">${o.legend.map(([c, t]) => `<span><i class="${c}-bg"></i>${t}</span>`).join('')}</div>` : ''}</div>` : ''}
       <ol class="story">${o.story.map(([id, svg, t, s], k) => `<li><a href="#${id}"><svg viewBox="0 0 120 64" aria-hidden="true">${svg}</svg><b>${k + 1}. ${t}</b><span>${s}</span></a></li>`).join('')}</ol></section>
-    <nav class="chips" aria-label="Sections">${o.secs.slice(0, 1).concat(deep ? [['theory-detail', 'Theory in detail']] : [], o.secs.slice(1), tail).map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav>
+    <nav class="chips" aria-label="Sections">${o.secs.slice(0, 1).concat(deep ? [['theory-detail', deepT]] : [], o.secs.slice(1), tail).map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav>
     <p class="hint">Tip: hover over a symbol in a formula or a term with a dotted underline to see its definition. On a phone, tap it.</p>
-    ${o.secs.map(([id, , h, body], k) => sec(id, k, h, k === 0 && lesson ? lesson : fill(body)) + (k === 0 && deep ? sec('theory-detail', '+', 'Theory in detail', deep) : '')).join('\n')}
+    ${o.secs.map(([id, , h, body], k) => sec(id, k, h, k === 0 && lesson ? lesson : fill(body)) + (k === 0 && deep ? sec('theory-detail', '+', deepT, deep) : '')).join('\n')}
     ${sec('qa', i++, 'Theory questions with sample answers', `<p>Answer in your own words first, then open the sample answer. A good answer has four parts: <b>definition, reason, example, limitation.</b></p>
       <div class="qa-list">${o.qa.map(qaCard).join('')}</div>`)}
     ${o.probs ? sec('calc', i++, o.probTitle || (o.level === 'III' ? 'Constructed response problems' : 'Worked problems'), `<p>${o.probIntro || (o.level === 'III' ? 'At Level III about half of the points come from written answers. Write yours first: do exactly what the command word asks (calculate, determine, justify, discuss), show the calculation, and give one clear reason. The solution shows what earns the points.' : 'Solve each problem on paper first. The solution shows every step and ends with an interpretation.')}</p>

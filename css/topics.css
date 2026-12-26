@@ -411,3 +411,8 @@ ol.steps { grid-template-columns: minmax(0, 1fr); }
 .deftip-up { margin-top: 7px; padding-top: 6px; border-top: 1px dashed var(--border); font-size: 13px; color: var(--text-secondary); } .deftip-up i { display: block; font-style: normal; font-weight: 600; color: var(--text-primary); }
 @media (max-width: 640px) { .ls-der li { grid-template-columns: minmax(0, 1fr); } .ls-cap { min-height: 13em; } .ls-nav { flex-wrap: wrap; justify-content: center; } .ls-dots { order: -1; width: 100%; justify-content: center; } }
 .ls-bars { min-height: 200px; display: grid; align-content: center; }
+
+.th-b h5 { margin: 22px 0 4px; font-size: 1.02em; font-weight: 700; }
+.x-th.gd { border-left: 4px solid var(--accent); padding-left: 18px; }
+.ls-walk { min-height: 190px; display: grid; align-content: center; gap: 8px; } .ls-walk > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-1); }
+.ls-walk > div.on { border-color: var(--accent); background: var(--surface-2); } .ls-walk i { grid-column: 1 / -1; order: 3; height: 7px; border-radius: 4px; background: var(--accent); min-width: 2px; }
