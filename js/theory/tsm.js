@@ -233,7 +233,7 @@ You own a ten-year bond and are afraid of rising rates. So you sell something th
 **What does "hedged" mean?** Not without risk, but with *chosen* risk. If a trader buys the seven-year bond, sells the five- and ten-year ones, and level and slope cancel out, precisely the bet remains that was intended: seven years are too cheap in comparison. A good hedge removes everything except your opinion.
 
 ## Step 1: DV01-neutral
-$$F^{hedge}=F\cdot\frac{DV01}{DV01^{hedge}}$$
+$$F^{\text{hedge}}=F\cdot\frac{\text{DV01}}{\text{DV01}^{\text{hedge}}}$$
 A position of 100 million with a DV01 of 0.080 per 100 is hedged with a bond of DV01 0.050: sell 160 million. Assumption: both yields move by the *same* number of basis points. For different maturities or nominal against real yields this is wrong.
 
 ## Step 2: several points of the curve
@@ -249,7 +249,7 @@ Liability with key rate 01s of 20 (5 years) and 60 (10 years), in thousands. Bon
 
 ## Step 3: regression hedge
 Measure how the two yields actually move together:
-$$\Delta y_t=\alpha+\beta\,\Delta x_t+\varepsilon_t,\qquad F^{x}=F^{y}\,\frac{DV01^{y}}{DV01^{x}}\,\beta$$
+$$\Delta y_t=\alpha+\beta\,\Delta x_t+\varepsilon_t,\qquad F^{x}=F^{y}\,\frac{\text{DV01}^{y}}{\text{DV01}^{x}}\,\beta$$
 If the real yield rises by 0.65 basis points for each basis point of the nominal one, only 65% of the DV01-neutral quantity is needed. The standard deviation of the residuals, multiplied by the DV01, is the **daily risk that remains**: e.g. 2.1 basis points × 80,000 = 168,000 per day. From it one judges whether the trade is worthwhile.
 
 **With two variables:** hedge a 20-year bond with 10 and 30 years: $\Delta y_{20}=\beta_{10}\Delta y_{10}+\beta_{30}\Delta y_{30}+\varepsilon$. The coefficients say what share of the DV01 goes to which bond.

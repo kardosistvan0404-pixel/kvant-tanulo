@@ -134,7 +134,7 @@
   function theoryPart(el, ref, idx) {
     const [f, k] = ref.split(':'), m = KT.theoryGet(ref), S = X.split(KT.theoryFams[f].mods[k].x), g = KT.theoryGloss(ref, KT.symRule);
     el.dataset.gscope = KT.glossary.scope(ref, g); KT.glossary.setLocal(g);
-    el.innerHTML = md(idx.map(i => i < 0 ? [m.front || S.ground, S.intro, m.tail].filter(Boolean).join('\n\n') : S.parts[i]).join('\n\n')); KT.theoryDress(el, m); if (idx[0] < 0 && m.guided) el.classList.add('gd');
+    el.innerHTML = md(idx.map(i => i < 0 ? [m.front || S.ground, m.body ? m.body(S.intro) : S.intro, m.tail].filter(Boolean).join('\n\n') : S.parts[i]).join('\n\n')); KT.theoryDress(el, m, idx[0] < 0 ? g : null); if (idx[0] < 0 && m.guided) el.classList.add('gd');
   }
 
   // ---- témaoldal

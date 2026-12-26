@@ -20,7 +20,7 @@
   KT.theory = (fam, o) => { FAM[fam] = o; };
   KT.theoryMap = {};
   const list = id => (KT.theoryMap[id] || '').split(/\s+/).filter(Boolean);
-  const LES = {}, GUIDED = new Set('options derivs'.split(' ')), rows = (t, n) => (t || '').split('\n').filter(l => l.trim()).map(l => { const p = l.split(' | '); return [...p.slice(0, n - 1), p.slice(n - 1).join(' | ')].map(x => x.trim()); });
+  const LES = {}, GUIDED = new Set('options derivs tsm ts'.split(' ')), rows = (t, n) => (t || '').split('\n').filter(l => l.trim()).map(l => { const p = l.split(' | '); return [...p.slice(0, n - 1), p.slice(n - 1).join(' | ')].map(x => x.trim()); });
   KT.lessons = (fam, o) => { LES[fam] = o; };
   // a modul a köré írt leckével együtt: front (a lépésekig), body (részletek), tail (ellenőrzéstől)
   const get = ref => {
@@ -29,8 +29,8 @@
     const S = KT.explore.split(m.x), part = (h, t) => t ? `## ${h}\n${t.trim()}\n` : '';
     o.front = part('Before you start', g.before) + '\n' + part('The question', g.ask) + '\n' + part('The idea in everyday words', g.idea || S.ground) + '\n' + part('Step by step', g.steps);
     o.tail = part('Stop and check', g.check) + '\n' + part('Where people get stuck', g.traps) + '\n' + part('Now do it yourself', g.try) + '\n' + part('The lesson in five sentences', g.sum);
-    o.x = [o.front, '## The full picture', 'You now have the core of the subject. This part collects everything around it: exact definitions, further kinds, rules and special cases. On a first reading you may jump to **Stop and check** and come back here afterwards.', S.intro, ...S.parts.map(p => p.replace(/^## /, '### ')), o.tail].join('\n\n');
-    o.sym = rows(g.sym, 3).concat(m.sym || []); o.terms = rows(g.terms, 2).concat(m.terms || []); o.viz = { ...F.viz, ...g.viz }; o.parts = { ...m.parts, ...g.parts }; o.guided = true;
+    o.body = t => t ? `<full>\n${t}\n</full>` : ''; o.x = [o.front, '## The full picture', 'You now have the core of the subject. This part collects everything around it: exact definitions, further kinds, rules and special cases. On a first reading you may jump to **Stop and check** and come back here afterwards.', o.body([S.intro, ...S.parts.map(p => p.replace(/^## /, '### '))].join('\n\n')), o.tail].join('\n\n');
+    o.lsym = rows(g.sym, 3); o.terms = rows(g.terms, 2).concat(m.terms || []); o.viz = { ...F.viz, ...g.viz }; o.parts = { ...m.parts, ...g.parts }; o.guided = true;
     return o;
   };
   KT.theoryGet = get;
@@ -73,7 +73,7 @@
     let i = 0;
     const take = test => { const a = []; while (i < L.length && test(L[i])) a.push(L[i++]); return a; };
     const until = mark => { const a = []; i++; while (i < L.length && L[i].trim() !== mark) a.push(L[i++]); i++; return a.join('\n'); };
-    const special = l => /^(#{2,3} |- |\d+\. |\||> |!! |\+\+ |%% |\?\? |<viz |\$\$)/.test(l) || / :: /.test(l);
+    const special = l => /^(#{2,3} |- |\d+\. |\||> |!! |\+\+ |%% |\?\? |<viz |<\/?full>|\$\$)/.test(l) || / :: /.test(l);
     while (i < L.length) {
       const l = L[i];
       if (!l.trim()) { i++; continue; }
@@ -82,6 +82,7 @@
       else if (l.startsWith('++ ')) out.push(`<details class="derive"><summary>${inline(l.slice(3))}</summary>${md(until('++'))}</details>`);
       else if (l.startsWith('%% ')) { const t = inline(l.slice(3)), r = until('%%').split('\n').filter(x => x.trim()).map(x => { const k = x.indexOf(' || '); return `<li><div class="ls-m">$$${x.slice(0, k).replace(/&/g, '&amp;').replace(/</g, '&lt;')}$$</div><div class="ls-what">${inline(x.slice(k + 4))}</div></li>`; }); out.push(`<div class="ls-der"><b>${t}</b><ol>${r.join('')}</ol></div>`); }
       else if (l.startsWith('?? ')) { const a = until('??').split('\n').filter(x => x.trim()), o = a.filter(x => /^[+-] /.test(x)); out.push(`<div class="ls-chk" data-ok="${o.findIndex(x => x[0] === '+')}"><p><b>Stop and check.</b> ${inline(l.slice(3))}</p><div class="case-o">${o.map(x => `<button type="button">${inline(x.slice(2))}</button>`).join('')}</div><div class="case-w" hidden><p>${inline(a.filter(x => x.startsWith('= ')).map(x => x.slice(2)).join(' '))}</p></div></div>`); }
+      else if (/^<\/?full>$/.test(l)) { out.push(l[1] === '/' ? '</div>' : '<div class="ls-full">'); i++; }
       else if (/^<viz /.test(l)) { out.push(l.replace(/<viz ([\w-]+)>/, '<div class="viz" id="viz-$1"></div>')); i++; }
       else if (l.startsWith('$$')) { const a = [l]; i++; if (!/\$\$\s*$/.test(l.slice(2))) while (i < L.length) { a.push(L[i]); if (/\$\$\s*$/.test(L[i++])) break; } out.push(`<div class="th-f">${a.join('\n').trim().slice(2, -2).split(/,?\s*\\qquad/).map(x => inline(`$$${x}$$`)).join('')}</div>`); }
       else if (l.startsWith('|')) {
@@ -119,14 +120,22 @@
     const m = get(ref), pre = `th${m.f}${m.k}`.replace(/\W/g, ''), defs = {}, symbols = [], seen = new Set();
     // a modul és a család saját jelei után a js/syms/th.js közös táblái, a szűkebb azonosító előbb
     const T = KT.symTable || {}, id = `th:${m.f}:${m.k}`, common = Object.keys(T).filter(k => k === id || (k.endsWith('*') && k.startsWith('th:') && id.startsWith(k.slice(0, -1)))).sort((a, b) => b.length - a.length).flatMap(k => T[k]);
-    (m.sym || []).concat(m.F.sym || [], common).forEach(([t, name, text], i) => { if (seen.has(String(t))) return; seen.add(String(t)); defs[pre + i] = [name, text]; symbols.push((m.lesson ? KT.symLoose : sym)([t, pre + i])); });
+    (m.sym || []).concat(m.F.sym || [], common).forEach(([t, name, text], i) => { if (seen.has(String(t))) return; seen.add(String(t)); defs[pre + i] = [name, text]; const y = (m.lesson ? KT.symLoose : sym)([t, pre + i]); y[2] = String(t); symbols.push(y); });
     Object.entries(m.parts || {}).forEach(([k, d]) => { defs[pre + k] = d; });
     const terms = (m.terms || []).map(t => t.length === 2 ? [t[0], t[0][0].toUpperCase() + t[0].slice(1), t[1]] : t).sort((a, b) => b[0].length - a[0].length);
-    return { lang: 'en', defs, symbols, terms, pre, strict: true };
+    const g = { lang: 'en', defs, symbols, terms, pre, strict: true };
+    // a lecke saját jelei csak a lecke írt részeiben érvényesek, a modul régebbi szövegében (.ls-full) nem
+    if (m.lsym && m.lsym.length) {
+      const own = new Set(m.lsym.map(x => x[0])), base = symbols.filter(x => !own.has(x[2]));
+      m.lsym.forEach(([, name, text], i) => { defs[`${pre}L${i}`] = [name, text]; });
+      g.lesson = { ...g, symbols: m.lsym.map(([t], i) => sym([t, `${pre}L${i}`])).concat(base) };
+    }
+    return g;
   };
   // képletek, fogalmak, ábrák és megálló kérdések életre keltése a már beállított készlettel
-  KT.theoryDress = (el, m) => {
-    const V = m.viz || m.F.viz || {}; KT.renderMath(el); if (m.terms) KT.glossary.decorateTerms(el);
+  KT.theoryDress = (el, m, g) => {
+    const V = m.viz || m.F.viz || {}; if (g && g.lesson) { el.querySelectorAll('.ls-full').forEach(b => KT.renderMath(b)); KT.glossary.setLocal(g.lesson); }
+    KT.renderMath(el); if (m.terms) KT.glossary.decorateTerms(el);
     Object.keys(V).forEach(k => { const v = el.querySelector('#viz-' + k); if (v) V[k](v, KT.tools); });
     el.querySelectorAll('.ls-chk').forEach(q => { const B = [...q.querySelectorAll('button')], ok = +q.dataset.ok, w = q.querySelector('.case-w');
       B.forEach((b, i) => b.addEventListener('click', () => {
@@ -140,7 +149,7 @@
     c.querySelectorAll('.th').forEach(el => {
       const m = get(el.dataset.th), g = KT.theoryGloss(el.dataset.th, sym);
       Object.assign(glossary.defs, g.defs);
-      KT.glossary.setLocal(g); KT.theoryDress(el, m);
+      KT.glossary.setLocal(g); KT.theoryDress(el, m, g);
     });
     KT.glossary.setLocal(glossary);
     const go = KT.theoryGoal && c.querySelector(`.th[data-th="${KT.theoryGoal}"]`); KT.theoryGoal = null;
