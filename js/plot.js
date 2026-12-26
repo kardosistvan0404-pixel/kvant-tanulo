@@ -265,9 +265,12 @@
     const host = el; el = explainTarget(host);
     const base = inEn(el) ? 'Where do the numbers come from? Step by step' : 'Hogyan jön ki? Lépésről lépésre';
     if (el !== host && !title) title = base + (el.dataset.title ? ` <span class="calc-of">(${el.dataset.title})</span>` : '');
+    // az újraszámolás után a nyitva lévő hasonlatok nyitva maradnak
+    const open = [...el.querySelectorAll('.calc li')].map(x => !!x.querySelector('.pic.on'));
     el.innerHTML = `<details class="calc" ${el.dataset.open === '0' ? '' : 'open'}><summary>${title || base}</summary><ol>${steps.map(([txt, f]) =>
       `<li><div class="calc-t">${inl(txt)}</div>${f ? `<div class="calc-f">${tex(f, true)}</div>` : ''}</li>`).join('')}</ol></details>`;
     const d = el.querySelector('details'); d.addEventListener('toggle', () => { el.dataset.open = d.open ? '1' : '0'; });
+    if (KT.wirePictures) { KT.wirePictures(el); el.querySelectorAll('.calc li').forEach((x, i) => { const c = open[i] && x.querySelector('.calc-f .pic:not(.on) .pic-c'); if (c) c.click(); }); }
   }
   // százalék LaTeX-ben: 0.0512 -> 5{,}12\%
   const pTex = (v, d = 2) => fmtTex(v * 100, d) + '\\%';

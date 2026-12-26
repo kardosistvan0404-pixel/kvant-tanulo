@@ -529,3 +529,27 @@ The higher the ladder (duration) and the more people stand on it (leverage), the
 @@ safety-first | How far from the edge?
 You are walking along a cliff. $R_L$ is the edge below which you must not fall. $E(R)-R_L$ is **how far away from it you walk**, $\sigma$ how much you stagger. Choose the path on which the distance is largest in staggering steps. The most beautiful view is not the question here, only the smallest chance of falling.
 
+@@ score-sum | A check-up with several measurements
+A doctor takes weight, pulse, blood pressure and two more readings, turns each into **points** and adds them up. A reading that says more about the illness gets a bigger multiplier. No single reading decides, and the total is compared with a **line drawn from past patients**. A company is examined the same way: each ratio is one reading, the number in front of it says how much it counts. Where it stops: the multipliers were learned on yesterday's patients, so a very different kind of firm may be judged wrongly.
+
+@@ jarque-bera | Two ways to spot a badly built bell
+You hold a bell against the light. First you check whether it **leans** to one side, then whether its **top and rim** are too thick. Each fault gives penalty points, squared so that left and right faults cannot cancel. The number of observations multiplies the total: a small lean on five coins means nothing, the same lean on five thousand is a real fault. A perfect normal bell scores about zero.
+
+@@ rsi | Who won more of the last rounds?
+Two arm wrestlers, Up and Down, have fought a series of rounds. If Up won everything, the score is 100; if Down won everything, it is 0; equal strength gives 50. The formula only turns the ratio of the two strengths into a **scale from 0 to 100**. A very high score says that Up has been winning for a while and may be tired. It is not a promise that he loses the next round.
+
+@@ psa | The new estate where people start moving out slowly
+In the first months after moving in almost nobody leaves. Each month a few more do, and after **30 months** the pace settles. The standard curve draws exactly this. The score says how your estate compares: **100** means people leave at the standard pace, 200 means twice as fast. The month number stops growing at 30, because from then on the pace is flat.
+
+@@ switches | Forty light switches on the wall
+Each candidate variable is a switch: on (in the model) or off (left out). One switch gives 2 patterns, two give 4, three give 8. Every new switch **doubles** the number of patterns, so forty switches already give about a million times a million. Nobody can try them all, which is why we need a method that finds a good pattern without testing each one.
+
+@@ futures-quote | A thermometer that is read upside down
+The price is written as 100 minus the rate. When the rate climbs, the quoted number **falls** by the same amount, like the empty part of a glass when you pour water in. Traders do this so that the contract behaves like a bond: buy it when you expect rates to fall. The quote is only a label, not an amount of money you pay.
+
+@@ maturity-adj | The longer the walk, the better the raincoat
+On a walk of one year you can hardly be caught by a change of weather. On a five-year walk there is time for clouds to gather: the borrower need not default, it is enough that the **sky gets darker** (a downgrade). So the capital is stretched with each year beyond 2.5. The slope $b$ is steepest for the best borrowers: they still have a long way to fall, while a weak one is already standing in the rain.
+
+@@ repeat-sales | Guessing the price of each day from trips of different length
+One friend travelled on Monday and Tuesday and paid 26 in total, another only on Tuesday. Nobody noted the price of a single day, but from **enough trips that overlap** you can work out each day. Houses are the same: every pair of purchase and sale gives only the total growth of the years in between. Many overlapping pairs together reveal the growth of every single year.
+

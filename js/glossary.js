@@ -123,7 +123,7 @@
   // összetett kulcsok a közös szótárhoz: n.név, u.műveleti jel, x.általános jel, i.index, l.felső határ, d./h./b./w. + egy saját jel kulcsa
   function common(key) {
     const c = key[0], r = key.slice(2), D = KT.dict;
-    if (c === 'n') return D.names[r]; if (c === 'u') return D.syms[r].slice(1); if (c === 'x') return D.soft[r];
+    if (c === 'p') return KT.pictures && KT.pictures.d[r]; if (c === 'n') return D.names[r]; if (c === 'u') return D.syms[r].slice(1); if (c === 'x') return D.soft[r];
     if (c === 'i') return r === 't' || r === 's' ? [`Index ${r}: time`, `The small ${r} shows the date or the period to which the value belongs.`] : [`Index ${r}`, `The small ${r} is a running number: it shows which element of the list is meant.`];
     if (c === 'c') return [`Case ${r}`, `One of the alternatives which the text compares, called ${r}.`]; if (c === 's') return [`Label: ${D.labels[r] || r}`, 'This is not a quantity but a word: it shows which value is meant.'];
     if (c === 'l') return [`Upper limit ${r}`, `The last value of the running number: the adding (or multiplying) ends at ${r}.`];

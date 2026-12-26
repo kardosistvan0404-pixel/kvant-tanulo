@@ -167,7 +167,7 @@ CDS contracts all have the same standard coupon, as if every seat cost 5. But th
 The risk of a company is sold in two shops: as a bond and as an insurance (CDS). It ought to cost the same. If the insurance is **cheaper** than the risk pays in the bond, you buy both and seem to earn for nothing. But the first shop only sells for cash, and in a crisis nobody has cash: then the gap stays open.
 
 @@ merton | The owner of the house with a mortgage
-The house is worth $V$, the debt is $D$. On the last day the owner decides: is the house worth more, they repay and **keep the rest** $V-D$. Is it worth less, they leave the key on the table and go. So the owner holds nothing but an *option to buy the house for the price of the debt*. And the bank has the house, minus this option.
+The house is worth $V$, the debt is $D$. On the last day the owner decides: if the house is worth more, they repay and **keep the rest** $V-D$. If it is worth less, they leave the key on the table and go. So the owner holds nothing but an *option to buy the house for the price of the debt*. And the bank has the house, minus this option.
 
 @@ merton-d | How many storm waves to the top of the dike?
 The dike is the debt $D$, the land behind it the value of the firm. $\ln(V/D)$ is **how high the land lies above the water**, and $\sigma_V\sqrt T$ is the height of a typical wave until then. The quotient says: how many typical waves would it take? 1 is frightening, 5 is comfortable. This is the distance to default.

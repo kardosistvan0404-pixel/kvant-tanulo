@@ -1245,7 +1245,7 @@ Your tree gives 102 but the market pays only 101. So you add **the same small ex
 Take the expected interest as a rope stretched out straight. The **risk premium** pulls it upwards, evenly ($\lambda T$). **Convexity** pulls it down, at first hardly at all and later ever more strongly ($\sigma^2T^2$). So a curve can rise in the middle and hang down at the end, without anybody expecting falling rates.
 
 @@ breakeven-move | How far may the ship sway before the ticket is lost?
-With gamma you earn from movement, and every day costs a little rent. **Exactly at a movement of $\sigma$ the two cancel.** Is it calmer, you have paid rent for nothing. Is it wilder, you win. That is the reason why option traders ask first how much it moves, not where to.
+With gamma you earn from movement, and every day costs a little rent. **Exactly at a movement of $\sigma$ the two cancel.** Is it calmer, you have paid rent for nothing. If it is wilder, you win. That is the reason why option traders ask first how much it moves, not where to.
 
 @@ vol-shape | Does a big dog jump further than a small one?
 With $\gamma=0$ interest moves by the same number of points, whether it is at 1 or at 10. With $\gamma=1$ it moves by the same **percentage**: at 10 ten times as far. With $\frac12$ in between. The choice decides whether interest can become negative and how the volatility smile looks. The market itself switches between the two.
