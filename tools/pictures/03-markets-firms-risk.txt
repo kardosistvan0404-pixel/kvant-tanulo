@@ -1,0 +1,531 @@
+@@ mr-mc | One more slice of cake
+The first slice is a joy, the fifth makes you ill. Do not ask "was the cake good on the whole?" but only about **the next slice**: does it bring more than it costs? As long as yes, go on. Where the two are equal, stop. A firm bakes in the same way: one more unit, as long as it brings in (MR) more than it costs (MC).
+
+@@ elasticity | An elastic band and a rope
+Pull the price by 1%. How far does the quantity follow? With an elastic band (holiday flights) it gives way a lot, with a rope (insulin) hardly at all. Everything is measured in per cent, so that you can compare **aeroplanes with apples** without getting lost in units.
+
+@@ lerner | How firmly are the customers tied?
+The kiosk at the beach can take 4 for water, the one between ten others only 1. The mark-up is large where customers **cannot run away** ($|\varepsilon|$ small). With a perfect escape route ($\varepsilon$ infinite) nothing is left of it, and the price is just the cost.
+
+@@ shutdown | The taxi on a bad evening
+The taxi has been paid for, whether it drives or not. If a trip brings at least **the petrol**, you drive: every trip helps to pay off a little of the car. If it does not even bring the petrol, you stay at home. And if it never pays for the car as well, you do not buy another one. That is the difference between short and long run.
+
+@@ debt-dynamics | Running up a moving staircase
+You stand on a staircase that runs down against you with the speed $r$ (interest). Your own legs, growth $g$, carry you up. If $g$ is faster, you get up even without effort. If $r$ is faster, you need an extra effort, **the primary surplus** $pb$, just to stay in the same place.
+
+@@ multiplier | A banknote goes round the village
+The mayor pays the carpenter 100. The carpenter puts something aside, pays taxes, and spends the rest at the baker's, who does the same at the smith's. Every time **a part gets lost** (savings, tax). Add up all the stations: $1+c+c^2+\dots=\frac1{1-c}$. The more leaks there are, the sooner the banknote stops.
+
+@@ taylor | The thermostat of the economy
+The heating has a basic setting ($r^*+\pi$). If it is **too warm** (inflation above the target), it turns down more strongly than the temperature has risen. If the house is empty (output gap), it turns down as well. The 0.5 says how nervously the thermostat reacts. A good one does not overshoot, and everybody in the house knows how it will behave.
+
+@@ bop | A household's book
+If you have spent more than you earned, you have either **borrowed** or sold something. There is no third way. It is the same for a country: a deficit in goods must be found again as money coming in from abroad. The two sides are one and the same event, seen from the shop and from the bank.
+
+@@ twin-deficits | A bucket with three taps
+A country imports more than it exports exactly if, at home, more is spent than saved. $S-I$ is what private people have left over, $T-G$ what the state has left over. If both are negative, somebody must pour in from outside. So you cannot repair the **trade tap** alone, as long as the others are leaking.
+
+@@ marshall-lerner | A sale that has to be worth it
+You lower your prices by 10%. This only brings more money if customers buy **clearly more**. For a country both sides count together: foreigners buy more of ours ($\varepsilon_X$), we buy less of theirs ($\varepsilon_M$). If the two together are above 1, the devaluation helps. In the first months old contracts apply, and it gets worse at first: this is the J.
+
+@@ balance-sheet | A flat and its history
+You own a flat worth 300 with a mortgage of 200. So 100 belongs to you. Left: **what is there**. Right: **who it belongs to**. If the value changes by 10, it is entirely *your* part that changes, because the bank still wants its 200. That is why the smaller your part, the more strongly it swings.
+
+@@ ccc | How long is the baker without his money?
+On Monday flour arrives, on Tuesday the bread is on the shelf (DOH), and the café pays only at the end of the month (DSO). In all this time the baker has to bridge the gap. But he also pays the miller only after two weeks (DPO), so for this long **the miller** bridges it. What is left are the days that he must finance himself.
+
+@@ npv | All coins on one table
+Coins from different years look equally large, but they are not worth the same. Take each one down to today, and only then lay them on one table. The coins you give go to the left, those you get to the right. NPV is what lies **more on the right side**. If it is positive, you have become richer at this moment, even if no coin has arrived yet.
+
+@@ real-option | A cinema ticket that you may return
+A project in which you may still say no tomorrow is worth more than one in which you may not. The calculation of the NPV acts as if you walked through the film **with your eyes shut** until the end. The option adds the value of the open eyes: go, wait, or enlarge the hall if there is a queue.
+
+@@ wacc | A mixed drink for two guests
+The firm is fed from two bottles: owners who demand much ($r_e$) and lenders who demand little ($r_d$), who also bring a tax voucher $(1-t)$. How "strong" is the mixture? Each bottle counts **according to how much of it is in the glass**, at today's market value and not at the price on the old label.
+
+@@ mm-tax | A pizza with three eaters
+Cutting a pizza in more slices does not make it larger (Modigliani and Miller). But a third person is sitting at the table: the **tax office**. If you take more debt, its slice becomes smaller by $tD$, and more is left for the other two. If you overdo it, the pizza falls on the floor: costs of distress.
+
+@@ mm-re | The second seat on the tandem
+Behind you sits somebody who only ever pedals a fixed amount ($r_d$). The faster the tandem goes, the more of it is thanks to you, and when it stops you alone fall over. The more such passengers ($D/E$), the more the owners want for it. So cheap debt makes equity **dearer**, and this eats up the advantage again.
+
+@@ basic-eps | How many eat with us?
+The cake is the profit. First the guests with a reservation (preferred shares) get theirs. The rest is divided among those at the table. And if somebody came only in July, he **counts as half a guest**: hence the weighted average number of shares.
+
+@@ inventory | The larder
+What was there at the beginning, plus what you bought, must be either **eaten or still there** at the end. You do not need to watch anybody eating: counting twice is enough. This also shows the trick: whoever counts too much at the end seems to have eaten less, and the profit looks better.
+
+@@ turnover | How often is the fridge emptied?
+If you eat 520 yoghurts a year and there are usually 10 in the fridge, everything has been replaced 52 times: once a week. High turnover: fresh goods and little money in the fridge. **Too high**: you will soon stand before an empty shelf. Too low: something at the back is going off.
+
+@@ fcff | What is left in the till for all who gave money?
+Begin with profit and undo the bookkeeper's tricks: add back what was written off **on paper only** (depreciation), take away what was really spent on machines and stocks. Add the interest again, because the lenders also count as "all". Whatever line you start from (NI, EBIT, EBITDA, CFO), it is the same till, only entered through another door.
+
+@@ fcfe | And what is left for the owners?
+From the common till the lenders take their interest first. Then new loans come in, or old ones are repaid. What lies there now could be **carried home by the owners** without the business suffering. Whether they really do it is another question: this is the difference between FCFE and the dividend.
+
+@@ asset-age | A candle that burns evenly
+A candle burns down 1 cm an hour. 3 cm are missing: it has been burning for three hours. 7 cm are left: seven more to go. Gross cost is the new candle, accumulated depreciation **what is missing**, the annual amount the speed. A firm with only short candle ends will soon have to buy a lot of new ones.
+
+@@ deferred-tax | A promise to the tax office
+Today you pay less than the bill really says, because the tax rules let you write off your machine faster. This is not a gift but a **bill for later** (DTL). The other way round, a DTA is a voucher. The expense in the income statement is what was paid today, plus the new promises, minus the new vouchers.
+
+@@ pension-pbo | A jar for every former employee
+You have promised to pay each of them something every month for life. How much would have to be in the jar **today** for this? That is the PBO. You look into the jar: there is less in it than there should be, so the plan is underfunded. If interest falls, the promise becomes heavier, because the money in the jar will work less for you.
+
+@@ accruals | Profit on paper and money in the pocket
+A friend says: "I earned 3,000 this month." You ask: "And how much of it have you **got**?" "500, the rest is promised." The accrual ratio measures how much of the profit is a promise. Promises are not a lie. But the more of the profit consists of them, the more often it is followed by disappointment.
+
+@@ dupont | Why does the bakery earn well?
+Three levers: **how much is left per roll** (margin), **how many rolls go over the counter per oven** (turnover), and **how much of the oven is borrowed** (leverage). A jeweller lives from the first, a supermarket from the second, a bank from the third. The same ROE can be healthy or dangerous, depending on which lever made it. The long version also splits the margin into tax, interest and operations.
+
+@@ sust-growth | Seed from your own harvest
+A farmer eats a part of the grain and sows the rest ($b$). Each sown sack yields $ROE$ more. So his field grows by $b\cdot ROE$ a year **without borrowing seed**. Whoever wants to grow faster must eat less, get better seed, or go to the neighbour.
+
+@@ price-index | A shopping trolley and a trick with the divisor
+You push the same trolley to the till each day and note the price. If a manufacturer now turns one large packet into two small ones, or an item is exchanged, the price of the trolley would jump **although nothing happened**. So the divisor $D$ is adjusted in such a way that the number is the same directly before and after.
+
+@@ margin-call | A boat with borrowed ballast
+You buy with a part of your own money (IM) and the rest from the broker. If the price falls, only **your** part shrinks. When your part of the whole is only MM, the broker calls. The formula asks: at what price is that? It is the price at which the loan makes up exactly $1-MM$ of the value.
+
+@@ hhi | Who does the talking at the table?
+Five people talk equally much, or one talks 80% of the time. The *number of people* does not tell you which. Square the shares of talking and add them up: **the loud ones count far more** than the quiet ones. 1 divided by this sum says: it is *as if* that many people were talking equally.
+
+@@ sales-split | A bakery's day in two factors
+"More sales" says nothing yet. More rolls or dearer rolls? A growing town or customers taken from the neighbour? Split the number, and the question becomes answerable: **price × quantity** from inside, **market × share** from outside. Prices can be raised quickly, customers won back only slowly.
+
+@@ op-leverage | A theatre and a street musician
+The theatre pays for hall and actors, whether 50 or 500 people come. Each additional ticket is almost pure profit, and each empty seat hurts. The street musician has no costs and no jumps. The more of the costs are **fixed**, the more strongly profit swings with sales. DFL does the same with the interest, and both levers multiply.
+
+@@ roic | How much milk per euro of cow?
+Not how much milk, but how much milk **compared with what the cow cost**. And that is not enough either: the money for the cow could have earned something elsewhere (WACC). Only what goes beyond this is real gain: the difference times the size of the herd. A large herd of mediocre cows makes the farmer poorer although milk is flowing.
+
+@@ mispricing | Is the clock wrong or is it me?
+Your watch shows ten past, the church clock five past. You believe that the church clock is wrong. But the difference has two parts: **its error and yours**. Before you bet on it, you should ask which one is more likely, because thousands of people set the church clock and only you your own watch.
+
+@@ ev | Buying a house with the mortgage
+What does the whole house cost? What you pay to the owner, plus the mortgage that you **take over**, minus the money that is still in the drawer and will belong to you. Only this number can be compared with the rent, because the rent comes from the whole house and not only from the owner's part.
+
+@@ gordon | A tree that bears a little more each year
+Next year it gives $D_1$, and every year $g$ more. You want $r$ for waiting. The tree already gives you $g$ of it by growing, so the **fruit** need only bring $r-g$, and the price is $D_1/(r-g)$. If the two are close together, the price jumps at the slightest change, like a pencil standing on its tip.
+
+@@ pvgo | A café and a plan on the wall
+What would the café be worth if it stayed for ever as it is today? $E_1/r$. The rest of the price is paid for the **plan on the wall**: new branches that do not exist yet. If someone pays 80 for the café and 50 of it is for the plan, they should have a good look at the plan.
+
+@@ multistage | A child and an adult
+A child grows quickly, but nobody expects it to grow by 8 cm a year at the age of forty. So you first follow **each year of childhood** one by one, and then comes the adult for whom one formula is enough. Do not forget: the value of the adult is measured on the 18th birthday and has to be brought back to today.
+
+@@ h-model | A car that rolls to a stop
+The car does not brake sharply but slows down evenly from $g_S$ to $g_L$. How far does it get during this time? Exactly as far as if it had driven **half the time at full speed**. That is where $H$ comes from, half the length of the slowing-down. The first term is the normal journey, the second the extra distance.
+
+@@ justified-multiple | How much for a cow that gives a litre?
+"This cow costs 15 times her daily milk." Is that much? It depends on how much of the milk is **sold instead of being fed to the calves** ($1-b$), how quickly she gives more ($g$), and how risky she is ($r$). A multiple is a valuation in shorthand: the same Gordon tree, only divided by profit, book value or sales.
+
+@@ hwm | Pay only for new summits
+A mountain guide is paid per metre, but only for heights that you have **never reached before**. If you go down 200 metres and up again, that costs nothing. Without this rule he would get rich by leading you up and down the same hill. The $\max(0,\cdot)$ says: he never has to pay anything back either.
+
+@@ gross-net | A bucket with holes on the way home
+At the well the bucket is full. On the way one hole is for the annual fee, one for the profit share, one for costs, and one for the money that lies about unused. At home only what is **still in it** counts. Two people can talk about the same well and mean quite different amounts.
+
+@@ dpi-tvpi | An apple tree that you share
+DPI: the apples you **have already eaten**, per euro paid. RVPI: the apples that somebody says are still hanging on the tree. TVPI: both together. As long as the tree is young, almost everything is an estimate. Old hands say: you cannot eat RVPI.
+
+@@ pme | Two travellers with the same timetable
+Your money goes into the fund on certain days and comes back on others. Let a twin put the **same amounts on the same days** into the index. At the end you compare purses. Only this comparison is fair, because the twin did not have a better entry date, only another vehicle. Above 1: the fund was the better vehicle.
+
+@@ irr | The speed at which everything comes out even
+Several cars start at different times and should all arrive together. At what common speed does this work out? The IRR is this speed: the one interest rate at which money in and money back **cancel exactly**. It says nothing about how much money was driving, and it silently assumes that you could go on driving at this speed after every stop.
+
+@@ rab | The landlord of a bridge
+There is only one bridge, so an authority sets the toll. The owner may cover his costs, replace what wears out, and earn a **fair interest on the money that is in the bridge** (RAB). So he cannot get rich by raising prices, only by building in more money or being cheaper than expected.
+
+@@ dscr | How often would the wage cover the rent?
+Your wage is 1,500, the rent 1,000: 1.5 times. The 0.5 is your **cushion** for a bad month. A lender does not ask how rich you are but how much can go wrong before you can no longer pay. A toll road with fixed income may do with 1.2, a hotel needs more.
+
+@@ tree-harvest | When do you cut a tree?
+A young tree puts on 10% wood a year, an old one only 2%. As long as it grows **faster than money in the bank**, let it stand: it is the better savings account. When it becomes slower, cut it. And since the next tree needs the place, you cut a little earlier still.
+
+@@ cap-rate | How many years of rent does the house cost?
+A cap rate of 5% means: 20 years of rent. A buyer accepts little rent today (low cap rate) if the rent is **safe and growing**. If interest rises by one point, the same rent suddenly costs only 16.7 years. The house has not changed a brick and is worth a sixth less.
+
+@@ utility | A hotel with stars and noise
+You choose a room: comfort gives stars ($E(R)$), noise takes some away ($\frac12A\sigma^2$). How many? This depends on **how lightly you sleep** ($A$). The same room can be a bargain for one and unbearable for another. The utility is the number of stars of a completely quiet room that you would find just as good.
+
+@@ two-asset-mean | Pouring two teas together
+Half a cup of strong tea and half a cup of weak tea give something exactly in the middle. Returns mix without a surprise. The surprise comes with the second formula, the one for risk: there the mixture can be **calmer than either of its parts**.
+
+@@ cal | A dimmer between sofa and roller coaster
+On the left the sofa ($R_f$), on the right the roller coaster ($P$). By mixing you can stop **anywhere in between**, and with borrowed money even beyond. How much more fun you get for one more unit of shaking is the slope. If there is a better roller coaster, everybody changes to it, and only then sets their own dimmer.
+
+@@ merton-share | How much chilli into the soup?
+It tastes better with it ($E(R_P)-R_f$ in the numerator). It burns ($\sigma_P^2$ in the denominator, squared, because twice the chilli burns much more than twice as much). And how sensitive is your tongue ($A$)? The best amount is **benefit per burning, divided by sensitivity**. A little off costs hardly anything, twice too much spoils the soup.
+
+@@ risk-contribution | Who makes the noise in the orchestra?
+Not the one who plays loudest, but the one who plays loudly **at the same time as all the others**. So each player's part is weight times their joint movement with the whole. The parts add up exactly to the total volume. Often the drum has 10% of the seats and makes 60% of the noise.
+
+@@ capm | You are not paid for carrying a stone needlessly
+On the building site you are paid for the weight that **has to be carried**. Whoever puts a stone into their own rucksack as well does not get more for it. $R_f$ is the basic wage, $\beta_i$ how many units of necessary load you carry, and the bracket the pay per unit. Risk that you could have spread away is the needless stone.
+
+@@ beta | The dinghy behind the ship
+The market is the ship, your share the dinghy on a rope. If the ship goes 1 metre up on the wave, does the dinghy go up by 0.5 or by 2? This is beta. Even a dinghy that jumps about wildly **by itself** can have a small beta: then its jumping has little to do with the ship ($\rho$ small).
+
+@@ sharpe | Fun per bump
+Two roads lead over the mountains. One goes higher, but it is full of potholes. Divide the height gained (above the car park, $R_f$) by the bumps, and you have a fair comparison: **height per bump**. The Sortino version counts only the bumps that go downwards, because nobody complains about being thrown up.
+
+@@ treynor | Pay per necessary kilo
+Like Sharpe, but only the load counts that **remains when you travel with many others** (beta). It suits a fund that is one of many in a large portfolio. If it is your only one, you feel every bump, and Sharpe is the right question.
+
+@@ jensen-alpha | Was it the tailwind?
+A cyclist is fast. You calculate: with this wind ($\beta_p$) anybody would have reached 30. He reached 32. The **2 that are left over** are his legs. If there is a wind you have forgotten in the calculation, you will take it for legs, and this happens all the time.
+
+@@ m2 | Two singers at the same volume
+One sings louder and therefore seems better. Turn both to the **same volume** (the market's risk) and listen again. $M^2$ is the return the fund would have had if it had been diluted or strengthened to the volatility of the market. The ranking is the same as with Sharpe, but the answer is in per cent and everybody understands it.
+
+@@ prospect | The second scoop of ice cream
+The first scoop makes you very happy, the tenth hardly any more: $x^{0.88}$ becomes flatter and flatter. And if a scoop falls **on the ground**, it hurts about twice as much as a new one would please you. So people do not measure what they have, but what has changed since a moment ago.
+
+@@ twr | A relay race
+Every runner has a stretch, and each stretch counts equally, however much money was on the baton. Multiply the factors of all stretches. So the manager is not to blame if the investor **came at a bad time**. That is why it is the right measure for the manager and the wrong one for the investor's purse.
+
+@@ brinson | Who won the match: the coach or the players?
+**Allocation**: the coach put more people on the side where it was going well. **Selection**: the players on a side were better than their opponents. **Interaction**: many good players on just this side. Added up, it is exactly the difference in the result, and nobody can claim the same goal twice.
+
+@@ appraisal-ratio | How sure is the shot?
+Extra return per unit of **extra** wobbling. Somebody who lands 1% ahead every year is better than someone who is once 20 ahead and once 15 behind. It measures not how far but *how reliably* a person hits. Above 0.5 over many years is very good, and very rare.
+
+@@ terp | Water into the wine
+You have $N$ glasses of wine at $P$ and add $n$ glasses of a weaker one at $S$. Pour everything together: what is a glass worth now? The price falls on the day, **but you have lost nothing** if you took your share of the new glasses. Whoever neither takes nor sells their right is the only one who is left with diluted wine.
+
+@@ equity-return-parts | Four sources of a river
+Dividends flow every year. Earnings grow. The number of shares falls through buybacks, so your piece becomes larger. And finally people pay more or less for each unit of profit. The first three are **water**, the last is the mood of the weather. Over 30 years water decides, over one year almost only the mood.
+
+@@ payout-cover | Is the pocket money covered by the wage?
+You give your children 100 a month. If you earn 200, it is covered twice. If you earn 80, you will soon be **going to the savings account**. A dividend that is more than the profit, or more than the free cash, is no sign of generosity but a question: how much longer?
+
+@@ residual-income | The cow must first earn her stable
+You already have the cow ($B_0$). What is she worth beyond that? Only what she gives **more than the money for her would have earned elsewhere** ($r\cdot B$). If she gives exactly this, she is worth what she cost, however much milk that is. All these surpluses, taken down to today, are added to the price of the cow.
+
+@@ ri-persistence | How long does a recipe stay secret?
+A baker earns more than others thanks to a secret recipe. Every year some of his lead is copied, and the share $\omega$ remains. $\omega=0$: tomorrow everybody knows it. $\omega=1$: it stays a secret for ever. The formula adds up the **shrinking advantage** to one amount, just like Gordon with negative growth.
+
+@@ mva | What has the cook made out of the ingredients?
+Ingredients for 100 went in, the meal is worth 180 to the guests. The cook has created 80. If the meal is worth less than the ingredients, he should **not cook more of it**, however much is being eaten.
+
+@@ factor-model | A recipe for returns
+Every dish can be broken down into a few basic flavours: salt (market), sour (size), sweet (value), hot (momentum). $b$ says **how much of each is in it**, $F$ how well this flavour went down this year. What cannot be explained by any flavour is $\varepsilon$, or, if it comes back year after year, the cook's own touch $\alpha$.
+
+@@ zscore | Is 1.80 m tall?
+For a class of eight-year-olds yes, for basketball players no. A number only starts to speak when you know the **average and the usual spread of the group**. How many "usual spreads" is it away from the middle? So apples and pears can be put into one ranking.
+
+@@ cobb-douglas | A bakery: ovens, bakers and the recipe
+More ovens ($K$) help, but without more bakers the tenth oven stands idle. More bakers ($L$) help, but they get in each other's way. A better recipe ($A$) makes **everybody faster at the same time**, and it does not wear out. That is why in the long run it is always the recipe that decides how rich a country becomes.
+
+@@ gdp-shares | A dog on the lead of its owner
+In the long run share prices cannot run faster than profits, nor profits faster than the economy. In between the dog runs ahead or falls behind (profit share, P/E). If someone promises you that the dog will run away from its owner **for ever**, the lead has been forgotten.
+
+@@ combined-ratio | An umbrella lender on a rainy island
+Of 100 euros collected, how much goes on ruined umbrellas and how much on the shop? If the two together are 97, 3 are left **from insurance itself**. At 103 the shop loses money on every umbrella and lives only on the interest that the money earns while it waits.
+
+@@ capex-share | Who gets new shoes in the family?
+One child has 20% of the family's shoes and gets 50% of the new ones. So the family expects much of this child. A ratio above 1: the firm is **feeding this division**. Compare it with the profits: if the child that never wins anything is always the one who gets new shoes, ask why.
+
+@@ financed-emissions | Whose smoke is it?
+Ten friends share a car. Whoever owns a tenth of it is counted for a tenth of the exhaust. A bank or fund that holds 5% of a company's whole financing (EV) **is credited with 5% of its emissions**. If the value of the company rises, the share falls, although not a gram less was blown into the air.
+
+@@ synergy-premium | Two families move in together
+Together they save one rent: 1,000. But one family only agrees if it is paid 700 in advance. So the other gains 300, **if the saving really comes**. The premium is paid at once and is certain, the synergy comes later and is a hope. This is why buyers so often end up with nothing.
+
+@@ dloc | The passenger's seat
+The driver decides where to go. A passenger has the same seat but no steering wheel. If somebody pays 25% more for the driver's seat, then the passenger's seat is worth 20% less, not 25%: **up and down are measured from different floors**, hence $1-\frac1{1+p}$.
+
+@@ dcf-property | Ten years of rent and a sale
+You buy, live on the rent for $n$ years and then sell. Each rent is taken down to today. The sale price is estimated in shorthand: next year's rent divided by the yield that **buyers will want then**. Often more than half of the value lies in this one guess. So look at it first.
+
+@@ ltv | How much water in front of the lifeboat?
+If the price of the house falls, first the owner's part gets wet, then the bank's. LTV says how high the bank is sitting. The debt yield asks the same without any estimated house price: **if I had to take over the house tomorrow, what would it bring me for my money?**
+
+@@ ffo | A house does not rust like a car
+The bookkeeper writes off the house every year as if it were melting. In reality it often gains. So one adds the depreciation back (FFO), and a one-off sale does not count, because you cannot sell the same house twice. AFFO is stricter: **the new roof does cost real money** and is deducted.
+
+@@ etf-creation | A sorting machine for change
+Bring exactly the right set of coins and you get a banknote, or bring the note and get the coins. If the note were worth more on the street than the coins, somebody would stand at the machine **all day long** and change. That is why the two prices stay close together, without anybody watching over it.
+
+@@ holding-cost | A taxi or your own car
+The taxi costs something for getting in and out (round trip), but nothing in between. Your own car costs little per trip but something **every month**. For one trip the taxi is better, for years the car. In just this way you choose between a future and a fund, depending on how long you want to stay.
+
+@@ merger-arb | A wedding with a small doubt
+The present for the wedding is agreed: 50. Today the share costs 48. If the wedding takes place, you gain 2. If it is called off, the price falls to 35. So you read from the price **how likely the guests think it is**. The strategy wins small amounts very often and from time to time loses one large one: an insurer for weddings.
+
+@@ var-normal | How high must the dike be?
+On 99 of 100 days the water should stay below the crest. $\sigma$ is how rough the sea usually is, $z_\alpha$ **how many ordinary wave heights** you build up. The mean lowers the crest a little. VaR says nothing at all about what happens on the hundredth day, only that it is the hundredth.
+
+@@ es | How deep is the water behind the dike?
+VaR is the height of the dike. ES asks: **if it does overflow, how deep will the water be on average?** Two villages can have dikes of equal height, and in one people get wet feet, in the other the church tower is under water. The integral simply averages all the days that are worse than the limit.
+
+@@ lvar | The way out of the full theatre
+You know what your seat is worth. But if everybody wants to get out at the same time, you also have to **pay at the door**: half the spread, and in a panic the door is narrower than usual ($k\sigma_s$). The value on paper and the value outside the theatre are two different numbers.
+
+@@ var-aggregation | Many small waves become one
+Each risk factor throws its own wave. If they all came at the same moment, you would simply add them up. In reality some come later, some run against each other: $\rho$. So you square, add up **with the correlations in between**, and take the root. FRTB does this in two storeys: first within a group, then between groups.
+
+@@ se-quantile | Measuring where hardly anybody lives
+In the middle of town you meet somebody at every corner and can say exactly where the middle is. At the outskirts there are few houses ($f(q)$ small), and **the border could just as well be a kilometre further**. The further out the quantile, the less certain it is, and no formula replaces the missing neighbours.
+
+@@ cond-stress | If it is snowing in one valley
+You have a report from one valley only: a metre of snow. What about the next one? You use how similarly they have behaved so far ($\Sigma_{os}$) and how unusual a metre is there ($\Sigma_{ss}^{-1}$). In this way a complete picture grows out of one shock, instead of the assumption that **everywhere else the sun is shining**.
+
+@@ mahalanobis | How strange is this combination?
+2 metres tall: rare. 50 kilos: not unusual. But 2 metres **and** 50 kilos? Each by itself is possible, together it is hardly ever seen. An ordinary ruler does not notice this. $\Sigma^{-1}$ stretches the ruler in the directions in which things usually go together, so that breaking a habit counts as far away.
+
+@@ walk-forward | Practising with old weather reports
+You want to test your forecasting rule honestly. So you cover up all pages **after today**, make a forecast, turn over one page, compare, and go on. As soon as you have looked ahead even once, the test shows how well you can read, not how well you can forecast.
+
+@@ macro-dcf | Three surcharges on the bill
+Every payment in the future is made smaller for three reasons: waiting (real rate $l$), money that will buy less (inflation $\theta$), and the possibility that it does not come at all or comes just when you need it least ($\rho$). News moves prices because it changes **one of these three or the payment itself**. Ask each time: which one?
+
+@@ sdf | An umbrella that is only worth something in the rain
+A thing that brings money in bad times, when everybody is short, is worth more than its average says. You accept a poor return for it, like for an insurance. One that brings money when everybody has plenty must offer more. The covariance with $m$, **the hunger of the times**, says which of the two it is.
+
+@@ breakeven-inflation | Two contracts for the same rent
+One rent is fixed, the other rises with prices. The difference between them tells you what people **expect** of inflation, plus a small extra for the peace of mind of not having to worry about it. So the number is not a pure forecast, just as the price of an insurance is not the pure expected damage.
+
+@@ active-return | The wrong bus that was faster
+Everybody takes line 7 (benchmark). You get off now and then and change ($\Delta w$). Whether you were clever is shown by **the difference in arrival times** and not by how fast the bus was. And since you can only be in one bus, every "more here" is a "less there": the deviations add up to zero.
+
+@@ fundamental-law | A casino with a small advantage
+The casino wins only a little more often than it loses (IC is small). But it plays **thousands of games** (BR), and so it is rich at the end of the year. A single bet at the same odds would be gambling. With the root, because luck averages out only slowly. TC says how much of your good ideas you are really allowed to put into practice.
+
+@@ optimal-active-risk | How far from the path?
+Someone who knows the forest well (high IR) may leave the path a long way, someone who knows little should stay near it. And whoever is **easily frightened** ($\lambda$) stays closer still. The nice thing: if the detours are chance of a different kind from the path, their qualities add up like the sides of a right-angled triangle.
+
+@@ risk-premia-sum | A price made of small steps
+Money for a day in a safe place brings $r$. Now tie it up for longer: plus something. Give it to somebody less reliable: plus something. Make it impossible to get out quickly: plus something. Each step upstairs is paid. If somebody offers you the view from the fourth floor for the price of the first, **one of the steps is missing**, and you should look for it.
+
+@@ singer-terhaar | Half island, half mainland
+On an island prices follow local fish alone, on the mainland the world market. Most places lie in between: $w$ is **how well the bridge works**. Fully connected: only the risk that it shares with the world is paid ($\rho$). Cut off: all of its risk. The mixture of the two, plus something for bad access, is the premium.
+
+@@ black-litterman | A navigation system and a local
+The navigation system (market weights) has a sensible opinion about every road. A local tells you: "The bridge is closed, **I am fairly sure**." You do not throw the system away. You shift the route, more strongly the surer the local is ($\Omega$ small) and the less you trust the system ($\tau$ large). Where he has said nothing, almost everything stays as it was.
+
+@@ after-tax | A silent partner
+The tax office is a partner who pays nothing in and takes a share. If it comes **every year**, it also takes away the money that would have earned money later: $1+r(1-t)$. If it comes only **at the end**, its part has worked for you until then. This is like a loan without interest, and after 30 years it makes a surprisingly large difference.
+
+@@ bond-return-parts | What a flat brings in a year
+Rent (coupon). The contract is a year shorter, and shorter contracts cost more (roll-down). The market has changed (yield change). Now and then a tenant does not pay (credit loss). And if the flat is abroad, the exchange rate. Add up **with the right signs**, and there is no mystery left in the return.
+
+@@ leverage-return | Borrowed sails
+You sail with your own sail and rent a second one for $r_B$. If the wind brings $r_I$, the second sail brings **the difference** on top. If the wind is weaker than the rent, it costs you every day. A larger sail does not make a better sailor. It makes every wind stronger, also the wrong one.
+
+@@ fund-pacing | A garden with a seed subscription
+Every year the gardener calls part of the seed you have promised ($RC$ of what is still open). What is planted grows by $G$, and later you harvest a growing share of it ($RD$). At first money only goes out, then the beds are full, and at the end the garden empties itself. The equation is nothing but the **stock of plants**: old + growth + sown − harvested.
+
+@@ overcommit | An airline sells more tickets than seats
+It knows that a few never turn up. In the same way funds never call everything, and never at once. So you promise more than you have, in order not to fly half empty. That goes well until **one day everybody turns up at the same time**, and that is usually the day on which your other money is worth least as well.
+
+@@ spending-need | Three holes in the pot
+You take out a spoonful each year ($s$). Prices nibble at it ($\pi$). The cook wants a wage ($c$). And perhaps the family grows. If the pot should still be **as full for the grandchildren** as today, it must fill up by all of that every year. It is multiplied rather than added, because each hole is drilled into what the others have left.
+
+@@ impl-shortfall | You wanted the coat for 50
+At ten in the morning you decide: the coat, 50. You hesitate: 52 (delay). In the crowd at the till you push the price up yourself: 53 (trading). For the last piece you come too late, and it costs 58 (missed opportunity). Plus fees. The whole difference from the **price at the moment of the decision** is what your idea really cost to carry out.
+
+@@ human-capital | You are a bond with legs
+Your future wages are a stream of payments, like coupons. Each one is weighted with the probability of living to earn it ($p_t$) and taken down to today, the more strongly the **less certain your job** is ($y$). For a young person this bond is by far their largest asset. A civil servant holds a bond, a stockbroker something like a share.
+
+@@ active-parts | Wind, legs and luck
+A race time consists of tailwind that anybody could have used (factors, betas), real strength (alpha) and pure luck ($\varepsilon$). They have **different prices**: for wind you pay almost nothing, for luck nothing, only for strength may somebody charge a lot. Most quarrels about fees are about someone selling wind at the price of strength.
+
+@@ value-bridge | Why was the shop worth more in the end?
+Three reasons are possible. It earns more (**growth**). People simply pay more for every euro of profit (**multiple**). Or the loan has been paid off out of the till (**debt reduction**). The first is craft, the second the weather, the third patience. The formula puts each euro of the gain in exactly one drawer.
+
+@@ post-money | A cake into which someone puts an egg
+The dough is worth 8, the investor adds 2, and the cake is worth 10: **after** the addition. So 2 of 10 belong to the investor, 20% and not 25%. Each new round cuts the slices again: whoever had 50% has $50\%\cdot(1-20\%)$ afterwards. A smaller slice, but hopefully of a larger cake. Anti-dilution clauses only regulate who must give up a piece if the cake has shrunk.
+
+@@ borrowing-base | A pawnbroker with a list
+For a gold watch he gives 80% of its value, for a used sofa 20%, for a wet umbrella nothing. Added up, that is the limit, minus a little for unforeseen things, minus what you have **already got**. If the watch disappears from the shop, the limit falls on the same day.
+
+@@ annuity-yield | A chair at the table for life
+You pay once and may sit at the table every month for as long as you live. The "yield" looks high, because it contains three things: interest, **your own money coming back**, and the share of those who left the table earlier. So never compare it with the interest of a bond.
+
+@@ relative-value-gift | Hand the tree over as a seedling or fully grown?
+If you give it away now, it grows in the child's garden, and all the growth is no longer in your estate. If you wait, the tax office measures the **fully grown** tree. The formula plays both films to the end and divides the results. Above 1: give now. If all rates were equal, it would not matter at all when you give.
+
+@@ exchange-option | The right to swap one toy for another
+You may build (pay $C$) and get the building ($V$), whenever it suits you. Both values change. What matters is not how much each one wobbles but **how much they wobble against each other**: if building costs always rise together with house prices ($\rho$ high), the right is worth little. That is the $\sigma$ under the root.
+
+@@ patent | A raffle ticket that may turn into a tree
+With probability $p$ the medicine is approved, and then money flows every year, growing by $g$, until the patent ends. First comes the ticket ($p$), then the ordinary tree $\frac{CF_1}{r-g}$. Do not mix the two up: **the chance of failure goes into $p$** and not once more into a higher interest rate, or you will punish the project twice.
+
+@@ vol-target | Rowing with a calm and a wild sea
+On a calm sea you may hoist more sail, on a wild one less, so that the boat always **rocks about equally**. The denominator is how much one contract rocks on an ordinary day. The numerator is how much rocking you allow for this market. The signal then only decides the direction and how convinced you are.
+
+@@ crisis-alpha | A dog that follows every trail
+It follows the trail uphill as well as downhill. Over a whole day it has nothing to do with the walker (correlation about 0). But if the walk goes downhill for a long time, it is **soon running ahead downhill too**, and that is when you need it. After a sudden turn it first runs in the wrong direction.
+
+@@ lever-beta | A longer arm on the swing
+The sector sways by 1. If the firm is financed with debt, the owners sit **further out on the plank**, and the same movement becomes larger for them, by the factor $1+\frac DE(1-t)$. The tax office takes over part of the swinging, hence the $(1-t)$. That is why private equity cannot be calmer than the stock market, even if the reports look so.
+
+@@ smoothing | A thermometer in thick wool
+The thermometer is wrapped in wool. Each day it shows a part of today's temperature and a part of **yesterday's reading** ($\rho$). So the curve looks calm and arrives late. If you know how thick the wool is, you can calculate the real temperature: take out yesterday and stretch what is left. The true weather is stormier by $\sqrt{\frac{1+\rho}{1-\rho}}$.
+
+@@ capacity | A good fishing spot
+With three anglers everybody catches plenty. With three hundred the fish are gone. $\alpha_0$ is how good the spot is, $k\sqrt A$ how quickly **your own size scares the fish away**, and $F/A$ the cost of the boat, which weighs less the more people pay for it. So there is a best size, and it is smaller than the manager would like.
+
+@@ amm | A seesaw made of two bowls
+In the pool are two bowls, and the product of the contents always stays the same: whoever takes out of one must put into the other. If one coin becomes dearer outside, traders empty **just this bowl**. So afterwards you have more of the cheap one and less of the dear one than if you had done nothing. This is the loss compared with holding. It is 0 only if the price comes back to where it was.
+
+@@ notice-gate | Notice for a flat
+You decide today, but the contract says: two months' notice, and only to the end of a quarter. So "I'm leaving" and "I'm out" can be half a year apart. For a fund this means: **the quickest exit in the brochure is the one if you decide on the right day**. Calculate with the wrong day.
+
+@@ fx-return | A lift inside a moving ship
+You go up 5% in the lift, and the ship itself rises 3% on the tide. Together it is a little more than 8, because the ship also lifts **the height you have gained in the lift**: $1.05\cdot1.03=1.0815$. If the tide goes out, even a good lift may leave you lower than before.
+
+@@ compound-loss | How much does the hail cost per year?
+$\lambda$ is how often it hails, $E(X)$ what one hailstorm costs. On average just the product. But the fluctuation does not depend on the average damage, it depends on the **squared** damage: one storm that costs 100 makes a year far less predictable than a hundred that cost 1 each.
+
+@@ lognormal-mean | One very rich guest
+Nine guests with ordinary purses and a billionaire: the average purse is enormous, the middle one is ordinary. With very uneven losses the average lies far **above the typical case**, by $e^{\sigma^2/2}$. If you plan with the typical one, you will have planned too little in most decades.
+
+@@ single-loss-approx | Only the largest wave counts
+In a year with heavy losses it is hardly ever many medium ones, it is **a single giant one**. So you can forget the adding up and ask: with $\lambda$ losses a year, how large is the one that I see only once in a thousand years? Each single loss gets a stricter question, because it has $\lambda$ chances a year.
+
+@@ age-weights | The newspaper on top of the pile
+Yesterday's paper lies on top, last year's at the bottom. Each day further down counts a little less, by the factor $\lambda$. The denominator only makes sure that all weights together are 1. So a crash 200 days ago does not **suddenly disappear** from the calculation, it fades.
+
+@@ vol-scaling | Old pictures in today's light
+A photo from a dark day looks harmless. Brighten it to today's light and you see what it would look like **now**. Every past return is stretched by the ratio of today's volatility to that of its day. So a loss of 2% from a calm time becomes one of 4% if everything is twice as nervous today.
+
+@@ gev | The highest flood of every year
+You note only the **highest water level of each year**. Whatever the river does on ordinary days, these record numbers always follow the same family of curves, just as averages follow the bell curve. $\mu$ is the usual flood, $\sigma$ how much it varies, and $\xi$ the important one: is there a natural limit, or can it always get much worse?
+
+@@ gpd | How far over the dike?
+You set a high mark $u$ and look only at the days on which the water is above it: **by how much?** These excesses follow one simple curve. $\beta$ is how large they usually are, $\xi$ how heavy the tail is. With it you can ask about floods that nobody has yet seen, by drawing the curve on beyond the last measuring point. That is bold, but better than drawing nothing.
+
+@@ hill | How steep is the mountain at the top?
+You climb only to the $k$ highest points and measure how much higher each is than the $(k+1)$th. If the last peaks tower far above the rest, the tail is heavy. Too few peaks: chance decides. Too many: you are already measuring **the foothills**. This is the whole art of choosing $k$.
+
+@@ kupiec | Does the alarm ring too often?
+The manufacturer promises one false alarm in 100 days. In 250 days there were 8 instead of 2.5. Bad luck, or a wrong promise? You compare how well the **promised** rate explains the observation with the rate that **would fit best** ($N/T$). If the promise explains it much worse, you send the alarm back.
+
+@@ pit | Ranks instead of times
+Every day the model says beforehand: "a result like this is better than 30% of all days". If the model is right, **all these per cents turn up equally often**, like the numbers on a fair die. If they pile up at the edges, the model takes the world for calmer than it is.
+
+@@ corr-portfolio-vol | People on a suspension bridge
+If they walk about without paying attention to each other, the swaying nearly cancels out. If they fall **into step** ($\rho$), the bridge begins to swing, however many there are. With $\rho=0$ risk falls with the root of the number, with $\rho=1$ not at all. The realised correlation is simply the average over all pairs: how much were they in step?
+
+@@ rainbow-basket | The best of two or all in one bowl
+**Best of two**: you may choose the better dish at the end. You want them to be as different as possible, because then one of them is almost always good. **Basket**: everything is mixed in one bowl. There you want them to be alike, because differences cancel out. So the same correlation makes one option cheaper and the other dearer.
+
+@@ corr-meanrev | Couples in a dance hall
+Sometimes everybody dances the same dance, sometimes each their own. But the hall always comes back to its usual state $\bar\rho$, at the speed $a$. After a fire alarm all run to the door together (correlation near 1), and this too **does not last**. Whoever calculates for years with the numbers from the minute of the alarm is as wrong as whoever never expects one.
+
+@@ copula | Two songs and one conductor
+Each musician has their own part ($F_1$, $F_2$). The copula is **the conductor**: it does not say what is played but how the parts fit together in time. So you may change the parts without changing the conductor, and the other way round. $\Phi^{-1}(u)$ first translates each part into a common language in which the conductor can work.
+
+@@ tail-dep | Friends only in need?
+On ordinary days two neighbours hardly speak. But if one cellar is flooded, how likely is it that **the other is too**? This is tail dependence. With the Gaussian copula the answer goes to zero, the further out you look, as if floods stopped at the garden fence. That was the mistake of 2008.
+
+@@ frtb-weights | Every risk gets its own exchange rate
+A sensitivity is an amount in a foreign currency: "I react by 5 to one basis point." The risk weight is the exchange rate into the common currency *possible loss*. Only after changing may you **add up** interest, credit and shares.
+
+@@ frtb-es | Old storm, incomplete map
+The worst storm was in 2008, but some of today's roads did not exist then. So you measure the storm on the roads that did, and scale up by **how much larger today's network is** than the old one. The 1 in the maximum says: new roads may never make the risk look smaller.
+
+@@ liq-horizons | Some doors open more slowly
+From the ground floor you are outside in 10 days, from the tower only in 120. During that time the fire goes on burning, and its danger grows with the **root of the time**. So each risk is counted for as long as it takes to get out, floor by floor, and the pieces are added like the sides of a right-angled triangle.
+
+@@ binom-z | Too many sixes?
+600 throws, 100 sixes expected, 130 thrown. Is the die loaded? You compare the **surplus** (30) with the ordinary fluctuation of such series ($\sqrt{600\cdot\frac16\cdot\frac56}\approx9$). More than three usual fluctuations: you ask for another die.
+
+@@ econ-capital | How much spare fuel?
+What the trip uses on average is in the budget (EL). The canister in the boot is for the case that it becomes **much more than average**: roadworks, wrong turning, snow. Its size depends on how many trips in 1,000 you are willing to get stuck. Economic capital is the canister, not the tank.
+
+@@ hurdle-mix | The rent for a mixed table
+The table was paid for by two people: one wants 10% for his part, the other 6% for hers. What must the table bring **on average** so that both are content? The weighted mean of the two demands. That is the hurdle over which every business of the bank must jump.
+
+@@ araroc | The same wage for a dangerous job?
+Two waiters bring the same per table. But one works on the terrace, where in a storm nothing is earned at all ($\beta_E$ high). So you first deduct a **danger surcharge** for the weather that everybody has to pay. What is left can be compared with the safe interest rate. Without the correction dangerous jobs always look too good.
+
+@@ cem | Today's debt and tomorrow's weather
+How much could the other side owe me? What it owes **today** ($\max(V,0)$), plus an allowance for how much can still change by the time of a crash ($a\cdot L$). If the contracts may be offset (NRR), it is as if in a circle of friends only the final balance were paid and not every single beer.
+
+@@ mr-capital | A doctor who does not trust one measurement
+Your pulse today, or the average of 60 days times a safety factor: **the higher one counts**. So a calm morning does not suddenly make you healthy. The factor grows if your measurements in the past were often wrong. Banks are not only judged by their risk but also by how well they have measured it.
+
+@@ irb-capital | From the average pot to the pot for the flood
+$WCDR$ is how many fail in the worst of 1,000 years, $PD$ how many in an ordinary one. The ordinary ones are already in the price of the loan. So capital is only needed for **the difference**, times what is lost per failure. MA is a surcharge for long loans, because a healthy customer may become ill before the end. The 12.5 only turns capital back into "assets", being 1 divided by 8%.
+
+@@ output-floor | A diet with a lower limit
+Everybody may count calories by their own method. But the result may never be lower than **72.5% of what the standard table says**. It does not matter how clever your method is. The floor is there because clever methods have a tendency to become cleverer in one direction.
+
+@@ lcr | Water for 30 days
+A village is cut off by snow. Is there at least as much in the storehouse as people will need **net** in a month? Only things that can be used at once count, not fields that will bear in summer. The LCR is this simple comparison for a bank after a bad piece of news.
+
+@@ nsfr | Do not build a house on a rented ladder
+What you need for long should stand on something that **stays** for long. Loans for ten years financed with money for a week are like a roof on a ladder that the neighbour may take back at any time. Each kind of money gets points for how loyal it is, each asset points for how long it ties you up. Loyal ≥ tied up.
+
+@@ sma-op | Insurance by size of house and history
+The premium first depends on **how large the house is** (business indicator component). Then the history counts: whoever has had more fires than others of the same size pays a surcharge, whoever had fewer a discount (ILM). The logarithm dampens it: ten times the fires do not make ten times the premium. With an average history the factor is exactly 1.
+
+@@ business-indicator | How large is the house really?
+Three wings: lending, services, trading. Every wing is measured **by how much goes on there**, not by its profit. That is why absolute amounts are taken: a trading loss of 50 needs just as many people, computers and keys as a gain of 50. The caps prevent one wing from being counted absurdly large.
+
+@@ liquidation-vol | Carrying a pile of crates out of the rain
+You carry one crate a day out of the rain. On the first day all get wet, on the last only one. So the pile does not suffer as if it had stood in the rain for the whole time $T$, but as for **about a third of it**: $\frac{(1+T)(1+2T)}{6T}\approx\frac T3$. A sale spread over days is dangerous mainly at the beginning.
+
+@@ spread-cost | The bureau de change at the airport
+You change money and change it straight back: what has disappeared is the whole spread. For **getting out only once** it is half. In normal times this is a trifle. On the day on which everybody wants to change, the counter puts up a new sign: usual spread plus $\lambda$ times its fluctuation.
+
+@@ optimal-liquidation | Through the burning house or slowly to the door?
+If you run, you knock into furniture (costs of fast selling). If you go slowly, you breathe smoke for longer (price risk). The best way is **quick at first and calmer later**, because at the beginning you have the most to lose. $\lambda$ says how much you fear smoke more than bruises.
+
+@@ haircut | How much of the ladder is your own?
+The lender gives you 95 for something worth 100. The 5 is your own part. So with 5 you can hold 100: twenty times. If the haircut goes from 5 to 10, only ten times is possible, and you must **sell half, although nothing has become worse** except the lender's mood.
+
+@@ net-liquidity | The bathtub of the bank
+Deposits, repayments and new loans flow in, withdrawals and lending flow out. What counts is not the average level but **whether the tub ever runs empty**. So you add up inflow minus outflow day by day (cumulative gap) and look for the lowest point. A tub can be full on average and still be dry on Thursday.
+
+@@ cfar | How much emptier than expected?
+You expect 100 in the till this evening. On a bad day (one in twenty) it is 60. The difference, −40, is the cash flow at risk. Like VaR, but the question is not "how much have I lost?" but **"how much money will be missing?"** You can earn well and still be unable to pay at the till.
+
+@@ deposit-value | Customers who like the bench
+People leave their money with you although others pay more, out of habit. Every year you save the **difference** to the market rate, minus the cost of the branch. All these small savings, taken down to today, as long as the customer stays ($D_t$): that is what the habit is worth. If interest is zero, nothing is saved.
+
+@@ marginal-funding | One more guest makes the whole table dearer
+You already pay 2% on 100. To get 20 more, you have to offer 2.5%, **but then to everybody**. So the 20 cost not 0.5 but 1.0, that is 5%. The average rate hides this. Always ask: by how much does the *whole* bill rise, for the *additional* amount?
+
+@@ repo | At the pawnshop for one night
+You take your watch there and get money. Tomorrow you fetch it for a tiny bit more. The "bit more" is interest, counted **by days on a 360-day clock**. The watch stays yours in every sense that matters: if it becomes more valuable during the night, this belongs to you.
+
+@@ ftp | The bank's internal shop
+One department collects money, another lends it out. In between there is a shop that buys and sells at an honest price: the market rate for this **length of time**, plus a surcharge for the certainty that the money is really there for so long. Without this price the lender would believe that long money was free.
+
+@@ contingent-ltp | A fire engine that stands in the garage
+The customer has a credit line and does not use it. Is it free? No: a fire engine must stand ready for the day on which everybody calls. The charge asks: how much of it will be **called in an emergency**, and what does it cost to keep that much water ready all year?
+
+@@ dollar-gap | Paying rent in a currency you do not earn
+You have bought flats in dollars and have saved in euros. Every month you must get dollars from somewhere. The gap is **how many you need from outside**. In good times you change them without thinking about it. In a crisis everybody is standing at the same counter, and only the central bank still has any.
+
+@@ rate-gap | Who has the first turn when prices change?
+Of your rents 60 are adjusted next month, of your debts 80. If interest rises, you pay more on 80 and get more on 60: **you are 20 short**, times the change. The gap counts who is quicker, not who is larger. It only looks at income in the near future and not at what the whole is worth.
+
+@@ nim | What stays with the greengrocer per crate?
+Bought at 2, sold at 3.5, divided by all the crates in the shop **that earn anything at all**. Banks live from this small difference, often less than 3%. So it is enough if a few of the crates rot, and the whole margin has gone.
+
+@@ duration-gap | Two people on a seesaw of different weight
+Assets sit far out on the plank, debts closer in. If interest rises, both sides go down, but the assets **by more**. The gap measures by how much more, with the debts counted at their size ($L/A$). Times the change in rates and the size of the bank, this is what the owners lose.
+
+@@ marginal-var | One more passenger in the boat
+How much lower does the boat sit if one more kilo gets in **at this place**? That is marginal VaR. Times the kilos sitting there: the part of the depth that is due to this passenger. All parts together are the whole. Whoever sits on the opposite side of the swaying even lifts the boat a little.
+
+@@ risk-budget-opt | The last euro should earn the same everywhere
+You divide your time between three fields. If one more hour in the first brings more than in the second, you move an hour over. You are finished when **the last hour brings the same everywhere**. With risk it is the same: if reward per additional unit of risk is unequal, something can still be improved by shifting.
+
+@@ rcr | Can all leave by the emergency exit?
+How many people can get through the door in the time, and how many will want to get out in a panic? If the first number is smaller, there will be a **crush**, however solid the building is. A fund with good but slow assets has just this problem.
+
+@@ margin-duration | A tall ladder in the wind
+The higher the ladder (duration) and the more people stand on it (leverage), the more the same gust ($\Delta y$) moves the top. The call for more money comes **exactly at the moment of the gust**, and whoever sells in order to pay makes the wind stronger for all the others.
+
+@@ safety-first | How far from the edge?
+You are walking along a cliff. $R_L$ is the edge below which you must not fall. $E(R)-R_L$ is **how far away from it you walk**, $\sigma$ how much you stagger. Choose the path on which the distance is largest in staggering steps. The most beautiful view is not the question here, only the smallest chance of falling.
+

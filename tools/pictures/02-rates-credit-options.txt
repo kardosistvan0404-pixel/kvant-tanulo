@@ -1,0 +1,296 @@
+@@ fx-forward | Two savings banks and a bureau de change
+You need euros in a year. Way one: change today and leave the euros in the euro bank. Way two: leave your own money in the bank at home and agree today on the rate at which you will change later. Both ways must **end with the same amount**, otherwise everybody would run in a circle and get rich. So the forward rate only makes up for the difference in interest. It says nothing about where the exchange rate will go.
+
+@@ bond-pv | An Advent calendar with money
+Behind every little door there is a coupon $C$, and behind the last one the large present $FV$ as well. What would you pay for the calendar **today**? Each door is worth less, the later you may open it. You take each present down to today and add everything up. If there is a separate interest rate for each door ($z_t$), use for each the one that fits its date.
+
+@@ zero | A tree that bears only once
+A zero-coupon bond is a seedling that you plant now, and that bears a single fruit $FV$ in $n$ years. In between: nothing. So the whole return lies in the fact that you **pay little for the seedling**. And because everything hangs on this one late fruit, its price reacts most strongly to a change in the weather.
+
+@@ frn-dm | A flat with an index-linked rent
+The rent follows the market (MRR) plus a fixed extra (QM) that was agreed on moving in. That is why the value of such a flat hardly changes when rents rise. It only changes if the neighbourhood becomes better or worse: then the market demands another extra (DM) from **new** tenants. If DM is higher than QM, you have been promised too little, and the price is below face value.
+
+@@ discount-rate | Two ways to write a discount
+A shop sells a coat worth 100 for 95. "5 off!" You can say 5% *of the price on the label* or 5.26% *of what you paid*. Both are true. The **discount rate** is measured against the label (what you get back), the **add-on rate** against your own money. That is why the first always looks smaller. Bring both to the same language before you compare.
+
+@@ full-price | A football season ticket sold in mid-season
+You sell your season ticket halfway between two home matches of equal value. The buyer will get the whole next match although you have waited half the time for it. So they pay you **your share of the waiting**: $t/T_c$ of the coupon. The price you agree on is quoted without this share (clean), and it is added when you pay (full).
+
+@@ z-spread | Lifting the whole staircase
+The interest rates for each year are steps of a staircase, some higher, some lower. The bond is cheaper than these steps say. By how much must the **whole staircase be lifted, every step equally**, so that the price is right? This height is the Z-spread. It is fairer than comparing with a single step.
+
+@@ oas | The price without the catch
+A phone is 100 dearer than another, but you may return it at any time. What does the phone alone cost? You must take away **the price of the right**. The OAS does the same: from the whole extra return it removes the part that you only get because the other side has an option. What is left is the pay for the real risk.
+
+@@ forward-rate | The missing half of the marathon
+A runner needs an average speed for the whole race and has run the first half at a known speed. How fast is the second half? It **follows from the other two**, nobody has to ask. In the same way the two-year rate and the one-year rate contain the rate for the year in between. If the average rises, the second half must have been even faster than the average.
+
+@@ duration-seesaw | The seesaw of payments
+Put a weight on a plank for each payment: its place is the year $t$, its weight the present value. Where must the support stand so that the plank **balances**? At $D$. The many small coupons at the front pull the point forward, the large repayment at the end pulls it back. So duration is not simply a time but a *centre of gravity*.
+
+@@ moddur | The longer the lever, the larger the swing
+Tap the handle of a short hammer and then that of a long broom by the same width. The far end of the broom swings much further. The change of the yield is the tap, duration is **the length of the handle**, and the price is the end of the broom. The minus sign: you push up, and the end goes down.
+
+@@ convexity | The road is curved
+Duration drives straight ahead, as if the steering wheel were fixed. For a few metres that is fine. But the road is slightly curved, always **in your favour**: if yields fall, you gain more than the straight line says, if they rise, you lose less. The second term corrects the steering. It grows with the square of the distance, so it matters only on longer drives.
+
+@@ convexity-num | How much does the plank bend?
+Lay a plank on two blocks and measure the height left, right and in the middle. If left plus right is just twice the middle, it is **straight**. What is more than that is the bend. This is all that $PV_-+PV_+-2PV_0$ does: it asks whether the middle hangs below the line between the ends.
+
+@@ embedded-options | A flat with small print
+You rent a flat cheaply. **If the landlord may give you notice at any time**, the contract is worth less to you: subtract his right (callable). **If you may leave at any time**, it is worth more: add your right (putable). And if you may exchange the flat for a share in the building, you add this too (convertible). Always ask: whose right is it? Mine: plus. Theirs: minus.
+
+@@ effdur | Shaking the present to hear what is inside
+You do not know how the parcel is built, because its content changes when you move it (somebody has an option). So you do not calculate, you **try it out**: lift the interest rates a little, lower them a little, and see how the price swings. Half of the whole swing, measured against the price, is the effective duration.
+
+@@ expected-loss | How often, how much, of how much?
+Your friend borrows your bicycle. How often do bicycles not come back ($PD$)? If it is gone, how much is lost for good after the insurance has paid ($LGD$)? And what was it worth at that moment ($EAD$)? Multiply the three. You will never lose *exactly* this amount: it is what you must put into the money box **per loan on average**, like the wear of the tyres.
+
+@@ unexpected-loss | The day everything goes wrong
+A baker expects 20 burnt rolls a day and has included them in the price. This is not risk, it is a **cost**. Risk is the day with 300. The formula measures how far reality scatters around the 20: because nobody knows *whether* a loan fails ($PD(1-PD)$), and nobody knows *how much* comes back ($\sigma_{LGD}$). Capital is there for this scatter, not for the 20.
+
+@@ spread-parts | Why is the umbrella dearer in the rain?
+The fair price of an insurance is what is lost on average ($PD\cdot LGD$). But real insurance costs more, for two reasons. The damage comes **just when everybody is doing badly**, and for this one wants to be paid extra. And you **cannot get rid of the thing quickly**. That is why spreads are far larger than the losses of the past.
+
+@@ oc-ic | A life jacket with room
+Are there more life jackets on board than passengers in the first classes? OC counts **jackets**: enough loans for the tranche and all above it? IC counts **the daily bread**: enough interest coming in for the interest going out? If a test fails, the bar closes: the lower classes get nothing until there is enough again for the upper ones.
+
+@@ tranche-loss | The champagne tower upside down
+The water rises in a cellar with several shelves. The shelf between $a$ and $d$ stays dry as long as the water is below $a$. Then it gets wet centimetre by centimetre, and at $d$ it is completely under water. After that more water does not matter to it any more. The formula simply asks: **what part of my shelf is wet?**
+
+@@ ltv-dti | Two questions for somebody carrying a wardrobe
+*Can you put it down safely if you can't go on?* That is LTV: if the house is sold, does it cover the loan? *Are you strong enough to carry it every day?* That is DTI: does the income suffice for the payments? A borrower who fails on one only is in trouble. One who fails on both will let the wardrobe fall.
+
+@@ mortgage-payment | A bath that is emptied evenly
+Every month the same bucket $A$ is taken out. At first most of it is only the water that has just **run in** (interest), and the level hardly falls. With less water less runs in, so of the same bucket more and more is real emptying. That is why in the first years people believe that they are not getting anywhere, and at the end it goes quickly.
+
+@@ smm | Guests who leave early
+At a party some guests go home at the time announced (scheduled repayment). Of those who **could have stayed**, how many leave early this hour? You first deduct those who had to go anyway, otherwise you would count them as deserters. Over a year these small hourly shares add up like compound interest, not like a simple sum.
+
+@@ fwd-payoff | A handshake about next year's harvest
+In spring a farmer and a miller agree on the price $K$ for the grain. In autumn it costs $S_T$. If the market price is higher, the miller is glad: he buys at $K$ and has gained $S_T-K$. The farmer has lost exactly **the same amount**. Nobody has produced anything here. One gains what the other loses, and both have slept well in summer.
+
+@@ hedge-locks | A price tag that nobody can move
+You buy fuel at the pump at whatever price it has, and your forward contract pays the difference to the agreed price. The two movements **cancel**, and $K$ remains. If the pump and the contract do not move quite equally, a small uncertainty is left, the *basis*. A hedge exchanges a large risk (the price) for a small one (the difference between two prices).
+
+@@ basis | Two dogs on one lead
+The spot price and the futures price run beside each other, sometimes one is ahead, sometimes the other. The **distance** between them is the basis. At the end of the contract they arrive at the same gate, and the distance is zero. As a hedger you no longer worry about where the dogs are running, only about how far apart they are when you let go.
+
+@@ min-var-hedge | A counterweight on the crane
+A crane lifts a load and has a counterweight on the other side. If it is too light, the crane tips forward, if it is too heavy, backward. The best weight depends on how much **stronger the load sways** than the counterweight ($\sigma_S/\sigma_F$) and on whether they really sway together ($\rho$). If they hardly do, a large counterweight only makes things worse.
+
+@@ hedge-contracts | How many sandbags of a fixed size?
+You know how much weight you need. But sandbags come only in **one size**. Divide, round, done. With shares the need is measured in beta, with bonds in duration: each time you ask "how strongly does my position react?" and "how strongly does one contract react?". The first divided by the second is the number of bags.
+
+@@ swap-rate | One average rent for ten years
+A flat with a rent that changes every quarter, or one with a fixed rent. Which fixed rent makes both contracts **equally good today**? Numerator: what all the floating payments together are worth. Denominator: what one unit of rent per period is worth. The swap rate is the fair flat rate: too high at first, too low later, or the other way round.
+
+@@ discount-factor | The price of one euro with a delivery date
+"One euro, to be delivered in five years. How much?" The answer, say 0.86, is the discount factor. With a price list of such euros you can value everything in finance, just as you can price a shopping basket if you know what each item costs: **quantity times price, added up**.
+
+@@ swap-value | A rent contract from last year
+You have signed a contract for 3% rent. Today the same costs 4%. Your old contract is worth something: every quarter you save **the difference**. Its value is the difference for each period, each taken down to today. That is why nobody has to value the whole swap again. It is enough to compare it with a new one.
+
+@@ carry-forward | Who keeps the cow until autumn?
+You want a cow in autumn. The farmer could sell it to you today and get his money at once. If he keeps it, he loses interest ($r$) and pays for **hay and stable** ($u$, $c$). But he also gets **milk and calves** ($q$, $I$, $y$). So the fair price for autumn is: today's price, plus everything that keeping costs, minus everything that it brings. What the price of cows *will be* in autumn does not appear at all.
+
+@@ fwd-value | A ticket that has gained in value
+You hold a ticket that allows you to buy at $K$. New tickets for the same day are now made out at $F_t$. So yours is better by $F_t-K$, but **only on that day**. Since you want to sell it today, you take the difference down to today. A forward is worth zero at the start because on the first day your ticket is no better than all the others.
+
+@@ fra | An insurance for the price of money
+You will have to borrow for three months in spring, and you fix the interest now. In spring one compares: agreed $f$, real MRR. Whoever was lucky pays the difference. Why the denominator? The interest would only have been due **at the end** of the three months, but the payment is made at the beginning. So it is shortened a little for the early delivery.
+
+@@ convexity-adj | The winner always reinvests at the better rate
+Two people bet on interest rates. With futures, gains are paid **every day**: if rates rise, one of them wins and can invest the winnings just when interest is high. When he loses, he borrows at low rates. This small constant advantage is noticed by the market, and so futures rates are slightly higher than forward rates. Over a few months that is nothing, over ten years a lot.
+
+@@ ctd | Any five apples from the orchard
+The contract says: "Deliver apples. For larger ones you get more points." The conversion factor is the number of points. But the table of points is a little unfair, and so there is always **one sort that is cheapest per point**. Every seller delivers this one. So the futures price follows the cheapest apple and not the average one.
+
+@@ intrinsic-time | A lottery ticket that already has a prize
+You have a scratch card on which 10 are already visible (intrinsic value), and a few fields are still covered (time value). Would you sell it for 10? No, because **the covered fields can only make it better**. The later in the evening, the fewer fields are still covered, and in the end only what is visible counts.
+
+@@ long-call | A reservation without obligation
+You have reserved a coat for $K$ and paid a small fee $c$ for it. If the coat is worth more later, you fetch it and gain $S_T-K$. If it is worth less, you **simply do not turn up** and have lost only the fee. This "not turning up" is the $\max(\cdot,0)$. The fee must first be earned back: only above $K+c$ have you really gained.
+
+@@ short-call | The shop that takes the reservation
+Every evening the shopkeeper has the fee in the till and is content. But one day the coat becomes a collector's item, and he must hand it over for the old price. His gain is **limited to the fee**, and there is no limit to what he can miss out on. Selling options is like collecting coins in front of a steamroller: it goes well on most days.
+
+@@ long-put | Insurance with an exact amount
+You insure your bicycle for $K$. If it is worth less at the end, the insurance pays the difference $K-S_T$. If nothing happens, you have **lost the premium**, and nobody says that the insurance was a mistake. The payment is limited, because the bicycle cannot become worth less than nothing.
+
+@@ short-put | You are the insurance company
+You collect the premium, and in most years nothing happens. But if there is a hailstorm, all the damage comes at once, and it can be **twenty times the premium**. Whoever only looks at the quiet years believes that this is easy money. The question to ask is not "how often do I win?" but "can I survive the day I lose?".
+
+@@ no-arb-bounds | Two bags on the scales
+In one bag there is at least as much as in the other, *whatever happens*. Then nobody in their right mind will sell it more cheaply. This is the whole trick of all bounds for prices: you need no model and no probabilities. **The right to buy the coat can never cost more than the coat itself.**
+
+@@ option-bounds | A voucher is worth at least what it saves
+A voucher lets you buy something for 40 that costs 50. If it were sold for 8, everybody would buy it, use it, and pocket 2. So it costs at least 10. For European vouchers you may only pay **at the end**, so the 40 are counted at their value today. And upwards: a put can never bring more than $K$, so it never costs more than $K$ (today).
+
+@@ put-call-parity | Two ways to the same evening
+Dinner A: you have the coat and an insurance for it. Dinner B: you have the money for the coat in the bank and a reservation. In the evening, **whatever the coat is worth**, both of you have the same: the coat if it has become dear, the money if it has become cheap. So both must cost the same today. If a dividend or interest falls out of the coat's pocket in between, only the owner of the coat gets it, and it must be deducted.
+
+@@ rn-prob | The odds at the bookmaker's
+The bookmaker does not ask who is *really* the better team. He sets the odds so that he **cannot lose**, whoever wins. The number $\pi$ is of this kind: the probability at which the share earns just the interest rate. It is not a forecast. It is the only number at which nobody can make money for nothing. All prices calculated with it fit together.
+
+@@ delta-tree | How many shares behave like one option?
+Look at a dimmer with a strange scale: the lamp goes from 0 to 6 while you turn the knob from 90 to 110. So one unit of turning gives 0.3 of light. In the same way $\Delta$ asks: **by how much does the option move if the share moves by 1?** With this many shares you can rebuild the option, and if you can rebuild something, you know its price.
+
+@@ binomial-step | Walking back through the maze
+At the end of the maze the prizes are written on the doors. One step before it you stand at a fork: left $c_u$, right $c_d$. What is this place worth? The average of the two prizes, **weighted with the bookmaker's odds**, taken one step back in time. So you write a number on each fork, from the back to the front, until you stand at the entrance.
+
+@@ crr-steps | How large must the steps be?
+A drunk may only take steps of equal length, left or right. If he should have got **just as far from the pub after an hour** as a real pedestrian, his steps must be of the length $\sigma\sqrt{\Delta t}$. The root comes from the fact that zigzag steps partly cancel. And $d=1/u$ means: one step forward and one back, and he stands on the same paving stone again.
+
+@@ commodity-storage | Full and empty cellars
+If the cellar is **full of potatoes**, nobody pays extra for having some today. Then the price for later is higher by interest and storage. If it is **nearly empty**, everybody wants to have the last ones *now*, for the soup tonight, and today's price jumps above the later one. The convenience yield $y$ is what it is worth not to have to face an empty cellar.
+
+@@ roll-return | A subscription that is renewed every month
+Your return with futures has three sources. The price of the thing changes. When you **renew the contract**, the next one is dearer or cheaper than the old one: roll. And the money that you did not have to pay for the goods earns interest in the bank meanwhile. In a full market (contango) every renewal costs a little, and after years this is often the largest item.
+
+@@ loan-price | What must a roll cost?
+A baker adds up: flour (funding), burnt rolls on average ($PD\cdot LGD$), rent and wages (operating costs) and something for the owner who has put money into the bakery (cost of capital). A loan is calculated in the same way. Whoever forgets the **burnt rolls** seems cheap and wins all the customers, and that is the beginning of many bank failures.
+
+@@ vasicek | A dog on an elastic lead
+The dog (interest rate) runs around. The post stands at $\theta$. The further the dog is away, the more strongly the lead pulls it back: $k(\theta-r)$. This is the **drift**. In addition it jumps to and fro on impulse: $\sigma\,dw$. With a stiff lead (large $k$) it stays near the post. With a loose one it may run far away and only comes back slowly.
+
+@@ vasicek-mean | How far has the coffee cooled down?
+Now it is at $r_0$, the room at $\theta$. Of the difference, $e^{-kT}$ is left after the time $T$. For a short time almost everything, after a long time nothing: then the forecast is **simply the room temperature**, whatever the coffee was like at the beginning. That is why today's interest rate says little about the one in 20 years.
+
+@@ vasicek-vol | The dog's circle does not grow for ever
+In the first minutes the circle in which you must look for the dog grows quickly. But the lead becomes tighter the further it runs. So the circle grows more and more slowly and stops at $\sigma/\sqrt{2k}$. For a free walker it would grow without end. This is the reason why **long rates fluctuate less than short ones**.
+
+@@ cds-upfront | Changing trains with a ticket at the wrong price
+CDS contracts all have the same standard coupon, as if every seat cost 5. But this seat is worth 7. So the buyer pays the missing 2 **for the whole journey at once** on getting on. The length of the journey, counted in the present value of one unit a year, is the duration of the CDS.
+
+@@ cds-basis | The same apple in two shops
+The risk of a company is sold in two shops: as a bond and as an insurance (CDS). It ought to cost the same. If the insurance is **cheaper** than the risk pays in the bond, you buy both and seem to earn for nothing. But the first shop only sells for cash, and in a crisis nobody has cash: then the gap stays open.
+
+@@ merton | The owner of the house with a mortgage
+The house is worth $V$, the debt is $D$. On the last day the owner decides: is the house worth more, they repay and **keep the rest** $V-D$. Is it worth less, they leave the key on the table and go. So the owner holds nothing but an *option to buy the house for the price of the debt*. And the bank has the house, minus this option.
+
+@@ merton-d | How many storm waves to the top of the dike?
+The dike is the debt $D$, the land behind it the value of the firm. $\ln(V/D)$ is **how high the land lies above the water**, and $\sigma_V\sqrt T$ is the height of a typical wave until then. The quotient says: how many typical waves would it take? 1 is frightening, 5 is comfortable. This is the distance to default.
+
+@@ merton-spread | What does the bank charge for the key on the table?
+You lend with the danger that you will be given a house instead of money. For this you pay **less than for a safe loan**. If you translate this discount into interest per year and take away the safe rate, you get the spread. It rises if the house swings more in value, even if its price has not changed at all.
+
+@@ merton-equity-vol | A small boat behind a large ship
+The value of the firm moves by 1%, the share by perhaps 4%, because the debt does not move with it. It is a **lever**: the shorter the arm of the owners, the more strongly it swings. Since only shares are seen on the stock exchange, you calculate back from the swinging of the short arm to the calm movement of the whole.
+
+@@ intensity | Light bulbs without age
+A light bulb burns out by pure chance. It does not become tired: whoever has survived until today has the same prospects as a new one. Per hour the danger is $\lambda$. So $e^{-\lambda t}$ of the bulbs are still burning after the time $t$. If a failure costs you the share $1-R$, you must be paid $\lambda(1-R)$ per year, and **the other way round** you can read from the spread how often the market expects bulbs to fail.
+
+@@ cva | The friend who may not be able to pay
+You have won a bet with a friend that runs for years. What is it really worth? In every year you ask three things: how much will he probably **owe me by then** (EE), how likely is it that he goes bankrupt **just then** (PD), and what is that worth today ($P$)? Add the products, times the share that is then lost. By this amount the bet is worth less than it looks.
+
+@@ bcva | Both could go bankrupt
+He may fail and owe you something (CVA). But you may fail too, and then **you do not pay everything**, and this is, seen coldly, an advantage for your side (DVA). That is why a bank can show a profit when its own credit rating gets worse. Correct on paper, and still nobody would congratulate it.
+
+@@ bsm-formula | A shop with two scales
+On the left scale: **what you get**, the share, $S_0$, but only in those worlds in which you fetch it, weighted with $N(d_1)$. On the right scale: **what you pay**, the price $K$ in today's money, times the probability $N(d_2)$ that you pay at all. The option costs what the left scale weighs more. For the put the scales are exchanged: now you hand over the share and get the money.
+
+@@ bsm-d | How many steps to the finishing line?
+You stand at $S_0$, the finishing line is $K$. $\ln(S_0/K)$ is the distance, $(r-\sigma^2/2)T$ the current that carries you, and $\sigma\sqrt T$ **the length of one typical step** in the time you have. $d_2$ says how many typical steps you have in reserve. Two steps ahead: almost certain. Zero: it is a coin toss. One step behind: only with luck.
+
+@@ gbm-path | A drop of milk in the coffee
+You let a drop of milk fall into the coffee. Nobody can say where a single particle will be in a minute. But the **cloud** can be described exactly: its middle moves with the current $(r-\sigma^2/2)T$, its width is $\sigma\sqrt T$. "$S_T>K$" simply means: what part of the cloud lies to the right of this line? The answer is $N(d_2)$.
+
+@@ bsm-integral | Weighing only the part behind the line
+Imagine the cloud cut out of cardboard. You cut at $K$ and lay only the right part on the scales, but **each strip counts as much as the share is worth there**. The strips far to the right are few but valuable. This has the same effect as if the whole cloud had been moved to the right by $\sigma\sqrt T$ (completing the square), and that is why $d_1$ is larger than $d_2$ by exactly this amount.
+
+@@ ito | Walking on a hilly path with trembling knees
+You walk along a curved path ($f$) and tremble to and fro all the time. On a straight slope the trembling cancels out: a little up, a little down. In a **valley** (positive curvature) it does not: whether you sway left or right, you are higher than before. So trembling alone lifts you, by $\frac12\sigma^2S^2$ times the curvature. Ordinary calculus knows no trembling and forgets this term.
+
+@@ bsm-hedge | Two magnets that hold each other
+You have sold the option and hold $\partial f/\partial S$ shares against it. If the share makes a small jump, one gains what the other loses: the jump $dz$ **disappears from the equation**. What remains is quiet and certain. And whatever is certain can only earn the interest rate $r$, neither more nor less, otherwise everybody would do it.
+
+@@ bsm-pde | Heat in a metal rod
+Heat one point of a rod and wait: the heat spreads evenly, according to a simple rule. The value of an option spreads in just the same way, **from the last day backwards into the present**: the sharp bend at $K$ becomes rounder and rounder. The equation says: what the option loses by waiting ($\Theta$) is paid for by what it gains from the shaking ($\Gamma$), apart from ordinary interest.
+
+@@ bsm-variants | The same recipe, another main ingredient
+The recipe always remains: get minus pay, each weighted. Only the ingredient changes. If the share pays **dividends**, some milk flows out of the bucket on the way: use $S_0e^{-qT}$. If you calculate with the **forward price**, the interest is already in it: then the drift disappears from $d_1$, and both parts are discounted together.
+
+@@ dilution | More guests, the same cake
+With a warrant the firm bakes no new cake. It cuts the old one into more pieces when the holders arrive. $\frac{N_s}{N_s+M}$ is how large **your piece remains** if $M$ new guests sit down beside $N_s$ old ones. That is why a warrant is worth a little less than an ordinary option on the same share.
+
+@@ greeks-taylor | The dashboard of a car
+Speed, acceleration, fuel, temperature: each instrument answers one question. $\Delta$ is the **speed**: how far do I get if the share moves a little? $\Gamma$ the **acceleration**: how does the speed change on the way? $\Theta$ the **tank** that empties even when standing still, $\nu$ how you react to rougher roads. Added up, they tell you quite well where you will be in a moment, but not where you will be in an hour.
+
+The dashboard picture is widespread, e.g. in [IBKR's lesson on the Greeks in metaphors](https://ibkrcampus.com/campus/traders-insight/no-math-no-problem-learning-options-greeks-through-metaphors/).
+
+@@ delta | The speedometer
+If the share goes 1 further, the option goes 0.64. This is its **speed relative to the share**. Deep in the money it drives at the same speed (1), far out of the money it stands almost still (0). The put drives in the opposite direction, and its speed is just 1 lower. At the same time it is the number of shares you need in order to drive beside it.
+
+@@ gamma | Sports car and lorry
+Both are driving at 60. But the sports car can be at 100 in a moment, and the lorry cannot. Gamma is this **agility**: how quickly delta itself changes. It is highest close to $K$ shortly before the end, like a penalty in the last minute: a tiny movement decides between everything and nothing.
+
+@@ theta | An ice cube in the sun
+Even if nothing at all happens, the cube gets smaller. The time value melts, and towards the end **faster and faster**, because $\sqrt T$ stands in the denominator. The seller stands underneath with a glass and collects the drops. For this he bears the danger that somebody kicks the table.
+
+@@ vega | How much does the sail like the wind?
+A boat with a large sail profits from every bit of wind. Vega is **the size of the sail**: how much dearer does the option become if one more point of volatility blows? Most with options at the money and with a long time to go. The direction of the wind does not matter, because the holder can only gain from movement.
+
+@@ rho | The small print about interest
+With a call you pay the price $K$ **later**. If interest rises, this delay is worth more, like a purchase on account without interest. With a put you *receive* $K$ later, so rising interest does harm. For short options this is a trifle, for options over years it is not.
+
+@@ gamma-pnl | Rent for a trampoline
+You have rented a trampoline. The rent was calculated for a certain amount of jumping ($\sigma_{implied}$). If you jump **more than that** ($\sigma_{realised}$), you gain from it, if you jump less, you have paid too much. In which direction you jump does not matter: the height is squared. $\frac12\Gamma S^2$ is how springy the trampoline is just now.
+
+@@ implied-vol | Tuning a guitar
+You hear the note the market plays ($c_{market}$) and your own string. Too low? Tighten it a little, by *the difference divided by how strongly the string reacts* (vega). Listen again. After two or three turns both sound the same. The implied volatility is **the tension of the string at which your formula plays the market's note**.
+
+@@ rn-density | What do three prices betray?
+Buy a call at $K-\delta$ and one at $K+\delta$, and sell two at $K$. This butterfly pays only if the price lands **close to $K$**. So its price tells you how likely the market thinks this spot is. If you do that for every $K$, you get the whole landscape of probabilities, taken from nothing but prices, as you can guess the hills from the contour lines on a map.
+
+@@ structured-note | A gift basket with cellophane
+Wine, cheese, a ribbon, and a price tag that nobody can check. Take the ribbon off and look up each part on its own: a safe bond, an option that you **get**, an option that you **give**. Add up. The difference from the price of the basket is what the ribbon costs you.
+
+@@ barrier-parity | Two doors to the same hall
+One ticket is only valid if you *have* touched the fence, the other only if you *have not*. Take both, and one of them **is valid in any case**. So together they are worth as much as an ordinary ticket. If you know the price of one, you have the other for nothing.
+
+@@ barrier-price | A mirror on the barrier
+You want to count the paths that first touch the fence at $H$ and then end above $K$. Put a **mirror** at the fence. Every path that touches it has a twin in the mirror world, and the twins are easy to count: it is an ordinary option that starts at the mirrored place $H^2/S_0$. The power $(H/S_0)^{2\lambda}$ only corrects the fact that the wind (drift) blows the other way in the mirror.
+
+@@ variance-swap | A bet on how rough the sea will be
+You do not bet on where the ship arrives, but on **how much it rolled on the way**. $V_K$ is the roughness you have agreed, $\hat V$ the measured one. For every point of difference one pays the other $L_{var}$. Because the squares are counted, a single day of storm weighs as much as weeks of ordinary waves.
+
+@@ dv01-hedge | An exchange rate between two bonds
+A step of the elephant is as long as ten steps of the dog. If they should walk beside each other, the dog needs ten steps for each of the elephant's. DV01 is the **length of the step per basis point**. So you need of the hedge as many units as its step fits into that of your bond.
+
+@@ regression-hedge | Partners who do not move quite equally
+The elephant's step may be ten dog's steps long, but the dog has its own head: when the elephant takes one step, the dog takes only 0.9 of its share. You find this out by **watching both for a long time** ($\beta$). So the number is corrected by $\beta$. $\varepsilon$ is what the dog does all by itself, and no hedge catches that.
+
+@@ country-risk | The same car on a bumpier road
+The government bonds of the country tell you how bad the road is (spread). But shares feel the potholes more than bonds do, like a small car compared with a lorry: therefore times $\sigma_{equity}/\sigma_{bond}$. And $\lambda$ asks **how much of its way this company really drives on this road**. A mine that sells everything abroad hardly notices the potholes.
+
+@@ one-factor | Children on a school trip
+Each child has its own mood ($Z$, $\varepsilon$), but all are standing in the same weather ($M$, $m$). $\sqrt\rho$ says how strongly the **weather** decides, $\sqrt{1-\rho}$ how strongly their own mood. If $\rho$ is small, there is always just one who is crying. If it is large, on a rainy day they all cry at once. The two roots make sure that the total mood is always measured on the same scale.
+
+@@ wcdr | How many cry on the worst day in a thousand?
+First you know the average: 1% of the children cry. Then you let it rain as hard as it does only on **one day in a thousand**, and ask: how many now? $N^{-1}(PD)$ translates the ordinary number into a threshold of mood, $\sqrt\rho\,N^{-1}(0.999)$ moves everybody down by the bad weather, and $N$ translates back into a share. Capital under Basel is calculated for this day.
+
+@@ default-corr | Do the lights go out together?
+Two houses in the same street. How often is it dark in both ($p_{12}$), compared with how often it would be **by pure chance** ($p_1p_2$)? If it is more often, they hang on the same cable. The denominator only makes a number between −1 and 1 out of it. Since defaults are rare, this number usually looks harmlessly small, even if the cable is a very real one.
+
+@@ yield-parts | What is in the price of a holiday?
+The long yield is like the price of a holiday booked long in advance: what people think it will **cost anyway** (expected short rates), plus something for the uncertainty (risk premium), minus a small discount for the fact that surprises tend to be good for you (convexity). Whoever reads only one of the three out of it will be wrong.
+
+@@ market-price-risk | The same wage per hour for the same work
+If one bond paid more reward per unit of risk than another, everybody would take the first and drop the second until the difference had gone. So along the whole curve the **hourly wage for bearing risk** is the same. In a model with one source of chance all bonds are only longer and shorter shifts of the same job.
+
+@@ carry-rolldown | A cyclist on a hill
+Three things move you forward. The **slope**: you roll without pedalling (carry and roll-down). The **wind** from the front or behind: the change in yields, times your surface $D$. And the **curve** of the road, which is always a little in your favour. If nothing changes, you live on rolling alone, and that is what most people in bonds live on in most years.
+
+@@ raroc | Which waiter earns more for the house?
+Not the one with the largest turnover. You subtract what he costs and what he breaks on average (expected loss), and divide by **the room he occupies** (economic capital). A large loan with a small margin may keep half the restaurant busy. RAROC asks every deal: what do you bring per table that you block?
+
+@@ exposure-max | Only the winner has something to lose
+You are playing cards with a stranger for money, settled at the end. If you are **behind**, it does not matter whether he disappears: you owe him anyway. If you are **ahead**, it does. That is why exposure is $\max(\text{value},0)$: the danger exists only on one side, like the danger of rain only if you are outside.
+
+@@ ee-pfe | The average and the bad case
+Your winnings at the end scatter around $\mu$ with the width $\sigma$. **EE** asks: how much will he owe me *on average*, if I count all the cases in which I am behind as zero? **PFE** asks: how much could it be on a day that is *worse than 95 of 100*? The first is for the price, the second for the limit.
+
+@@ exposure-profile | A hill between two valleys
+At the beginning nothing has happened yet, so nobody owes anybody much. Then the uncertainty grows with $\sqrt t$. But every payment that has been made is out of danger, and fewer and fewer are **still outstanding** ($T-t$). One grows, the other shrinks, and so the danger is greatest somewhere after a third of the time.
+

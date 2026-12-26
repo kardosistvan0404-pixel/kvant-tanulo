@@ -1,0 +1,306 @@
+@@ fisher | Climbing an escalator
+You run up at the real rate, and the escalator carries you with inflation. Together you get up faster than the sum, because the escalator **also carries the steps you have gained yourself**: this is the small cross term. The other way round: to know how fast you really ran, divide out the escalator. If it runs faster than you, you are going backwards although your legs are moving.
+
+@@ chain-returns | A chain of photocopies
+Each year enlarges or reduces the copy of the year before. So the factors are **multiplied**, one after the other. Whether you lay a small or a large picture on the glass makes no difference to the percentage: that is why payments in between drop out of the time-weighted return. If you prefer adding, take logarithms: they turn every button on the copier into a step on a staircase.
+
+@@ arith-mean | Sharing out the sweets
+Everybody puts their sweets into one bowl, and then the bowl is divided equally. That is the arithmetic mean: "what would each year have got if all had got the same?" It is the right answer for **one** randomly chosen year. For several years in a row it promises too much.
+
+@@ geo-mean | One button instead of many
+You have pressed many different buttons on the copier. Which **single button**, pressed just as often, would have made the same picture? That is the geometric mean. It is always a little lower than the arithmetic mean, unless all buttons were the same.
+
+@@ harmonic | The same money for apples every week
+Each week you spend 10 on apples. If they are cheap you get many, if dear, few. So most of your apples are **cheap ones**, and the average price per apple lies below the average of the price tags. The harmonic mean does this calculation. Whoever drives there at 60 and back at 40 meets it too: on average it was 48 and not 50.
+
+@@ mirr | Two pockets for one journey
+You put all payments in the left pocket, **as of today**, and all receipts in the right one, as of the end. Then you ask only: at what speed did the left pocket turn into the right one? So you avoid the strange assumption of the IRR that every coin you get back can be invested at the same wonderful rate again.
+
+@@ annualise | A runner's speed per hour
+Somebody runs 400 metres in one minute. Per hour that would be 24 km, **if they could keep it up**. In the same way a return of 2% in ten days is stretched to a year. Nice for comparing, dangerous for boasting: hardly anybody runs an hour like the first minute.
+
+@@ compounding-freq | How often does the snowball turn?
+The same yearly interest, credited once or twelve times: with each turn there is already a little more snow for the next one to stick to. So 12% a year in monthly steps gives 12.68%. $m$ is the number of turns. If two rates have a different number of turns, **first bring them to the same one**, or you will compare miles with kilometres.
+
+@@ percentile-pos | Children in a queue by height
+Line up $n$ children by height. The one behind whom $y$ per cent are standing marks the percentile. The $n+1$ only answers the question where exactly to stand if the mark falls **between two children**: then you go a part of the step from one to the other.
+
+@@ range-mad | Two ways to describe a dog's walk
+**Range**: how far apart were the two furthest points? One single chase after a cat decides it. **Mean absolute deviation**: how far from the owner was the dog on average? For this you simply walk every distance and divide by their number, without squaring. That is easier to imagine than the standard deviation, but harder to calculate further with.
+
+@@ n-minus-one | The hive you had to guess
+You do not know where the hive really stands ($\mu$), so you take the middle of the bees ($\bar X$). But the middle of the bees always lies **a little too conveniently**, namely as close as possible to just these bees. So the distances come out a little too short. By how much? By exactly one bee's share: that is why you divide by $n-1$.
+
+@@ semidev | Only the potholes count
+Nobody complains if the lift goes higher than ordered. So only the results **below the mark $B$** are counted, the others are zero. Two funds can fluctuate equally: one by jumping up, the other by falling down. An ordinary standard deviation does not notice the difference, this one does.
+
+@@ skew-kurt | A hill with a long foot, and a hill with rocks
+**Skewness** (to the third power, so the sign survives): does the hill slope away more gently on one side? A long foot to the left means rare large losses. **Kurtosis** (to the fourth power, so distant points count enormously): are there big rocks lying far out in the plain? The 3 is what an ordinary hill has. Everything above it is more rocks than usual.
+
+@@ total-prob | Two roads to the same village
+Some people arrive over the mountain, the others through the valley. How many arrive altogether? For each road: how many take it, times the share that gets through, and then **add up all roads**. It is the same with averages: the average of each road, weighted by how many are walking on it. Do not forget a road, and do not count one twice.
+
+@@ var-decomp | What does the weather forecast save you?
+Before the forecast you do not know whether you will need a coat, an umbrella or a hat. After it only a small remainder of doubt is left. Total uncertainty = **what the news removes** + what remains anyway. If the news removes nothing, it was not news. That is exactly how much you should pay for it at most.
+
+@@ var-weighted | How far from the balance point?
+The weights on the plank lie at different distances from the balance point. Square each distance, multiply by the weight that lies there, and add up. A **heavy weight close in** can count as much as a light one far out. The larger the sum, the harder it is to turn the plank: physicists call this the moment of inertia.
+
+@@ var-sum | A long walk in small wobbling steps
+Each step wobbles by $\sigma$. After $n$ steps the wobbles have partly cancelled out: the total uncertainty has grown not $n$ times but only $\sqrt n$ times. If you now divide by $n$ to get the average step, **$\sigma/\sqrt n$ is left**. This small calculation is the reason why averages are more reliable than single cases.
+
+@@ strata | A soup with three layers
+At the bottom are the potatoes, on top the herbs. One spoon from the top tells you the wrong thing. So you take from every layer **as much as its share of the pot**. In this way the sample looks like the whole, and you need fewer spoons than with blind fishing.
+
+@@ court | Innocent until proven guilty
+$H_0$ is the accused: "nothing is going on here." $H_a$ is the charge. You begin with the assumption of innocence and look at whether the evidence would then be **too strange**. With "$\ne$" you would convict for a deviation in either direction, with "$>$" only for one. The equals sign always stands with the accused, because you need one definite world in which to work out how strange something is.
+
+@@ sim-step | One roll of the dice after another
+Today's price, times a small push from the wind ($0.0002$), times a random kick ($0.0126z$). Then the result is **the new starting point**, and you roll again. After 250 rolls you have one possible year. The computer plays thousands of such years, and in the end you simply count: in how many did it go badly?
+
+@@ see | How long are the springs still?
+The line hangs in the best position, and still the springs are stretched. SEE is the **typical length of a spring**, measured in the units of $Y$: "on average the line is wrong by this much." You divide by $n-2$, because two springs were used up for fixing height and tilt of the line.
+
+@@ f-regression | Does the lamp shine brighter than the reflections?
+In a room with many reflections you ask whether there is really a lamp. $MSR$ is the light that comes from the variable, $MSE$ the ordinary glitter. If one is **many times the other**, there is a lamp. A ratio near 1 means that it glitters everywhere equally.
+
+@@ perpetuity-trick | A row of people passing buckets
+An endless row of people stands there, each with a bucket $A$, each worth a little less. Let the whole row **take one step forward**: now it looks just as before, only one full bucket has been handed over at the front. So the whole row times $(1+r)$ is the row plus $A$. From this it follows at once: the row is worth $A/r$. An endless sum, solved by one step.
+
+@@ geo-series | Half a cake, and half of the rest, and again
+You eat half a cake, then half of what is left, and so on without end. Do you eat an infinite amount? No, **exactly one cake**. Every step is the same fraction $q$ of the one before, and such a sum has an end: first term divided by $1-q$. This is why a share that pays for ever has a finite price.
+
+@@ implied-r | What does the price tell you about the buyers?
+You do not know how patient the buyers are. But you see what they pay for the tree and what it bears. So you turn the formula round: **fruit per price plus growth** is the return they must be content with. Or: how much growth have they already put into the price? If the answer is 9% for ever, they are dreaming.
+
+@@ mr-line | A lower price for everybody
+To sell one more ticket you must lower the price a little, and then **for all the others too**. So one more ticket brings its price minus the discount that you have given to everyone else. That is why the line of marginal revenue falls twice as steeply as the demand curve.
+
+@@ demand-line | A line of people with different purses
+Line people up according to what they are willing to pay. The first would pay 55. Each further one is willing to pay a little less. If the price is 40, everybody up to this place buys. The demand curve is nothing but **this queue, sorted by purse**.
+
+@@ cycle | The four seasons
+After winter comes spring, that is certain. *When*, nobody knows exactly. The economy has its seasons too, but without a calendar: a winter can last three months or three years. So you do not look at the date but at the **buds**: orders, building permits, the mood in firms.
+
+@@ inv-sales | Full shelves
+If the shop is selling less, the goods pile up on the shelf before the owner notices. The ratio rises, and **then he orders less**, and the factory notices it, and the supplier as well. This is why a small dent in sales becomes a large one in production.
+
+@@ tariff | A toll on the bridge
+A toll makes everything from the other side dearer. Local sellers are glad, the toll keeper collects, and buyers pay for **both**. And a part is simply lost: people who would have crossed stay at home now, and farmers grow things that others do better. These two small triangles belong to nobody. They are the real price of the toll.
+
+@@ real-fx | How many burgers for your salary abroad?
+The rate at the counter tells you how many francs you get. But what do you get **for the francs**? Only when you take prices along do you know whether the country is dear or cheap for you. If prices there rise as much as the currency falls, nothing at all has changed for a tourist.
+
+@@ quote-flip | Two sides of the same coin
+If the euro rises by 25% against the dollar, how much does the dollar fall? Not 25 but 20%, because it is measured **from another floor**. One goes from 4 to 5 (+25%), the other from 5 to 4 (−20%). Whoever turns the quotation round must turn the fraction, not just the sign.
+
+@@ cross-rate | Changing trains
+There is no direct train from A to B, but one to C and from there onwards. The fare is the **product of the two legs**, and C cancels, just as the units do in physics. If a direct train existed that was cheaper than the two legs, people would travel in a circle until the prices agreed.
+
+@@ fwd-premium | The slope between two water levels
+Two pools with different interest. So that nobody can earn anything by simply pouring back and forth, the forward rate must **make up for the difference in level**. The currency with the higher interest is cheaper forward. This is not a forecast that it will fall. It is only the slope of the pipe between the pools.
+
+@@ double-tax | Two toll stations on the way home
+The profit passes the first station (corporation tax). What is paid out passes a second one (dividend tax). The second toll is levied only on **what has got through the first**, and only on the part that is really driving home. Whoever leaves the money in the firm avoids the second station for now.
+
+@@ process-chain | A recipe has an order
+You do not begin with stirring. First: what should it be? Then: what is in the cupboard? Then clean and peel. And only at the end taste and judge. Whoever skips **peeling** (adjusting the figures) is judging the dirt as well. A figure is only useful if it is both relevant and true, like food that must be both nourishing and not spoiled.
+
+@@ trade-credit | A very dear pocket loan
+"2% off if you pay within 10 days, otherwise 30 days." If you wait, you borrow the money for 20 days and pay 2% for it. That sounds little. But this loan fits **eighteen times into a year**. So it costs about 44% a year. Hardly any bank dares to ask for that much.
+
+@@ diluted-eps | How large is your slice if all vouchers are used?
+Ten people are sitting at the cake, but there are vouchers for three more places. The careful question is: **how large is my slice if they all come?** For options it is assumed that they pay an entrance fee and that the firm uses it to buy back a few shares: so only the difference counts as new guests, $1-X/\bar S$.
+
+@@ gross-margin | What is left of the price of a pizza?
+You sell a pizza for 10. Flour, tomatoes and cheese cost 4. 60% remains, **before** rent, staff and advertising. The gross margin says how good the pizza is as a product, not whether the restaurant is doing well.
+
+@@ coverage | How often is the rent covered?
+Your wage is 3,000, the rent 1,000: three times. A lender looks at just this ratio. With leases or capitalised interest you must **add the hidden rent on both sides**: whoever rents the car and leaves this out looks healthier than they are.
+
+@@ goodwill | What you pay for the good name
+You buy a café. Chairs, machine and cash are worth 80. You pay 120. For what? For the regular guests, the smell, the name above the door. You cannot carry goodwill out of the door or sell it separately. If the guests stay away, it must be **written off**, although all the chairs are still there.
+
+@@ lower-of | The careful grandmother
+"If you count what you have, take the **smaller** number." If the apples cost 10 and would now bring 7, they stand at 7 in the book. If they would bring 15, they stay at 10 until they are really sold. Bad news is written down at once, good news only when it has come true.
+
+@@ lifo-fifo | A pile of plates and a queue
+**FIFO** is a queue at the baker's: who came first goes first. **LIFO** is a pile of plates: the last one put on is taken first, and at the bottom lie plates from 1985. If prices rise, old cheap plates remain in the book. The LIFO reserve says how much **dust** has collected there. Add it, and the two firms can be compared.
+
+@@ cash-recon | The purse at the end of the holiday
+In the evening there is less in the purse than in the morning. You go through: what came in from work, what went out for things that last, and what did you borrow? The three together must give **exactly the difference**. If not, a receipt is missing. For the sale of a machine: what was there, plus bought, minus worn, minus still there must be what was sold.
+
+@@ indirect-cfo | From promises to banknotes
+Begin with the profit and ask line by line: **was money really there?** Depreciation was no payment: add it back. The customers have bought but not yet paid: subtract. You have not yet paid the supplier: add. At the end you are standing in front of the till and not in front of the bookkeeping.
+
+@@ lease-liab | A car that you "only" rent
+You have signed for 36 instalments. Whether you call it renting or buying: **you owe 36 instalments**. What are they worth together today? This amount stands on the balance sheet as a debt, and the right to use the car stands on the other side. Before 2019 many firms simply wrote it in the small print.
+
+@@ useful-life | The same loaf in thinner slices
+A loaf costs 10. If you say that it lasts five days instead of four, each day is **cheaper on paper**. The bread has not changed. A firm that extends the life of its machines shows more profit without selling a single thing more.
+
+@@ cv | How much does it wobble for its size?
+A wobble of 10 centimetres is nothing for a ship and everything for a teacup. So divide the wobble by the size. Then **a small firm and a giant** can be compared: whose profit is really more restless?
+
+@@ growth-forecast | The child's height in pencil on the door frame
+You look at the marks of the past years and draw the line further, but with a **reason** for each bend: it is going through puberty, it is ill, it is nearly grown up. Market times share, volume times price: split the height into parts that you can say something sensible about. A line drawn on without a reason ends in the ceiling.
+
+@@ index-calc | The class average
+How did the class do? You can count every child equally, or count the tall ones more (by price), or **by their weight** (by market value). Each time it is a different average of the same children. The divisor only makes sure that the number does not jump when a child changes the class.
+
+@@ adr | A voucher for a foreign cake
+The voucher in your shop stands for, say, two pieces of cake in Tokyo. So it must cost: two pieces, times the price there, times the exchange rate. If it is dearer or cheaper, somebody will **exchange vouchers for cake** until it fits again.
+
+@@ basic-roe | What does your own garden yield?
+You have put 100 of your own money into the garden and harvest 15 after everybody else has been paid: 15%. Only the part that belongs to the ordinary owners counts, on both sides of the fraction: **no strangers' apples above, no strangers' trees below**.
+
+@@ hhi-merger | Two loud ones become one
+Two people at the table, each with 20% of the talking. Before: $20^2+20^2=800$. Now they speak with one voice: $40^2=1600$. The increase is exactly $2ab$. That is why a merger of **two large ones** frightens the authorities, and one of a giant with a dwarf hardly does.
+
+@@ breakeven | How many guests until the evening pays?
+The band costs 600, whoever comes. Each guest leaves 5 after his drink has been paid for. After **120 guests** the band has been paid for, and from guest 121 on you are earning. Fixed costs divided by what each guest leaves: nothing more is behind it.
+
+@@ perpetuity-pref | A ticket machine that never stops
+A preferred share spits out the same amount every year, without growth and without end. Whoever wants 5% interest pays 20 times the yearly amount. **Double the interest you want, and the price is halved.** There is no simpler price in finance.
+
+@@ coupon-calc | The rent for your money
+Per year $c$ per cent of the face value, divided into $m$ instalments. The coupon is written into the contract like a rent: it does **not** change when the price of the bond changes. That is why old bonds with a high rent become dearer when new ones pay less.
+
+@@ interpolation | Between two milestones
+At kilometre 5 it is 300 m high, at kilometre 7 it is 340 m. How high at kilometre 6? You imagine a straight path between the two. That is a **good guess and no measurement**: there could be a hill in between. With interest rates of neighbouring years it usually works well.
+
+@@ simple-yield | A quick look at the price tag
+You want a rough number without a calculator: the yearly coupon plus **the gain on the price spread evenly over the years**, divided by the price. Like estimating the cost of a journey as petrol plus toll divided by the kilometres. It ignores interest on interest, but it shows at once whether a figure can be right.
+
+@@ horizon-return | The purse after the holiday job
+What did you have at the beginning, and what do you have at the end, **with everything** that came in between and its interest? If yields rise, the price falls but the coupons earn more. At one particular holding time both effects are equal: this is the Macaulay duration. If you stay longer, you are glad about rising rates, if you leave earlier, you are not.
+
+@@ dv01 | How long is one step?
+Duration speaks in per cent, the till in dollars. So: per cent **times the price** of what you hold. DV01 is then the length of one single step: how many dollars do I lose per 0.01%? With this number you can add up quite different bonds, because every step is now measured in the same unit.
+
+@@ port-duration | The centre of gravity of several children on a seesaw
+Each child sits at its own distance from the support. The common centre of gravity is the average of the distances, **weighted by how heavy each child is**. A single heavy one far out moves it more than three light ones close in.
+
+@@ key-rate | A piano with several keys
+Not always does the whole curve move at once. So you press **one key after the other** and listen to how loudly your portfolio answers: the 2-year key, the 5-year key, the 10-year key. All keys pressed together give the effective duration. Two portfolios with the same total may have quite different loud keys.
+
+@@ option-breakeven | When has the ticket paid off?
+A monthly ticket costs 30, a single trip 3. Only from the **eleventh trip** on have you gained. With a call the price must first rise by the premium, $X+c_0$, with a put fall by it, $X-p_0$. Between the strike and this point you use the option and have still lost money, only less.
+
+@@ fixed-floating | Two ways to pay for electricity
+One pays a flat rate, the other the price of the day. They agree to **pay each other only the difference**. If the day's price is above the flat rate, one pays, otherwise the other. Nobody has bought or sold any electricity, and the "size" $N$ only serves to calculate.
+
+@@ mark-to-market | Settling up every evening
+Two friends bet on something for months. So that nobody runs away with debts, they **settle up every evening**: today's change times the size goes from one purse to the other. So nobody ever owes more than one day. That is what clearing houses do.
+
+@@ replication | Cooking the dish yourself
+How much may a ready meal cost? As much as the ingredients. The option can be cooked from $h$ shares and a loan. In both worlds, whether the price rises or falls, **the plate looks exactly like the option**. So it must also cost the same, and nobody has to know how likely the two worlds are.
+
+@@ rental-return | Your own part of the house
+You paid 100 yourself and borrowed the rest. In the year there was rent, the interest went off, and the house gained in value. All that is **left over belongs to you alone**, so it is divided by your 100 and not by the price of the house. That is why small changes in price become large ones for you, upwards and downwards.
+
+@@ shock-price | A bus with too few seats
+Ten per cent of the seats are suddenly missing. How much must the ticket rise until it fits again? Some passengers walk instead ($\varepsilon_D$), and somebody puts on another bus ($\varepsilon_S$). If **both hardly react**, the price must jump high before the queue disappears. That is why oil and electricity have such wild prices.
+
+@@ exposure-ls | A tug of war team
+Net exposure: how much stronger is one side than the other? That is how far the **rope is pulled** when the market moves. Gross exposure: how many people are pulling altogether? That is how much can go wrong if somebody slips. A fund can have net 20 and gross 300: the rope hardly moves, but there is enormous tension in it.
+
+@@ corr-extremes | Two people pull a sledge
+If both pull in the **same direction**, their strengths add up ($\rho=1$). If they pull in opposite directions, only the difference is left ($\rho=-1$), and with the right division nothing moves at all. Everything else lies in between. So diversification is not magic, only a question of the angle at which they pull.
+
+@@ cal-risk | Diluting syrup
+Half syrup, half water: half as sweet. If you put the share $w$ into something risky and the rest into something calm, then the fluctuation is simply $w$ times as large. **Water has no taste of its own** and does not react with the syrup. So here, and only here, risk mixes as easily as returns.
+
+@@ div-ratio | How much quieter is the choir than a soloist?
+Compare how much **the mixture** wobbles with how much a single one does on average. 0.6 means: 40% of the wobbling has cancelled itself out, without any cost. A ratio near 1 says that you have bought the same thing under twenty names.
+
+@@ nav-share | A pot shared by many spoons
+What is in the pot, minus what is still owed, divided by the number of spoons. New guests pay exactly this price, so **nobody loses** through their arrival. If the content is estimated too high, those who leave early take something from those who stay.
+
+@@ shortfall-prob | How likely is it that you will step over the edge?
+On average you walk 6 steps from the edge, and you stagger by 10. How likely is a step too far? Measure the distance to the edge **in staggering steps**, and the normal table tells you the rest. Two staggering steps: about 2%. Half a one: every third time.
+
+@@ total-risk-split | Rain and a hole in your own roof
+You can get wet for two reasons: it is **raining on everybody**, or your own roof has a hole. The first concerns all houses, and no number of houses helps. The second happens to one here and one there, and for somebody with 50 houses it is a constant small cost. Two houses get wet at the same time only because of the rain: that is why the covariance contains only the betas and the market.
+
+@@ relative-perf | Two runners with different starting times
+A has gained 8%, B 5%. A is not ahead by 3%, but by $1.08/1.05-1$. The question is: **how much longer is A's shadow than B's?** For small numbers the difference hardly matters. After ten years it does.
+
+@@ iqr | The middle half of the class
+Line up all children by height and send home the shortest quarter and the tallest quarter. How much do **those who remain** differ? A single giant does not change this number at all. That is exactly why it is used when the data contain monsters.
+
+@@ autocorr-var | Steps that remember each other
+A drunk person who chooses each step anew gets as far as the root of the number of steps. But if each step still remembers the direction of the last one, he walks **longer stretches in the same direction** and gets much further. So whoever simply multiplies monthly risk by the root of 12 takes a trending series for calmer than it is.
+
+@@ tangency | Which mixture gives the best view per bump?
+You are looking for the point on the hill from which the line to the car park ($R_f$) is **steepest**. A gets more weight if its reward $e_A$ is large and if it shakes little, but also if B does not repeat what A already does (covariance). The formula weighs just these three things against each other.
+
+@@ cholesky | Two dancers from one piece of music
+The first dancer hears her own music $Z_1$. The second should dance with her, but not exactly the same. So he gets a mixture: the share $\rho$ of **her** music and the share $\sqrt{1-\rho^2}$ of his own. The root makes sure that he dances just as lively as before, and not more tamely, although he listens to two pieces.
+
+@@ precision-recall | A fishing net and a fishing rod
+**Recall**: of all the fish in the lake, how many have you caught? With a huge net almost all, and three boots as well. **Precision**: of what is in the net, how much is fish? With the rod almost everything, but you have only two. The one can always be had at the expense of the other. Which one matters depends on what a missed fish costs.
+
+@@ f1 | A chain of two links
+The harmonic mean punishes the **weaker link**: with 100% and 2% the ordinary mean would be 51%, the F1 is 4%. That is right, because a net that brings up everything including the mud is no good, and neither is a rod with a single fish.
+
+@@ accuracy | The weather forecaster in the desert
+"No rain tomorrow" is right on 95 of 100 days there, and it is worth nothing. Accuracy counts **all** correct answers, also the cheap ones. If one of the two cases is rare, look at the other measures first.
+
+@@ cumul-voting | One guest with many voting slips
+With $H$ seats and cumulative voting everybody may put **all their slips on one person**. How many do you need to get one person in for certain? So many that the others, even if they divide themselves perfectly, cannot fill all the seats without you: a little more than $\frac S{H+1}$. This is protection for small groups.
+
+@@ cum-pref | Skipped birthdays
+If you miss a child's birthday three times, then the next time you owe **all the presents at once**, before anybody else gets anything. With cumulative preferred shares it is the same: $(1+\text{years skipped})$ dividends first, then the ordinary owners.
+
+@@ se-slope | How steadily does the rod hang?
+Hang a rod on springs close together, and a breath of air turns it. Hang it on springs **far apart**, and it hardly moves. The denominator is how far apart the $X$ values lie, the numerator how much everything trembles. So good data are not only many, but widely spread.
+
+@@ dual-class | A vote with a megaphone
+One share of class B speaks ten times as loudly. With 15% of the capital the founders then have about 64% of the voices. **What they pay for the soup and what they decide about the soup** are two different numbers. Whoever invests should look at both.
+
+@@ lookthrough | A share of a share
+Your aunt owns half the farm, and you own half of what your aunt has. So a quarter of the farm belongs to you. Every step **multiplies**. In this way a family at the top of a chain can rule over a whole group with a very small part of the money.
+
+@@ vwap | The average price of all apples sold today
+In the morning a few were sold dearly, at noon thousands cheaply. The simple average of the prices says nothing. So each price is weighted with **how many apples changed hands at it**. If you have paid less than this, you have shopped better than the market as a whole.
+
+@@ days-to-trade | How long does it take to leave the theatre?
+1,000 people, and you may only send **a tenth of those who are passing through the door anyway** without causing a crush. So the number of days is: your crowd, divided by the door's width times the part of it that you may use. A large position in a small share is a full theatre with a cat flap.
+
+@@ float-turnover | How often does the shop change its stock?
+How many of the shares that can be bought at all change hands per day? Much: you can come and go at any time. Little: the shop has few customers, and **one large customer** already moves the price.
+
+@@ ipo-underpricing | Money left on the table
+You sold your bicycle for 100, and on the same evening the buyer gets 130 for it. 30 per piece have been left lying. Issuers do this half on purpose, as a discount for the **uncertainty of the first buyers**. Times the number of shares, it is often the largest cost of going public, and it does not appear on any bill.
+
+@@ buyback-eps | Fewer guests, but the cake had to be paid for
+You buy out a few guests, and those who remain get larger pieces. But you have borrowed money for this, and the interest is taken from the cake. It is only worthwhile per head if **the interest after tax is lower than the earnings yield**. And a larger piece does not yet mean that the cake has become better.
+
+@@ price-book | What do you pay for the furniture?
+The furniture in the café has cost 80, and you pay 160 for the café: twice book value. This is only sensible if the café earns **more with the furniture than others do**. If a bank costs less than its furniture, the buyers do not believe the inventory list.
+
+@@ convergence | How long until the price reaches the value?
+The apple costs 80 and is worth 100. If it takes one year until everybody notices it, you earn 25%. If it takes five, 4.6% a year. **Being right is not enough**: the clock is running too.
+
+@@ ltm | A window that moves along with you
+You want to know what the **last twelve months** brought, but the books always show whole years. So take the last year, add the new months, and take away the same months of the year before. Like a window of fixed width that you push along the street.
+
+@@ price-volume | More guests or dearer dishes?
+The restaurant takes in 12% more. 5% more guests, and everyone paid 6.7% more. The two are **multiplied**, not added, because the new guests pay the new prices as well. The first needs more chairs, the second only a new menu.
+
+@@ tv-share | How much of the house stands on stilts?
+What part of the value comes from the time **after** the years that you have really thought about? If it is 80%, you have calculated 20% and guessed the rest. That is not forbidden, but you should know which leg you are standing on.
+
+@@ scenario-value | Three weather forecasts and one umbrella
+Sunny: worth 60. Cloudy: 45. Storm: 20. Weight each case with how likely it is. The result is a price at which you **neither win nor lose on average**. But always look at the storm as well: the average of 45 has never been wet.
+
+@@ organic-growth | Has the child grown or put on high heels?
+Total growth contains three things: the child itself, the shoes (acquired firms), and the angle from which you are looking (exchange rates). **Take off the shoes** before you make a mark on the door frame.
+
+@@ price-cut-volume | How many more guests for the discount?
+You lower the pizza from 10 to 9, and the ingredients cost 5. Of each pizza 4 remain instead of 5. So you must sell **a quarter more**, only to be where you were. Most people who give discounts have not done this small calculation.
+
+@@ aftertax-order | Two orders in one envelope
+Everybody should get the same share of the good and the bad: if A gets +1% and B nothing, although both had ordered, somebody has **looked into the envelope before distributing**. Fair means: first write down who gets how much, then open it.
+

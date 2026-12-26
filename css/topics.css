@@ -416,3 +416,12 @@ ol.steps { grid-template-columns: minmax(0, 1fr); }
 .x-th.gd { border-left: 4px solid var(--accent); padding-left: 18px; }
 .ls-walk { min-height: 190px; display: grid; align-content: center; gap: 8px; } .ls-walk > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-1); }
 .ls-walk > div.on { border-color: var(--accent); background: var(--surface-2); } .ls-walk i { grid-column: 1 / -1; order: 3; height: 7px; border-radius: 4px; background: var(--accent); min-width: 2px; }
+
+/* hasonlat a képlet alatt (js/pictures.js) */
+.pic { margin: 6px 0 14px; } td .pic, .ls-m .pic, .calc-f .pic { margin: 4px 0 2px; }
+.pic-c { font: inherit; font-size: 13px; line-height: 1.35; text-align: left; color: var(--text-secondary); background: none; border: 1px solid var(--border); border-radius: 999px; padding: 3px 11px; cursor: pointer; max-width: 100%; }
+.pic-c:hover, .pic-c:focus-visible { color: var(--text-primary); border-color: var(--neon-amber); }
+.pic-c.s { border: 0; padding: 0 3px; margin-left: 3px; font-size: 13px; opacity: .75; } .pic-c.s:hover { opacity: 1; }
+.pic .pic-b { display: none; } .pic.on > .pic-b { display: block; } .pic.on > .pic-c { display: none; }
+.pic-b { border-left: 3px solid var(--neon-amber); background: color-mix(in srgb, var(--neon-amber) 7%, transparent); border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 15px; line-height: 1.55; text-align: left; white-space: normal; font-weight: 400; }
+.pic-b > b:first-child { display: block; color: var(--neon-amber); margin-bottom: 3px; } .pic-b p { margin: 0 0 6px; } .pic-b p:last-child { margin: 0; }

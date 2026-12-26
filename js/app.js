@@ -28,7 +28,8 @@
     const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/topics.css'; document.head.appendChild(l);
   }
 
-  function renderMath(root) {
+  // plain: hasonlatok (js/pictures.js) nélkül
+  function renderMath(root, plain) {
     if (window.renderMathInElement) renderMathInElement(root, {
       delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
       throwOnError: false,
@@ -36,6 +37,7 @@
       trust: ctx => ctx.command === '\\htmlData' || ctx.command === '\\htmlClass',
       preProcess: KT.glossary ? KT.glossary.preprocess : undefined,
     });
+    if (!plain && KT.wirePictures) KT.wirePictures(root);
   }
   KT.renderMath = renderMath;
 
