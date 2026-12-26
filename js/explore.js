@@ -132,11 +132,9 @@
   // az oldalon belüli (#szakasz) hivatkozások az eredeti fejezet megfelelő szakaszára visznek
   const localLinks = (el, id) => el.querySelectorAll('a[href^="#"]').forEach(a => { const h = a.getAttribute('href'); if (!h.startsWith('#/') && h.length > 1) a.setAttribute('href', chUrl(id, h.slice(1))); });
   function theoryPart(el, ref, idx) {
-    const [f, k] = ref.split(':'), F = KT.theoryFams[f], m = F.mods[k], S = X.split(m.x), own = (m.sym || []).concat(F.sym || []), defs = {}, rules = [], seen = new Set();
-    own.forEach(([t, n, d], i) => { if (seen.has(t)) return; seen.add(t); defs['s' + i] = [n, d]; rules.push(KT.symRule([t, 's' + i])); });
-    const g = { lang: 'en', defs, symbols: rules }; el.dataset.gscope = KT.glossary.scope(ref, g); KT.glossary.setLocal(g);
-    el.innerHTML = md(idx.map(i => i < 0 ? [S.ground, S.intro].filter(Boolean).join('\n\n') : S.parts[i]).join('\n\n')); KT.renderMath(el);
-    Object.keys(F.viz || {}).forEach(v => { const b = el.querySelector('#viz-' + v); if (b) F.viz[v](b, KT.tools); });
+    const [f, k] = ref.split(':'), F = KT.theoryFams[f], m = F.mods[k], S = X.split(m.x), g = KT.theoryGloss(ref, KT.symRule);
+    el.dataset.gscope = KT.glossary.scope(ref, g); KT.glossary.setLocal(g);
+    el.innerHTML = md(idx.map(i => i < 0 ? [S.ground, S.intro].filter(Boolean).join('\n\n') : S.parts[i]).join('\n\n')); KT.theoryDress(el, { ...m, F });
   }
 
   // ---- témaoldal

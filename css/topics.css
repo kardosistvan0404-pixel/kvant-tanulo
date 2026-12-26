@@ -389,3 +389,25 @@ ol.steps { grid-template-columns: minmax(0, 1fr); }
 .ch-lang { display: flex; justify-content: flex-end; gap: 6px; margin: 0 0 10px; }
 .ch-lang button { font: inherit; font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); cursor: pointer; }
 .ch-lang button[aria-pressed="true"] { color: var(--text-primary); border-color: currentColor; }
+
+/* ---- lecke: egyetlen, elejétől végéig olvasható magyarázat (js/theory.js, lesson: true) ---- */
+.th.ls { border: 0; background: none; margin: 0; } .ls > .th-b { padding: 0; }
+.ls h4 { font-size: 1.28em; margin: 38px 0 8px; }
+.ls-der { margin: 14px 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-1); padding: 12px 16px; }
+.ls-der ol { list-style: none; counter-reset: d; margin: 6px 0 0; padding: 0; }
+.ls-der li { counter-increment: d; position: relative; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 4px 22px; align-items: center; padding: 10px 0 10px 34px; margin: 0; border-top: 1px solid var(--border); }
+.ls-der li::before { content: counter(d); position: absolute; left: 0; top: 14px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12.5px; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); }
+.ls-m { overflow-x: auto; min-width: 0; } .ls-m .katex-display { margin: 4px 0; text-align: left; } .ls-m .katex-display > .katex { text-align: left; }
+.ls-what { font-size: 15.5px; line-height: 1.55; }
+.ls-chk { border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border)); border-left: 5px solid var(--accent); border-radius: 12px; background: var(--surface-2); padding: 12px 18px 14px; margin: 18px 0; }
+.ls-chk > p { margin: 0 0 10px; } .ls-chk .case-w p { margin: 0; }
+.ls-chk button { font: inherit; font-size: 15px; color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; cursor: pointer; text-align: left; }
+.ls-chk button:hover:not(:disabled) { border-color: var(--accent); } .ls-chk button:disabled { cursor: default; }
+.ls-cap { min-height: 9.5em; padding: 6px 2px 0; } .ls-cap b { display: block; } .ls-cap p { margin: 4px 0 0; line-height: 1.6; }
+.ls-nav { align-items: center; gap: 10px; } .ls-nav > .btn { font: inherit; font-size: 15px; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--accent); background: var(--surface-2); color: var(--text-primary); cursor: pointer; }
+.ls-nav > .btn:disabled { opacity: .4; cursor: default; }
+.ls-dots { display: flex; gap: 6px; } .ls-dots button { width: 28px; height: 28px; padding: 0; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-secondary); font: inherit; font-size: 13px; cursor: pointer; }
+.ls-dots button.was { border-color: var(--accent); color: var(--accent); } .ls-dots button.on { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 700; }
+.deftip-up { margin-top: 7px; padding-top: 6px; border-top: 1px dashed var(--border); font-size: 13px; color: var(--text-secondary); } .deftip-up i { display: block; font-style: normal; font-weight: 600; color: var(--text-primary); }
+@media (max-width: 640px) { .ls-der li { grid-template-columns: minmax(0, 1fr); } .ls-cap { min-height: 13em; } .ls-nav { flex-wrap: wrap; justify-content: center; } .ls-dots { order: -1; width: 100%; justify-content: center; } }
+.ls-bars { min-height: 200px; display: grid; align-content: center; }

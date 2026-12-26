@@ -718,7 +718,7 @@ options:payoff opt 3333144
 options:bounds obound 233238 3=amer2 4=amer3
 options:parity parity 2237
 options:binomial bino 3333238 2=bino3
-options:bsm bsm 3353228
+options:bsm bsm 1133333333552283
 options:greeks greeks 2222235268
 options:vol vol 1322475
 options:exotics barrier 22222222223 3=pathdep2 4=pathdep2 5=pathdep2 6=multiopt2 7=pathdep2 8=volprod2 9=barrier3 10=barrier8+pathdep8

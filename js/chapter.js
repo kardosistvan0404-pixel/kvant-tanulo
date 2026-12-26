@@ -117,6 +117,13 @@
       f.plot.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; if (b.dataset.d) go(+b.dataset.d); else { got[Math.round(s.value) - 1] = +b.dataset.k; show(); } });
       show();
     },
+    // lépésenként épülő ábra: frames [[cím, magyarázat (HTML, $ képlettel)]], show(i, rajzterület) rajzolja az i. lépést
+    stepper(root, title, note, frames, show) {
+      root.innerHTML = `<div class="viz-title">${title}</div><div class="viz-note">${note}</div><div class="plot"></div><div class="ls-cap" aria-live="polite"></div><div class="case-n ls-nav"><button type="button" class="btn">← Back</button><span class="ls-dots">${frames.map((_, i) => `<button type="button" aria-label="Step ${i + 1}">${i + 1}</button>`).join('')}</span><button type="button" class="btn">Next step →</button></div>`;
+      const cap = root.querySelector('.ls-cap'), plot = root.querySelector('.plot'), D = [...root.querySelectorAll('.ls-dots button')], [back, next] = root.querySelectorAll('.ls-nav > .btn'); let at = 0;
+      const go = i => { at = i; show(i, plot); cap.innerHTML = `<b>${i + 1}. ${frames[i][0]}</b><p>${frames[i][1]}</p>`; KT.renderMath(cap); KT.glossary.decorateTerms(cap); D.forEach((d, k) => { d.className = k === i ? 'on' : k < i ? 'was' : ''; }); back.disabled = !i; next.disabled = i === frames.length - 1; };
+      D.forEach((d, i) => d.addEventListener('click', () => go(i))); back.addEventListener('click', () => go(at - 1)); next.addEventListener('click', () => go(at + 1)); go(0);
+    },
     // vízszintes sávok; off = a sáv kezdete, w = szélessége a teljes szélesség százalékában
     bars: rows => `<div class="hbars">${rows.map(r => `<div class="hbar"><span>${r.label}</span><div class="hb-t"><i style="margin-left:${r.off || 0}%;width:${Math.max(0, r.w)}%;background:${r.color}"></i></div><span class="hb-v">${r.text}</span></div>`).join('')}</div>`,
     // számtáblázat az ábra helyére; hot = a kiemelt sorok sorszáma
@@ -127,7 +134,9 @@
   // TeX-darab -> szabályos kifejezés, hogy a szimbólum más név részeként ne illeszkedjen
   const sym = ([t, k]) => t instanceof RegExp ? [t.source, k]
     : [(/^[A-Za-z]/.test(t) ? '(?<![A-Za-z\\\\])' : '') + esc(t) + (/[A-Za-z]$/.test(t) ? '(?![A-Za-z])' : ''), k];
-  KT.symRule = sym;
+  // képletben az egymás mellé írt betűk (rT, KN) külön jelek; a parancsnevek betűi nem számítanak
+  const symLoose = ([t, k]) => t instanceof RegExp || !/^[A-Za-z]/.test(t) ? sym([t, k]) : ['(?<!\\\\[A-Za-z]*)' + esc(t), k];
+  KT.symRule = sym; KT.symLoose = symLoose;
   const table = (head, rows) => `<table class="t"><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
   const TEST = {
     I: 'CFA Level I questions have <b>three</b> options, and you have about a minute and a half for each.',
@@ -169,14 +178,15 @@
     const S = o.sum;
     const sec = (id, i, h, body) => `<section class="sec" id="${id}"><h2><span class="num">${i}</span>${h}</h2>${body}</section>`;
     const tail = [['qa', 'Sample answers'], ['calc', 'Worked problems'], ['test', 'Test'], ['sum', 'Summary']].filter(([k]) => k !== 'calc' || o.probs);
-    const deep = KT.theoryHtml ? KT.theoryHtml(o.id) : '';  // részletes elmélet a 0. szakasz után (js/theory.js)
+    const lesson = o.lesson && KT.theoryHtml && KT.theoryHtml(o.id);  // a lecke maga a 0. szakasz
+    const deep = !lesson && KT.theoryHtml ? KT.theoryHtml(o.id) : '';  // részletes elmélet a 0. szakasz után (js/theory.js)
     let i = o.secs.length;
     return `<section class="hero"><p class="hero-kicker">${o.kicker}</p><h1>${o.title}</h1><p class="hero-lead">${o.lead}</p>
       ${o.tex ? `<div class="hero-formula">$$${o.tex}$$${o.legend ? `<div class="hero-legend">${o.legend.map(([c, t]) => `<span><i class="${c}-bg"></i>${t}</span>`).join('')}</div>` : ''}</div>` : ''}
       <ol class="story">${o.story.map(([id, svg, t, s], k) => `<li><a href="#${id}"><svg viewBox="0 0 120 64" aria-hidden="true">${svg}</svg><b>${k + 1}. ${t}</b><span>${s}</span></a></li>`).join('')}</ol></section>
     <nav class="chips" aria-label="Sections">${o.secs.slice(0, 1).concat(deep ? [['theory-detail', 'Theory in detail']] : [], o.secs.slice(1), tail).map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav>
     <p class="hint">Tip: hover over a symbol in a formula or a term with a dotted underline to see its definition. On a phone, tap it.</p>
-    ${o.secs.map(([id, , h, body], k) => sec(id, k, h, fill(body)) + (k === 0 && deep ? sec('theory-detail', '+', 'Theory in detail', deep) : '')).join('\n')}
+    ${o.secs.map(([id, , h, body], k) => sec(id, k, h, k === 0 && lesson ? lesson : fill(body)) + (k === 0 && deep ? sec('theory-detail', '+', 'Theory in detail', deep) : '')).join('\n')}
     ${sec('qa', i++, 'Theory questions with sample answers', `<p>Answer in your own words first, then open the sample answer. A good answer has four parts: <b>definition, reason, example, limitation.</b></p>
       <div class="qa-list">${o.qa.map(qaCard).join('')}</div>`)}
     ${o.probs ? sec('calc', i++, o.probTitle || (o.level === 'III' ? 'Constructed response problems' : 'Worked problems'), `<p>${o.probIntro || (o.level === 'III' ? 'At Level III about half of the points come from written answers. Write yours first: do exactly what the command word asks (calculate, determine, justify, discuss), show the calculation, and give one clear reason. The solution shows what earns the points.' : 'Solve each problem on paper first. The solution shows every step and ends with an interpretation.')}</p>
@@ -196,7 +206,7 @@
     const terms = (o.terms || []).map(t => t.length === 2 ? [t[0], t[0][0].toUpperCase() + t[0].slice(1), t[1]] : t).sort((a, b) => b[0].length - a[0].length);
     KT.topics[o.id] = {
       lang: 'en', data: o,
-      glossary: { lang: 'en', defs: o.defs || {}, symbols: (o.symbols || []).map(sym), terms },
+      glossary: { lang: 'en', defs: o.defs || {}, symbols: (o.symbols || []).map(o.lesson ? symLoose : sym), terms },
       render(c) {
         c.innerHTML = build(o);
         if (KT.theoryWire) KT.theoryWire(o.id, c, this.glossary, sym);

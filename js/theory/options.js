@@ -18,6 +18,47 @@ KT.theory('options', {
     ['C', 'American call price', 'Value today of the right to buy at any time up to expiration.'],
     ['P', 'American put price', 'Value today of the right to sell at any time up to expiration.'],
   ],
+  viz: {
+    // a fa egyre több lépéssel: a végső árak eloszlása és a call ára
+    bsmTree(root) {
+      const { draw, stepper, n2, n0, p0, C1, C2, MUTED } = KT.tools, M = [1, 2, 3, 5, 20, 100];
+      const fact = n => { let s = 0; for (let i = 2; i <= n; i++) s += Math.log(i); return s; };
+      const run = m => { const u = Math.exp(0.2 / Math.sqrt(m)), d = 1 / u, q = (Math.exp(0.05 / m) - d) / (u - d), P = []; let v = 0; for (let j = 0; j <= m; j++) { const w = Math.exp(fact(m) - fact(j) - fact(m - j) + j * Math.log(q) + (m - j) * Math.log(1 - q)), x = 100 * u ** (2 * j - m); P.push([x, w]); v += w * Math.max(x - 100, 0); } return { P, v: v * Math.exp(-0.05) }; }, R = M.map(run);
+      const T = [
+        ['One step, two prices', 'The share ends at 122 or at 82. The call costs 12.16. (By hand we had 11.95, because we rounded the two prices to 120 and 80.)'],
+        ['Two steps, three prices', 'After one step up and one step down the share is back at 100. The middle price can be reached in two ways, so it is the most frequent. The call costs 9.54.'],
+        ['Three steps, four prices', 'The call costs 11.04. The value still jumps up and down, because the few prices lie by chance well or badly around 100.'],
+        ['Five steps', 'A hill becomes visible: prices in the middle can be reached in many ways, the outer ones in only one way. The call costs 10.81.'],
+        ['Twenty steps', 'The hill is smooth, and it isn’t symmetric: it falls steeply on the left, because a price can’t go below zero, and it has a long tail on the right. The call costs 10.35.'],
+        ['A hundred steps', 'The call costs 10.43. With ever more steps it settles at 10.45. The hill is now practically the lognormal distribution.'],
+      ];
+      stepper(root, 'More and more steps', 'Each stick is a possible share price in a year; its height is the risk-neutral probability. Blue sticks: you exercise the call.', T, (i, box) => {
+        const { P, v } = R[i], top = Math.max(...P.map(p => p[1]));
+        draw(box, { height: 230, x: { domain: [40, 200], label: 'Share price in a year', format: n0 }, y: { domain: [0, top * 1.18], label: 'Probability', format: top < 0.12 ? KT.tools.p1 : p0 },
+          legend: [{ label: 'exercised', color: C1 }, { label: 'not exercised', color: MUTED }, { label: `price of the call: ${n2(v)}`, color: C2 }],
+          series: [...P.filter(p => p[1] > 1e-5).map(p => ({ type: 'line', data: [[p[0], 0], p], color: p[0] > 100.001 ? C1 : MUTED, width: i > 4 ? 4 : i > 3 ? 6 : 10 })), { type: 'vline', value: 100, color: C2 }] });
+      });
+    },
+    // a négy kis számolás az eloszláson
+    bsmHill(root) {
+      const { draw, stepper, n2, n0, C1, C2, C4, MUTED, linspace } = KT.tools, g = x => Math.exp(-(((Math.log(x / 100) - 0.03) / 0.2) ** 2) / 2) / (x * 0.2 * Math.sqrt(2 * Math.PI));
+      const X = linspace(45, 190, 145), hill = X.map(x => [x, g(x)]), right = X.filter(x => x >= 100).map(x => [x, g(x)]);
+      const S = String.raw, T = [
+        ['All possible prices', S`The hill shows how frequent each share price in a year is, if the share grows at 5% on average. The middle outcome is 103.05: half of the cases lie to the left, half to the right.`],
+        ['How often do you use the call?', S`Only the coloured part, to the right of 100. It is 55.96% of the whole area, so about 56 of 100 cases. The formula calls it $N(d_2)$.`],
+        ['How much is the share worth then?', S`The average price of the coloured part is 119.63. You pay 100, so you gain 19.63 on average when you use the call.`],
+        ['Average over all cases', S`In 44 cases you gain nothing, in 56 cases 19.63: $@{often|0.5596}\cdot@{gain|19.63}=@{ten|10.99}$. This is the average result in a year.`],
+        ['Back to today', S`The 10.99 come only in a year. Today they are worth $@{ten|10.99}\cdot@{d05|0.9512}=@{price|10.45}$. That is the price of the call.`],
+      ];
+      stepper(root, 'The price in one picture', 'Share at 100, exercise price 100, one year, volatility 20%, interest 5%.', T, (i, box) => {
+        if (i > 2) { const B = [['gain when you use it', 19.63, MUTED], ['average over all cases', 10.99, i > 3 ? MUTED : C1]].concat(i > 3 ? [['in today’s money = price', 10.45, C2]] : []); box.innerHTML = `<div class="ls-bars">${KT.tools.bars(B.map(([label, v, color]) => ({ label, w: v * 4.5, color, text: n2(v) })))}</div>`; return; }
+        draw(box, { height: 230, x: { domain: [40, 190], label: 'Share price in a year', format: n0 }, y: { domain: [0, 0.023], label: 'How frequent', format: () => '' },
+          legend: i ? [{ label: 'you use the call', color: C1 }, { label: 'you let it expire', color: MUTED }] : [{ label: 'all possible prices', color: C1 }],
+          series: [...(i ? [{ type: 'area', data: right, base: 0, color: C1, opacity: 0.4 }] : [{ type: 'area', data: hill, base: 0, color: C1, opacity: 0.18 }]), { type: 'line', data: hill, color: i ? MUTED : C1, width: 3 }, { type: 'vline', value: i ? 100 : 103.05, color: C2 }, ...(i === 2 ? [{ type: 'vline', value: 119.63, color: C4, width: 2.5 }] : [])],
+          labels: i === 0 ? [{ x: 103.05, y: 0.0212, text: 'middle outcome 103.05', dx: 9, dy: 4 }] : i === 1 ? [{ x: 100, y: 0.0212, text: 'exercise price 100', dx: 9, dy: 4 }] : [{ x: 119.63, y: 0.0212, text: 'average 119.63', dx: 9, dy: 4 }] });
+      });
+    },
+  },
   mods: {
     types: {
       t: 'The kinds of options', d: 'by right, exercise date, underlying, settlement, issuer and path',
@@ -421,100 +462,380 @@ End: 80.99; 60; 44.45: put 0; 2; 17.55. *Upper node* (69.71): $\frac{0.496\cdot2
 !!
 ` },
     bsm: {
-      t: 'The Black–Scholes–Merton model', d: 'assumptions, where the formula comes from, what each part means, extensions',
+      lesson: true,
+      t: 'The Black–Scholes–Merton model', d: 'one example from the first question to the full derivation, with every step explained',
+      sym: [
+        ['N(d_1)', 'N(d₁): the share factor', 'Two meanings with the same number. (1) S₀·N(d₁) is the value today of the share, counted only in the cases in which you exercise. (2) It is delta: how many shares copy one call. In our example 0.6368.'],
+        ['N(d_2)', 'N(d₂): how often the call is used', 'The probability, in the risk-neutral world, that the share ends above the exercise price. In our example 0.5596, so in about 56 of 100 cases.'],
+        ['N(-d_1)', 'N(−d₁)', 'The rest up to 1: N(−d₁) = 1 − N(d₁). In our example 0.3632. It is the share factor of the put.'],
+        ['N(-d_2)', 'N(−d₂)', 'The probability, in the risk-neutral world, that the share ends below the exercise price, so that the put is used. In our example 1 − 0.5596 = 0.4404.'],
+        ['N', 'N( ): normal probability', 'The probability that a standard normal number is below the value in the brackets. N(0) = 0.5, because half of the bell lies to the left of its centre.'],
+        ['d_1', 'd₁', 'd₂ plus one more σ√T. Counted in widths of the bell, like d₂, but with the cases weighted by the share price. In our example 0.35.'],
+        ['d_2', 'd₂', 'How many widths of the bell the exercise price lies below the centre. In our example the distance is 3% and the width 20%, so 0.15.'],
+        ['S_T', 'Share price at expiration', 'The price of the share on the last day. Unknown today, so it is a random number.'],
+        ['S_0', 'Share price today', 'In our example 100.'],
+        ['S', 'Share price', 'The price of the share at the moment we look at.'],
+        ['K', 'Exercise price (strike)', 'The price fixed in the contract, at which you may buy the share. In our example 100.'],
+        ['T', 'Time to expiration', 'In years. In our example 1. Three months are 0.25.'],
+        ['r_f', 'Foreign riskless rate', 'The interest you earn by keeping the foreign currency on a safe account.'],
+        ['r', 'Riskless rate', 'The interest on a loan without default risk, for a year, continuously compounded. In our example 5%.'],
+        ['q', 'Dividend yield', 'The income which the underlying pays during a year, as a percentage of its price.'],
+        [String.raw`\sigma`, 'Volatility σ', 'The typical size of the yearly movement of the share, as a percentage: the standard deviation of its return. In our example 20%.'],
+        [String.raw`\mu`, 'Expected return μ', 'What an investor expects the share to earn in a year. It drops out of the calculation, so nobody has to know it.'],
+        ['dS', 'dS: small change of the share price', 'By how much the share price moves in the next instant dt.'],
+        ['df', 'df: small change of the option value', 'By how much the option value moves in the next instant dt.'],
+        ['dt', 'dt: a tiny piece of time', 'So short that changes within it can be treated as steps of a simple form.'],
+        ['dz', 'dz: the random push', 'A normal random number with average 0 and standard deviation √dt. This is where chance enters.'],
+        ['dy', 'dy', 'Shows that the sum runs over all values of y, in tiny steps.'],
+        ['f', 'Value of the option f', 'A function of the share price and of time: f(S, t).'],
+        [String.raw`d\Pi`, 'dΠ: small change of the portfolio', 'By how much the value of the hedged portfolio moves in the next instant dt.'],
+        [String.raw`\Pi`, 'Value of the portfolio Π', 'Capital Greek P. Here: one call sold plus delta shares held.'],
+        [String.raw`\Delta`, 'Delta Δ', 'How many shares move like one option: the change of the option price if the share rises by 1.'],
+        [String.raw`\varphi`, 'φ: height of the bell curve', 'The density of the standard normal distribution: how frequent values around this number are.'],
+        [String.raw`\pi`, 'π', 'The number 3.14159…, known from the circle. It makes the area under the bell equal to 1.'],
+        ['t', 'Time t', 'The moment we look at, counted in years from today.'],
+        ['z', 'z: standard normal number', 'A random number with average 0 and standard deviation 1. About two thirds of all values lie between −1 and +1.'],
+        ['x', 'x', 'Any number: the point up to which we count.'],
+        ['y', 'y', 'A new name for z − σ√T, introduced only to make the sum simpler.'],
+        ['c', 'Price of the call c', 'What the right to buy is worth today. In our example 10.45.'],
+        ['p', 'Price of the put p', 'What the right to sell is worth today. In our example 5.57.'],
+        [String.raw`\ln`, 'Natural logarithm ln', 'The opposite of e to a power: ln(e^x) = x. It turns multiplication into addition. ln 1 = 0, and ln 1.05 is about 0.049.'],
+        [String.raw`\max`, 'max', 'The larger of the numbers in the brackets.'],
+        [String.raw`\Pr`, 'Pr: probability', 'How likely the event in the brackets is, between 0 and 1. Here in the risk-neutral world.'],
+        [String.raw`\int`, 'Integral ∫', 'A sum over infinitely many tiny pieces. The two small numbers show from where to where we add.'],
+        [String.raw`\infty`, 'Infinity', 'There is no upper end: all larger values are included.'],
+        [String.raw`\partial`, '∂', 'The sign of a partial derivative: only one quantity changes, all others stay fixed.'],
+        ['E', 'E: average (expected value)', 'The average over all possible outcomes, each weighted by its probability.'],
+        [/(?<![A-Za-z\\])e(?=\^)/, 'e = 2.71828…', 'The base of continuous growth. A sum of 1 grows to e^r in a year at the rate r, if the interest is added continuously.'],
+        ['F_0', 'Futures price today', 'The price agreed today for delivery at a later date.'],
+        ['N_s', 'Number of existing shares', 'The shares that exist before the warrants are exercised.'],
+        ['M', 'Number of warrants', 'Each gives the right to one new share.'],
+        ['D', 'Present value of the dividends', 'All dividends paid before expiration, each discounted to today.'],
+      ],
+      parts: {
+        S: ['100 = share price today, S₀', 'The share costs 100 today.'], K: ['100 = exercise price, K', 'You may buy the share for 100.'],
+        disc: ['Discount factor', 'What 1 paid at expiration is worth today. In our example e^(−0.05) = 0.9512.'],
+        pvK: ['Exercise price in today’s money', 'You pay K only at expiration, so it costs less today: 100 · 0.9512 = 95.12.'],
+        get: ['What you receive', 'The value today of the share, counted only in the cases in which you exercise. In our example 63.68.'],
+        pay: ['What you pay', 'The exercise price in today’s money, times how often you pay it. In our example 95.12 · 0.5596 = 53.23.'],
+        sT: ['Width of the bell: σ√T', 'The typical movement until expiration, not in a year but in T years. In our example 20%.'],
+        off: ['Centre of the bell', 'By how much the middle outcome lies above today’s price, in logs: interest minus half the variance. In our example 5% − 2% = 3%.'],
+        off1: ['Centre plus the extra shift σ²T', 'With +σ²/2 instead of −σ²/2: the cases are weighted by the share price. In our example 5% + 2% = 7%.'],
+        half: ['Half the variance', 'Fluctuation costs growth: the middle outcome lies this much below the average one. In our example 0.2²/2 = 2%.'],
+        lnm: ['Head start of the share', 'How far the share price is above the exercise price today, in logs. In our example ln(100/100) = 0.'],
+        pu: ['0.6282: risk-neutral probability of 120', 'The only probability with which the average of 120 and 80 is 105.13: (105.13 − 80) / (120 − 80).'], pd: ['0.3718: risk-neutral probability of 80', 'The rest: 1 − 0.6282.'],
+        up: ['Upper price', 'The share price at the end if things go well: 120.'], dn: ['Lower price', 'The share price at the end if things go badly: 80.'],
+        half2: ['0.5 share = delta', 'The option result differs by 20 between the two cases, the share by 40. Half a share therefore moves exactly like one call.'],
+        sure: ['The certain amount', 'What the package is worth at the end, whichever case happens.'], sure0: ['The certain amount in today’s money', '40 · 0.9512 = 38.05.'],
+        d05: ['Discount factor e^(−0.05)', 'What 1 paid in a year is worth today at 5%: 0.9512.'],
+        often: ['0.5596: how often you use the call', 'The probability that the share ends above 100. The formula calls it N(d₂).'],
+        avg: ['119.63: average share price when you use it', 'The average of the final prices, but only over the cases that end above 100.'],
+        gain: ['19.63: average gain when you use it', '119.63 minus the 100 you pay.'], ten: ['10.99: average gain over all cases', 'The 44 cases with zero gain are included.'],
+        price: ['10.45: the price of the call', 'The result of the example.'],
+        n1: ['0.6368 = N(d₁)', 'The share factor of the call in our example.'],
+        rec: ['63.68: what you receive', '0.5596 · 119.63 · 0.9512, or shorter 100 · 0.6368.'], paid: ['53.23: what you pay', '0.5596 · 100 · 0.9512.'],
+        rate: ['0.05 = riskless rate r', 'Five percent a year.'], var: ['0.02 = σ²/2', 'Half the variance: 0.2 · 0.2 / 2.'], vol: ['0.2 = σ√T', 'Volatility 20%, time one year.'],
+        three: ['0.03: centre of the bell', '5% interest minus 2% half variance.'], dd2: ['0.15 = d₂', 'Distance 3%, measured in widths of 20%.'], dd1: ['0.35 = d₁', '0.15 plus one width of 0.20.'],
+        delta: ['∂f/∂S = delta', 'By how much the option value changes if the share rises by 1 and time stands still. In our example 0.6368.'],
+        gam: ['∂²f/∂S² = gamma', 'By how much delta itself changes if the share rises by 1. In our example 0.0188.'],
+        tht: ['∂f/∂t = theta', 'By how much the option value changes with time alone, for a year. In our example −6.41.'],
+        dS2: ['(dS)²', 'The square of the small price change. It does not vanish, because the random push is as large as √dt.'],
+        det: ['The part without chance', 'It is known in advance, because it contains only dt.'], rnd: ['The part with chance', 'It contains dz: nobody knows it in advance.'],
+        inn: ['Average of the share price, only where S_T > K', 'Cases below K count as zero. In our example 0.5596 · 119.63 = 66.95.'],
+        dil: ['Dilution factor', 'Old shares divided by all shares after the exercise.'],
+        nv: ['Number of the second example', 'S₀ = 60, K = 62, T = 0.5, r = 5%, σ = 30%.'],
+        chk: ['Check with the example', 'Theta −6.414, delta 0.6368, gamma 0.01876, option value 10.4506.'],
+      },
+      terms: [
+        ['call option', 'Call option', 'The right, but not the obligation, to buy something at a price fixed today.'], ['call', 'Call option', 'The right, but not the obligation, to buy something at a price fixed today.'],
+        ['put–call parity', 'Put–call parity', 'c + K·e^(−rT) = p + S₀. A call plus the money for the exercise price gives the same at expiration as a put plus the share, so both must cost the same.'],
+        ['put', 'Put option', 'The right, but not the obligation, to sell something at a price fixed today.'], ['option', 'Option', 'A right without an obligation. You pay for it once, at the start.'],
+        ['exercise price', 'Exercise price (strike), K', 'The price fixed in the contract, at which the holder may buy (call) or sell (put).'], ['exercise', 'Exercise', 'To use the right of the option.'], ['exercised', 'Exercised', 'The holder uses the right of the option.'],
+        ['expiration', 'Expiration', 'The last day of the option. A European option can be used only on this day.'], ['European option', 'European option', 'Can be exercised only on the last day.'], ['American option', 'American option', 'Can be exercised on any day until expiration.'],
+        ['volatility', 'Volatility, σ', 'The typical size of the yearly movement of a price in percent: the standard deviation of the yearly return.'],
+        ['standard deviation', 'Standard deviation', 'The typical distance of the values from their average. For a normal distribution about two thirds of all values lie within one standard deviation.'],
+        ['variance', 'Variance', 'The square of the standard deviation. It has the advantage that the variances of independent movements add up.'],
+        ['riskless rate', 'Riskless rate, r', 'The interest on a loan that is certain to be repaid.'], ['riskless', 'Riskless', 'The result is the same whatever happens.'],
+        ['continuously compounded', 'Continuously compounded', 'Interest is added at every instant and earns interest itself. A sum of 1 grows to e^r in a year.'],
+        ['discount factor', 'Discount factor', 'What 1 paid later is worth today.'], ['discounted', 'Discounted', 'Converted from a later date to today’s money.'], ['discounting', 'Discounting', 'Converting an amount paid later into today’s money: it is divided by the interest it could have earned.'],
+        ['risk-neutral world', 'Risk-neutral world', 'An imagined world in which every asset grows on average at the riskless rate. Option prices calculated there are right in the real world too, because hedging removes the risk.'],
+        ['risk-neutral probability', 'Risk-neutral probability', 'The probability with which the share grows on average exactly at the riskless rate. It is a tool for pricing, not a forecast.'], ['risk-neutral', 'Risk-neutral', 'Calculated as if every asset grew on average at the riskless rate. Correct for pricing, not a forecast.'],
+        ['normal distribution', 'Normal distribution', 'The bell curve: values near the average are frequent, values far away are rare, and both sides are alike.'], ['standard normal', 'Standard normal', 'A bell curve with average 0 and standard deviation 1.'], ['bell curve', 'Bell curve', 'The picture of the normal distribution: high in the middle, flat at both ends.'],
+        ['lognormal distribution', 'Lognormal distribution', 'The logarithm of the price follows a bell curve. The price itself can never fall below zero, and it has a long tail to the right.'], ['lognormal', 'Lognormal', 'The logarithm of the price follows a bell curve, so the price can never be negative.'],
+        ['logarithm', 'Logarithm', 'The power to which e must be raised to get the number. It turns multiplication into addition.'], ['median', 'Median', 'The middle outcome: half of the cases lie below it, half above.'],
+        ['hedging', 'Hedging', 'Holding a second position whose gains and losses cancel those of the first.'], ['hedge', 'Hedge', 'A second position whose gains and losses cancel those of the first.'], ['hedger', 'Hedger', 'Somebody who holds a second position to cancel the risk of the first.'],
+        ['delta', 'Delta, Δ', 'By how much the option price changes if the share rises by 1. At the same time the number of shares that copy one option.'], ['gamma', 'Gamma', 'By how much delta changes if the share rises by 1.'], ['theta', 'Theta', 'By how much the option loses value through the passing of time alone.'], ['vega', 'Vega', 'By how much the option price changes if volatility rises by one percentage point.'],
+        ['portfolio', 'Portfolio', 'Several positions held together and looked at as one.'], ['arbitrage', 'Arbitrage', 'A gain without risk and without own money. Because everybody would take it, it disappears at once.'],
+        ['partial derivative', 'Partial derivative', 'The speed at which a quantity changes if only one of its inputs moves and the others stay fixed.'], ['differential equation', 'Differential equation', 'An equation that says how a quantity changes from one instant to the next. Its solution is the quantity itself.'], ['boundary condition', 'Boundary condition', 'The value that is known for certain at the edge, here on the last day. It selects the right solution of the equation.'],
+        ['Itô’s lemma', 'Itô’s lemma', 'The rule for the small change of a function of a random price. Compared with ordinary calculus it has one more term, because the square of a random step does not vanish.'], ['geometric Brownian motion', 'Geometric Brownian motion', 'A price that at every instant moves by a small steady percentage plus a small random percentage.'],
+        ['density', 'Density', 'The height of the curve: how frequent values around this point are. Probabilities are areas under the curve.'], ['probability', 'Probability', 'How often something happens on average. 0.56 means in 56 of 100 cases.'],
+        ['implied volatility', 'Implied volatility', 'The volatility that must be entered in the formula to get the market price of the option.'], ['volatility smile', 'Volatility smile', 'Options with different exercise prices have different implied volatilities. Drawn against the exercise price, they form a smile or a slope.'], ['skew', 'Skew', 'A sloping smile: low exercise prices have higher implied volatilities.'],
+        ['fat tails', 'Fat tails', 'Extreme movements happen more often than the bell curve says.'], ['jump', 'Jump', 'A sudden price change without trades in between, for example overnight.'], ['spread', 'Spread', 'The difference between two prices or rates, for example between buying and selling.'],
+        ['short selling', 'Short selling', 'Selling a borrowed asset, in order to buy it back later.'], ['borrowing fee', 'Borrowing fee', 'What a short seller pays for the borrowed share.'], ['dividend yield', 'Dividend yield, q', 'The dividends of a year as a percentage of the price.'], ['dividend', 'Dividend', 'Money which a company pays to its shareholders. On this day the share price falls by about this amount.'],
+        ['binomial tree', 'Binomial tree', 'A model in which the price can move to only two values in each step.'], ['warrant', 'Warrant', 'A call written by the company itself. When it is exercised, the company issues new shares.'], ['dilution', 'Dilution', 'The profit and the value of the company are spread over more shares.'], ['futures', 'Futures', 'A contract traded on an exchange to buy or sell later at a price fixed today.'],
+        ['long call', 'Long call', 'You have bought a call.'], ['underlying', 'Underlying', 'The thing on which the option is written: a share, an index, a currency, a futures.'], ['premium', 'Premium', 'The price of the option, paid at the start.'], ['copy', 'Copy (replicate)', 'To reproduce the result of the option with shares and a loan. If the copy is exact, the option must cost the same.'],
+        ['expected return', 'Expected return, μ', 'What an investor expects to earn on average in a year.'], ['average', 'Average', 'The sum of all outcomes, each weighted by how often it happens.'], ['interest', 'Interest', 'The price of borrowed money.'],
+        ['Black’s model', 'Black’s model (1976)', 'The same formula for options on futures and forwards.'], ['forward', 'Forward', 'An agreement to buy later at a price fixed today.'], ['mean', 'Mean', 'Another word for average.'],
+      ],
       x: String.raw`
-## From the ground up
-In 1973 three economists answered a question that people had been puzzling over for seventy years: is there a formula for the price of an option? What they found became the most used formula in economics, and earned a Nobel Prize. The thought is the one you know from the tree: *imitate the option with shares and loans*, but adjusted not once a day but continuously. If imitation succeeds perfectly, the price is known.
+## Before you start
+You need five ideas. Each is one sentence here. If one of them is new to you, follow the link first; the lesson is much easier afterwards.
+[Call option](#/cfa1der/options) :: The right to buy a share later at a price fixed today. If the share ends higher, you buy cheaply. If not, you do nothing.
+[Discounting](#/frm1vrm/rates) :: Money paid in a year is worth less today. At 5% interest, 100 paid in a year is worth $100\cdot@{d05|0.9512}=95.12$ today.
+[Volatility](#/frm1qa/returns) :: How strongly a price fluctuates. With a volatility of 20%, the share typically ends the year within about 20% of its expected level.
+[Normal distribution](#/frm1qa/distributions) :: The bell curve. $N(x)$ tells how much of the bell lies below the value $x$.
+[Binomial tree](#/frm1vrm/binomial) :: A simplified world in which the share can only go to two prices. We start there.
 
-**Read the formula as a sentence:** $C=S\,N(d_1)-Ke^{-rT}N(d_2)$. "What I receive on average, minus what I pay on average." $N(d_2)$ is the (risk-neutral) probability that it will be exercised at all; multiplied by the discounted strike: my expected payment. $S\,N(d_1)$ is the present value of the share I get in the cases when I exercise. And $N(d_1)$ is at the same time the delta: the number of shares in the imitation. Three meanings in one formula.
+## The question
+A share costs **100** today. Somebody offers you a contract: in one year you may buy this share for **100**, if you want to. If the share stands at 130 then, you buy for 100 and have gained 30. If it stands at 70, you throw the contract away and have lost only what you paid for it.
 
-**What does *not* appear in it?** The expected return of the share. If you believe that the share will double and I that it will halve, we nevertheless agree on the option price, provided we agree on *volatility*. That's hard to believe and the core of everything.
+**What is a fair price for this contract?** That's the only question of this lesson. We keep the same numbers from here to the end:
+| What we know | Sign | Our number |
+|---|---|---|
+| Share price today | $S_0$ | 100 |
+| Exercise price | $K$ | 100 |
+| Time | $T$ | 1 year |
+| Riskless rate | $r$ | 5% |
+| Volatility | $\sigma$ | 20% |
 
-**What does it assume?** Trading without costs and at any moment; constant volatility; no jumps; known interest rate. All of this is wrong. Why is it still used? Because it serves as a *translator*. Traders don't quote "4.72" but "volatility 23%". The formula translates one into the other, like a thermometer turning warmth into a number. If you put in different volatilities for different strikes, it gives right prices for wrong reasons.
+The answer will be 10.45. The goal is that at the end you can explain to somebody else where it comes from.
 
-**How precise does it have to be?** For an ordinary three-month option: volatility uncertain by 2 percentage points means 8% on the price. The third decimal is therefore a decoration.
+## Step 1: a world with only two outcomes
+Let's make the problem as small as possible. In a year the share is worth either 120 or 80, nothing else. The call then gives 20 or 0.
 
-## In detail
-In 1973 Fischer Black, Myron Scholes and Robert Merton found a formula for European options in continuous time. The thought is that of the binomial tree with infinitely many steps: an option can be copied by constantly adjusted trading in the share, so its price is the cost of this copy.
+**The idea that solves everything:** *build a package that is worth the same in both cases.* Take half a share and sell one call.
+| At the end | Half a share | You owe the call holder | The package |
+|---|---|---|---|
+| Share at 120 | 60 | 20 | **40** |
+| Share at 80 | 40 | 0 | **40** |
 
-## The formula
-$$c=S_0N(d_1)-Ke^{-rT}N(d_2),\qquad p=Ke^{-rT}N(-d_2)-S_0N(-d_1)$$
-$$d_1=\frac{\ln(S_0/K)+(r+\sigma^2/2)\,T}{\sigma\sqrt T},\qquad d_2=d_1-\sigma\sqrt T$$
-$N(x)$ is the probability that a standard normal variable is below $x$.
+The package is worth 40, whatever happens. A certain 40 in a year is worth $40\cdot@{d05|0.9512}=@{sure0|38.05}$ today. Half a share costs 50 today. So the call that you sold must have brought in the difference:
+$$c=@{half2|0.5}\cdot @{S|100}-@{sure0|38.05}=11.95$$
 
-## What each part means
-- $N(d_2)$ is the risk-neutral probability that the option will be exercised. So $Ke^{-rT}N(d_2)$ is the present value of the exercise price, multiplied by the probability that it has to be paid.
-- $S_0N(d_1)$ is the present value of receiving the share, but only in the states where the option is exercised. $N(d_1)$ is larger than $N(d_2)$, because in exactly these states the share is worth more than on average.
-- As a recipe: hold $N(d_1)$ shares and borrow $Ke^{-rT}N(d_2)$. This portfolio behaves like the call for the next instant, then it has to be adjusted.
+*Why exactly half a share?* Between the two cases the call differs by $20-0=20$ and the share by $120-80=40$. Half a share therefore moves exactly like one call. This number, $20/40=0.5$, is called **delta**.
 
-!! Example: one calculation in full
-$S_0=100$, $K=100$, $r=5\%$, $\sigma=20\%$, $T=1$.
-1. $d_1=\frac{\ln 1+(0.05+0.02)\cdot1}{0.2}=0.35$, $d_2=0.35-0.20=0.15$.
-2. From the normal table: $N(0.35)=0.6368$, $N(0.15)=0.5596$.
-3. Discounted strike: $100e^{-0.05}=95.12$.
-4. Call: $100\cdot0.6368-95.12\cdot0.5596=63.68-53.23=10.45$.
-5. Put by parity: $10.45+95.12-100=5.57$.
+> Look at what we did **not** need: nobody asked how likely 120 is. If you think the share will probably rise and I think it will probably fall, we still agree on 11.95, because the package has no risk for either of us.
 
-To copy the call, one would buy 0.6368 shares for 63.68 and borrow 53.23.
-!!
+?? You learn that the share will reach 120 with a probability of 90%, not 50%. What happens to the price of the call in this two-outcome world?
+- It rises, because the call will probably pay 20
++ It stays at 11.95
+- It falls, because the seller takes more risk
+= The package of half a share and one sold call is worth 40 in both cases. The probability changes nothing about that, so the price stays the same. The opinion about the future is already in the share price of 100.
+??
 
-## The assumptions, and what happens in reality
+## Step 2: a shortcut, the risk-neutral world
+Building the package each time is tiring. There is a shortcut that gives the same price. Because opinions don't matter, we may choose the opinion that is easiest to calculate with: **we pretend that the share grows on average exactly like money on a bank account, at 5%.** This imagined world is called the **risk-neutral world**.
+
+In it the average of 120 and 80 must be $100\cdot e^{0.05}=105.13$. That's the case if 120 has a probability of 62.8%:
+$$@{pu|0.6282}\cdot @{up|120}+@{pd|0.3718}\cdot @{dn|80}=105.13$$
+The average gain of the call is then $@{pu|0.6282}\cdot20=12.56$, and in today's money
+$$12.56\cdot @{d05|0.9512}=11.95$$
+The same price as with the package. This works always, not only here, and it is the recipe for the rest of the lesson:
+
+> **Recipe.** 1. Let the share grow on average at the riskless rate. 2. Calculate the average gain of the option. 3. Discount it to today.
+
+The 62.8% is *not* a forecast. It is a calculation aid, just as one may count with negative numbers without ever seeing minus three apples.
+
+## Step 3: from two outcomes to all outcomes
+Real shares don't have only two possible prices. But we can split the year into more and more steps, and in each step the price goes up or down a little. Click through the figure and watch two things: the shape and the price.
+<viz bsmTree>
+
+With many steps the sticks form a smooth hill, and the price settles at **10.45**. The Black–Scholes–Merton formula is nothing else than this limit, calculated in one go.
+
+**What does the hill look like?** Not the share price itself but its *logarithm* follows a bell curve. The reason: price movements multiply. After +10% and +10% the share stands at $100\cdot1.1\cdot1.1=121$. Logarithms turn this multiplication into an addition, and sums of many small random steps form a bell curve. We need two numbers of this bell:
+
+**Its width** is $@{sT|\sigma\sqrt T}$, in our example $0.20\cdot\sqrt1=0.20$. *Why the square root of time?* Up and down movements partly cancel, so in four years a share does not fluctuate four times as much as in one year, but only twice as much.
+
+**Its centre** lies at $@{off|(r-@{half|\sigma^2/2})T}$ above today's price, in our example $0.05-0.02=0.03$. *Why not simply 5%?* Because fluctuation costs growth. A share that first rises by 20% and then falls by 20% is not back at 100, but at $100\cdot1.2\cdot0.8=96$. The average of all outcomes grows by 5%, to 105.13. The *middle* outcome grows by only 3%, to $100\cdot e^{0.03}=103.05$. The gap between them is $@{half|\sigma^2/2}$, here 2%.
+
+?? A second share also grows by 5% on average, but its volatility is 40%. Where is the centre of its bell?
+- At +5%, as the average is the same
++ At 5% − 8% = −3%
+- At 5% − 4% = +1%
+= Half the variance is 0.4 · 0.4 / 2 = 0.08. So the middle outcome is a loss of 3%, although the average outcome is a gain of 5%. A few very large gains pull the average up.
+??
+
+## Step 4: the price in four small calculations
+Now we apply the recipe to the whole hill. Follow the figure step by step; it shows the same four calculations as the text.
+<viz bsmHill>
+
+**How often do you use the call?** The share must end above 100. In our hill that's the case in about **56 of 100** cases.
+
+**What is the share worth in these cases?** On average **119.63**. You pay 100, so you gain 19.63.
+
+**What do you gain on average over all 100 cases?** In 44 cases nothing, in 56 cases 19.63:
+$$@{often|0.5596}\cdot @{gain|19.63}=@{ten|10.99}$$
+**What is this worth today?**
+$$@{ten|10.99}\cdot @{d05|0.9512}=@{price|10.45}$$
+**That's the Black–Scholes–Merton price.** You have just calculated it, with one multiplication by a probability and one discounting.
+
+?? The volatility rises from 20% to 25%. The price rises from 10.45 to 12.34. Which of the two numbers is responsible?
+- You use the call more often than in 56% of the cases
++ The average share price in the good cases is higher than 119.63
+- Both rise
+= With 25% you use the call even a little less often, in 53% of the cases. But when you do, the share stands at 124.47 on average instead of 119.63. An option loves uncertainty because large gains become larger, while a loss can never exceed the premium.
+??
+
+## Step 5: from the numbers to the formula
+One thing is still open: where do 0.5596 and 119.63 come from? Now we calculate them, and the famous formula appears by itself.
+
+**The 0.5596.** The centre of the bell lies 3% above today's price. The exercise price lies exactly at today's price, so it is 3% to the left of the centre. The bell is 20% wide. Measured in widths, the distance is
+$$d_2=\frac{@{lnm|\ln(S_0/K)}+@{off|(r-@{half|\sigma^2/2})T}}{@{sT|\sigma\sqrt T}}\qquad=\frac{@{lnm|0}+@{three|0.03}}{@{vol|0.20}}=@{dd2|0.15}$$
+Read it aloud: *how far is the share above the exercise price already, plus how far does the centre move, divided by the width.* The part of a bell that lies to the right of a point 0.15 widths below the centre is $N(0.15)=0.5596$. So **$N(d_2)$ is nothing but the name of "56 of 100 cases".**
+
+**What you pay.** You pay 100, in 55.96% of the cases, in a year. In today's money:
+$$@{pay|@{pvK|K@{disc|e^{-rT}}}\,N(d_2)}\qquad=@{K|100}\cdot @{d05|0.9512}\cdot @{often|0.5596}=@{paid|53.23}$$
+
+**What you receive.** A share worth 119.63 on average, in 55.96% of the cases, in a year:
+$$@{often|0.5596}\cdot @{avg|119.63}\cdot @{d05|0.9512}=@{rec|63.68}$$
+Compared with today's share price that's $63.68/100=0.6368$. This number has its own name, **$N(d_1)$**, and there is a shortcut to it: move one more width to the right.
+$$d_1=d_2+@{sT|\sigma\sqrt T}=@{dd2|0.15}+@{vol|0.20}=@{dd1|0.35},\qquad N(@{dd1|0.35})=@{n1|0.6368}$$
+*Why one more width?* When we count not cases but the *value* in these cases, a case in which the share stands at 150 counts more than one in which it stands at 105. This gives high prices more weight and pushes the whole bell to the right, by exactly one width. The full calculation is in the next step.
+
+**The price** is what you receive minus what you pay:
+$$c=@{get|S_0N(d_1)}-@{pay|@{pvK|K@{disc|e^{-rT}}}N(d_2)}\qquad=@{rec|63.68}-@{paid|53.23}=@{price|10.45}$$
+| Part of the formula | In words | Our number |
+|---|---|---|
+| $N(d_2)$ | how often you use the call | 0.5596 |
+| $@{pvK|K@{disc|e^{-rT}}}$ | the exercise price in today's money | 95.12 |
+| $@{pay|@{pvK|K@{disc|e^{-rT}}}N(d_2)}$ | what you pay on average | 53.23 |
+| $N(d_1)$ | share factor, at the same time delta | 0.6368 |
+| $@{get|S_0N(d_1)}$ | what you receive on average | 63.68 |
+
+In books $d_1$ comes first. It is the same as above, only written in one go:
+$$d_1=\frac{@{lnm|\ln(S_0/K)}+@{off1|(r+@{half|\sigma^2/2})T}}{@{sT|\sigma\sqrt T}},\qquad d_2=d_1-@{sT|\sigma\sqrt T}$$
+
+**And the put?** The put is used in the other 44 cases, so both terms change sides:
+$$p=@{pvK|K@{disc|e^{-rT}}}\,N(-d_2)-S_0N(-d_1)\qquad=95.12\cdot0.4404-100\cdot0.3632=5.57$$
+Check with put–call parity: $p=c+@{pvK|K@{disc|e^{-rT}}}-S_0=10.45+95.12-100=5.57$.
+
+?? For another call you find $N(d_2)=0.30$. What does that tell you?
+- The call will bring a return of 30%
+- You need 0.30 shares to copy the call
++ In the risk-neutral world the call is exercised in 30 of 100 cases
+= N(d₂) counts cases. The number of shares would be N(d₁), which is always larger. In the real world the probability is usually a little higher, because shares grow faster than the bank account on average.
+??
+
+## Step 6: the derivation, line by line
+You can use the formula without this step. But if you want to know why $@{off1|@{half|\sigma^2/2}}$ has a plus sign in $d_1$ and a minus sign in $d_2$, it's here. On the left stands the line, on the right what we did and why we were allowed to.
+%% First way: the average gain, discounted
+S_T=S_0\,e^{@{off|(r-@{half|\sigma^2/2})T}+@{sT|\sigma\sqrt T}\,z} || **The share price at the end.** Centre plus width times a standard normal number. This is Step 3 written in one line. With $z=0$ you get the middle outcome, 103.05.
+\begin{aligned}S_T>K\;\Longleftrightarrow\;z&>-\frac{@{lnm|\ln(S_0/K)}+@{off|(r-@{half|\sigma^2/2})T}}{@{sT|\sigma\sqrt T}}\\&=-d_2\end{aligned} || **When do you exercise?** Take the logarithm on both sides, bring $z$ to one side, divide by the width. The width is positive, so the sign > stays. In our example: $z$ above −0.15.
+\Pr(S_T>K)=\Pr(z>-d_2)=N(d_2) || **How often is that?** The bell is symmetric: the area to the right of −0.15 equals the area to the left of +0.15. This gives 0.5596.
+c=@{disc|e^{-rT}}\Big(@{inn|E[S_T\,;\,S_T>K]}-K\,N(d_2)\Big) || **The recipe.** Average of what you receive minus what you pay, only in the cases with exercise, then discounted. Only the first term is still unknown.
+@{inn|E[S_T\,;\,S_T>K]}=\int_{-d_2}^{\infty}S_0\,e^{@{off|(r-@{half|\sigma^2/2})T}+@{sT|\sigma\sqrt T}\,z}\,\varphi(z)\,dz || **An average is a sum:** each possible price times how frequent it is, added over all $z$ above $-d_2$. Here $\varphi(z)=\frac{1}{\sqrt{2\pi}}e^{-z^2/2}$ is the height of the bell.
+@{sT|\sigma\sqrt T}\,z-\frac{z^2}{2}=\frac{\sigma^2T}{2}-\frac{(z-@{sT|\sigma\sqrt T})^2}{2} || **The only trick.** Two exponents contain $z$. We write them as one square. Multiply out the right side and you get the left side: the two terms with $\sigma^2T/2$ cancel.
+@{inn|E[S_T\,;\,S_T>K]}=S_0\,e^{rT}\int_{-d_2}^{\infty}\varphi(z-@{sT|\sigma\sqrt T})\,dz || **Tidy up.** The $+\sigma^2T/2$ of the trick cancels the $-\sigma^2T/2$ of the centre. Only the growth with interest remains, and it doesn't depend on $z$, so it moves in front of the sum. What is left is a bell shifted to the right by one width.
+=S_0\,e^{rT}\int_{-d_2-@{sT|\sigma\sqrt T}}^{\infty}\varphi(y)\,dy=S_0\,e^{rT}N(d_1) || **Rename** $y=z-@{sT|\sigma\sqrt T}$. The lower end moves by one width too, to $-d_2-@{sT|\sigma\sqrt T}=-d_1$. This is the "one more width" of Step 5. In numbers: $105.13\cdot0.6368=66.95$.
+c=S_0N(d_1)-K@{disc|e^{-rT}}N(d_2) || **Insert.** The growth factor $e^{rT}$ and the discount factor $@{disc|e^{-rT}}$ cancel in the first term: $66.95\cdot0.9512=63.68$. Done.
+%%
+The second way leads to the same formula through the package of Step 1. It shows why the opinion about the share really disappears. It needs partial derivatives; leave it out at the first reading if they are new to you.
+++ Second way: the riskless package at every instant
+%% From the package to the equation
+dS=\mu S\,dt+\sigma S\,dz || **How the share moves** in the next instant: a small steady part and a small random part. This is called geometric Brownian motion.
+df=@{tht|\frac{\partial f}{\partial t}}dt+@{delta|\frac{\partial f}{\partial S}}dS+\frac12\,@{gam|\frac{\partial^2f}{\partial S^2}}@{dS2|(dS)^2} || **How the option value moves.** Three reasons: time passes, the share moves, and the relation is curved. For ordinary quantities the third term would be too small to matter. Here it isn't.
+@{dS2|(dS)^2}=\sigma^2S^2\,dt || **Why it isn't too small.** The random push is as large as $\sqrt{dt}$. With $dt=0.0001$ the push is about 0.01, and its square is again 0.0001, as large as $dt$ itself. All other products are far smaller, for example $dt\cdot dt=0.00000001$. This rule is called Itô’s lemma.
+df=@{det|\Big(@{tht|\frac{\partial f}{\partial t}}+\mu S@{delta|\frac{\partial f}{\partial S}}+\frac12\sigma^2S^2@{gam|\frac{\partial^2f}{\partial S^2}}\Big)dt}+@{rnd|\sigma S@{delta|\frac{\partial f}{\partial S}}dz} || **Insert** lines 1 and 3 into line 2 and sort: everything with $dt$, then everything with $dz$.
+\Pi=-f+@{delta|\frac{\partial f}{\partial S}}S || **The package of Step 1:** one call sold, delta shares held.
+d\Pi=-df+@{delta|\frac{\partial f}{\partial S}}dS=-\Big(@{tht|\frac{\partial f}{\partial t}}+\frac12\sigma^2S^2@{gam|\frac{\partial^2f}{\partial S^2}}\Big)dt || **The random parts cancel.** The call brings in $-\sigma S\frac{\partial f}{\partial S}dz$, the shares bring in the same with a plus sign. The terms with $\mu$ cancel in the same way. Here the opinion about the share disappears.
+d\Pi=r\,\Pi\,dt || **Without risk the package must earn the riskless rate.** Otherwise there would be arbitrage: one could borrow at $r$ and gain without risk, or the other way round.
+@{tht|\frac{\partial f}{\partial t}}+rS@{delta|\frac{\partial f}{\partial S}}+\frac12\sigma^2S^2@{gam|\frac{\partial^2f}{\partial S^2}}=rf || **Set lines 6 and 7 equal** and sort. This is the Black–Scholes–Merton differential equation.
+@{chk|\begin{aligned}-6.414+3.184+3.752&=0.522\\0.05\cdot10.45&=0.522\end{aligned}} || **Check with our numbers.** Theta −6.414; interest on the shares 0.05 · 100 · 0.6368; curvature ½ · 0.04 · 10,000 · 0.01876; on the right side the interest on the option value.
+%%
+Every option on this share obeys the same equation. What makes it a call is the boundary condition: on the last day $f=\max(S-K,0)$. The solution with this condition is the formula of Step 5.
+++
+
+## Step 7: what the formula tells a trader to do
+$N(d_1)$ isn't only part of a price. It is an instruction. To copy the call, buy 0.6368 shares for 63.68 and borrow 53.23. The copy costs $63.68-53.23=10.45$, exactly the price.
+
+Does the copy work? Suppose the share jumps from 100 to 101 right now:
+| | Before | After | Change |
+|---|---|---|---|
+| Call by the formula | 10.45 | 11.10 | +0.65 |
+| 0.6368 shares | 63.68 | 64.32 | +0.64 |
+| Loan | −53.23 | −53.23 | 0 |
+
+Almost the same. The missing 0.01 comes from the fact that delta itself has changed: at 101 it is a little larger, so the trader buys a few more shares. This constant adjusting is called **delta hedging**. If the share climbs to 110, delta is 0.83, and the copy contains 0.83 shares.
+
+?? A bank has sold 1,000 of our calls. How many shares does it hold to cancel its risk?
+- 560, because the calls are exercised in 56% of the cases
++ 637, because delta is 0.6368
+- 1,000, one for each call
+= Delta says how strongly the call moves with the share: 1,000 · 0.6368 = 637 shares. N(d₂) counts how often the calls are exercised; it is not the hedge.
+??
+
+## What moves the price
+Only one input is changed at a time; the others stay as in our example.
+| Change | New price | Why |
+|---|---|---|
+| nothing | 10.45 | |
+| share price 105 instead of 100 | 13.86 | you use the call more often (65%), and the gain is larger |
+| exercise price 110 instead of 100 | 6.04 | you use it less often (37%) and pay more |
+| volatility 25% instead of 20% | 12.34 | large gains become larger, losses stay limited |
+| time 2 years instead of 1 | 16.13 | more time to fluctuate, and you pay the exercise price later |
+| riskless rate 6% instead of 5% | 10.99 | the exercise price costs less in today's money |
+| expected return 20% instead of 8% | 10.45 | it does not appear in the formula |
+
+## Where people get stuck
+"If I expect the share to rise, the call must be worth more to me." :: Then the *share* is worth more to you as well. The call is priced relative to the share, and your opinion cancels out, as in Step 1.
+"$N(d_2)$ is the real probability of exercise." :: It is the probability in the risk-neutral world, in which the share grows at only 5%. In reality shares usually grow faster, so the real probability is somewhat higher.
+"$N(d_1)$ and $N(d_2)$ are two probabilities of the same thing." :: Only $N(d_2)$ counts cases. $N(d_1)$ counts the value of the share in these cases, therefore it is larger.
+"The centre must be at +5%." :: The *average* is at +5%, the *middle* outcome at +3%. Fluctuation costs half the variance.
+"With twice the time, volatility doubles." :: It grows with the square root: two years give $\sqrt2=1.41$ times the width of one year.
+"The formula is wrong, because its assumptions are wrong, so it's useless." :: Traders know that. They use it as a translator, see the next part.
+
+## Assumptions and reality
 | Assumption | Reality | Effect |
 |---|---|---|
-| Price follows a geometric Brownian motion, returns are normal | jumps and fat tails | options far out of the money cost more than the formula says |
-| Volatility is constant and known | it changes, and rises when prices fall | the volatility smile and skew |
+| The price follows a geometric Brownian motion, so log returns are normal | jumps and fat tails | options with an exercise price far below the share price cost more than the formula says |
+| Volatility is constant and known | it changes, and rises when prices fall | the volatility smile and the skew |
 | Trading is continuous and free of charge | gaps overnight, spreads, fees | hedging errors, wider quotes |
-| The rate is constant, and the same for borrowing and lending | funding spreads | small for short options, important for long ones |
+| One constant rate for borrowing and lending | a spread between the two | small for short options, important for long ones |
 | No dividends | dividends | simple corrections, see below |
 | Short selling without limits | borrowing fees | puts on shares that are hard to borrow become expensive |
 
-## Where the formula comes from
-++ Derivation 1: the hedging argument and the differential equation
-1. The share follows $dS=\mu S\,dt+\sigma S\,dz$, where $dz$ is the random shock.
-2. By Itô's lemma the option value $f(S,t)$ changes by $df=\left(\frac{\partial f}{\partial S}\mu S+\frac{\partial f}{\partial t}+\frac12\frac{\partial^2f}{\partial S^2}\sigma^2S^2\right)dt+\frac{\partial f}{\partial S}\sigma S\,dz$.
-3. Form the portfolio $\Pi=-f+\frac{\partial f}{\partial S}S$: one option sold, $\partial f/\partial S$ shares held. In $d\Pi$ the terms with $dz$ cancel, and with them $\mu$.
-4. The portfolio is riskless for an instant, so $d\Pi=r\Pi\,dt$. Inserting gives the Black–Scholes–Merton equation
-$$\frac{\partial f}{\partial t}+rS\frac{\partial f}{\partial S}+\frac12\sigma^2S^2\frac{\partial^2f}{\partial S^2}=rf$$
-5. Every derivative on this share obeys the same equation. What makes it a call is the boundary condition $f=\max(S-K,0)$ at expiration. The expected return $\mu$ does not appear anywhere.
-++
-++ Derivation 2: expected payoff in the risk-neutral world
-1. In that world $\ln S_T$ is normal with mean $\ln S_0+(r-\sigma^2/2)T$ and variance $\sigma^2T$.
-2. The price is $c=e^{-rT}E[\max(S_T-K,0)]=e^{-rT}E[S_T;\,S_T>K]-Ke^{-rT}\Pr(S_T>K)$.
-3. $\Pr(S_T>K)=\Pr\left(z>-d_2\right)=N(d_2)$, from standardising $\ln S_T$.
-4. For a lognormal variable the partial expectation is $E[S_T;\,S_T>K]=S_0e^{rT}N(d_1)$.
-5. Together: $c=S_0N(d_1)-Ke^{-rT}N(d_2)$.
-
-The term $-\sigma^2/2$ appears because the average of $\ln S_T$ is lower than the logarithm of the average: ups and downs of equal percentage lose money.
-++
+**Why is it still used?** Because of the five inputs only one can't be looked up: volatility. So the market turns the formula around. It takes the market price and asks which volatility belongs to it. This is the **implied volatility**. Traders don't quote "12.34" but "25%", just as a thermometer turns warmth into a number. Options with different exercise prices and dates become comparable in this way.
 
 ## One formula, many underlyings
-If the underlying pays income at rate $q$, replace $S_0$ by $S_0e^{-qT}$ everywhere (Merton 1973):
-$$c=S_0e^{-qT}N(d_1)-Ke^{-rT}N(d_2),\qquad d_1=\frac{\ln(S_0/K)+(r-q+\sigma^2/2)T}{\sigma\sqrt T}$$
+Suppose the underlying pays income while you hold only the option. The income goes to the owner of the share, not to you. So the share is worth less *for the option*: replace $S_0$ by $S_0e^{-qT}$ everywhere (Merton 1973):
+$$c=S_0e^{-qT}N(d_1)-@{pvK|K@{disc|e^{-rT}}}N(d_2),\qquad d_1=\frac{@{lnm|\ln(S_0/K)}+(r-q+@{half|\sigma^2/2})T}{@{sT|\sigma\sqrt T}}$$
 | Underlying | What is $q$? | Name |
 |---|---|---|
-| Share with known dividends | use $S_0-D$ with $D$ the present value of the dividends | |
+| Share with known dividends | use $S_0-D$ and $q=0$ | |
 | Index | dividend yield | Merton |
-| Currency | foreign interest rate $r_f$ | Garman–Kohlhagen |
-| Futures price $F_0$ | $q=r$ | Black 1976 |
+| Currency | foreign riskless rate $r_f$ | Garman–Kohlhagen |
+| Futures price $F_0$ | $q=r$ | Black’s model (1976) |
 
-For the futures the formula becomes especially simple, and it is the market standard for commodities, bonds and interest rates:
-$$c=e^{-rT}\left[F_0N(d_1)-KN(d_2)\right],\qquad d_1=\frac{\ln(F_0/K)+\sigma^2T/2}{\sigma\sqrt T}$$
-With a dividend yield of 3% the call of the example falls from 10.45 to 8.65, and the put rises from 5.57 to 6.73.
+With a dividend yield of 3% the call of our example falls from 10.45 to 8.65, and the put rises from 5.57 to 6.73.
+
+*Why $q=r$ for a futures?* Entering a futures costs nothing, so in the risk-neutral world its price has no reason to grow. Setting $q=r$ removes the growth. The formula becomes especially simple, and it is the market standard for commodities, bonds and interest rates:
+$$c=@{disc|e^{-rT}}\left[F_0N(d_1)-KN(d_2)\right],\qquad d_1=\frac{\ln(F_0/K)+@{half|\sigma^2T/2}}{@{sT|\sigma\sqrt T}}$$
 
 ## Warrants
-When company warrants are exercised, new shares are created. With $N_s$ existing shares and $M$ warrants (one new share each), the value of each warrant is $\frac{N_s}{N_s+M}$ times the value of an ordinary call on the share. If the market knows about the issue, the dilution is already in the share price.
+A warrant is a call written by the company itself. When it is exercised, the company creates new shares, and the old shareholders must share with the new ones. With $N_s$ existing shares and $M$ warrants (one new share each) a warrant is worth
+$$@{dil|\frac{N_s}{N_s+M}}\cdot c$$
+Example: 8 million shares, 2 million warrants, an ordinary call is worth 5. The warrant is worth $\frac{8}{10}\cdot5=4$. If the market already knows about the issue, the dilution is already in the share price.
 
-> Traders do not believe in the assumptions, but they still use the formula: as a language. A price is translated into the one unknown number, the volatility, and options with different strikes and dates become comparable.
+## Now do it yourself
+!! A second example, with other numbers
+A share costs 60. You may buy it for 62 in half a year. Interest 5%, volatility 30%. What is the call worth? Cover the solution and use the four questions of Step 4.
+1. *Width:* $@{nv|0.30\cdot\sqrt{0.5}}=0.2121$.
+2. *Distance in widths:* $d_2=\frac{@{nv|\ln(60/62)+(0.05-0.045)\cdot0.5}}{0.2121}=\frac{-0.0328+0.0025}{0.2121}=-0.143$. The share starts below the exercise price, so the distance is negative.
+3. *How often?* $N(-0.143)=0.4432$. *Share factor:* $d_1=-0.143+0.212=0.069$, $N(0.069)=0.5276$.
+4. *Receive minus pay:* $c=@{nv|60}\cdot0.5276-@{nv|62}\cdot0.9753\cdot0.4432=31.66-26.80=4.86$.
+5. *Put by parity:* $p=4.86+60.47-60=5.33$.
 
-## Once by hand
-!! Example
-$S=60$, $K=62$, $T=0.5$, $r=5\%$, $\sigma=30\%$. $d_1=\frac{\ln\frac{60}{62}+(0.05+0.045)\cdot0.5}{0.2121}=\frac{-0.0328+0.0475}{0.2121}=0.069$; $d_2=-0.143$. $N(d_1)=0.5276$; $N(d_2)=0.4432$.
-$C=60\cdot0.5276-62\cdot0.9753\cdot0.4432=31.66-26.80=4.86$. Put by parity: $4.86+60.47-60=5.33$. The two-step tree gave 5.18: with 50 steps 5.33.
-What if volatility were 32%: call 5.19: +0.33: vega 0.167 per point.
+What if the volatility were 32%? Then the call would cost 5.19, so 0.33 more: a vega of 0.167 per percentage point.
 !!
-Dividend yield :: Replace $S$ by $Se^{-qT}$.
-Currency (Garman–Kohlhagen) :: $q$ = foreign interest rate.
-Future (Black 1976) :: $S\to Fe^{-rT}$.
+
+## The lesson in five sentences
+1. A share and a sold call can be combined into a package without risk, so the price of the call follows from the share price, and opinions about the future don't matter.
+2. Therefore we may calculate as if the share grew at the riskless rate: average gain, then discounting.
+3. In our example you use the call in 56 of 100 cases and gain 19.63 on average, which is worth 10.45 today.
+4. The formula says the same: what you receive, $@{get|S_0N(d_1)}$, minus what you pay, $@{pay|K@{disc|e^{-rT}}N(d_2)}$.
+5. $N(d_1)$ is at the same time the number of shares with which a trader copies the call.
+
+*A little history:* the French mathematician Louis Bachelier described prices as a random walk as early as 1900. Fischer Black and Myron Scholes published the formula in 1973, and Robert Merton found the elegant derivation with the package. Merton and Scholes received the Nobel Prize in economics in 1997; Black had died two years earlier.
 ` },
     greeks: {
       t: 'The Greeks: how the price reacts', d: 'delta, gamma, vega, theta, rho, second-order Greeks, hedging',

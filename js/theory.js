@@ -4,8 +4,12 @@
      sym   [[TeX, név, magyarázat]]: a képletekben rámutatásra megjelenő jelölések
      mods  { kulcs: { t: cím, d: egysoros leírás, sym (külön jelölések), x: szöveg } }
      viz   { név: fn(elem, eszközök) }: a szövegben <viz név> jelöli a helyét
+   Lecke (lesson: true a modulban): egyetlen, elejétől végéig olvasható magyarázat. További mezői:
+     parts { kulcs: [név, magyarázat] }: a képletekben @{kulcs|tex} alakban jelölt tagok, a példa számai is
+     terms [[szó, magyarázat] vagy [szó, cím, magyarázat]]: a szövegben rámutatásra megjelenő fogalmak
    A szöveg egyszerű jelölőnyelv: ## alcím, - felsorolás, 1. számozott lépések, | táblázat |, > kiemelés,
-   „Fogalom :: meghatározás” fogalomlista, !! Cím ... !! példa, ++ Cím ... ++ lenyitható levezetés, $$...$$ képlet. */
+   „Fogalom :: meghatározás” fogalomlista, !! Cím ... !! példa, ++ Cím ... ++ lenyitható levezetés, $$...$$ képlet,
+   %% Cím ... %% levezetés soronként „tex || indoklás”, ?? kérdés ... ?? megálló kérdés: „+ jó”, „- rossz” válaszok és „= magyarázat”. */
 (function () {
   const FAM = {}, loading = {};
   KT.theory = (fam, o) => { FAM[fam] = o; };
@@ -38,13 +42,15 @@
     let i = 0;
     const take = test => { const a = []; while (i < L.length && test(L[i])) a.push(L[i++]); return a; };
     const until = mark => { const a = []; i++; while (i < L.length && L[i].trim() !== mark) a.push(L[i++]); i++; return a.join('\n'); };
-    const special = l => /^(#{2,3} |- |\d+\. |\||> |!! |\+\+ |<viz |\$\$)/.test(l) || / :: /.test(l);
+    const special = l => /^(#{2,3} |- |\d+\. |\||> |!! |\+\+ |%% |\?\? |<viz |\$\$)/.test(l) || / :: /.test(l);
     while (i < L.length) {
       const l = L[i];
       if (!l.trim()) { i++; continue; }
       if (/^#{2,3} /.test(l)) { out.push(`<h4>${inline(l.replace(/^#+ /, ''))}</h4>`); i++; }
       else if (l.startsWith('!! ')) out.push(`<div class="th-ex"><b class="th-ext">${inline(l.slice(3))}</b>${md(until('!!'))}</div>`);
       else if (l.startsWith('++ ')) out.push(`<details class="derive"><summary>${inline(l.slice(3))}</summary>${md(until('++'))}</details>`);
+      else if (l.startsWith('%% ')) { const t = inline(l.slice(3)), r = until('%%').split('\n').filter(x => x.trim()).map(x => { const k = x.indexOf(' || '); return `<li><div class="ls-m">$$${x.slice(0, k).replace(/&/g, '&amp;').replace(/</g, '&lt;')}$$</div><div class="ls-what">${inline(x.slice(k + 4))}</div></li>`; }); out.push(`<div class="ls-der"><b>${t}</b><ol>${r.join('')}</ol></div>`); }
+      else if (l.startsWith('?? ')) { const a = until('??').split('\n').filter(x => x.trim()), o = a.filter(x => /^[+-] /.test(x)); out.push(`<div class="ls-chk" data-ok="${o.findIndex(x => x[0] === '+')}"><p><b>Stop and check.</b> ${inline(l.slice(3))}</p><div class="case-o">${o.map(x => `<button type="button">${inline(x.slice(2))}</button>`).join('')}</div><div class="case-w" hidden><p>${inline(a.filter(x => x.startsWith('= ')).map(x => x.slice(2)).join(' '))}</p></div></div>`); }
       else if (/^<viz /.test(l)) { out.push(l.replace(/<viz ([\w-]+)>/, '<div class="viz" id="viz-$1"></div>')); i++; }
       else if (l.startsWith('$$')) { const a = [l]; i++; if (!/\$\$\s*$/.test(l.slice(2))) while (i < L.length) { a.push(L[i]); if (/\$\$\s*$/.test(L[i++])) break; } out.push(`<div class="th-f">${a.join('\n').trim().slice(2, -2).split(/,?\s*\\qquad/).map(x => inline(`$$${x}$$`)).join('')}</div>`); }
       else if (l.startsWith('|')) {
@@ -63,6 +69,7 @@
 
   KT.theoryHtml = id => {
     const M = list(id).map(get).filter(Boolean); if (!M.length) return '';
+    if (M.length === 1 && M[0].lesson) return `<div class="th ls" id="th-1" data-th="${M[0].ref}"><div class="th-b">${md(M[0].x)}</div></div>`;
     return `<p>This section teaches the subject from the ground up: what each thing is, which kinds exist, how it is priced or calculated, and why. You can read it without the exam in mind. ${M.length > 1 ? 'Click a heading to fold a part away.' : ''}</p>
       ${M.length > 1 ? `<ol class="th-toc">${M.map((m, i) => `<li><a href="#th-${i + 1}">${m.t}</a><span>${m.d}</span></li>`).join('')}</ol>` : ''}
       ${M.map((m, i) => `<details class="th" id="th-${i + 1}" data-th="${m.ref}" open><summary><span class="th-n">${i + 1}</span><span><b>${m.t}</b><small>${m.d}</small></span></summary><div class="th-b">${md(m.x)}</div></details>`).join('')}`;
@@ -76,14 +83,31 @@
     KT.theoryWire(id, c, glossary, KT.symRule);
   };
 
+  // egy modul saját jelölései, képlettagjai és fogalmai
+  KT.theoryGloss = (ref, sym) => {
+    const m = get(ref), pre = `th${m.f}${m.k}`.replace(/\W/g, ''), defs = {}, symbols = [], seen = new Set();
+    (m.sym || []).concat(m.F.sym || []).forEach(([t, name, text], i) => { if (seen.has(String(t))) return; seen.add(String(t)); defs[pre + i] = [name, text]; symbols.push((m.lesson ? KT.symLoose : sym)([t, pre + i])); });
+    Object.entries(m.parts || {}).forEach(([k, d]) => { defs[pre + k] = d; });
+    const terms = (m.terms || []).map(t => t.length === 2 ? [t[0], t[0][0].toUpperCase() + t[0].slice(1), t[1]] : t).sort((a, b) => b[0].length - a[0].length);
+    return { lang: 'en', defs, symbols, terms, pre, strict: true };
+  };
+  // képletek, fogalmak, ábrák és megálló kérdések életre keltése a már beállított készlettel
+  KT.theoryDress = (el, m) => {
+    KT.renderMath(el); if (m.terms) KT.glossary.decorateTerms(el);
+    Object.keys(m.F.viz || {}).forEach(k => { const v = el.querySelector('#viz-' + k); if (v) m.F.viz[k](v, KT.tools); });
+    el.querySelectorAll('.ls-chk').forEach(q => { const B = [...q.querySelectorAll('button')], ok = +q.dataset.ok, w = q.querySelector('.case-w');
+      B.forEach((b, i) => b.addEventListener('click', () => {
+        B.forEach((x, j) => { x.disabled = true; if (j === ok) x.classList.add('right'); }); if (i !== ok) b.classList.add('wrong');
+        w.querySelector('p').insertAdjacentHTML('afterbegin', `<b>${i === ok ? 'Correct.' : 'Not quite.'}</b> `); w.hidden = false;
+      })); });
+  };
+
   // A modul képletei a saját jelöléseikkel kapnak magyarázatot, nem a fejezetével (ott ugyanaz a betű mást jelenthet).
   KT.theoryWire = (id, c, glossary, sym) => {
     c.querySelectorAll('.th').forEach(el => {
-      const m = get(el.dataset.th), own = (m.sym || []).concat(m.F.sym || []), seen = new Set(), defs = {}, rules = [];
-      own.forEach(([t, name, text], i) => { if (seen.has(t)) return; seen.add(t); const k = `th${m.f}${m.k}${i}`.replace(/\W/g, ''); defs[k] = [name, text]; rules.push(sym([t, k])); });
-      Object.assign(glossary.defs, defs);
-      KT.glossary.setLocal({ lang: 'en', defs, symbols: rules }); KT.renderMath(el);
-      Object.keys(m.F.viz || {}).forEach(k => { const v = el.querySelector('#viz-' + k); if (v) m.F.viz[k](v, KT.tools); });
+      const m = get(el.dataset.th), g = KT.theoryGloss(el.dataset.th, sym);
+      Object.assign(glossary.defs, g.defs);
+      KT.glossary.setLocal(g); KT.theoryDress(el, m);
     });
     KT.glossary.setLocal(glossary);
   };

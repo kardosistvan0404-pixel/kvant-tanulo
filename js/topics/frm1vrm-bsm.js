@@ -119,10 +119,10 @@
   }
 
   KT.chapter({
-    id: 'frm1vrm/bsm', level: 'F1',
+    id: 'frm1vrm/bsm', level: 'F1', lesson: true,
     kicker: 'FRM Part I · Valuation and Risk Models · Chapter 15',
     title: 'The Black–Scholes–Merton Model',
-    lead: 'Five numbers in, one price out: no other formula in finance has changed as much. It arises from the tree of the previous chapter if the steps become infinitely small. Those who use it must know two things: what it assumes, and that the market now uses it backwards, in order to read volatility.',
+    lead: 'What is the right to buy a share worth? This chapter answers the question with one small example, from two possible prices up to the famous formula and its derivation. After the lesson come the exam tools: dividends, warrants, implied volatility, problems and a test.',
     tex: T`c = S_0\,\htmlClass{c-beta}{N(d_1)} - Ke^{-rT}\,\htmlClass{c-prem}{N(d_2)}`,
     legend: [['c-beta', 'delta: shares held in the hedge'], ['c-prem', 'risk-neutral probability of exercise']],
     story: [
@@ -132,29 +132,7 @@
       ['bs-div', '<circle cx="30" cy="32" r="18" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="30" cy="32" r="7" fill="var(--hero-accent)"/><path d="M62 14 H100 L108 24 V52 H62 Z M72 28 H96 M72 38 H96" fill="none" stroke="currentColor" stroke-width="4.5"/>', 'Dividends and warrants', 'Extensions'],
     ],
     secs: [
-      ['bs-theory', '0. Theory', 'From the tree to the formula', T`
-<h3>Basic concepts before we start</h3>
-<div class="concepts">
-<div><b>Lognormal</b><p>The logarithm of the price is normally distributed.</p></div>
-<div><b>μ</b><p>Expected return a year; it does not appear in the option formula.</p></div>
-<div><b>σ</b><p>Standard deviation of the yearly continuous return.</p></div>
-<div><b>N(x)</b><p>Probability that a standard normal variable is below x.</p></div>
-<div><b>Historical volatility</b><p>Estimated from past prices.</p></div>
-<div><b>Implied volatility</b><p>Contained in option prices.</p></div>
-<div><b>Black’s model</b><p>The same formula for futures and forwards.</p></div>
-<div><b>Dilution</b><p>Existing shareholders’ claim is spread over more shares.</p></div>
-</div>
-<h3>Where does the idea come from?</h3>
-<p>Louis Bachelier described share prices as a random walk as early as 1900 in Paris. Fischer Black and Myron Scholes found the formula in 1970, and two journals rejected the article before it appeared in 1973; Robert Merton supplied the elegant derivation. In 1975 Texas Instruments built a calculator that was able to compute the formula. Merton and Scholes received the Nobel Prize in 1997; Black had died two years before. <span class="small">(Extra background, not exam material.)</span></p>
-<h3>The key idea: continuous hedging</h3>
-<p>Option and share depend on the same source of chance. Over a tiny period a position of delta shares minus one option is riskless and must earn the riskless rate. This condition is a differential equation whose solution for a call is the formula.</p>
-<h3>Assumptions, and why they matter</h3>
-<div class="assume">
-<p><b>1. Lognormal prices, constant volatility.</b> In reality there are jumps and the smile.</p>
-<p><b>2. Continuous trading without costs, short selling allowed.</b></p>
-<p><b>3. Constant riskless rate, the same for all.</b></p>
-<p><b>4. European exercise and no dividends</b> in the basic form.</p>
-</div>`],
+      ['bs-theory', '0. The lesson', 'What is an option worth, and why?', ''],
       ['bs-log', '1. Lognormal prices', 'Never below zero', T`
 <div class="fgrid"><div class="fcard" style="grid-column:1/-1"><span class="flabel">Price at T</span>$$\ln S_T \sim \phi\!\left[\ln S_0 + \left(\mu - \tfrac{\sigma^2}{2}\right)T,\ \sigma^2T\right]$$</div><div class="fcard" style="grid-column:1/-1"><span class="flabel">Continuous return a year</span>$$x \sim \phi\!\left(\mu - \tfrac{\sigma^2}{2},\ \tfrac{\sigma^2}{T}\right)$$</div></div>
 <viz vizLog>
@@ -240,11 +218,19 @@
       formulas: [['d₁', T`$\tfrac{\ln(S_0/K)+(r-q+\sigma^2/2)T}{\sigma\sqrt T}$`, 'd₂ = d₁ − σ√T'], ['call', T`$S_0e^{-qT}N(d_1)-Ke^{-rT}N(d_2)$`, ''], ['no early exercise', T`$D\le K(1-e^{-r(T-t)})$`, 'call'], ['warrant', T`$\tfrac{N}{N+M}\,c$`, '']],
       mistakes: [['T in months.', 'In years.'], ['N(d₂) is the real probability.', 'The risk-neutral one.'], ['Dividing volatility by 12.', 'By √12.'], ['Subtracting dividends after expiration.', 'Only those during the life.']],
       terms: [['Black’s approximation', 'larger of two European prices'], ['geometric average', 'average growth including fluctuation'], ['log return', 'ln(S_i/S_{i−1})'], ['smile', 'implied volatility by exercise price'], ['ex-dividend day', 'from here without dividend']],
-      goals: [['Lognormal, realised return, historical volatility', '<a href="#bs-log">Part 1</a>, T1, P1, P4'], ['Assumptions, formula, underlyings', '<a href="#bs-form">Part 2</a>, T2, T3, P2'], ['Implied volatility', '<a href="#bs-imp">Part 3</a>, T4'], ['Dividends, American options, warrants', '<a href="#bs-div">Part 4</a>, T5, P3, P5']],
+      goals: [['Why the price is what it is: hedge, recipe, derivation', '<a href="#bs-theory">The lesson</a>'], ['Lognormal, realised return, historical volatility', '<a href="#bs-log">Part 1</a>, T1, P1, P4'], ['Assumptions, formula, underlyings', '<a href="#bs-theory">The lesson</a>, <a href="#bs-form">Part 2</a>, T2, T3, P2'], ['Implied volatility', '<a href="#bs-imp">Part 3</a>, T4'], ['Dividends, American options, warrants', '<a href="#bs-div">Part 4</a>, T5, P3, P5']],
       note: 'Covers the learning objectives of the reading in our own words; all examples and numbers are original. Previous: <a href="#/frm1vrm/binomial">Binomial Trees</a>. Next: <a href="#/frm1vrm/greeks">Option Sensitivity Measures: The Greeks</a>.',
     },
-    defs: { c: ['Price of the European call', ''], p: ['Price of the European put', ''], S0: ['Price of the underlying today', ''], ST: ['Price at time T', ''], K: ['Exercise price', ''], r: ['Riskless rate, continuous', ''], q: ['Dividend yield', ''], T: ['Time to expiration in years', ''], s: ['Volatility a year', ''], mu: ['Expected return a year', ''], N: ['Standard normal distribution function', 'With warrants: number of shares.'], M: ['Number of warrants', ''] },
-    symbols: [['c', 'c'], ['p', 'p'], ['S_0', 'S0'], ['S_T', 'ST'], ['K', 'K'], ['r', 'r'], ['q', 'q'], ['T', 'T'], [T`\sigma`, 's'], [T`\mu`, 'mu'], ['N', 'N'], ['M', 'M']],
-    terms: [['vega', 'Sensitivity to volatility.'], ['ex-dividend day', 'From this day the buyer no longer receives the dividend.'], ['random walk', 'Movement in random, independent steps.']],
+    defs: {
+      c: ['Price of the European call, c', 'What the right to buy at expiration is worth today.'], p: ['Price of the European put, p', 'What the right to sell at expiration is worth today.'],
+      S0: ['Share price today, S₀', 'The market price of the underlying at the time of valuation.'], ST: ['Share price at expiration, S_T', 'Unknown today, so it is a random number.'], Si: ['Closing price of day i', 'The price of the share at the end of day number i.'], Sj: ['Closing price of the day before', 'The price of the share one trading day before day i.'], u: ['Log return of day i', 'The logarithm of the price divided by the price of the day before. Nearly the same as the percentage change.'],
+      K: ['Exercise price, K', 'The price fixed in the contract, at which the holder may buy or sell.'], r: ['Riskless rate, r', 'The yearly interest on a loan without default risk, continuously compounded.'], q: ['Dividend yield, q', 'The yearly income of the underlying as a percentage of its price. For a currency it is the foreign interest rate.'],
+      T: ['Time to expiration, T', 'In years. Six months are 0.5.'], t: ['Time t', 'The moment at which the dividend is paid, in years from today. T − t is the time left after it.'], s: ['Volatility, σ', 'The standard deviation of the yearly return of the share, continuously compounded.'], sh: ['Estimated volatility', 'The hat means: calculated from a sample of past prices, so it has an error.'],
+      mu: ['Expected return, μ', 'What the share is expected to earn in a year. It does not appear in the option formula.'], N: ['Normal probability N( )', 'The probability that a standard normal number is below the value in the brackets.'], N1: ['N(d₁)', 'The share factor: S₀·N(d₁) is the value today of the share, counted only when you exercise. At the same time delta, the number of shares in the hedge.'], N2: ['N(d₂)', 'The probability, in the risk-neutral world, that the call is exercised.'], N1m: ['N(−d₁)', 'Equal to 1 − N(d₁): the share factor of the put.'], N2m: ['N(−d₂)', 'Equal to 1 − N(d₂): the probability, in the risk-neutral world, that the put is exercised.'],
+      d1: ['d₁', 'd₂ plus σ√T.'], d2: ['d₂', 'How many widths of the bell curve the exercise price lies below the middle outcome.'], e: ['e = 2.71828…', 'The base of continuous growth. e^(−rT) converts money paid at time T into today’s money.'], ln: ['Natural logarithm, ln', 'The opposite of e to a power. It turns multiplication into addition.'],
+      phi: ['Normal distribution φ[ , ]', 'The first number in the brackets is the average, the second the variance.'], x: ['Continuous return a year, x', 'The yearly growth rate that leads from S₀ to S_T. In N(x): any number.'], n: ['Number of days, n', 'How many daily returns were used for the estimate.'], D: ['Dividend, D', 'The amount paid per share.'], max: ['max', 'The larger of the numbers in the brackets.'], M: ['Number of warrants, M', 'Each gives the right to one new share.'], Ns: ['Number of existing shares, N', 'The shares that exist before the warrants are exercised.'],
+    },
+    symbols: [['c', 'c'], ['p', 'p'], ['S_0', 'S0'], ['S_T', 'ST'], ['S_i', 'Si'], ['S_{i-1}', 'Sj'], ['u_i', 'u'], ['K', 'K'], ['r', 'r'], ['q', 'q'], ['T', 'T'], ['t', 't'], [T`\sigma`, 's'], [T`\hat\sigma`, 'sh'], [T`\mu`, 'mu'], ['N', 'N'], ['N(d_1)', 'N1'], ['N(d_2)', 'N2'], ['N(-d_1)', 'N1m'], ['N(-d_2)', 'N2m'], ['d_1', 'd1'], ['d_2', 'd2'], [/(?<![A-Za-z\\])e(?=\^)|(?<=\dK?|K|S_0)e(?=\^)/, 'e'], [T`\ln`, 'ln'], [T`\phi`, 'phi'], ['x', 'x'], ['n', 'n'], ['D', 'D'], [T`\max`, 'max'], ['M', 'M'], [/(?<=\\t?frac\{)N(?=\}\{N)|(?<=\}\{)N(?=\+M)/, 'Ns']],
+    terms: [['implied volatility', 'The volatility that must be entered in the formula to get the market price of the option.'], ['historical volatility', 'Estimated from past prices.'], ['volatility', 'The standard deviation of the yearly return of the share.'], ['risk-neutral', 'Calculated as if every asset grew on average at the riskless rate. Correct for pricing, not a forecast.'], ['lognormal', 'The logarithm of the price is normally distributed, so the price can never be negative.'], ['delta', 'Change of the option price if the share rises by 1; also the number of shares in the hedge.'], ['dilution', 'The value of the company is spread over more shares.'], ['put–call parity', 'c + K·e^(−rT) = p + S₀·e^(−qT).'], ['warrant', 'A call written by the company itself; on exercise it issues new shares.'], ['standard error', 'The typical error of an estimate from a sample.'], ['smile', 'Implied volatility differs between exercise prices.'], ['geometric average', 'Average growth, including the loss caused by fluctuation.'], ['dividend yield', 'Dividends of a year as a percentage of the price.'], ['Black’s model', 'The same formula for futures and forwards.'], ['early exercise', 'Using an American option before its last day.'], ['American', 'Can be exercised on any day until expiration.'], ['European', 'Can be exercised only on the last day.'], ['arbitrage', 'A gain without risk and without own money.'], ['vega', 'Change of the option price if volatility rises by one percentage point.'], ['ex-dividend day', 'From this day the buyer no longer receives the dividend.'], ['random walk', 'Movement in random, independent steps.']],
   });
 })();

@@ -105,7 +105,7 @@
   function setLocal(o) {
     o = o || {};
     const en = !!o.lang && o.lang !== 'hu';
-    LOCAL = { en, own: en && !o.common, defs: o.defs || {}, terms: o.terms || [],
+    LOCAL = { en, own: en && !o.common, defs: o.defs || {}, terms: o.terms || [], strict: !!o.strict, pre: o.pre || '',
       rules: (o.symbols || []).map(([re, key]) => [new RegExp(re, 'g'), () => key]) };
   }
   // Hatókörök: ha egy oldalon több fejezet szakaszai állnak (js/explore.js), minden blokk a saját magyarázatait mutatja.
@@ -139,21 +139,34 @@
     [new RegExp(String.raw`(?<![A-Za-z\\])R\^2`, 'g'), () => 'r2'],
     [new RegExp(String.raw`(?<![A-Za-z\\])S_P`, 'g'), () => 'S-P'],
   ];
+  // Kézzel jelölt képlettag: @{kulcs|tex}; a magyarázata a defs-ben LOCAL.pre + kulcs alatt van. Egymásba ágyazható.
   function preprocess(tex) {
+    const at = tex.indexOf('@{'); if (at < 0) return auto(tex);
+    const bar = tex.indexOf('|', at); let k = bar + 1;
+    for (let d = 1; k < tex.length; k++) { if (tex[k] === '\\') k++; else if (tex[k] === '{') d++; else if (tex[k] === '}' && !--d) break; }
+    const key = LOCAL.pre + tex.slice(at + 2, bar), body = preprocess(tex.slice(bar + 1, k));
+    return auto(tex.slice(0, at)) + (define(key) ? `{\\htmlData{g=${key}}{${body}}}` : body) + preprocess(tex.slice(k + 1));
+  }
+  // a függvénynevek (ln, max) operátorok maradnak, hogy a térközük megmaradjon
+  const wrap = (k, tok) => /^\\(ln|max|min|exp|Pr)$/.test(tok) ? `\\mathop{\\htmlData{g=${k}}{${tok}}}\\nolimits ` : `{\\htmlData{g=${k}}{${tok}}}`;
+  // szövegként vagy névként álló részek, amelyekben nem keresünk jelet
+  const KEEP = /\\(?:text\w*|operatorname\*?|mathrm|htmlClass|htmlData|begin|end|class)\s*\{[^{}]*\}/g;
+  function auto(tex) {
+    const keep = [...tex.matchAll(KEEP)].map(m => [m.index, m.index + m[0].length]), inKeep = i => keep.some(([a, b]) => i >= a && i < b);
     // egyetlen menetben: minden pozíción a legkorábbi találatot csomagoljuk
     let out = '', i = 0;
     while (i < tex.length) {
       let best = null;
       for (const [re, key] of (LOCAL.own ? LOCAL.rules : LOCAL.rules.concat(RULES))) {
-        re.lastIndex = i; const m = re.exec(tex);
+        re.lastIndex = i; let m = re.exec(tex); while (m && m[0] && inKeep(m.index)) m = re.exec(tex);
         if (m && (!best || m.index < best.m.index || (m.index === best.m.index && m[0].length > best.m[0].length))) best = { m, key };
       }
       if (!best) { out += tex.slice(i); break; }
       const k = best.key(...best.m);
       let tok = best.m[0];
-      const pw = tex.slice(best.m.index + tok.length).match(/^\^(?:\{[^{}]*\}|[0-9*])/);  // a négyzetet is a szimbólumhoz vesszük
+      const pw = tex.slice(best.m.index + tok.length).match(/^\^(?:\{[\d*']*\}|[0-9*])/);  // a négyzetet is a szimbólumhoz vesszük; a betűs kitevő külön kap magyarázatot
       if (pw) tok += pw[0];
-      out += tex.slice(i, best.m.index) + (define(k) ? `{\\htmlData{g=${k}}{${tok}}}` : tok);
+      out += tex.slice(i, best.m.index) + (define(k) ? wrap(k, tok) : tok);
       i = best.m.index + tok.length;
     }
     return out;
@@ -188,8 +201,8 @@
     const ALL = LOCAL.own ? LOCAL.terms : LOCAL.terms.concat(LOCAL.en ? EN.TERMS : TERMS);
     if (!ALL.length) return;
     // angolul csak szó elején kezdődhet a találat (autocorrelation ≠ correlation)
-    const termRe = new RegExp((LOCAL.en ? '(?<![A-Za-z])(' : '(') + ALL.map(t => esc(t[0])).join('|') + ')[a-záéíóöőúüű]*', 'gi');
-    root.querySelectorAll('p, li, td, .tile, .fcard p').forEach(el => {
+    const termRe = new RegExp((LOCAL.en ? '(?<![A-Za-z])(' : '(') + ALL.map(t => esc(t[0])).join('|') + ')' + (LOCAL.strict ? '(?:s|es|’s)?(?![A-Za-z])' : '[a-záéíóöőúüű]*'), 'gi');
+    root.querySelectorAll('p, li, td, dd, .tile, .fcard p, .ls-what').forEach(el => {
       if (el.closest('.viz, .quiz summary, h1, h2, h3, .chips, .glossary')) return;
       const seen = new Set();
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
@@ -224,7 +237,11 @@
     else { title = target.dataset.title; def = target.dataset.def; }
     if (!tip) { tip = document.createElement('div'); tip.className = 'deftip'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip); }
     tip.innerHTML = ''; const h = document.createElement('b'); h.textContent = title; const p = document.createElement('div'); p.textContent = def;
-    tip.append(h, p); tip.style.display = 'block';
+    tip.append(h); if (def) tip.append(p);
+    // ha a jel egy nagyobb képlettag része, annak a jelentése is ott áll alatta
+    const up = target.dataset.g && target.parentElement.closest('[data-g]'), d2 = up && up.dataset.g !== target.dataset.g && define(up.dataset.g);
+    if (d2) { const q = document.createElement('div'); q.className = 'deftip-up'; q.innerHTML = '<i></i><span></span>'; q.firstChild.textContent = (LOCAL.en ? 'Part of: ' : 'Része ennek: ') + d2[0]; q.lastChild.textContent = d2[1]; tip.append(q); }
+    tip.style.display = 'block';
     const r = target.getBoundingClientRect(), w = tip.offsetWidth, hgt = tip.offsetHeight;
     let left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
     let top = r.top - hgt - 8; if (top < 60) top = r.bottom + 8;
