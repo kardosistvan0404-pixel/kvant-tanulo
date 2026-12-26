@@ -295,3 +295,384 @@ Without a hedge you stand on the left slope. With each further contract you go d
 @@ multi-ols | The shadow of a stick on the floor
 The data $y$ are a stick in the air, the explanatory variables the floor. The best estimate is the point **vertically below the tip**: no other point on the floor is nearer. The matrix formula only says where this shadow is. If two of the directions on the floor are almost the same, it becomes blurred which one is to be thanked, hence $(X^\top X)^{-1}$ in the variance.
 
+@@ quantile-path | How bad is the bad road?
+Out of a thousand roads you look for the one that only a few **fall below**. The formula goes to the middle road and then takes as many steps down as the inverse of the bell curve orders. The exponent makes sure that you never land below zero. So it is VaR for a price instead of for a return.
+
+@@ sim-two-factors | Two weather factors, one ship
+The exchange rate and interest are rolled together, month by month, **with their usual friendship**. Then you put them into the household book of the firm and see what is left. After ten thousand voyages you have not one forecast but a whole heap of possible purses. From its lower end you read how bad it may get.
+
+@@ beta-var | Weighing the ship by its flag
+Instead of measuring each plank you ask only: how strongly does the ship move **with the great wave** (beta), and how large is the wave? This is quick and needs few data. What it overlooks is everything that happens on board without any wave: the risk of a single share.
+
+@@ cornish-fisher | A bell curve that has been bent a little
+With options the distribution leans to one side. Instead of throwing away the table of the normal distribution, you **correct the number from it**: a bit for the skewness, a bit for the fat tails. Like tailoring: an off-the-peg suit, made a little longer here. If the customer is too crooked, it is no use any more.
+
+@@ weights-basel1 | Suitcases with different weight labels
+Not every kilo counts the same: a loan to the state weighs nothing, to a firm its full weight. If something is guaranteed, the **weight of the guarantor** goes on the label. The sum of all labelled weights may be at most 12.5 times your strength (8%). The trick of many banks was to choose suitcases with wrong labels.
+
+@@ haircut-adj | A pledge measured with caution
+You owe me 100 and have given me a painting worth 90. I reckon: what you owe could still **grow** ($1+H_e$), and the painting could sell for **less** ($1-H_c$), and it is in a different currency as well. What remains uncovered counts. The more slowly you can sell, the larger the haircut.
+
+@@ pd-lgd-ead | Three questions about a loan
+**How probable** is it that they will not pay (PD)? **How much of it is lost** if so (LGD)? **How much will they owe by then** (EAD)? The third is the most treacherous: whoever is in trouble quickly draws their credit line to the limit before the bank notices.
+
+@@ eff-maturity | The centre of gravity of the payments
+You hang each payment on a rod at its time. Where must you put your finger so that it **balances**? That is the effective maturity. The rule limits it to between 1 and 5: the shortest and the longest loans are treated as if they were in between.
+
+@@ el-provision | Have you put aside enough for what is certain to come?
+You expect a loss of 10 but have only set aside 7: the missing 3 are taken **from your best capital**. If you have set aside 12, you may count part of the 2, but only as second-class capital and only up to a limit. The rule punishes optimists and does not over-reward pessimists.
+
+@@ capital-sum | Five separate piggy banks
+For each kind of risk there is a piggy bank of its own, and in the end you add them up **without counting on one helping another**. With shares it goes twice: once for each single name (long and short added), once for the direction of the whole (long minus short). A hedged book pays only the first.
+
+@@ banded-match | Two rows of people on a dance floor
+In each band you let long and short dance with each other. Those who have found a partner hardly need capital, only a small **fee because the two are not quite the same age** (10%). Those left over look for a partner in the next band, at a higher fee. Whoever stays alone pays in full.
+
+@@ nop | In and out through two doors
+You do not simply add up all currencies. The larger side counts, long or short, plus gold. The idea: some of them **will balance each other**, but nobody knows which. And if it is hardly worth talking about (below 2% of own funds), you pay nothing.
+
+@@ gamma-charge | How much does the slope change during a storm?
+Delta is taken care of. What is left is the **bend**: half of gamma times the size of the movement squared. If the movement doubles, it costs four times as much. The rule simply prescribes how large the storm is (VU) which you have to be able to stand.
+
+@@ knockout-floor | The deductible of a clearing exercise
+You have a claim ($PC$) and a counter-claim ($DE$). Only if something is **missing** on balance is capital demanded, if not, zero. $-\min(0;\cdot)$ is nothing but "only count the shortfall".
+
+@@ cds-settlement | The house has burnt down: two ways to pay
+Either you hand over the ruin and get the **full price**, or an auction finds out what the ruin is still worth, and you get only **the difference**. Both come to the same amount. The second way was invented because, after great fires, there were more insurance policies than ruins.
+
+@@ creditmetrics-map | A thermometer with letters
+You draw a random temperature. On the scale there are marks, spaced so that each mark is reached **with just the right frequency**: lowest AAA, right at the top D. So a bell curve becomes a rating. And if two firms draw correlated temperatures, their ratings move together.
+
+@@ poisson-gamma | A year with good or bad weather
+With pure Poisson, accidents would come with a constant rate. But in some years **the weather itself is bad**, and then the rate is higher for all. If the rate is drawn from a gamma distribution first, the negative binomial comes out: the same average, but with a much longer tail. That is precisely what bank crises look like.
+
+@@ loss-scaling | A bigger shop has bigger losses, but not in proportion
+You have only your neighbour's accident book. The neighbour is ten times as large. Do you have to divide by ten? No: loss grows only **with the power 0.23**. Ten times the size means only about 1.7 times the loss. A large ship does not hit larger rocks, only a few more.
+
+@@ bond-of-seller | Same promise, weaker hand
+The option is the same, but the seller could fail. So you discount it **as you would their bonds**: with their higher yield instead of the riskless one. $e^{-(y^*-y)T}$ is the discount for a promise from this mouth. It works as long as the seller owes you and you owe him nothing.
+
+@@ cva-delta | Who sneezes when the neighbour has a cold?
+The spread of the counterparty rises by a little, and your CVA rises **although the contract itself has not changed**. The formula says how much for each period. Banks hedge this with CDS on the counterparty. In the crisis most of the losses came from here and not from real defaults.
+
+@@ waterfall | Who pays when a guest runs away?
+First the **runaway's own deposit**, then his share of the common pot, then a bit from the house, and only at the very end the pots of the others. The order is an education: everyone pays first for themselves, and the house has something to lose, so that it looks carefully at who is let in.
+
+@@ wrong-way | An umbrella that breaks when it rains
+Normally you multiply exposure and probability of default. But if the other goes bust **just when he owes you most**, this is too friendly. $\alpha$ is the surcharge for the bad coincidence: here 2.1 instead of the 1.4 that the rule assumes.
+
+@@ sa-ccr | What is owed today, plus what may still grow
+The replacement cost is what is **missing right now**, after deducting the pledges, at least the slack that the contract permits. The add-on is for the time until everything has been sold: size times type times remaining life. The multiplier rewards those who have taken more security than necessary.
+
+@@ stress-search | Looking for the leak yourself
+You do not wait for the storm that history sends but **look for the wave that hurts you most**, among all that are still believable. The ellipse $\Delta x^\top\Sigma^{-1}\Delta x\le c^2$ marks what is believable. Without this limit the answer would always be "a meteorite", and nobody would learn anything.
+
+@@ weighted-hs | A diary with a few invented pages
+You add some bad days of your own to the real ones and give each day a **weight** ($\pi$). Then you count off from the worst until the weights exceed the limit. So the storm of 1987 has its place in the diary again, without your pretending that it comes every year.
+
+@@ beta-target | How much wine can the guest take?
+The guest says: with at most 5% probability may I end up below $R^*$. From this follows **how large the share of risky wine** may be. If the limit is moved or volatility doubles, the glass gets smaller. This is how you turn a feeling into a number for the portfolio.
+
+@@ not-additive | Two sick people do not make one twice as ill
+You cannot simply add up the risks of the departments: some cancel, some amplify each other. So first measure, then **join them together with their friendships**, and only then share out the limits. Whoever sets limits by adding up either forbids too much or overlooks the common cause.
+
+@@ bad-incentive | You get what you pay for
+If a mayor pays a bounty for every dead rat, people start **breeding rats**. If a bank pays for each account opened, accounts are opened for customers who know nothing of it. The numbers look splendid until somebody asks the customers.
+
+@@ no-savings | A year with a full larder and then nothing
+Whoever has money for two years acts calmly. But as soon as it becomes known that the larder is empty, the baker demands cash and **a surcharge of 40%**. The dearness is not the cause but the thermometer. That is why reserves are worth most at the moment when nobody sees any use for them.
+
+@@ ratchet-spread | A slide that you only get down slowly
+With each result outside the good zone the spread goes up a step, **twice as fast as the miss**. It goes down only if you pay something back ($D_n$), and never below zero. A swap like this looks harmless at the start and becomes a trap, because one bad year still costs in all the following ones.
+
+@@ cond-direction-2 | Does every fire have smoke, or every smoke a fire?
+$P(A\mid B)$ and $P(B\mid A)$ are two different questions. Nearly every bankruptcy has losses beforehand. But **not everyone with losses goes bankrupt**. Whoever mixes up the two sees fraud and ruin everywhere, or nowhere. In court this mistake even has a name.
+
+@@ econ-exposure | An innkeeper on the border
+Even an innkeeper who only takes his own currency feels the exchange rate: if the neighbours' money becomes weak, **the guests stay away**. This does not appear on any invoice. The competitive position is the part of the currency risk that no forward contract hedges.
+
+@@ core-periphery | Airports and small landing strips
+A few big airports are connected to each other and to nearly all others, the small ones **only to the big ones**. The formulas look for this split: they give every bank a number for how "central" it is ($c_i$), or count how many links would be in the wrong place at each cut, and take the cut with the fewest mistakes.
+
+@@ contagion | Dominoes at different distances
+A bank falls, and all to whom it owed something get less. If the loss is larger than the **wall** of a neighbour ($E_i$), it falls too, and so on. The clearing equation asks: how much can everyone actually pay, if what they pay depends on what they themselves get? You calculate round after round until nothing changes any more.
+
+@@ freeze | Everyone keeps their umbrella to themselves
+Nobody knows who is wet through already. So **no one lends to anybody any more**, not even to the healthy ones. There is as much money there as yesterday, but it does not move. In a crisis it is not the money that dries up first but trust.
+
+@@ interbank-matrix | Who still owes whom what on this day?
+On every day you look at all the loans that have **already begun and not yet ended**, and write the amount into the square for this pair. So a list of contracts becomes a map. From the map you can see for the first time where all the roads cross.
+
+@@ covar | How ill is the family if this one lies in bed?
+VaR asks how badly a bank itself can fare. CoVaR asks: **how badly does the whole system fare when this one bank is badly off?** If the correlation is 0, nobody notices anything. If it is high, everybody coughs. A small bank with many connections can count more than a large hermit.
+
+@@ mes | Who falls furthest on the days when all are falling?
+You only look at the market's **worst days** and take the average loss of this bank on them. Someone who loses 5 when all lose 2 is not carrying the system but hanging on it. It is a kind of beta, but measured only in the storm, and that is where it counts.
+
+@@ srisk | How many sandbags are missing after the flood?
+After a long flood the bank's market value has shrunk by $LRMES$. The debts have not. How much is then missing to the **minimum height of the dike** ($\kappa$)? This is SRISK. Large, heavily indebted and strongly dependent on the market: these three together make it big.
+
+@@ network-basics | Friends in a village
+**Degree**: how many friends have you got? **Density**: how many of all possible friendships exist? **Clustering**: are your friends friends of each other? **Average path**: through how many hands does a rumour go? **Betweenness**: how often does it have to pass by you? Whoever stands on many of the shortest paths is important, even with few friends.
+
+@@ scale-free | A network of roads and a network of flights
+In a network of roads every town has about the same number of exits: average and small deviations. In a network of flights a few airports have hundreds and most have two. Such a net **survives almost any chance failure** and collapses if you hit one of the few big ones. Banks look like the second.
+
+@@ buffers | Several coats one over another
+One coat for every winter (CCB), one that you put on in good times and take off in bad ones (CCyB), one for the very large (of the two, only **the thicker one** counts), and one for the local climate. Each has its own purpose, and only together do they show how warmly you have to be dressed.
+
+@@ self-financing | A purse with two pockets
+In one pocket shares, in the other the savings book. You may move money **from pocket to pocket**, but nothing comes in from outside and nothing goes out. So the content changes only through prices. The second equation says exactly this: what you buy more of on one side must be paid for by the other.
+
+@@ super-hedge | Money for the more expensive of two journeys
+You do not know if you will go up or down, but in both cases you must be able to pay. So you take enough for **the dearer one**. As you can choose the number of shares, you turn the screw until both are equally dear. This lowest point is the price of the claim. Anything above it would be a gift to the seller.
+
+@@ filtration | A diary that gets a page longer every day
+$\mathcal F_t$ is everything that stands in the diary up to today. "Measurable" means: whoever has read the diary **knows the value**. Predictable: it already stood there yesterday. A trading strategy must be predictable: you decide in the evening, and only then does the new page come. Whoever cheats here has invented a perfect machine for money.
+
+@@ payoff-kinds | Different bets on the same walk
+Only the end counts (European), or the end between two walls (collar), or the end compared with the **lowest point** (lookback), or with the **average** (Asian). The walk is the same, each time something else is measured. The more the bet depends on the whole way, the less a single picture of the end is enough.
+
+@@ fair-game | A fair game against the bookmaker
+You measure everything in units of the savings book. In the bookmaker's world the best guess for tomorrow is then simply **today's value**, no matter how cleverly you deal: you cannot turn a fair game into a favourable one by betting now more, now less. This is a martingale. All pricing is based on this one sentence.
+
+@@ cond-exp-rules | Guessing with a diary
+If it already stands in the diary, you **do not have to guess**. If it has nothing to do with the diary, reading does not help, and the ordinary average remains. And if first a well-informed person guesses and then an ignorant one guesses what that person would say, it is the same as if the ignorant one had guessed at once. That is the tower rule.
+
+@@ rn-price | The bookmaker's average, taken down to today
+Average payout in the bookmaker's world, divided by the interest. That is **enough to imitate the claim exactly**, and less is not enough. So the price is not an opinion about the future but the cost of a recipe. That is why two people who quarrel about where the share is going must agree on the price of the option.
+
+@@ martingale-repr | Every fair game is built from the same brick
+With only one source of chance there is only one kind of brick: $\Delta m$. Every other fair game is **a wall of these bricks**, with $\alpha(t)$ of them on day $t$. As the share itself is made of them, you can rebuild every claim with shares. With two sources and only one share you lack a kind of brick, and the market is incomplete.
+
+@@ snell | A cloak that lies just above the thorns
+$f$ is what you get if you stop now: a jagged line. Over it you lay **the lightest cloth that touches it nowhere from below and can only sink on average**. This is the Snell envelope, the value of the game. Where cloth and thorns touch, you stop. As long as there is air underneath, it is worth waiting.
+
+@@ stopping-time | Get off at the next station with a red house
+"Get off as soon as you see a red house" can be carried out: you know it **at the moment itself**. "Get off at the last red house" cannot, because you would have to know what is still to come. Only rules of the first kind are stopping times. "Sell at the top" is one of the second kind.
+
+@@ american-price | The best rule for getting off
+You try all the rules that can be carried out and take the one with the highest average. The seller has to **be prepared for the best of them**, even if the buyer behaves foolishly. If the buyer does, a little is left over for the seller at the end: that is the unused part.
+
+@@ no-early | Why pay early if nothing is lost by waiting?
+You would have to pay $K$ now instead of later, and you would **give away the interest**, as well as the protection if the price falls. So an American call without a dividend is worth more alive than dead. Whoever does not need it any more sells it instead of exercising.
+
+@@ doob | A walk on a moving staircase
+Your movement is the sum of two things: the staircase, whose next step is **known in advance** ($A$), and your unpredictable stumbling ($M$). This split is unique. If the staircase runs up, it is a submartingale, if down, a supermartingale. With the American option the staircase going down is what you lose by waiting too long.
+
+@@ quad-var | The pedometer of the drunk
+Where the drunk ends up is chance. But how much he has **wobbled altogether**, the sum of the squared steps, can hardly be a surprise: after time $T$ it is $T$. The pedometer runs evenly although the path is wild. This is the reason why $(dw)^2=dt$ and why Itô's formula has its extra term.
+
+@@ min-ups | How many wins do you need at least?
+How often must the price go up out of $T$ steps so that it ends **above $K$**? With the logarithm you simply count: each up step brings a fixed bit, each down step takes one. $s_0$ is the first number that is enough. From there on you add up the probabilities.
+
+@@ two-binomials | Two pairs of glasses for the same tree
+Once you count the branches with the bookmaker's probability ($p^*$), once with that of someone who **reckons in shares** ($p'$). The first says how probable it is that you pay $K$. The second, how much of the share you hold on average. Later both turn into the two $\Phi$ in the famous formula.
+
+@@ tree-to-bell | A board with nails for falling balls
+Balls fall through rows of nails, at each one left or right. With 10 rows you see steps, with 1,000 **a smooth bell**. For the width to stay right, each step must become smaller with $\sqrt h$. And the small pull $-\frac{\sigma^2}2T$ stems from the fact that a rise and an equal fall in per cent do not cancel each other.
+
+@@ ftap | No money machine, so there is a fair way of counting
+If there is **no machine that makes money out of nothing**, one can find probabilities under which all games are fair. And the other way round. If there is exactly one such way of counting, each claim has exactly one price. In this one sentence is contained almost all of what came before.
+
+@@ arbitrage-def | A lottery ticket for nothing
+You pay nothing, can never lose, and **sometimes win**. That is arbitrage. The formulas say it once more precisely: zero at the start, never below zero, with some luck above. If someone offers it to you, there is a catch somewhere, or you need to be very quick.
+
+@@ optional-stop | You can't beat a fair game by going home
+Whether you stop when you are ahead or play to the end: **on average it is the same**. The trick of the proof is to let two players switch at the moment $\tau_A$ and see that both end up with the same. All systems for roulette fail because of this line.
+
+@@ trinomial-incomplete | Three endings, two tools
+Three things can happen, but you only have share and savings book. So you cannot rebuild every claim exactly, and several ways of counting are **equally fair**. Instead of one price there is an interval. In it lies the honest answer: "that depends on how much risk I am willing to bear".
+
+@@ perpetual-stop | Picking apples from a tree that never dies
+You may pick whenever you like. In one zone waiting is better ($V>g$), in the other **you pick at once** ($V=g$). At the border both values fit together, and even without a kink: if there were one, you could gain by moving the border a little. Since the tree lives for ever, the border does not depend on the date.
+
+@@ secretary | Which flat do you take?
+You see $n$ flats one after the other, and each one refused has gone. The best rule: **look at the first 37%** only, then take the first that is better than all of those. You get the very best one with 37% probability. Whoever takes the first is too quick, whoever looks at everything has nothing left.
+
+@@ perpetual-put | At which price do you let go?
+You look for the level $S^*$ at which to exercise. If you wait for a lower one, you gain more, but it comes **later and perhaps never**. $(S/S^*)^{\beta}$ is the value of one euro that is paid only when the level is reached. The best level is where a little more gain and a little more waiting cancel each other.
+
+@@ russian-option | You get the highest price that ever was
+Whenever you stop, you are paid the **maximum so far**. The only number that counts is how far you are below it ($\psi=M/S$). If the price has fallen far below the peak, a new record is far away, and waiting costs interest: stop. If you are near the peak, wait. So a hard problem with two numbers becomes one with a single one.
+
+@@ merton-problem | How much do I eat, how much do I sow, how much do I risk?
+Every day a farmer decides on three things. The equation says: the harvest of today plus **what the field will be worth tomorrow** must be as large as possible. The answer is astonishingly simple: always the same share in the risky field and always the same share of the store for eating.
+
+@@ consume-rate | How large a slice of the cake every year?
+The slice depends on how impatient you are ($\rho$) and how good the oven is ($r$ and $\theta$). With $\gamma=1$ the oven does not matter at all: **you simply eat $\rho$**. The more cautious you are, the more the two effects of a good oven (eat more, save more) get in each other's way.
+
+@@ girsanov | New glasses for the same film
+Nothing about the film changes. You only give each scene a **different weight**, so that the drift disappears. Scenes in which the share rises strongly count less, the others more. All weights together average 1. Through the new glasses the share grows with $r$, and the drunk staggers without a slope again. The trembling stays exactly as it was: glasses cannot remove it.
+
+@@ discounted-stock | Measured in savings books
+How many savings books is a share worth? Measured like that, the interest drops out, and what is left is **only the reward for risk**. With new glasses even this disappears, and only trembling remains. What you hold in the portfolio only multiplies this trembling, it cannot create a direction.
+
+@@ numeraire | Prices in euros, in cigarettes or in gold
+You may choose any yardstick, as long as it always has a positive value. For each yardstick there is a matching way of counting under which **everything becomes a fair game**. If you choose the clever one, a hard sum becomes easy: for a swaption the annuity, for a bond option the bond itself.
+
+@@ many-stocks | Several boats, several winds
+Each boat is moved by several winds with its own strength $\sigma_{ij}$. For every wind there is a **pay per unit** $\theta_j$, and with these all boats must be paid fairly at the same time. If the equations have no solution, one boat is paid too well, and you can tie boats together so that no wind counts and still something is earned.
+
+@@ heat-eq | A drop of ink in water
+Each particle jumps to the left or to the right by chance. Nobody knows where a single one goes, but **the cloud spreads quite predictably**. Where there is a peak it sinks, where there is a hollow it fills up: that is what the second derivative measures. The Black-Scholes equation is the same thing with interest.
+
+@@ brownian-def | The rules of the drunk
+Start at zero, each step independent of the last one, equally long periods scatter by the same amount, no jumps. That is all. If you look with a magnifying glass, **it is just as jagged as from far away**: smaller steps, but more of them. After time $t$ the scatter is $t$, however finely you cut it.
+
+@@ total-variation | The coastline of Norway
+The finer the ruler, the longer the coast. With the path of the drunk it is the same: the sum of the absolute steps grows **beyond all limits**. Only the sum of the squares stays decent. That is why the usual integral of the school does not work here, and a new one had to be invented.
+
+@@ ito-point | Bet before the coin falls
+In each small interval you may use the value **at the start, in the middle or at the end**. With smooth functions it does not matter. With the drunk it does, the results differ by $aT$! Itô always takes the start: because you have to place the bet before the coin falls. For this honesty you pay with the $-\frac T2$.
+
+@@ ito-integral | Winnings with changing stakes
+$e(t)$ is your stake, $dw$ the coin. The integral is your **winnings up to now**. On average zero, however you change the stakes, because the coin is fair. And the scatter is the sum of the squared stakes: this is the isometry. Two different strategies on the same coin are related as far as their stakes agree.
+
+@@ ito-product | A field that grows in both directions
+Length and width both grow. The area grows by the strip at the side, by the strip at the top, and by **the small corner**. In school the corner is so tiny that it is left out. If both sides tremble at random, the corner is as large as $dt$, and it has to stay. This is $d[X_1,X_2]$.
+
+@@ exp-martingale | A growth without direction
+$e^{\theta w}$ on its own would rise on average, because upward swings count more than downward ones. The term $-\frac{\theta^2t}2$ **takes just this away** again. What is left is a fair game that is always positive. That is exactly what one needs as a weight for new glasses.
+
+@@ taylor-check | A forecast with small steps
+You add up 256 small steps: time piece plus coin piece. If you leave out the second-order term, the sum is **far off the true value** (−0.01 instead of 0.94). Those tiny squares, which in school are thrown away, together make the whole difference here.
+
+@@ mean-vs-likely | Rarely above the average
+The average of 222 comes from a few fairy-tale paths. The typical one ends at 100. So you are above the "average" only in **about a quarter of cases**. It is as if a billionaire comes into the pub: on average everybody is rich, and nobody has noticed anything.
+
+@@ sde | A leaf on a river
+$a$ is the current at this place, $\sigma$ how strongly the water whirls here. From where it is now, the leaf goes on: no memory. The conditions below only make sure that the **river does not become infinitely wild**, so that there is exactly one path for every pattern of whirls.
+
+@@ euler-maruyama | Walking with a map that is redrawn at every step
+Look at the current and the whirls at this place, take a small step, look again. The smaller the steps, the closer you stay to the true path, but only with **the root**: four times as many steps for half the error. The reason is again the drunk: he is wilder than any smooth path.
+
+@@ cfl | Do not step further than you can see
+Heat needs time to spread. If the time step is too long compared with the squares ($\lambda>1$), a value would have to know something from **beyond its neighbours**. Then the calculation swings to and fro and explodes. If you halve the squares, you need four times as many time steps. That is the price of the simple method.
+
+@@ boundary-cond | The edge of the chessboard
+Inside you calculate, at the edge you must **know** the value: very deep down the put is almost certainly exercised, very high up it is worthless. With the American version you also ask on every square: is it worth more to stop now? One line of code makes a European into an American option.
+
+@@ amplification | Does the echo get louder or softer?
+An error of one step goes into the next one, multiplied by $g$. If $|g|<1$, it **dies away**. If it is near $-1$, it does not grow but rings on with changing sign (Crank-Nicolson). With the implicit method it falls silent at once. So one starts with a few implicit steps to take the sharp edge off.
+
+@@ importance | Fishing where the fish are
+If the rare event happens only once in ten thousand voyages, you wait for ever. So you steer the boats **into the dangerous waters** and correct each result with the weight of how improbable this voyage would really have been. In this way a rare thing becomes an everyday one, without cheating.
+
+@@ delta-gamma-mom | A bent spoon in a bell
+The share is bell-shaped, but the option bends it. So average and scatter come from **two pieces**: the straight one (delta) and the curved one (gamma). Close to expiry the bend is so sharp that even this description fails, and you have to recalculate the price at every point.
+
+@@ laplace-inv | Recognising the melody from its overtones
+In the transformed world the equation is easy. The hard part is the **way back**: Stehfest takes a few values and mixes them with weights of alternating sign. The weights are huge and nearly cancel. So the method is quick and accurate, but only if the computer has enough decimal places.
+
+@@ potential-outcomes | Two worlds, of which you see only one
+In one world you took the pill, in the other not. The effect is the **difference between the two**, and you only ever see one. The average over all people (ATE) can still be found if chance decided about the pill. ATET asks only about those who took it: they may be quite different people.
+
+@@ selection-bias | People in hospital are more ill
+Whoever compares patients in hospital with people outside will find: hospitals make people ill. Those inside would be **worse off without treatment too**. The formula separates the two: true effect plus this difference that was there from the beginning. More data do not help against it, only a fair comparison.
+
+@@ dag | Which way does the water flow?
+**Fork** ($z\to x$, $z\to y$): ice cream and sunburn, both because of the sun: hold $z$ constant. **Chain** ($x\to m\to y$): the way of the effect itself, do not close it. **Collider** ($x\to c\leftarrow y$): both open the same door, and whoever only looks at those inside sees a connection that does not exist.
+
+@@ matching | Comparing twins
+You compare only people who are alike in everything visible: same age, same income. In each such drawer you take the difference, and then the average of the drawers **weighted by size**. It works as long as there is no invisible difference left. Regression does the same thing, only with a ruler instead of drawers.
+
+@@ propensity | How probable was it that this one gets the pill?
+Instead of comparing ten characteristics you compress them into one number: the **probability of being treated**. Those with a rare fate count more: someone who had only a 10% chance and got it anyway stands for ten like them. Dangerous at the edges: whoever has 1% counts a hundredfold.
+
+@@ sample-size-test | How many people do you have to ask to hear a whisper?
+The quieter the effect ($\Delta$) and the louder the room ($\sigma$), the more ears you need. **Half the effect needs four times as many people**, because the noise falls only with the root. And if you only give the pill to every tenth, you have to ask many more than with half and half.
+
+@@ allocation | Where should you put more buckets?
+The error of the comparison is made up of the errors of both groups. If one group scatters more, you ask more of them there, if one costs more, fewer. If both are alike, **half and half** is best. The curve is flat: 40 to 60 costs hardly anything, 5 to 95 a great deal.
+
+@@ balance-check | Were the teams drawn fairly?
+Before the match you compare the teams: height, age, weight. With $t$ you ask whether the difference could be chance, with $d$ **how large it is in standard deviations**, however many players there are. If you test twenty characteristics, one will look unfair even with a perfect draw.
+
+@@ multiple-test | Many tickets, one win
+A single test has a 5% chance of a false alarm. With twenty tests the chance that **at least one** rings is 64%. Whoever tries twenty jelly bean colours will find one that causes acne. So whoever reports only the one must say how many others were tried.
+
+@@ late | Only those whom the coin convinced
+You draw lots for vouchers for a course. Not everyone goes. The effect of the lot (ITT) is **diluted** by those who did not care. If you divide it by the share of those who went only because of the voucher, you get the effect for exactly these people. It says nothing about the enthusiasts and the refusers.
+
+@@ deff | Thirty children from one class are not thirty opinions
+They have the same teacher, so they resemble each other. With $\rho=0.1$ and 30 children each, the classes count only as if you had asked **about a quarter** of them. More classes help much more than more children per class. Whoever overlooks this believes in far too small errors.
+
+@@ spillover | Vaccination also protects the neighbour
+If half the village is vaccinated, the others also fall ill less often. If you compare within the village, you **underestimate** the effect, because the control group benefits as well. So you need a village without any vaccination. Then you can separate the two: the direct effect and what the neighbours get.
+
+@@ attrition | Who has left the race?
+At the finish you count only those who arrived. If **different people drop out** in the two groups, the comparison is spoilt, even with a perfect draw at the start. And if people behave differently because they know that they are being watched, this too is added to the effect.
+
+@@ fixed-effects | Weighing yourself on your own scales
+Every household has scales that are wrong by a fixed amount. If you compare households, you measure the scales. If you only look at how the weight of **each person changes over time**, the error drops out. That is what subtracting your own average does. What never changes also disappears, whether you want it or not.
+
+@@ simpson | Which hospital is better?
+Hospital A is better with the serious cases **and** with the light ones, and still more people die there, because it gets nearly all the serious ones. The total compares the mixture, not the quality. If you calculate with the same mixture for both, the picture turns round. The formula separates the two parts neatly.
+
+@@ cluster-se | How many independent witnesses are there really?
+Ten statements from the same family are not ten witnesses. If you count them all separately, the **error looks much too small**. Clustered errors first add up everything from one family and then see how the families differ. Rule of thumb: with fewer than about forty families even this is shaky.
+
+@@ ppv | How many of the discoveries are true?
+Of a hundred ideas perhaps ten are true. You find eight of them. Of the ninety false ones about 4.5 ring by chance. So of 12.5 "discoveries" **only two thirds are right**. If the ideas were bold and the samples small, it is less than half. The p-value alone does not tell you this.
+
+@@ p-not | What the p-value does not say
+It is not the probability that you are wrong, and it does not say **how large** the effect is. With a million people, a difference of a hair is "highly significant". It answers only one question: how strange would these data be if there were nothing?
+
+@@ bonferroni | The more tickets, the stricter the check
+If you hold twenty tickets, each has to pass a door twenty times as strict: $\frac\alpha K$. This is safe but hard, and some true things stay outside. Holm lets the best through the strictest door and is **a little kinder to each following one**, without the total error growing.
+
+@@ regression-to-mean | After the brilliant season comes an ordinary one
+The striker of the year was good **and** lucky. Next year only the skill remains. So on average he falls back a bit towards the middle, without anything being wrong with him. Whoever changes the coach after a terrible season sees an improvement that would have come anyway.
+
+@@ survivorship | The aeroplanes that came back
+On the planes that returned, the engines had no holes. So reinforce the wings? No, **the engines**: those hit there did not come back. Funds that were closed are missing from the statistics in the same way, and therefore the average of the survivors looks so good.
+
+@@ granger | Does the rooster know something the calendar doesn't?
+You forecast tomorrow from your own past. Then you add the past of the other. If the error **becomes clearly smaller**, the other knows something. This is Granger causality. The rooster crows before sunrise and helps to forecast it, but does not make it rise. If a third party ($y_3$) drives both, you must bring it in, otherwise you are fooled.
+
+@@ var-model | Several people who listen to each other
+Everyone says something that depends on **what all said a moment ago**, plus something new. The matrix $B$ is who listens to whom. As long as the loudest echo is below 1, the conversation calms down again. With $N$ people and $p$ rounds there are $1+Np$ parameters for each: the table quickly becomes too large for the few data.
+
+@@ iid-boot-fails | A film cut into single pictures
+If you shuffle the pictures at random, there is no movement left: the correlation of neighbours falls from 0.67 to zero. So you either shuffle **whole scenes** or learn how one picture follows from the last and shoot new ones with it.
+
+@@ wald | Are all suspects innocent together?
+You do not test each coefficient singly but ask whether **all of them together** may be zero. How far away is the estimate, measured in its own uncertainty? Two small deviations in the same direction may together be suspicious although each one alone would get away.
+
+@@ elastic-net | Twins should be treated alike
+Two almost identical variables: lasso takes one of them **by chance** and throws the other out. Tomorrow it might be the other way round. For lasso every division is equally dear, for ridge half and half is cheapest. If you mix a little ridge in, twins stay together, and the choice no longer jumps about.
+
+@@ oracle | Choosing as if you already knew the answer
+The ideal: the method finds **exactly the right variables** and then estimates them as well as if you had been told beforehand. Ordinary lasso manages this only if the false ones do not resemble the true ones too much. The adaptive one gives each its own toll: high for the doubtful, low for the clear ones.
+
+@@ double-selection | Two filters instead of one
+A variable may be forgotten only if it matters **neither for the result nor for the treatment**. So you select twice and take everything that was found at least once. With only one filter you would throw out things that look small there and still distort the effect.
+
+@@ spillover-dy | Who infects whom in the office?
+Of my cough, how much comes from myself and **how much from the others**? Every row adds up to 100%. TO: how much I pass on. FROM: how much I receive. NET: am I a giver or a taker? The total index says how strongly everything hangs together. In crises it jumps up.
+
+@@ impulse | A stone thrown into the pond
+A shock today spreads through the matrix: first to the neighbours, then to their neighbours. $A_h=B^h$ is **the picture after $h$ steps**. If the pond is calm (eigenvalues below 1), the waves die out. So the series can also be read as the sum of all stones ever thrown.
+
+@@ fevd | Where does the forecast error come from?
+You look $H$ days ahead and are wrong by some amount. Whose surprises are to blame? You divide the squared error **among those who caused it**. With Cholesky the order counts (who may speak first), the generalised version treats all alike, and therefore the shares have to be brought to 100% afterwards.
+
+@@ partial-knowledge | What does the friend's face tell you?
+If you know the friend's mood, you can guess that of the other a little better. **The share of the uncertainty that disappears is $\rho^2$.** With a correlation of 0.5 only a quarter! That is why a correlation that sounds considerable helps astonishingly little in forecasting.
+
+@@ aicc | A stricter teacher for small classes
+With few data and many parameters AIC is too kind. AICc adds a surcharge that **explodes** when $k$ comes close to $n$ and disappears with many data. Mallows' $C_p$ and Hannan-Quinn are cousins: the same idea, with the punishment set slightly differently.
+
+@@ train-too-good | Your own homework always looks good
+Every extra parameter also learns a bit of the noise by heart. So the error on the data you have seen is **too small by a fixed factor**, and on new data it is too large by the same amount. Together that makes about $2k$, and that is where the famous 2 in AIC comes from.
+
+@@ bic-bayes | Occam's razor with a price list
+BIC asks: which model would have made **just these data most probable**, before you were allowed to turn the screws? Every screw costs $\ln n$. With enough data it finds the true model almost certainly, if it is among those on offer. If it is not, being consistent helps little.
+
+@@ aic-as-test | A door with an unusual opening time
+To choose between two nested models with AIC is the same as a test, only with a **level of 16%** instead of 5%. So AIC lets superfluous guests in more often, and this does not stop even with a million data. That is not a mistake: it is made for forecasting, not for finding the truth.
+
+@@ select-risk | A strict or a lenient door
+If the effect is really zero, the strict one (BIC) is better: 0.20 against 0.57. If it is **small but real**, the strict one throws it out and pays dearly: 2.8 against 1.7. So neither is always better. It depends on whether you are more afraid of ghosts or of overlooking something.
+
