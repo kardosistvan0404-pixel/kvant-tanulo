@@ -466,3 +466,5 @@ price-index: D=divD
 @taxT = Taxes T | What the state takes in.
 @govG = Government spending G | What the state spends on goods and services.
 twin-deficits: S=prS I=prI T=taxT G=govG
+@nhold = Holding period n | The number of years for which you keep the building before you sell it.
+dcf-property: n=nhold

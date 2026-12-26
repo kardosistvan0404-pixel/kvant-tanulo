@@ -1,10 +1,16 @@
 /* Vezetett leckék a reáleszközök moduljai köré (mezők leírása: js/theory.js eleje). */
 (() => {
   const R = String.raw, W = (...a) => KT.tools.walk(...a), G = (...a) => KT.tools.curves(...a);
+  const Z = KT.scenes, C = Z.C, f = Z.f, sg = Z.sg; // mozgatható hasonlatok (js/scenes.js)
   KT.lessons('real', {
     property: {
       before: R`- Nothing. This is a starting point.`,
       ask: R`Two buildings, each **3.2 million**, each **160,000** a year after costs. The first is let to a tax office for **15 years**. The second to a start-up for **one**. **Why are these two completely different investments, although all the figures are the same?**`,
+      like: R`**The dairy cow and the racing foal.** Both cost the same, both bring in the same this year. The cow gives milk every morning, and the dairy has signed a contract for fifteen years. The foal has just won a small race. Next year it may win again, or stand in the stable and eat. *The purchase price does not tell you which animal you have bought.* **Look at who pays the milk money, and for how long.**
+
+And if you buy the animal on credit, every movement becomes larger for you:
+
+<viz prCow>`,
       steps: R`### Step 1. A machine that turns space into rent
 Forget your home. As an investment a building is a machine. Four questions:
 1. **Who pays** the rent?
@@ -50,6 +56,17 @@ Every building is unique. So: no exchange, months to complete, 3 to 8% costs per
 | **Public** | [property shares, REITs](@real:reit) | [mortgage-backed bonds](@secur:mortgage) |
 
 The same building, four quite different investments. The owner of the mortgage loses only when the owner of the building has lost everything.`,
+      map: R`| In the stable | Property | Our number |
+|---|---|---|
+| Milk every morning | rent after costs | 160,000 |
+| Contract with the dairy | length of the lease | 15 years or one |
+| Price of the animal | purchase price | 3.2 million |
+| Milk per price | yield | $\frac{160}{3{,}200}=5\%$ |
+| Bought on credit | debt | from −5% to −20% |
+
+**The taxi on Saturday night.** You own the taxi. If the *driver* pays for petrol, you do not care about the price of oil. If *you* pay for it, a rising price eats up your evening. This is the entire difference between a net and a gross lease.
+
+> Where the picture stops being true: you can sell a cow at the market within a morning. A building takes six months, costs 5 to 7% on both sides, and stays where it is even if the town moves away.`,
       check: R`?? Which building behaves most like an inflation-linked bond?
 + A hospital let for 25 years with indexed rent and net lease
 - A hotel
@@ -80,7 +97,9 @@ The fluctuation is small :: The *report* fluctuates little.`,
 3. The lease decides who bears rising costs.
 4. Debt multiplies gains and losses, and it harms if it costs more than the building yields.
 5. Interest rates and vacancy move the value much more than annual rent increases.`,
-      viz: { reLever: root => G(root, 'The same building with and without debt', 'Return on own money in a year', { x: [-15, 15, 'Change in value, %'], y: [-45, 55, 'Return, %'], vline: 0 }, [
+      viz: { prCow: root => Z.bars(root, { title: 'A house bought partly on credit', note: 'Price 3.2 million, 160,000 a year after costs. Interest 4%.', signed: true, max: 45, sliders: [['d', 'Borrowed, million', 0, 2.8, .1, 2, f(1)], ['g', 'Value changes by', -20, 20, 1, -10, v => sg(0)(v) + '%']],
+        rows: v => { const e = 3.2 - v.d, a = 5 + v.g, b = (160 - v.d * 40 + 32 * v.g) / (e * 1000) * 100; return [['Without debt', a, sg(1)(a) + '%', C.water], ['With debt, on your own money', b, sg(1)(b) + '%', b < 0 ? C.bad : C.ok]]; },
+        out: v => { const e = 3.2 - v.d; return `<span>Own money: <b>${f(1)(e)} million</b>. One per cent on the house is ${f(1)(3.2 / e)}% for you.</span>`; } }), reLever: root => G(root, 'The same building with and without debt', 'Return on own money in a year', { x: [-15, 15, 'Change in value, %'], y: [-45, 55, 'Return, %'], vline: 0 }, [
         ['Without debt', x => 5 + x, 'Own money only', '5% rent plus change in value.'],
         ['With 62% debt at 4%', x => (160 - 80 + 32 * x) / 12, 'With a loan', 'Steeper: each per cent of value counts 2.7 times. At −2.5% the entire rent has been used up.'],
         ['With 62% debt at 6%', x => (160 - 120 + 32 * x) / 12, 'With an expensive loan', 'The same slope, but lower. At unchanged value 3.3%: less than without debt.']]) }
@@ -89,6 +108,11 @@ The fluctuation is small :: The *report* fluctuates little.`,
       before: R`- Perpetuity: [the time value of money](@quant:tvm).`,
       ask: R`A block of flats could bring **240,000** in rent. The owner says it is worth **3.2 million**, the buyer **2.7**, the bank **2.9**. All three have calculated correctly. **How is that possible?**`,
       sym: R`NOI | Net operating income | Rent minus vacancy and running costs, before interest and taxes.`,
+      like: R`**The goose and its egg.** A goose lays one golden egg a year. What does it cost? You do not weigh the goose. You ask in the village: "How many eggs' worth are geese being sold for?" Twenty, says one. Eighteen, says the banker. Sixteen and a half, says the buyer, for the goose is limping a little. **The egg is a fact. The number of eggs is an opinion, and the price is almost entirely the opinion.**
+
+Twenty eggs is nothing other than 5%, for $\frac{1}{20}=5\%$:
+
+<viz vaGoose>`,
       steps: R`### Step 1. What does it really bring in?
 %% From rent to net operating income
 240 || If every flat were let all year round (in thousands).
@@ -137,6 +161,18 @@ Usually it demands 1.2 to 1.35 *and* a loan of at most 60 to 70% of value. The s
 
 ### Step 7. Bring them together
 Three ways, three numbers. Not the average, but: *which of them fits this building, and why do the others deviate?* If the income value is 3.2 and rebuilding costs 2.2, somebody will soon build next door.`,
+      map: R`| On the farm | Valuation | Our number |
+|---|---|---|
+| Golden egg | $NOI$ | 160 |
+| Price measured in eggs | $1/\text{cap rate}$ | 20, or 18.2, or 16.7 |
+| Limping goose | higher cap rate | 6.0% |
+| Eggs that grow larger every year | growth is deducted | 7% − 2% = 5% |
+| Feed that every owner pays | operating costs | 12 and 68 |
+| The buyer's mortgage | not part of it | is not deducted |
+
+**The recipe with one spice.** You carefully weigh flour, eggs and butter for ten years of income, to the gram. Then you throw in a *handful* of salt called "sale at the end". 62% of the taste comes from the handful. Whoever shows you a table with twelve exact lines wants you to look at the flour.
+
+> Where the picture stops being true: geese are all alike. No two buildings are, and the one next door that was sold in March may have had a new roof.`,
       check: R`?? What does not belong in the NOI?
 - Property tax
 - Insurance
@@ -167,13 +203,20 @@ A value is a fact :: A price is a fact. A value is an opinion with reasons.`,
 3. In long calculations most of the value comes from the assumed sale at the end.
 4. Rebuilding cost gives an upper limit, and comparable sales show what is being paid.
 5. The bank does not ask for the value but whether income covers the payments even in a bad year.`,
-      viz: { reCap: root => G(root, 'One building, many values', 'Income 160,000 a year', { x: [3.5, 8, 'Cap rate, %'], y: [1.5, 4.8, 'Value, millions'], zero: false, vline: 5.5 }, [
+      viz: { vaGoose: root => Z.bars(root, { title: 'How many eggs for a goose?', note: 'The amber bar is your opinion. The two others show how far away half a point is.', max: 5200, sliders: [['n', 'Egg: NOI, thousand', 100, 220, 5, 160, f(0)], ['c', 'Cap rate', 3.5, 9, .1, 5.5, v => f(1)(v) + '%']],
+        rows: v => [[`At ${f(1)(v.c - .5)}%`, v.n / (v.c - .5) * 100, f(0)(v.n / (v.c - .5) * 100), C.water], [`At ${f(1)(v.c)}%`, v.n / v.c * 100, f(0)(v.n / v.c * 100), C.hot], [`At ${f(1)(v.c + .5)}%`, v.n / (v.c + .5) * 100, f(0)(v.n / (v.c + .5) * 100), C.water]],
+        out: v => { const a = v.n / v.c * 100, b = v.n / (v.c - .5) * 100; return `<span>That is <b>${f(1)(100 / v.c)} eggs</b>. Half a point lower: ${sg(0)(100 * (b / a - 1))}% on the price. The same step hurts more, the lower the rate.</span>`; } }), reCap: root => G(root, 'One building, many values', 'Income 160,000 a year', { x: [3.5, 8, 'Cap rate, %'], y: [1.5, 4.8, 'Value, millions'], zero: false, vline: 5.5 }, [
         ['NOI 160', c => 16 / c, 'The value', 'Steeper on the left: where yields are low, half a point costs the most. From 4 to 4.5%: −11%. From 7 to 7.5%: −7%.'],
         ['NOI 176 (+10%)', c => 17.6 / c, 'A tenth more rent', 'This raises the curve by a tenth. A rise of the cap rate by half a point uses this up completely.']]) }
     },
     reit: {
       before: R`- Net operating income and cap rate: [valuing property](@real:value).`,
       ask: R`A listed property company owns buildings that bring **160 million** a year. It has debts of **1,200** and **50 million shares** at **32**. **Is that cheap?** Somebody says: "The profit is only 1.00 per share, so a P/E of 32, far too dear!" **Why is this the wrong number?**`,
+      like: R`**The orchard owner's tax return.** An orchard sells apples for 100. For tax purposes it says: "The trees are getting older, so I deduct 60." Profit 40? But the trees are *still standing*, and the money for the apples is in the tin. Nobody has paid 60 to anybody. Whoever wants to know what the family can live on takes the money from the tin, and only deducts what is really spent on new saplings.
+
+Take the accountant's glasses off:
+
+<viz reTin>`,
       steps: R`### Step 1. The idea
 With 2,000 euros you cannot buy a shopping centre. 100,000 people together can. A **REIT** collects the money, buys buildings, distributes the rent and in return pays *no corporate tax*. The state's conditions: mostly property, mostly rental income, at least 90% of taxable profit paid out, many shareholders.
 
@@ -212,6 +255,18 @@ In the short term a share: it moves with the exchange. Over five years and more:
 
 ### Step 7. Which kind?
 Flats (new leases every year: quick to follow inflation), offices, warehouses, shops, data centres, hospitals. There are also mortgage REITs, which own no buildings but loans, with high leverage. They are [interest-rate bets](@bonds:duration), not property.`,
+      map: R`| In the orchard | REIT | Our number |
+|---|---|---|
+| "The trees are getting older" | depreciation | +60 |
+| The old tractor, sold once | gain from a sale | −10 |
+| Money in the tin | $FFO$ | 100, 2.00 per share |
+| Saplings that are really bought | necessary spending | 15 |
+| What the family lives on | $AFFO$ | 85, 1.70 per share |
+| Land and trees at market price, minus the mortgage | $NAV$ | 40 per share |
+
+**The purse at the flea market.** In a purse there are 40 euros, visible to everyone. It is being sold for 32. A bargain? Perhaps. Or the seller is allowed to go on spending from it, and you only get it when they have finished. A discount to net asset value is always a statement about *those who hold the purse*.
+
+> Where the picture stops being true: an orchard that is never replanted does age. The accountant is not completely wrong, merely much too pessimistic for a well-kept building.`,
       check: R`?? A REIT pays out 95% of AFFO and has high debts. Interest rates rise by 2 points. What is in danger?
 + The dividend
 - Nothing, the rent is fixed
@@ -241,7 +296,9 @@ REITs protect against falling share prices :: In a crash they fall too, often mo
 3. The net asset value per share is buildings minus debts, divided by the number of shares.
 4. From the price one can calculate which cap rate the exchange considers right.
 5. In the short term REITs behave like shares, over many years like property.`,
-      viz: { reNav: root => G(root, 'What is a share worth?', 'NOI 160 million, debts 1,200, 50 million shares', { x: [4, 8, 'Cap rate, %'], y: [0, 60, 'Net asset value per share'], vline: 5.71 }, [
+      viz: { reTin: root => (() => Z.bars(root, { title: 'What is really in the tin?', note: 'Millions a year, 50 million shares.', max: 150, sliders: [['n', 'Net income', 10, 90, 5, 50, f(0)], ['d', 'Depreciation', 0, 100, 5, 60, f(0)], ['s', 'Gain from sales', 0, 40, 5, 10, f(0)], ['c', 'New roofs, commissions', 0, 40, 5, 15, f(0)]],
+        rows: v => { const F = v.n + v.d - v.s, A = F - v.c; return [['Net income', v.n, f(0)(v.n), C.soft], ['FFO: the tin', F, f(0)(F), C.water], ['AFFO: what one can live on', A, f(0)(A), C.ok]]; },
+        out: v => { const F = v.n + v.d - v.s, A = F - v.c; return `<span>Price 32: ${f(1)(1600 / v.n)} times the profit, but <b>${f(1)(1600 / F)} times FFO</b> and ${A > 0 ? f(1)(1600 / A) + ' times AFFO' : 'AFFO is negative'}.</span>`; } }))(), reNav: root => G(root, 'What is a share worth?', 'NOI 160 million, debts 1,200, 50 million shares', { x: [4, 8, 'Cap rate, %'], y: [0, 60, 'Net asset value per share'], vline: 5.71 }, [
         ['Net asset value', c => (16000 / c - 1200) / 50, 'The net asset value', 'At 5% it is 40, at 6% only 29. Because of the debts the share reacts more than the buildings: 17% less value, 27% less per share.'],
         ['Price', () => 32, 'The price', 'It crosses the curve at 5.7%. This is what the exchange believes.']]) }
     },
@@ -249,6 +306,11 @@ REITs protect against falling share prices :: In a crash they fall too, often mo
       before: R`- Options and the binomial tree: [binomial model](@options:binomial).`,
       ask: R`An empty plot next to the station. A finished building would be worth **10 million** today and cost **8** to build. **2 million profit!** And yet the owner has done nothing for years. **Is the owner lazy, or cleverer than all the passers-by?**`,
       sym: R`q | Risk-neutral probability | Weight of the good case with which option prices are calculated.`,
+      like: R`**The ripe tomato that may become larger.** You have a tomato plant. The tomato is ripe, you may pick it, and it is worth 2. But tomorrow it will either rain (then it becomes huge) or hail (then it is worth nothing, and *you simply do not pick it*). Nobody forces you to pick today. Whoever picks takes the 2 and **gives up the possibility of deciding later**. This possibility also has a price.
+
+Set how wild tomorrow will be:
+
+<viz deTom>`,
       steps: R`### Step 1. What the owner owns
 The *right*, but not the duty, to build. When and what they like. That is an **option**:
 | Share option | Plot |
@@ -295,6 +357,17 @@ Secure the land → permit → tenants in advance → build → let → sell. Af
 
 ### Step 7. Be careful with the calculation
 A share can be bought and sold daily, a building cannot. So the option value is not a price but a *lower limit for patience*. And whoever justifies every loss-making plot with "option value" is making excuses.`,
+      map: R`| In the garden | Plot | Our number |
+|---|---|---|
+| Picking today | building now | $10-8=2$ |
+| Rain | good case | $14-8=6$ |
+| Hail, not picked | bad case, not built | 0 |
+| Tomato on the plant | value of waiting | 2.45 |
+| Birds that peck at it meanwhile | lost rent, competitors | 5% a year |
+
+**Marrying the first one.** Whoever marries on the first date is not unhappy with a good partner. But they have given up everything they would have learned on the next ten. Whoever waits for ever stays alone. The rule is not "only if it is good", but "only if it is *better than being able to go on waiting*".
+
+> Where the picture stops being true: a tomato has one owner. A plot has neighbours, and if the one next door builds first, your rain falls on their tomato.`,
       check: R`?? The uncertainty about future prices rises. The value of an empty plot …
 + rises
 - falls
@@ -324,13 +397,21 @@ Options make every project valuable :: Only if one really stops when things go b
 3. The more uncertain the future, the longer it is right to wait.
 4. Lost rent, competitors and taxes make waiting expensive.
 5. Developers earn by removing uncertainty stage by stage, and by stopping in time.`,
-      viz: { reWait: root => { const w = V => (.3 / .7) * Math.max(1.4 * V - 8, 0) / 1.05 + (.4 / .7) * Math.max(.7 * V - 8, 0) / 1.05; G(root, 'Build now or wait?', 'Construction costs 8 million', { x: [5, 14, 'Value of the finished building, millions'], y: [0, 6.5, 'Value of the plot, millions'], vline: 11.05 }, [
+      viz: { deTom: root => (() => { const V = v => { const q = Math.min(1, Math.max(0, ((1.05 - .05) * 10 - v.b) / (v.g - v.b))); return { q, w: (q * Math.max(v.g - v.c, 0) + (1 - q) * Math.max(v.b - v.c, 0)) / 1.05, n: 10 - v.c }; };
+      Z.bars(root, { title: 'Build today or wait a year?', note: 'A finished building is worth 10 today. In a year it is worth one of two amounts.', signed: true, max: 5, sliders: [['g', 'If things go well', 10.5, 18, .5, 14, f(1)], ['b', 'If things go badly', 3, 9.5, .5, 7, f(1)], ['c', 'Cost of building', 5, 11, .5, 8, f(1)]],
+        rows: v => { const r = V(v); return [['Build today', r.n, sg(2)(r.n), C.hot], ['The right to decide in a year', r.w, sg(2)(r.w), C.water]]; },
+        out: v => { const r = V(v); return `<span>${r.w > r.n + .005 ? `<b>Wait.</b> Building today would throw ${f(2)(r.w - Math.max(r.n, 0))} away.` : '<b>Build.</b> Waiting brings nothing that the lost rent does not eat up.'} ${v.b >= v.c ? 'Even in the bad case you would build, so there is hardly anything to decide.' : ''}</span>`; } }); })(), reWait: root => { const w = V => (.3 / .7) * Math.max(1.4 * V - 8, 0) / 1.05 + (.4 / .7) * Math.max(.7 * V - 8, 0) / 1.05; G(root, 'Build now or wait?', 'Construction costs 8 million', { x: [5, 14, 'Value of the finished building, millions'], y: [0, 6.5, 'Value of the plot, millions'], vline: 11.05 }, [
         ['Build now', V => Math.max(0, V - 8), 'Build now', 'Value minus cost. Below 8 nothing.'],
         ['Wait a year', w, 'Wait', 'Even at 7 the plot is worth something. At 10 waiting is worth 2.45 against 2.0. At about 11 the lines cross: only from here on is building right.']]); } }
     },
     natural: {
       before: R`- Commodity futures: [commodities](@derivs:commodity) (not essential).`,
       ask: R`A forest contains timber worth **1 million**. This year the price of timber falls by **10%**. A factory with a warehouse worth 1 million would have lost 100,000. **Why does the owner of the forest simply do nothing, and still sleep well?**`,
+      like: R`**The bank in which the money grows branches.** A farmer has their savings in a larder. Every year two sausages go mouldy. A forester has their savings outside. If nobody buys, the savings become *thicker*. A bad year at the timber market means only: "Then we'll sell next year, a bit more and a bit better."
+
+But trees tire as they grow. At some point the money grows faster elsewhere:
+
+<viz naTree>`,
       steps: R`### Step 1. The warehouse that grows
 %% A year in the forest
 +3\% || More cubic metres. Trees know nothing of interest rates.
@@ -374,6 +455,17 @@ If one of the answers is wrong, one has bought nothing.
 
 ### Step 7. What lies in the ground is different
 Oil and copper do *not* grow. A mine is a warehouse with an option: extract when the price is higher than the cost, otherwise wait. Cost 60, price 55: worth nothing today, but not worthless, since tomorrow it may be 80.`,
+      map: R`| In the forest | Timber | Our number |
+|---|---|---|
+| Thicker trunks | volume | +3% |
+| Better wood | quality | +2% |
+| Savings with branches | return without any price change | 5.1% |
+| Money elsewhere | required return | 5% |
+| Day of felling | growth has fallen to the required return | 30 years |
+
+**The strawberry and the oak.** The strawberry farmer has to sell on Thursday, at whatever price. The oak farmer asks: "Which Thursday?" The difference between farmland and forest lies in this one question.
+
+> Where the picture stops being true: savings in the bank do not burn and are not eaten by beetles. And when a storm lays whole regions flat, everybody has to sell *at the same time* after all.`,
       check: R`?? Interest rates rise permanently from 4 to 6%. When does the forester cut?
 + Earlier
 - Later
@@ -402,7 +494,11 @@ Farmland earns when food prices rise :: Only if the owner shares in the harvest.
 3. One cuts when growth in value falls below the required return.
 4. Farmland is similar but must be harvested on time, and rent or a share of the harvest divide the risk.
 5. Certificates for not cutting are worth something only if they are additional, permanent and without leakage.`,
-      viz: { reTree: root => G(root, 'When is a tree ripe?', 'Schematic: growth in value per year', { x: [10, 60, 'Age of the tree'], y: [0, 14, 'Per cent per year'], vline: 30 }, [
+      viz: { naTree: root => (() => { const G = [[10, 15], [15, 11], [20, 8], [25, 6], [30, 5], [35, 4.2], [40, 3.5], [50, 2.4], [60, 1.6]], g = a => { for (let i = 1; i < G.length; i++) if (a <= G[i][0]) { const [x, y] = G[i - 1], [X, Y] = G[i]; return y + (Y - y) * (a - x) / (X - x); } return 1.6; };
+      const best = r => { let a = 10; while (a < 60 && g(a) > r) a += .25; return a; };
+      Z.bars(root, { title: 'Let it grow or cut it?', note: 'Trees grow quickly when young and slowly when old.', max: 15, sliders: [['a', 'Age of the forest', 10, 60, 1, 22, v => f(0)(v) + ' years'], ['r', 'Your money earns elsewhere', 2, 12, .5, 5, v => f(1)(v) + '%']], buttons: [['Let it grow', (s, show, go) => go({ a: best(s.r.value) }, 1600)]],
+        rows: v => [['The forest grows this year', g(v.a), f(1)(g(v.a)) + '%', C.ok], ['Elsewhere', v.r, f(1)(v.r) + '%', C.hot]],
+        out: v => `<span>${g(v.a) > v.r + .05 ? 'Leave it standing: no bank pays you this.' : '<b>Cut and plant again.</b>'} At ${f(1)(v.r)}% the right age is about ${f(0)(best(v.r))}.</span>` }); })(), reTree: root => G(root, 'When is a tree ripe?', 'Schematic: growth in value per year', { x: [10, 60, 'Age of the tree'], y: [0, 14, 'Per cent per year'], vline: 30 }, [
         ['Growth in value', a => 5 * Math.pow(30 / a, 1.2), 'The tree', 'Fast when young, slow when old. It always grows, but relative to its size less and less.'],
         ['Required return 5%', () => 5, 'The owner', 'At the age of 30 the lines cross. Until then the tree is the best investment, afterwards money is better elsewhere.'],
         ['Required return 3%', () => 3, 'A patient owner', 'A family foundation that is content with 3% waits until about 46. That is why old forests often belong to families, churches and states.']]) }
@@ -410,6 +506,11 @@ Farmland earns when food prices rise :: Only if the owner shares in the harvest.
     infra: {
       before: R`- Debt service coverage: [valuing property](@real:value).`,
       ask: R`A toll bridge costs **500 million**. For **30 years** it brings **45 million** a year, rising with inflation of 2%. Nobody will build a second one next to it. **How much is it worth, and why is the greatest danger not a recession but an election?**`,
+      like: R`**The only ferry across the river.** A ferryman has the only boat for fifty kilometres. In good years people cross the river, in bad ones too: the doctor is on the other side. Nobody buys a second boat, for there is not enough work for two. A life without worries? One thing keeps him awake: **the mayor sets the fare.** The more he earns, the louder people talk about him in the pub before the election.
+
+Try what he has to fear and what he does not:
+
+<viz inFerry>`,
       steps: R`### Step 1. One sentence explains it all
 > People use it in recessions too, and nobody builds a second one next to it.
 
@@ -451,6 +552,18 @@ It lacks the money or hopes that others will build more punctually. In a **publi
 
 ### Step 7. What to read in the contract
 Who bears construction delays? Does the toll rise automatically? What happens if the law changes? What does the state pay if it ends the contract early? With infrastructure the investment is **the contract**, not the concrete.`,
+      map: R`| At the river | Infrastructure | Our number |
+|---|---|---|
+| Fares year after year | cash flow | 45, +2% a year |
+| Only boat | monopoly | |
+| What the ferry is worth | present value over 30 years | 615 at 8% |
+| Instalment for the boat | debt service | 24.8 a year |
+| Fares per instalment | coverage ratio | $\frac{45}{24.8}=1.81$ |
+| Mayor | political risk | the greatest danger |
+
+**The guest who has unpacked.** Before arrival you can negotiate: about price, breakfast, view. Once you have unpacked three suitcases and the last bus has left, the landlord says: "By the way, towels cost extra." You cannot take a bridge home with you. Whoever has built it has unpacked for thirty years. That is why everything important must be in the contract *before* that.
+
+> Where the picture stops being true: one ferryman can be replaced by a bridge. Monopolies feel eternal until somebody invents something, as telephone lines and coal ports found out.`,
       check: R`?? Which one is most like an inflation-linked government bond?
 - A toll road
 + A school paid for by the state for 25 years, indexed
@@ -481,7 +594,9 @@ High leverage shows recklessness :: Here it is normal, because income is steady.
 3. Income may depend on availability, regulation or demand, with increasing risk.
 4. Construction is risky and well paid, finished assets are safer and bring less.
 5. The real investment is the contract, and coverage in a bad year decides how much debt is bearable.`,
-      viz: { reBridge: root => G(root, 'Income and debt of the bridge', 'Millions a year', { x: [0, 30, 'Year'], y: [0, 85, 'Millions'] }, [
+      viz: { inFerry: root => (() => { const A = 350 * .05 / (1 - 1.05 ** -25); Z.bars(root, { title: 'Does the ferry reach the bank?', note: 'Cost 500 million, 350 of it borrowed at 5% over 25 years. Income 45 a year.', max: 50, sliders: [['t', 'Fewer passengers', 0, 70, 1, 0, v => f(0)(v) + '%'], ['m', 'The mayor lowers the fare by', 0, 60, 1, 0, v => f(0)(v) + '%'], ['r', 'Required return', 5, 12, .25, 8, v => f(2)(v) + '%']],
+        rows: v => { const c = 45 * (1 - v.t / 100) * (1 - v.m / 100); return [['Income a year', c, f(1)(c), C.water], ['Due to the bank', A, f(1)(A), C.hot]]; },
+        out: v => { const c = 45 * (1 - v.t / 100) * (1 - v.m / 100), q = 1.02 / (1 + v.r / 100), W = c / (v.r / 100 - .02) * (1 - q ** 30), k = c / A; return `<span>Coverage: <b style="color:${k < 1 ? C.bad : C.ok}">${f(2)(k)}</b>. ${k < 1 ? 'The bank takes over the ferry.' : ''} If it stays like this for thirty years, the ferry is worth <b>${f(0)(W)}</b>.</span>`; } }); })(), reBridge: root => G(root, 'Income and debt of the bridge', 'Millions a year', { x: [0, 30, 'Year'], y: [0, 85, 'Millions'] }, [
         ['Income', t => 45 * 1.02 ** t, 'Income', 'It rises with inflation.'],
         ['Debt service', t => t <= 25 ? 24.8 : 0, 'Debt service', 'It stays the same, and after 25 years it is over. The distance between the two lines belongs to the owners and grows from year to year.'],
         ['Income with half the traffic', t => 22.5 * 1.02 ** t, 'A year like 2020', 'In the first years it lies below the debt service. A reserve for six to twelve months is therefore part of every such contract. Later it would be bearable.']]) }
@@ -489,6 +604,11 @@ High leverage shows recklessness :: Here it is normal, because income is steady.
     ip: {
       before: R`- Perpetuity: [the time value of money](@quant:tvm).`,
       ask: R`A song earned **100,000** in its first year, then 40,000, then 20,000. Since then **8,000 a year**, for decades. **What is it worth today, in its first year? And in the fourth?** And what about a painting that earns nothing at all?`,
+      like: R`**The firework and the embers.** A new song is a firework: everyone looks up, and after three minutes it is dark. What nobody watches is the campfire next to it. It glows quietly, all night, every night, for decades. *Whoever values the song only sees the sky.* Almost 40% of the value lies in the embers.
+
+Make the firework larger or the embers warmer:
+
+<viz ipFire>`,
       steps: R`### Step 1. An invention of lawyers
 A song weighs nothing and can be copied for free. Without law it would be worth nothing to its author. The state grants a temporary monopoly, so that it is worthwhile to have ideas. So the value is: **the additional income which the exclusive right brings, for as long as it lasts.**
 
@@ -530,6 +650,16 @@ The price index said 5%. And it contains only what was *sold*: what nobody wants
 
 ### Step 7. Mining shares are not raw materials
 A gold producer with costs of 1,500 and a price of 2,000 earns 500. If gold rises by 10%, it earns 700: **+40%**. But it also has debts, strikes, managers, and may have sold its gold in advance. Whoever wants gold buys gold.`,
+      map: R`| By the fire | Song | Our number |
+|---|---|---|
+| Firework | first three years | 100, 40, 20: worth 145 |
+| Embers | long tail | 8 a year: worth 93 |
+| Heat from embers that never die | perpetuity | $\frac{8}{0.07}=114$ |
+| Fire that is put out at midnight | patent | count the years, no perpetuity |
+
+**The lottery ticket stall.** Ten tickets for 10 each. Six blanks, three times your stake back, one main prize of 60. "On average 14% profit", says the stallholder. In every third evening (35%) the main prize simply is not among your ten tickets, and then the average is no consolation. That is why studios want to make *thirty* films, not three.
+
+> Where the picture stops being true: embers cool down evenly. Songs come back: an old song in a successful series can be a firework once more after thirty years. Nobody can plan that, but it belongs to the owner.`,
       check: R`?? Which music catalogue is the safest?
 - This year's three number ones
 + Songs that have been heard for 20 years
@@ -558,7 +688,9 @@ Art protects against crises :: In crises nobody wants to buy, and auctions are c
 3. Success is extremely unevenly distributed, so own many or buy what is already proven.
 4. Research is a chain of options, since one may stop after each phase.
 5. Art brings no income, and high transaction costs consume most of the increase in price.`,
-      viz: { reSong: root => G(root, 'Three kinds of ageing', 'Income per year, thousands', { x: [1, 20, 'Year'], y: [0, 105, 'Income'] }, [
+      viz: { ipFire: root => (() => { const V = v => { const r = v.r / 100, a = v.a * (1 / (1 + r) + .4 / (1 + r) ** 2 + .2 / (1 + r) ** 3), b = v.t / r / (1 + r) ** 3; return [a, b]; }; Z.bars(root, { title: 'Firework and embers', note: 'Thousands. The second year brings 40% of the first, the third 20%, after that the same every year.', max: 330, sliders: [['a', 'First year', 0, 300, 10, 100, f(0)], ['t', 'Every year afterwards', 0, 30, 1, 8, f(0)], ['r', 'Required return', 4, 15, .5, 7, v => f(1)(v) + '%']],
+        rows: v => { const [a, b] = V(v); return [['Firework: three years', a, f(0)(a), C.hot], ['Embers: all the rest', b, f(0)(b), C.bad]]; },
+        out: v => { const [a, b] = V(v); return `<span>Together <b>${f(0)(a + b)}</b>, of which ${f(0)(100 * b / (a + b || 1))}% in the embers. From year four on the song is worth ${f(0)(v.t / v.r * 100)}.</span>`; } }); })(), reSong: root => G(root, 'Three kinds of ageing', 'Income per year, thousands', { x: [1, 20, 'Year'], y: [0, 105, 'Income'] }, [
         ['Song', t => t <= 2 ? 100 - 60 * (t - 1) : t <= 3 ? 40 - 20 * (t - 2) : t <= 4 ? 20 - 12 * (t - 3) : 8, 'The song', 'It falls steeply, and then hardly at all.'],
         ['Patent', t => t < 12 ? 45 : 4, 'The patent', 'The same every year, until generics appear.'],
         ['Building', t => 20 * 1.02 ** t, 'For comparison: a building', 'It rises slowly. Whoever values a song like a building pays too much, and whoever values it like a patent pays too little.']]) }
