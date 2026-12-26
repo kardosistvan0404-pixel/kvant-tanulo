@@ -473,7 +473,8 @@ araroc: E=eqidx
 @depbal = Deposit balance D_t | How much of these loyal savings is still with the bank in year t.
 deposit-value: D=depbal
 @tmult = Multiplier t | How many standard errors you go to each side. For 95% and many observations it is about 1.96, for few observations a little more.
-conf-interval: t=tmult
+@ssd = Standard deviation s | How strongly the single observations scatter, estimated from the sample.
+conf-interval: t=tmult s=ssd
 @pdff = Density f | The height of the curve at one place.
 @cdfF = Distribution function F | The probability of everything up to this value.
 @intva = Lower limit a | The value at which the interval begins.
