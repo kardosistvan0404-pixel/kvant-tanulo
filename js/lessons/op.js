@@ -161,7 +161,7 @@ Colours can be added up :: Nine green and one red are not light green.`,
 3. The extreme year is almost entirely determined by one single event.
 4. That is why results depend on the tail, which can hardly be estimated.
 5. Loss data, self-assessment, indicators and scenarios complement each other.`,
-      viz: { opTail: root => G(root, 'How large is a loss with this probability?', 'Median 100,000, thousands; logarithmic scale', { x: [0, 3.5, 'Standard deviations (3.29 = once in 2,000 losses)'], y: [2, 5, 'Loss (10 to the power …, euros in thousands)'], zero: false, vline: 3.29 }, [
+      viz: { opTail: root => G(root, 'How large is a loss with this probability?', 'Median 100,000, thousands; logarithmic scale', { x: [0, 3.5, 'Standard deviations (3.29 = once in 2,000 losses)'], y: [2, 5, 'Thousands, power of ten'], zero: false, vline: 3.29 }, [
         ['σ = 1.8', z => Math.log10(100 * Math.exp(1.8 * z)), 'Our estimate', 'At 3.29: 37 million. At 0: 100,000.'],
         ['σ = 1.6', z => Math.log10(100 * Math.exp(1.6 * z)), 'A little smaller', '19 million, only half.'],
         ['σ = 2.0', z => Math.log10(100 * Math.exp(2 * z)), 'A little larger', '72 million, twice as much. In the middle, where there are data, the three lines can hardly be distinguished. On the right, where capital is determined, worlds lie between them.']]) }
