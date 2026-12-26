@@ -1,6 +1,7 @@
 /* Vezetett leckék a részletes likviditási modulok köré (mezők leírása: js/theory.js eleje). */
 (() => {
   const R = String.raw, W = (...a) => KT.tools.walk(...a), G = (...a) => KT.tools.curves(...a);
+  const Z = KT.scenes, C = Z.C, f = Z.f, sg = Z.sg; // mozgatható hasonlatok (js/scenes.js)
   KT.lessons('liq', {
     lever: {
       before: R`- VaR: [risk measures](@mr:measures) (only for step 5).`,
@@ -12,6 +13,11 @@ L | Leverage | Assets divided by own capital.
 T | Days | Number of days over which one sells.
 \sigma | Daily risk of the position | Fluctuation in one day.
 \sigma_T | Risk of selling over T days | Fluctuation until everything has been sold.`,
+      like: R`**A backpack with a long rod.** You carry a stone on a stick. If the stick is short, you hardly feel it when the stone swings. Take a stick *ten times as long*, and with the same swing it hits you in the face ten times as hard. The stone has not changed. **Leverage does not make the stone heavier, it makes the stick longer.**
+
+And there is one more thing: when it hits you, the stick becomes longer still, *by itself*. So you quickly have to throw stones away:
+
+<viz lvRod>`,
       steps: R`### Step 1. What borrowing does
 10 of your own, 90 borrowed: assets 100, **leverage 10**.
 %% Return on your own money
@@ -62,6 +68,18 @@ The best answer lies in between: more in "The full picture".
 
 ### Step 7. What follows
 1. The term of the money must match the time you need for selling. 2. Keep 10 to 30% as free cash. 3. Limit leverage by the haircut *of a crisis*, not today's. 4. Ask about each position: **who will have to sell when I want to?**`,
+      map: R`| On the path | Leverage | Our number |
+|---|---|---|
+| Length of the stick | $L$ | 10 |
+| Swing of the stone | $r_A$ | 6%, or −3% |
+| Hire charge for the stick | $(L-1)\,r_D$ | $9\cdot4\%$ |
+| What hits you | $r_E$ | 24%, or −66% |
+| Stick grows after the blow | leverage after a loss | $\frac{98}{8}=12.25$ |
+| Stones thrown away | forced sale | $98-10\cdot8=18$ |
+
+**The narrow staircase.** One person at the top starts to run because somebody pushed them. Everyone below has to run too, not because they want to but because otherwise they will be trampled. Your sale is the push for the next one. The spiral needs no villain, only a full staircase.
+
+> Where the picture stops being true: a stick has a fixed length. A lender can shorten yours *during the swing*, by asking for more security on the worst day.`,
       check: R`?? Capital 5, assets 100. Prices −1%. Leverage?
 - 20
 - 21
@@ -92,7 +110,9 @@ Derivatives are not debt :: A future with 5% margin is a leverage of 20, and it 
 3. Sales by all press prices further, and lenders increase haircuts: two spirals that drive each other.
 4. Risk measures must include that the selling price in a crisis is much worse.
 5. Whoever can choose when to sell survives, and leverage takes away this choice.`,
-      viz: { liSpiral: root => W(root, 'From a loss of 2 to sales of 40', 'Assets of the fund', [
+      viz: { lvRod: root => Z.bars(root, { title: 'What has to be thrown away?', note: 'Assets 100. The fund wants to return to the same leverage after the loss.', max: 100, sliders: [['l', 'Leverage', 1, 25, 1, 10, f(0)], ['d', 'Prices fall by', 0, 6, .1, 2, v => f(1)(v) + '%']],
+        rows: v => { const e = 100 / v.l - v.d, a = 100 - v.d, s = e > 0 ? Math.max(0, a - v.l * e) : a; return [['Lost', v.d, f(1)(v.d), C.hot], ['Own money left', Math.max(0, e), f(1)(Math.max(0, e)), C.ok], ['Has to be sold', s, f(0)(s), C.bad]]; },
+        out: v => { const e = 100 / v.l - v.d, a = 100 - v.d; return `<span>${e <= 0 ? '<b>It is over.</b> All of the fund\'s own money is gone.' : `Leverage has risen by itself from ${f(0)(v.l)} to <b>${f(1)(a / e)}</b>. ${v.l > 1 && v.d > 0 ? `For every euro lost, ${f(0)((a - v.l * e) / v.d)} have to be sold.` : 'Without a stick: lose, and wait.'}`}</span>`; } }), liSpiral: root => W(root, 'From a loss of 2 to sales of 40', 'Assets of the fund', [
         ['Before', 'Own capital 10.', 'Day 0', '100', 100],
         ['Prices −2%', 'Capital 8, leverage 12.25.', 'Day 1', '98', 98],
         ['First sale', '18 sold, in order to get back to a leverage of 10.', 'Day 1', '80', 80],
@@ -102,6 +122,9 @@ Derivatives are not debt :: A future with 5% margin is a leverage of 20, and it 
     monitor: {
       before: R`- What liquidity risk is: [liquidity risk](@lq:liqrisk).`,
       ask: R`A bank has **35** in reserves. According to the plan the largest gap over the next months is **20**, on day 7. "**35 is more than 20, so everything is fine**", says the report. The most dangerous day is a different one, and on that day only **4** are left. **Which one? And why does the report not show it?**`,
+      like: R`**Salary day and the washing machine.** Your salary arrives on the 30th, 35 for the whole month. The largest bill comes on the 7th, 20. "35 is more than 20, everything is fine!" But the washing machine breaks down on the *1st*, costs 6, and at that moment there are 10 in your purse. **You are never poor on average. You are poor on a Tuesday.**
+
+<viz moCal>`,
       steps: R`### Step 1. Two calendars instead of one figure
 "Half a tank" says nothing, unless you know how far it is to the next filling station. So draw two calendars:
 1. What flows in and out **when**?
@@ -156,6 +179,17 @@ The same for credit lines: 8 more. Together? If independent 12.3. In a crisis th
 - 35 in the group, of which 25 in a subsidiary abroad that is not permitted to pass them on.
 
 One curve on one page: days horizontally, liquidity vertically. *Once for normal times, once for stress.*`,
+      map: R`| In your household | Liquidity monitoring | Our number |
+|---|---|---|
+| Bills by date | cumulative gap | 6, 20, 14 |
+| Purse, savings book, borrowing from your brother | counterbalancing capacity | 10, 28, 35 |
+| Savings book can be reached from Wednesday on | settlement | day 2 |
+| Tightest day | smallest difference | $10-6=4$ on day 1 |
+| "35 is more than 20" | two totals from different days | true and useless |
+
+**The bridge that is on average high enough.** A lorry 4 metres high drives under six bridges. Average height 5 metres. At the third it is stuck. The report that says "on average" was written by somebody who has never driven a lorry.
+
+> Where the picture stops being true: a washing machine does not break down *because* your purse is empty. With a bank it does: whoever learns that only 4 are left wants their money back.`,
       check: R`?? Cumulative need: 5, 12, 9. Capacity: 8, 13, 20. Real reserve?
 - 11
 + 1
@@ -186,7 +220,10 @@ Contracts say when money flows out :: Customers say it. A current account may be
 3. The tightest day need not be the one with the greatest need.
 4. Uncertain flows are planned with a bad case, and in a crisis bad cases come together.
 5. No bond may be counted twice, and currency and place must fit.`,
-      viz: { liTerm: root => { const st = (d, a) => a.reduce((s, [t, v]) => d >= t ? v : s, 0); const cap = d => st(d, [[0, 10], [1.05, 28], [13.05, 35]]), need = d => d < 1 ? 6 * d : d < 7 ? 6 + 14 * (d - 1) / 6 : d < 30 ? 20 - 6 * (d - 7) / 23 : 14; G(root, 'Two calendars', 'What is needed, what is available, what remains', { x: [0, 30, 'Days that have passed'], y: [0, 40, 'Amount'], vline: 1 }, [
+      viz: { moCal: root => (() => { const D = [1, 7, 30, 90], need = [6, 20, 14, 0]; Z.base(root, { title: 'Two calendars on top of each other', note: 'Blue: what can be procured by this day. Pink: what is missing by this day.', sliders: [['c', 'Cash that is there at once', 0, 30, 1, 10, f(0)], ['b', 'Government bonds arrive on day', 1, 10, 1, 2, f(0)], ['x', 'Surprise on day 1', 0, 20, 1, 0, f(0)]],
+        draw(v, W) { const cap = D.map(d => v.c + (d >= v.b ? 18 : 0) + (d >= 14 ? 7 : 0)), nd = need.map(z => z + v.x), h = 236, bw = (W - 24) / 4, y = z => 190 - 165 * Math.min(z, 56) / 56, gap = cap.map((c, i) => c - nd[i]), low = Math.min(...gap), k = gap.indexOf(low); let q = Z.L(12, 190, W - 12, 190, C.soft, 1.5);
+          D.forEach((d, i) => { const x = 12 + i * bw, w = bw / 2 - 9; q += Z.B(x + 6, y(cap[i]), w, 190 - y(cap[i]), C.water, .85, 3) + Z.B(x + 10 + w, y(nd[i]), w, 190 - y(nd[i]), C.bad, .85, 3) + Z.T(x + 6 + w / 2, y(cap[i]) - 6, f(0)(cap[i]), { s: 12, c: C.water, b: 1 }) + Z.T(x + 10 + w * 1.5, y(nd[i]) - 6, f(0)(nd[i]), { s: 12, c: C.bad, b: 1 }) + Z.T(x + bw / 2, 208, 'day ' + d, { c: C.soft }) + Z.T(x + bw / 2, 227, 'left ' + f(0)(gap[i]), { b: 1, c: i === k ? C.hot : C.ink }); });
+          return { svg: q, h, out: `<span>Tightest: <b>day ${D[k]}</b>, ${low < 0 ? `<b style="color:${C.bad}">${f(0)(-low)} are missing</b>` : f(0)(low) + ' left'}.</span>` }; } }); })(), liTerm: root => { const st = (d, a) => a.reduce((s, [t, v]) => d >= t ? v : s, 0); const cap = d => st(d, [[0, 10], [1.05, 28], [13.05, 35]]), need = d => d < 1 ? 6 * d : d < 7 ? 6 + 14 * (d - 1) / 6 : d < 30 ? 20 - 6 * (d - 7) / 23 : 14; G(root, 'Two calendars', 'What is needed, what is available, what remains', { x: [0, 30, 'Days that have passed'], y: [0, 40, 'Amount'], vline: 1 }, [
         ['Need', need, 'Need', 'Greatest on day 7: 20.'],
         ['Capacity', cap, 'Capacity', 'In steps: cash at once, bonds from day 2, loans from day 14.'],
         ['What remains', d => cap(d) - need(d), 'The difference', 'Close to 4 at the end of day 1. This one place is the true reserve.']]); } }
@@ -194,6 +231,9 @@ Contracts say when money flows out :: Customers say it. A current account may be
     stresst: {
       before: R`- Two calendars: [monitoring liquidity](@liq:monitor).`,
       ask: R`The test says: "In 30 days of crisis **100** flow out, the reserve is **113**. **Passed.**" Then the crisis comes, exactly as large as assumed. The bank closes on the **first day**. **What was wrong with a test that estimated everything correctly?**`,
+      like: R`**The bath and the bucket.** You have a bucket of 113 litres. In thirty days 100 are needed. Passed! Now somebody pulls out the plug of the bath **today**: 50 litres in one hour. Of your 113, 40 stand next to the bath, the others are in the cellar, the key arrives tomorrow. After an hour the bath is dry. *The amount was right. The clock was missing from the test.*
+
+<viz stBath>`,
       steps: R`### Step 1. Another question
 A capital test asks: *how large is the loss?* A liquidity test asks: ***on which day* are we empty?** A bank can lose a great deal and carry on for years. Without cash it closes at 4 in the afternoon.
 
@@ -243,6 +283,17 @@ And a slow one, too: no dramatic day, but six months of rising costs.
 ### Step 7. Turn it round, and then act
 **Reverse test**: *what would kill us within seven days?* If the answer is "20% of uninsured deposits and one closed market", you have next year's plan.
 A test must have consequences: more cash, longer funding, higher prices for whoever causes outflows. And one thing must never happen: **the test is failed, and the assumption is changed instead of the balance sheet.** (It has happened. The bank no longer exists.)`,
+      map: R`| At the bath | Liquidity stress test | Our number |
+|---|---|---|
+| Needed in thirty days | net outflow | 100 |
+| All buckets | reserve after haircuts | 113 |
+| Next to the bath | at the central bank | 40 |
+| Plug pulled today | run on day one | 50 |
+| This evening | $40-50$ | −10 |
+
+**The exam with the right answers.** A pupil knows everything, and needs three hours. The exam lasts one. The result is a fail, and no one is unjust. In liquidity *slowly right* means wrong.
+
+> Where the picture stops being true: water flows out at the same speed whether you have a second bucket or not. Depositors stay if they hear that the buckets are standing ready.`,
       check: R`?? Where does the 25% come from?
 - From one's own data of the last ten years
 + From crises of other banks
@@ -272,7 +323,9 @@ Rates from the regulation are a forecast :: They are a minimum convention for al
 3. In a modern bank run a quarter of deposits may leave in one day.
 4. Sales, margins, reputation and group structure produce secondary effects that are easily forgotten.
 5. If the test is failed, change the balance sheet and not the assumption.`,
-      viz: { liStress: root => { const cap = d => d < 1.02 ? 40 : d < 5 ? 87.5 : 113; G(root, 'The same crisis at two speeds', 'Cumulative over 30 days', { x: [0, 30, 'Day'], y: [0, 120, 'Amount'], vline: 1 }, [
+      viz: { stBath: root => Z.bars(root, { title: 'The evening of the first day', note: 'Reserve: 40 at the central bank, 73 in bonds. In thirty days 100 will flow out.', signed: true, max: 125, sliders: [['f', 'Uninsured money that leaves on day one', 0, 100, 1, 50, f(0)], ['p', 'Bonds already prepared at the central bank', 0, 73, 1, 0, f(0)]],
+        rows: v => { const h = 40 + v.p, r = h - v.f; return [['Next to the bath', h, f(0)(h), C.water], ['In the cellar until tomorrow', 73 - v.p, f(0)(73 - v.p), C.soft], ['Leaves today', -v.f, f(0)(-v.f), C.hot], ['This evening', r, sg(0)(r), r < 0 ? C.bad : C.ok]]; },
+        out: v => { const r = 40 + v.p - v.f; return `<span>${r < 0 ? '<b>Closed</b>, with 113 in reserve and a passed test.' : 'Open tomorrow as well.'} ${v.p ? 'Carrying the buckets upstairs costs a little time on a quiet day, and nothing more.' : ''}</span>`; } }), liStress: root => { const cap = d => d < 1.02 ? 40 : d < 5 ? 87.5 : 113; G(root, 'The same crisis at two speeds', 'Cumulative over 30 days', { x: [0, 30, 'Day'], y: [0, 120, 'Amount'], vline: 1 }, [
         ['Reserve available', cap, 'The reserve', '40 at once, 87.5 from the second day, 113 from the fifth.'],
         ['Outflow, evenly', d => 100 * d / 30, 'As the test assumed', 'Always below the reserve. Passed.'],
         ['Outflow, as in 2023', d => d < 1 ? 50 * d : 50 + 50 * (d - 1) / 29, 'As it came', 'After 30 days the same 100. But on the first evening 50 against 40.']]); } }
@@ -280,6 +333,9 @@ Rates from the regulation are a forecast :: They are a minimum convention for al
     reports: {
       before: R`- What a liquidity test calculates: [stress test](@liq:stresst).`,
       ask: R`Friday, 5 p.m. The board asks: "**Are we safe over the weekend?**" The bank has **400 pages** of data. Nobody can answer. The last report said: "LCR on average **130%**." **What was hidden behind the 130, and what does an answer in two sentences look like?**`,
+      like: R`**"Is there enough petrol?"** Your partner asks this on the motorway. You answer: "Tank 43% full, on average over the last quarter 61%, volume of the tank 55 litres, density of petrol 0.74." They wanted to hear: **"For 240 kilometres. The next filling station is in 90."** One number in the unit in which the question was asked.
+
+<viz rpFuel>`,
       steps: R`### Step 1. Begin with the reader
 > Without a decision that depends on it, a figure does not belong in a report.
 
@@ -322,6 +378,17 @@ From a dozen systems. The same bond counted twice. Yesterday's figures from Sing
 
 ### Step 7. The most important report
 It is not on any list. An employee at a branch calls: "Three good customers have asked me the same odd question today." Make sure that this call reaches someone who understands it.`,
+      map: R`| On the motorway | Liquidity report | Our number |
+|---|---|---|
+| Kilometres left | survival horizon | 47 days |
+| Petrol / consumption | reserve / net outflow | $\frac{890}{19}$ |
+| "On average 61%" | average LCR | 130% |
+| Deepest point of the tank | minimum | 108% |
+| Filling up before every inspection | window dressing at quarter-end | 131, 128, 130 |
+
+**The river that is a metre deep on average.** Somebody who cannot swim reads "average depth 1 metre" and wades in. In the middle it is three metres deep. An average is a fine figure for those who do not have to cross.
+
+> Where the picture stops being true: consumption on the motorway stays the same if you look at the gauge. The outflow of a bank depends on who else has read the report.`,
       check: R`?? Reserve 600, stress outflow 15 a day. The limit is 45 days. Verdict?
 + 40 days: limit broken
 - 600 is a lot, all right
@@ -350,7 +417,9 @@ The regulatory report is sufficient :: It is made for comparing banks, not for r
 3. Averages and month-end figures hide the worst days, so show the minimum.
 4. A good page contains status, change, reason, measures and a request for a decision.
 5. Data must be available quickly even on a Sunday, and unusual observations need a direct path.`,
-      viz: { liLcr: root => { const f = d => { const m = d % 90, e = Math.min(m, 90 - m); return 108 + 22 * Math.exp(-e / 7) + 2 * Math.sin(d / 5); }; G(root, 'What the board sees, and what is', 'LCR over half a year, %', { x: [0, 180, 'Day (90 and 180 are the ends of quarters)'], y: [95, 135, 'LCR, %'], zero: false, vline: 90 }, [
+      viz: { rpFuel: root => Z.bars(root, { title: 'How far will it take us?', note: 'The board thinks in days. Reserve divided by what flows out per day under stress.', max: 120, sliders: [['r', 'Reserve', 100, 1200, 10, 890, f(0)], ['o', 'Outflow a day under stress', 5, 60, 1, 19, f(0)]],
+        rows: v => [['Days until empty', v.r / v.o, f(0)(v.r / v.o), v.r / v.o < 30 ? C.bad : C.ok], ['Last month', 58, '58', C.soft]],
+        out: v => { const d = v.r / v.o; return `<span>"We would hold out for <b>${f(0)(d)} days</b> without any help. ${d < 57.5 ? `That is ${f(0)(58 - d)} fewer than last month, because …` : 'That is not less than last month.'}" Two sentences, and the board can go home or stay.</span>`; } }), liLcr: root => { const f = d => { const m = d % 90, e = Math.min(m, 90 - m); return 108 + 22 * Math.exp(-e / 7) + 2 * Math.sin(d / 5); }; G(root, 'What the board sees, and what is', 'LCR over half a year, %', { x: [0, 180, 'Day (90 and 180 are the ends of quarters)'], y: [95, 135, 'LCR, %'], zero: false, vline: 90 }, [
         ['Reported at quarter-ends', () => 130, 'The report', 'A calm straight line at 130.'],
         ['Every day', f, 'The reality', 'On ordinary days around 108. Shortly before reporting day it rises, afterwards it falls.'],
         ['Internal limit', () => 115, 'The limit', 'Kept on every reporting day. Broken on most others.']]); } }
@@ -359,6 +428,9 @@ The regulatory report is sufficient :: It is made for comparing banks, not for r
       before: R`- Repo and haircuts: [repo](@liq:repo).
 - The spiral: [leverage](@liq:lever).`,
       ask: R`**Bear Stearns** had **18 billion** dollars in cash on Monday. On Thursday evening, **2**. No savers stood in line at the door, for it had none. According to its books it was solvent. **Through which doors did 16 billion leave in four days? And was anyone acting unreasonably?**`,
+      like: R`**The nightclub with five exits.** Inside are 600 guests, the owner is standing at the front door with a friendly smile. Someone whispers something. Nobody screams. But at each of the five exits a few people quietly leave: one "has to get up early", another is only "getting something from the car". **Each is behaving quite reasonably. After an hour the place is empty**, and the drinks have not been paid for.
+
+<viz dfExit>`,
       steps: R`### Step 1. What kind of bank is this?
 A **dealer bank** trades in securities, looks after hedge funds, concludes derivatives with thousands of partners. Leverage formerly 25 to 35. And much of the money is borrowed *until tomorrow morning*. Our example: assets 600, own capital 25, free cash **45**.
 
@@ -403,6 +475,17 @@ Open: clearing houses as new places of concentration, and [non-banks](@orisk:ai)
 ### Step 7. What should a risk manager watch?
 Not only your own ratio but your *customers*: Do they ask for transfer of contracts? Do they withdraw free balances? Do terms become shorter? This happens **a week before** the ratio falls.
 > Whoever finances long things with overnight money has given others the right to decide on the date of his end.`,
+      map: R`| In the nightclub | Dealer bank | Our number |
+|---|---|---|
+| Guests who stay only until tomorrow | overnight repo | 150 |
+| Regulars with a table | hedge fund balances | 120 |
+| Coins in the till | free cash | 45 |
+| All five exits together | outflow | 112 |
+| Building that belongs to the owner | capital | 25, still there |
+
+**The coat from the cloakroom.** You hand in your coat. The attendant has lent it to somebody else, "just for the evening". As long as nobody leaves early, nobody notices. When the rumour goes round, everyone wants their coat *first*. This is exactly why the regulars with hedge funds run.
+
+> Where the picture stops being true: tomorrow the nightclub can simply open again. A bank whose lenders have once stayed away overnight has no tomorrow.`,
       check: R`?? Which was the largest door in the example?
 + Repo, followed closely by the hedge funds
 - Derivatives
@@ -431,7 +514,9 @@ Panic is irrational :: For each individual, leaving early was the best decision.
 3. Each step is reasonable for the individual, because leaving costs nothing.
 4. In the crisis every defence is read as a sign of weakness.
 5. New rules have narrowed the doors, but the core remains: long assets with overnight money.`,
-      viz: { liDoors: root => W(root, 'Cash of a dealer bank', 'It begins with 45', [
+      viz: { dfExit: root => (() => Z.bars(root, { title: 'Five doors on one evening', note: 'Free cash 45. Capital 25, untouched. In billions.', max: 60, sliders: [['a', '1. Overnight lenders who do not renew', 0, 100, 5, 25, v => f(0)(v) + '%'], ['h', '1. Haircut now', 3, 25, 1, 8, v => f(0)(v) + '%'], ['b', '2. Hedge funds take with them', 0, 100, 5, 30, v => f(0)(v) + '%'], ['c', '3–5. Derivatives, reputation, clearing bank', 0, 60, 1, 33, f(0)]],
+        rows: v => { const x = 150 * v.a / 100, y = (150 - x) * (v.h - 3) / 100, z = 120 * v.b / 100; return [['Not renewed', x, f(1)(x), C.water], ['More security', y, f(1)(y), C.soft], ['Hedge funds', z, f(1)(z), C.hot], ['The other three doors', v.c, f(1)(v.c), C.bad]]; },
+        out: v => { const x = 150 * v.a / 100, t = x + (150 - x) * (v.h - 3) / 100 + 120 * v.b / 100 + v.c; return `<span>Together <b>${f(0)(t)}</b> of 45. ${t > 45 ? '<b>Empty.</b> And according to its books the bank is still solvent.' : 'Bearable.'} Close one door completely: does that help?</span>`; } }))(), liDoors: root => W(root, 'Cash of a dealer bank', 'It begins with 45', [
         ['Repo is not renewed', 'On Monday evening a quarter of the lenders call politely.', 'After door 1', '7.5', 17],
         ['Higher haircuts', 'The others stay, but want more security.', 'and haircuts', '1.9', 4],
         ['Hedge funds leave', 'On Wednesday. The bank is now 34 short.', 'After door 2', '−34', 76],
@@ -441,6 +526,9 @@ Panic is irrational :: For each individual, leaving early was the best decision.
     ewi: {
       before: R`- Stress test: [when do we run out?](@liq:stresst).`,
       ask: R`On Tuesday two lamps turn amber. Borrowing 200 million for a year *now* costs **300,000** more than waiting. Perhaps it is a false alarm. **Do you pay? And how do you build an alarm that you still believe after its tenth alarm?**`,
+      like: R`**The grandmother's knee.** Whenever it hurts, she says that it will rain. In eight of ten cases of rain it did hurt. Unfortunately it also hurts on one sunny day in ten. Because it is almost always sunny, *most* of her warnings are wrong, and nobody takes an umbrella any more. Now ask **three grandmothers from three villages**, and only go when at least two complain.
+
+<viz ewKnee>`,
       steps: R`### Step 1. The peculiar timetable
 For months nothing happens, then everything within days. In the quiet phase remedies are cheap, in the loud one they are unavailable. An **early warning indicator** extends the quiet phase by a few weeks. That is all, and it is everything.
 
@@ -483,6 +571,18 @@ Red automatically activates a stage of the [contingency plan](@liq:cfp). Otherwi
 ### Step 7. The case
 Silicon Valley Bank: deposits had fallen for a year. Its own tests were failed several times. Then the *assumptions* were changed.
 > The indicators had worked. The reaction had not.`,
+      map: R`| Grandmother | Early warning | Our number |
+|---|---|---|
+| Hurts when it rains | hit rate of a lamp | 80% |
+| Hurts in sunshine | false alarm | 10% |
+| Three villages | independent indicators | 2 of 3 |
+| Umbrella | borrowing for a year now | 300,000 |
+| Getting soaked | closed market | 30 million |
+| When is the umbrella worthwhile? | probability | from $\frac{0.3}{30}=1\%$ on |
+
+**The boy who cried wolf.** The usual moral is: do not lie. The moral for this lesson is: *an alarm is a stock of trust, and every false alarm draws on it.* So decide beforehand what happens at amber. A small step that costs little can be repeated ten times without anyone laughing.
+
+> Where the picture stops being true: three knees in three villages are independent. Three market indicators often read the same newspaper.`,
       check: R`?? Which indicator warns earliest?
 - LCR
 + Average term of new funding
@@ -512,7 +612,10 @@ Ratios warn :: Mostly they confirm. Behaviour warns.`,
 3. A combination of independent signs is better than any single one, in both directions.
 4. The behaviour of customers and lenders warns earlier than ratios.
 5. Every indicator needs a threshold, a person and an action, or it is decoration.`,
-      viz: { liEwi: root => W(root, 'One lamp or two of three?', 'Per cent', [
+      viz: { ewKnee: root => (() => { const X = v => { const p = v.t / 100, q = v.f / 100, two = z => 3 * z * z * (1 - z) + z ** 3, b = v.b / 100, hit = (a, c) => b * a / (b * a + (1 - b) * c); return [hit(p, q) * 100, hit(two(p), two(q)) * 100, two(p) * 100, two(q) * 100]; };
+      Z.bars(root, { title: 'How often is a warning right?', note: 'One knee, or at least two of three independent knees.', max: 100, sliders: [['b', 'Rain in … of 100 months', 1, 30, 1, 5, f(0)], ['t', 'Knee hurts when it rains', 50, 100, 1, 80, v => f(0)(v) + '%'], ['f', 'Hurts in sunshine too', 1, 40, 1, 10, v => f(0)(v) + '%']],
+        rows: v => { const x = X(v); return [['One knee: warning is right', x[0], f(0)(x[0]) + '%', C.hot], ['Two of three: warning is right', x[1], f(0)(x[1]) + '%', C.ok]]; },
+        out: v => { const x = X(v); return `<span>Two of three detect <b>${f(0)(x[2])}%</b> of all rain and warn wrongly in only <b>${f(1)(x[3])}%</b> of sunny months. ${v.t > 50 && v.f < 50 ? 'Better in both respects.' : ''}</span>`; } }); })(), liEwi: root => W(root, 'One lamp or two of three?', 'Per cent', [
         ['One lamp: false', 'More than once a year for nothing.', 'One lamp, false', '10%', 11],
         ['One lamp: hits', 'One in five crises is overlooked.', 'One lamp, hits', '80%', 89],
         ['Two of three: false', 'Once in three years for nothing.', 'Two of three, false', '2.8%', 3],
@@ -521,6 +624,9 @@ Ratios warn :: Mostly they confirm. Behaviour warns.`,
     reserve: {
       before: R`- Two calendars: [monitoring liquidity](@liq:monitor).`,
       ask: R`Over the coming month loans and deposits will change so that **1** is missing at the end. "**A trifle**", says the plan. In week 2 **20** are missing. **How does the treasurer find this out in advance? For how long does she borrow? And when does she keep more money at the central bank than she has to?**`,
+      like: R`**The hike with a water bottle.** At the end of the tour there will be a spring, at the start there was one too. "Overall balance: one glass too little. A trifle." But the third hour leads over the rocks, and there **20 glasses** are missing. *You do not die on average, you die at the third hour.* So look for the deepest point of the route, and only carry as much as is needed until then.
+
+<viz rsHike>`,
       steps: R`### Step 1. Sources and uses
 Money comes when deposits grow or loans are repaid. It goes when it is the other way round.
 | Week | Loans | Deposits | Effect | **Cumulative** |
@@ -577,6 +683,17 @@ How **soon**? How **long**? Do we have **access** at all? What does it **cost**,
 100{,}000{,}000\cdot3\%\cdot\frac{3}{360}=25{,}000 || Gone, because nobody rang on Friday at 4 p.m.
 %%
 The art lies in getting close to zero every evening, without ever falling below it.`,
+      map: R`| On the hike | Treasurer | Our number |
+|---|---|---|
+| Up and down each hour | sources and uses | −8, −12, +14, +5 |
+| Height above the start | cumulative | −8, −20, −6, −1 |
+| Lowest point | liquidity need | 20 |
+| Distance to the next spring | term of the loan | about two weeks |
+| Extra bottle | reserve at the central bank | for the hot customers 90% |
+
+**The guest list.** Who will leave the party early? Those who came by taxi and know nobody (*hot money*) in 90% of cases. Those who live next door, in 30%. Family, in 10%. You do not need to know who, only *how many of which kind* are there.
+
+> Where the picture stops being true: rocks lie where the map shows them. Withdrawals look at the weather report before they come.`,
       check: R`?? Weekly effects: −5, −3, +12, −2. How much must be available?
 - 2
 + 8
@@ -607,7 +724,10 @@ The cheapest source is the best one :: The one whose term fits.`,
 3. A second method classifies deposits by the probability of withdrawal and always reserves for good borrowers.
 4. Reserve requirements apply as an average, so one can choose the cheapest days.
 5. The term of the source must fit the term of the need.`,
-      viz: { liWeeks: root => W(root, 'How much is missing?', 'Cumulative at the end of the week', [
+      viz: { rsHike: root => (() => Z.base(root, { title: 'The route of the month', note: 'Cumulative: what has flowed in and out by the end of each week.', sliders: [['a', 'Week 1', -20, 20, 1, -8, sg(0)], ['b', 'Week 2', -20, 20, 1, -12, sg(0)], ['c', 'Week 3', -20, 20, 1, 14, sg(0)], ['d', 'Week 4', -20, 20, 1, 5, sg(0)]],
+        draw(v, W) { let s = 0; const R = [0, ...[v.a, v.b, v.c, v.d].map(z => s += z)], h = 236, lo = Math.min(-24, ...R), hi = Math.max(12, ...R), X = i => 34 + (W - 68) * i / 4, y = z => 26 + 160 * (hi - z) / (hi - lo), m = Math.min(...R), k = R.indexOf(m); let q = Z.L(X(0) - 14, y(0), X(4) + 14, y(0), C.soft, 1.5, '5 5') + (m < 0 ? Z.L(X(k), y(0), X(k), y(m), C.bad, 5) : '');
+          R.forEach((z, i) => { if (i) q += Z.L(X(i - 1), y(R[i - 1]), X(i), y(z), C.water, 3); }); R.forEach((z, i) => { q += `<circle cx="${X(i)}" cy="${y(z)}" r="${i === k && m < 0 ? 7 : 4}" fill="${i === k && m < 0 ? C.bad : C.water}"/>` + Z.T(X(i), y(z) + (z < 0 ? 22 : -11), sg(0)(z), { b: 1 }) + Z.T(X(i), 228, i ? 'week ' + i : 'today', { c: C.soft, s: 12 }); });
+          const back = R.findIndex((z, i) => i > k && z >= m / 2); return { svg: q, h, out: `<span>${m < 0 ? `Needed: <b>${f(0)(-m)}</b>, at the end of week ${k}. ${back > 0 ? 'After that it goes uphill again: borrow for about two weeks, not overnight and not for a year.' : 'And it does not get better by the end of the month: you need longer money.'}` : 'No low point: nothing has to be borrowed.'} The end of the month alone says: ${sg(0)(R[4])}.</span>` }; } }))(), liWeeks: root => W(root, 'How much is missing?', 'Cumulative at the end of the week', [
         ['Week 1', 'Many new loans.', 'Week 1', '−8', 40],
         ['Week 2', 'Tax day: companies withdraw deposits. The lowest point.', 'Week 2', '−20', 100],
         ['Week 3', 'Salaries come in, a large loan is repaid.', 'Week 3', '−6', 30],
@@ -616,6 +736,9 @@ The cheapest source is the best one :: The one whose term fits.`,
     intraday: {
       before: R`- What liquidity is: [liquidity risk](@lq:liqrisk).`,
       ask: R`At 9 in the morning the bank has **20**, at 5 in the afternoon **28**. A good day. In between, at 1 p.m., it was **36 short**, and if a single partner had paid late, all payments would have stopped. **On no balance sheet will you find this. How do you see it?**`,
+      like: R`**The waiter's change.** In the morning he has 20 in his purse, in the evening 28. A good day. But at lunch he had to advance the kitchen money, while the guests were not paying until after coffee: at one o'clock he was **36 short** and borrowed from the landlord. *In the evening accounts nothing of this can be seen.* If at that moment a coach party had asked for change, the restaurant would have had to close.
+
+<viz itWait>`,
       steps: R`### Step 1. Why during the day?
 Large payments run individually and **immediately**, from the account at the central bank (**RTGS**). Final at once. This has a great advantage: nobody can fail between payment and evening. And a price: *you must have the money at this very moment.*
 
@@ -659,6 +782,17 @@ Clearing houses demand margin within an hour. Currency settlement (CLS) has fixe
 - In *real time*: a report on the next day is history.
 - **A price**: whoever causes peaks pays. Only then do payments move to the afternoon.
 - New: payments around the clock, on Sundays too, when no money market is open. What will be needed until Monday must be there on Friday evening.`,
+      map: R`| In the restaurant | Intraday liquidity | Our number |
+|---|---|---|
+| Purse in the morning and evening | balance sheet | 20 and 28 |
+| Deepest point at lunchtime | maximum usage | 36 at 13:00 |
+| Landlord's limit | credit line of the central bank | 60 |
+| How far it is used up | $\frac{36}{60}$ | 60% |
+| Guest pays after the coffee | late payment | $\frac{58}{60}=97\%$ |
+
+**The narrow bridge in the village.** Everyone waits on their side for somebody else to go first. If everybody waits, nobody crosses. Payments are like that: whoever pays late saves their own money and uses that of others. That is why there are rules that so much must be paid by noon.
+
+> Where the picture stops being true: the waiter can ask a colleague for help. A bank that asks its neighbours for money at noon has told everyone something.`,
       check: R`?? Opening 10; −15, +8, −20, +25. Maximum usage?
 - 0
 + 17
@@ -689,7 +823,10 @@ Paying late is clever :: As long as only you do it.`,
 3. The largest source is the payments of others, and they may be late precisely in a crisis.
 4. If all wait for one another everything stops, although on balance nobody owes anything.
 5. Limits in real time, prepared collateral and a price for peaks keep the matter under control.`,
-      viz: { liDay: root => { const P = [[8, 20], [9, 5], [11, -28], [13, -36], [15, -8], [17, 28]], Q = [[8, 20], [9, 5], [11, -28], [13, -58], [15, -30], [17, 6]], ip = A => t => { for (let i = 1; i < A.length; i++) if (t <= A[i][0]) { const [a, b] = [A[i - 1], A[i]]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]); } return A[A.length - 1][1]; }; G(root, 'One day on the account', 'Balance at the central bank', { x: [8, 17, 'Time of day'], y: [-65, 35, 'Balance'], vline: 13 }, [
+      viz: { itWait: root => (() => { const o = [25, 48, 30, 12, 10], i0 = [10, 15, 22, 40, 46], H = ['open', '9:00', '11:00', '13:00', '15:00', '17:00']; Z.base(root, { title: 'The purse during the day', note: 'The landlord lends 60 at most.', sliders: [['s', 'In the purse in the morning', 0, 60, 1, 20, f(0)], ['l', 'Large guest due at 13:00 pays', 0, 2, 1, 0, v => ['on time', 'two hours late', 'four hours late'][Math.round(v)]]],
+        draw(v, W) { const I = [...i0], L = Math.round(v.l); if (L) { I[2] -= 22; I[2 + L] += 22; } let s = v.s; const R = [s, ...o.map((z, i) => s += I[i] - z)], h = 256, X = i => 30 + (W - 60) * i / 5, y = z => 24 + 190 * (75 - z) / 150, m = Math.min(...R), k = R.indexOf(m); let q = Z.L(X(0) - 18, y(0), X(5) + 18, y(0), C.soft, 1.5) + Z.L(X(0) - 18, y(-60), X(5) + 18, y(-60), C.bad, 1.5, '6 5') + Z.T(X(0) - 18, y(-60) - 6, 'the landlord lends no more', { a: 'start', c: C.bad, s: 12 });
+          R.forEach((z, i) => { if (i) q += Z.L(X(i - 1), y(R[i - 1]), X(i), y(z), C.water, 3); }); R.forEach((z, i) => { q += `<circle cx="${X(i)}" cy="${y(z)}" r="${i === k ? 7 : 4}" fill="${i === k ? C.hot : C.water}"/>` + Z.T(X(i), y(z) + (z < 0 ? 22 : -12), sg(0)(z), { b: 1, s: 12 }) + Z.T(X(i), 248, H[i], { c: C.soft, s: 12 }); });
+          return { svg: q, h, out: `<span>Borrowed from the landlord at most: <b>${f(0)(Math.max(0, -m))}</b>, that is ${f(0)(Math.max(0, -m) / .6)}% of what he gives. In the evening: ${sg(0)(R[5])}. ${-m > 60 ? '<b>Closed at lunchtime</b>, although the evening would have been fine.' : -m > 50 ? 'One more surprise, and it is over.' : ''}</span>` }; } }); })(), liDay: root => { const P = [[8, 20], [9, 5], [11, -28], [13, -36], [15, -8], [17, 28]], Q = [[8, 20], [9, 5], [11, -28], [13, -58], [15, -30], [17, 6]], ip = A => t => { for (let i = 1; i < A.length; i++) if (t <= A[i][0]) { const [a, b] = [A[i - 1], A[i]]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]); } return A[A.length - 1][1]; }; G(root, 'One day on the account', 'Balance at the central bank', { x: [8, 17, 'Time of day'], y: [-65, 35, 'Balance'], vline: 13 }, [
         ['The day', ip(P), 'As planned', '20 in the morning, 28 in the evening. At noon 36 in the red.'],
         ['Credit line', () => -60, 'The limit', 'Below this line nothing works any more.'],
         ['One partner is late', ip(Q), 'One payment is missing', '−58. Two are left. And it is not even your own fault.']]); } }
@@ -697,6 +834,9 @@ Paying late is clever :: As long as only you do it.`,
     cfp: {
       before: R`- Stress test and early warning: [test](@liq:stresst), [indicators](@liq:ewi).`,
       ask: R`The stress test says: **95** will be needed within ten days. The plan lists measures worth **187**. "**Twice as much as necessary**," says the board, content. In truth it is **97**, just enough, without any reserve. **Where did the other 90 go? And what is missing from almost every plan?**`,
+      like: R`**The fire extinguisher that is in the post.** The house is burning. You have ordered: one bucket (next to you), a garden hose (in the shed), an extinguisher (delivery in sixty days), and a pond (planning permission in the autumn). "Together 187 litres a minute, twice as much as needed!" **The fire lasts ten days.** Whatever comes afterwards is not extinguishing water, it is rain on ashes.
+
+<viz cfFire>`,
       steps: R`### Step 1. The hose
 A fire brigade that starts looking for its hose when the house is burning is useless. A **contingency funding plan** is the hose: written in calm times, for a night on which nobody can think clearly. Four questions: *When? Who? What? What do we say?*
 
@@ -741,6 +881,17 @@ The most important voice is the person at the counter. "I don't know anything" i
 ### Step 7. Practise it
 Not discuss, *do*: draw on every line once a year. Sell a part of the reserve. Borrow a small amount from the central bank. What usually comes to light: the person with the signature is on holiday, the password has expired, the bonds had already been pledged.
 > In crises plans rarely fail because of the idea. They fail because of the password.`,
+      map: R`| With the fire | Contingency funding plan | Our number |
+|---|---|---|
+| Fire lasts | stress period | ten days |
+| Water needed | outflow | 95 |
+| Bucket next to you | available at once | 8, then 43, then 73 |
+| Extinguisher in the post | measures from day 60 on | 90 of the 187 |
+| Really there | available in time | 97 |
+
+**The emergency exit that everybody uses.** In the plan of each house in the street it says: "In case of fire: over to the neighbour's." That works if *one* house is burning. If the whole street is on fire, everyone stands in front of the neighbour's door, and he is standing in front of yours.
+
+> Where the picture stops being true: a fire engine does not start the fire. Some measures (selling the subsidiary, visible to everyone) are themselves the news that sets the next house alight.`,
       check: R`?? Which measure would you use first?
 - Sell the subsidiary
 + The one that brings money at once and that nobody notices
@@ -770,7 +921,9 @@ Borrowing from the central bank is a disgrace :: If you have practised it, it is
 3. Quiet measures come first, for visible ones increase the run.
 4. The gap in the plan provides today's homework.
 5. Only what has really been tried out will work.`,
-      viz: { liMenu: root => { const s = (d, A) => A.reduce((a, [t, v]) => a + (d >= t ? v : 0), 0); const M = [[0, 8], [1, 35], [1.05, 30], [2, 14], [5, 10]]; G(root, 'Does the money come in time?', 'Cumulative, against a need of 95', { x: [0, 20, 'Day'], y: [0, 200, 'Amount'], vline: 10 }, [
+      viz: { cfFire: root => (() => { const M = [['Stop buying securities', 8, 0], ['Repo with government bonds', 35, 1], ['Loans to the central bank', 30, 1], ['Repo with corporate bonds', 14, 2], ['Reduce trading', 10, 5], ['Securitise mortgages', 40, 60], ['Sell a subsidiary', 50, 120]]; Z.bars(root, { title: 'What has arrived by then?', note: 'Needed: 95.', max: 200, sliders: [['d', 'Days since the fire broke out', 0, 130, 1, 10, f(0)], ['p', 'Loans prepared at the central bank', 0, 1, 1, 1, v => v > .5 ? 'yes' : 'no'], ['n', 'Needed', 20, 190, 5, 95, f(0)]],
+        rows: v => { const a = M.filter((m, i) => m[2] <= v.d && (i !== 2 || v.p > .5 || v.d >= 30)).reduce((s, m) => s + m[1], 0); return [['On paper', 187, '187', C.soft], ['Really here', a, f(0)(a), a < v.n ? C.bad : C.ok], ['Needed', v.n, f(0)(v.n), C.hot]]; },
+        out: v => { const T = M.filter((m, i) => m[2] <= v.d && (i !== 2 || v.p > .5 || v.d >= 30)), a = T.reduce((s, m) => s + m[1], 0); return `<span>${a >= v.n ? `Enough, with ${f(0)(a - v.n)} left over.` : `<b>${f(0)(v.n - a)} are missing.</b>`} ${v.p <= .5 && v.d < 30 ? 'Paperwork that nobody did in the quiet years: 30.' : ''}</span>`; } }); })(), liMenu: root => { const s = (d, A) => A.reduce((a, [t, v]) => a + (d >= t ? v : 0), 0); const M = [[0, 8], [1, 35], [1.05, 30], [2, 14], [5, 10]]; G(root, 'Does the money come in time?', 'Cumulative, against a need of 95', { x: [0, 20, 'Day'], y: [0, 200, 'Amount'], vline: 10 }, [
         ['On paper', () => 187, 'The list', '187: twice what is needed.'],
         ['Really available', d => s(d, M), 'With dates', '8, 73, 87, 97. After that nothing until day 60.'],
         ['Needed', d => Math.min(95, 9.5 * d + 0), 'The need', 'On day 10 only 2 remain. One forgotten password and it is not enough.']]); } }
@@ -782,6 +935,9 @@ Borrowing from the central bank is a disgrace :: If you have practised it, it is
 P_{\text{back}} | Price of the buyback | What the seller pays at the end.
 r | Repo rate | Interest per year.
 d | Days | Term of the repo.`,
+      like: R`**The bicycle as a deposit.** You want a bicycle for 100, and have 3. The dealer says: "Give me 3, take the bicycle, but I'll *keep it as security* and you pay me rent." So you own a bicycle for 100 with 3. If it becomes 1 more valuable, you have gained a third. If it becomes 1 cheaper, a third of your money is gone. **And with the money you have saved you do the same thing at the next dealer's.**
+
+<viz rpBike>`,
       steps: R`### Step 1. Sell and buy back
 The fund *sells* the bond for 97 today and undertakes to buy it back in a week. In law a sale, in truth **a loan with security**. If the fund fails, the lender simply keeps the bond.
 %% How much back after 7 days?
@@ -828,6 +984,17 @@ And accounting made it possible to hide it: Lehman called repos "sales" at the e
 ### Step 7. The largest user
 Central banks: *lend* against security → more money in the system. *Reverse repo* → less. In September 2019 tax payments and a large bond issue fell on the same day, and the overnight rate jumped from 2 to 10%. Today there is a standing facility against this.
 And hedge funds still finance government bonds worth over a thousand billion dollars with tiny haircuts. Step 2, on a large scale.`,
+      map: R`| At the dealer's | Repo | Our number |
+|---|---|---|
+| Bicycle stands at the dealer's | bond as collateral | 100 |
+| Your own money | haircut | 3 |
+| Rent | repo rate | 4.0% on 97 |
+| For seven days | $P_0\,\frac{r\,d}{360}$ | 75,444 on 97 million |
+| What remains, on your 3 | return on own money | $\frac{0.62}{3}=20.7\%$ |
+
+**The deposit for the mobile disco.** The landlord wants 3 as a deposit. After a neighbour has complained he wants 45 *starting from this evening*. The rent is the same as before. But the party is over. In 2008 it was not interest rates that rose, but deposits.
+
+> Where the picture stops being true: a bicycle dealer knows you by name and waits until Friday. The repo market asks again every morning, and "no" is a complete sentence there.`,
       check: R`?? Haircut 2%, own money 5 million. Maximum position?
 - 10 million
 + 250 million
@@ -857,7 +1024,9 @@ A negative repo rate is an error :: Somebody urgently needs this one bond.`,
 3. The haircut protects the lender, and if it rises, positions must be reduced.
 4. A sought-after bond brings its owner a cheap loan and is therefore dearer.
 5. Repo runs because lenders want money, not bonds, and this can happen overnight.`,
-      viz: { liRepo: root => G(root, 'How large can the position be?', 'With 3 million of own money', { x: [1, 45, 'Haircut, %'], y: [0, 300, 'Position, millions'], vline: 3 }, [
+      viz: { rpBike: root => (() => Z.bars(root, { title: 'What does 1% on the bond do to you?', note: 'Bond 100 with a yield of 4.5%, borrowed at 4.0%. In % of your own money.', signed: true, max: 60, sliders: [['h', 'Haircut: your own money', 1, 45, .5, 3, v => f(1)(v) + '%'], ['p', 'Price changes by', -3, 3, .1, 0, v => sg(1)(v) + '%']],
+        rows: v => { const c = (4.5 - .04 * (100 - v.h)) / v.h * 100, k = v.p / v.h * 100, q = z => z < 0 ? C.bad : C.ok; return [['Interest in a year', c, sg(1)(c) + '%', C.water], ['Price change', k, sg(0)(k) + '%', q(k)], ['Together', c + k, sg(0)(c + k) + '%', q(c + k)]]; },
+        out: v => { const a = 100 / v.h, need = Math.max(0, v.h - 3) / 100 * 100; return `<span>Leverage <b>${f(0)(a)}</b>. ${v.h > 3.2 ? `If the lender raises the haircut from 3 to ${f(1)(v.h)}, you have to bring ${f(1)(need)} more, today.` : 'Everything is wonderful, as long as the 3 stay 3.'}</span>`; } }))(), liRepo: root => G(root, 'How large can the position be?', 'With 3 million of own money', { x: [1, 45, 'Haircut, %'], y: [0, 300, 'Position, millions'], vline: 3 }, [
         ['Position', h => Math.min(300, 3 / (h / 100)), 'Own money ÷ haircut', 'At 3%: 100. At 6%: 50. At 45%: 6.7. The most dangerous part is on the left, where everything looks safe: there a single percentage point changes the most.']]) }
     },
     dollar: {
@@ -866,6 +1035,9 @@ A negative repo rate is an error :: Somebody urgently needs this one bond.`,
       ask: R`A bank in Frankfurt can borrow dollars for three months at **4.40%**. Or it borrows *euros* at **2.40%**, exchanges them and hedges the way back. Every textbook says: **both cost the same.** In reality the detour costs **4.74%**. **Why? And why does nobody pick up the money that is lying on the street?**`,
       sym: R`S | Spot rate | Dollars per euro today.
 F | Forward rate | Dollars per euro in three months, agreed today.`,
+      like: R`**The ferry and the bridge.** There are two ways to the island. The direct bridge costs 4.40. Or you take the ferry via the neighbouring island: 2.40, plus the exchange of tickets. In a perfect world both cost *exactly the same*, for otherwise everyone would take the cheaper one. In reality the ferry costs 4.74. **Why does anyone take it? Because the bridge is not open to everybody.** And why does nobody build a second bridge? Because planks have become expensive.
+
+<viz doFerry>`,
       steps: R`### Step 1. Why does a bank in Frankfurt need dollars?
 Aircraft, oil and ships are paid for in dollars. So it lends dollars. But its savers bring euros.
 | Dollars | |
@@ -912,6 +1084,18 @@ Who bears the risk of the banks? The ECB. The Fed almost none. Why does it do it
 - A European investor in American bonds pays for hedging the interest difference *plus* the basis: 4.5% becomes 2.2%.
 - The basis is a **thermometer**: if it widens, dollars are scarce somewhere.
 - Every bank has to watch its liquidity *per currency*.`,
+      map: R`| To the island | Dollar funding | Our number |
+|---|---|---|
+| Bridge | direct dollar loan | 4.40% |
+| Ferry | euro loan + swap | 4.74% |
+| Both equally dear | covered interest parity | $F=1.1055$ |
+| Real ticket price | market forward | 1.1064 |
+| Surcharge | cross-currency basis | −34 basis points |
+| Planks | balance sheet space of banks | why nobody closes the gap |
+
+**Five holiday flats a year.** You have let your house for five years, but you yourself live in rented holiday flats, a new one every ten weeks. It works, as long as there is always one free. One summer without a free flat, and you are standing in the street, as the owner of a house.
+
+> Where the picture stops being true: a ferry sails on schedule. In March 2020 there was none for a few days, until the central banks brought their own ships.`,
       check: R`?? A gap of 100 in dollars, renewed every month. What is the danger?
 - The exchange rate
 + That one month nobody renews
@@ -941,7 +1125,9 @@ Swap lines are a gift to foreign banks :: They are a loan between central banks,
 3. In reality the detour is dearer, and the difference is the cross-currency basis.
 4. It is not eliminated because riskless deals also take up balance sheet, for which capital is required.
 5. In crises swap lines between central banks replace the market that has disappeared.`,
-      viz: { liBasis: root => W(root, 'Two paths to the same dollar', 'Cost over three months, per year', [
+      viz: { doFerry: root => (() => Z.bars(root, { title: 'Two ways to a dollar', note: 'Three months, 1.1000 dollars per euro. Yearly rates in %.', max: 6, sliders: [['d', 'Directly: dollar rate', 1, 6, .05, 4.4, v => f(2)(v) + '%'], ['e', 'Euro rate', 0, 5, .05, 2.4, v => f(2)(v) + '%'], ['F', 'Forward rate', 1.09, 1.12, .0001, 1.1064, f(4)]], buttons: [['As in the textbook', (s, show, go) => go({ F: 1.1 * (1 + s.d.value / 400) / (1 + s.e.value / 400) }, 800)]],
+        rows: v => { const u = ((1 + v.e / 400) * v.F / 1.1 - 1) * 400; return [['The bridge: borrowed directly', v.d, f(2)(v.d) + '%', C.water], ['The ferry: borrowed in euros, exchanged, hedged', u, f(2)(u) + '%', C.hot]]; },
+        out: v => { const u = ((1 + v.e / 400) * v.F / 1.1 - 1) * 400; return `<span>Difference: <b>${sg(0)((v.d - u) * 100)} basis points</b>. ${Math.abs(v.d - u) < .015 ? 'No difference: covered interest parity.' : v.d < u ? 'Dollars are scarce for those who cannot use the bridge.' : 'Now the ferry is cheaper.'}</span>`; } }))(), liBasis: root => W(root, 'Two paths to the same dollar', 'Cost over three months, per year', [
         ['Directly', 'If someone lends to you.', 'Dollars', '4.40%', 88],
         ['Borrow euros', 'Looks far cheaper.', 'Euros', '2.40%', 48],
         ['Hedge: fair', 'According to the textbook this makes up exactly the difference.', 'Euros + fair hedge', '4.40%', 88],
@@ -952,6 +1138,9 @@ Swap lines are a gift to foreign banks :: They are a loan between central banks,
       before: R`- How banks earn: [banks](@lq:banks).`,
       ask: R`A bank pays 1.5% on savings of **500**. A competitor offers more. "Let us offer **2.5%**; that is still cheaper than the market at 4%." The campaign brings **100** in new money. **What did the 100 cost? Not 2.5%, but 7.5%. How come?**`,
       sym: R`c | Handling costs | Branches, cards, staff, per year.`,
+      like: R`**The round for the regulars.** The landlord wants new guests: "A discount of 2.50 on every bill instead of 1.50!" Whoever is new is pleased. But **the 500 regulars at the table have ears too**, and of course they also want the new conditions. The hundred new ones have cost him not only what they get, but also what all the *old* ones now get in addition.
+
+<viz dpBeer>`,
       steps: R`### Step 1. The hidden price
 The 500 that were there already will also receive 2.5%.
 %% Count everything
@@ -999,6 +1188,17 @@ If loans grow faster than deposits: overnight, repo, certificates, commercial pa
 ### Step 7. The mixture
 Never too much from one lender, one country, one month. And lengthen the terms when money is cheap and nobody needs it.
 > The most expensive money is that which you raise on the day on which everybody needs it.`,
+      map: R`| In the pub | Deposits | Our number |
+|---|---|---|
+| Regulars | existing deposits | 500 |
+| New guests | new deposits | 100 |
+| Bill before and after | total interest | 7.5 and 15.0 |
+| Additional bill per new guest | marginal cost | $\frac{15.0-7.5}{100}=7.5\%$ |
+| Back room with its own price list | account for new customers only | 2.9% |
+
+**The spring in the garden.** A loyal savings customer is a spring: it gives less than the supermarket sells, but it gives every day, and does not ask what water costs elsewhere. It is worth more than the bucket you buy, and nobody notices as long as it is flowing.
+
+> Where the picture stops being true: regulars in a pub do not all leave on one evening. With an app they do, and the back room is on the first page of every comparison portal.`,
       check: R`?? 200 of deposits at 1%. Raise to 1.5%, 20 new. Marginal cost?
 - 1.5%
 + 6.5%
@@ -1028,7 +1228,9 @@ Deposits are stable because they were always stable :: An app changes the past.`
 3. Slowly reacting deposits have a value which rises with interest rates, provided that customers stay.
 4. Purchased money is quickly there and quickly gone.
 5. An honest comparison includes the reserve that must be kept for each source.`,
-      viz: { liDep: root => G(root, 'What does new money really cost?', 'Existing 500 at 1.5%, offer 2.5% to all', { x: [20, 600, 'New deposits'], y: [0, 14, 'Cost per new euro, %'], vline: 100 }, [
+      viz: { dpBeer: root => (() => Z.bars(root, { title: 'What did one new euro cost?', note: '500 are already there at 1.5%. The market lends at 4%.', max: 11, sliders: [['r', 'New rate', 1.5, 4, .05, 2.5, v => f(2)(v) + '%'], ['n', 'New money', 20, 400, 10, 100, f(0)], ['w', 'Old customers who get it too', 0, 500, 10, 500, f(0)]], buttons: [['"For new customers only"', (s, show, go) => go({ w: 40 }, 900)]],
+        rows: v => { const m = (v.n * v.r + v.w * (v.r - 1.5)) / v.n; return [['On the poster', v.r, f(2)(v.r) + '%', C.water], ['In truth, per new euro', m, f(1)(m) + '%', m > 4 ? C.bad : C.ok], ['On the market', 4, '4.0%', C.soft]]; },
+        out: v => { const m = (v.n * v.r + v.w * (v.r - 1.5)) / v.n; return `<span>${m > 4 ? 'The market would have been cheaper.' : 'Worth it.'} Of this ${f(1)(m - v.r)} points go to people who would have stayed anyway.</span>`; } }))(), liDep: root => G(root, 'What does new money really cost?', 'Existing 500 at 1.5%, offer 2.5% to all', { x: [20, 600, 'New deposits'], y: [0, 14, 'Cost per new euro, %'], vline: 100 }, [
         ['Rate in the advertisement', () => 2.5, 'The poster', '2.5%.'],
         ['Marginal cost', n => Math.min(14, 100 * ((500 + n) * .025 - 7.5) / n), 'The truth', 'With 100 new ones 7.5%, for 5 of additional interest go to the old customers.'],
         ['Market', () => 4, 'Alternative', 'Only above 333 in new money would the campaign be cheaper than the market.']]) }
@@ -1036,6 +1238,9 @@ Deposits are stable because they were always stable :: An app changes the past.`
     invest: {
       before: R`- Duration: [bonds](@bonds:duration).`,
       ask: R`It is **2021**. A bank has received **100** in deposits. A one-year government bond pays **0.3%**, a ten-year one **1.5%**. "Five times as much, and just as safe!" One year later the market pays 4.5%. Its own capital is 8. **How much of it is left?**`,
+      like: R`**The fixed-price subscription.** In 2021 you sign: "I'll sell my apples for 1.50 for ten years." One year later the whole world pays 4.50. Your contract is *absolutely safe*: every apple is paid for punctually. And yet nobody would take it over from you for the full price. **Safe that you will get the money is not the same as safe that it is worth something.**
+
+<viz inApple>`,
       steps: R`### Step 1. Why does a bank hold bonds at all?
 Because a loan cannot be sold on Tuesday afternoon. But the portfolio has many masters:
 | Task | Wants |
@@ -1088,6 +1293,17 @@ Deposits that stay for 3 years, loans that run for 1.5: then long bonds *reduce*
 - *Early redemption*: you get your money back exactly when rates are low.
 - *Region*: do not buy only bonds of the town in which all your borrowers live.
 - *Temptation*: sell the good bonds with a profit, keep the bad ones. Today's profit looks beautiful, tomorrow's income does not (**gains trading**).`,
+      map: R`| With the apples | Bond portfolio | Our number |
+|---|---|---|
+| Fixed price for ten years | coupon | 1.5% |
+| World price now | market rate | 4.5% |
+| What somebody would pay for the contract | price | 78.2 |
+| Your savings | own capital | 8 against a loss of 21.8 |
+| A little more per apple | extra income | $1.5-0.3=1.2$ |
+
+**"But I won't sell it."** Whoever has a stone in their shoe and does not take the shoe off still has a stone in their shoe. "Held to maturity" is a decision not to take off the shoe. For nine years one limps: 1.5% comes in, 3% goes out. And when the depositors want their money, the shoe has to come off in front of everybody.
+
+> Where the picture stops being true: apples grow back every year, so the mistake is limited to one contract. A bank has signed *with the money of others*, and they may come any day.`,
       check: R`?? Bond with a duration of 7, rates +1.5%. Loss?
 - 1.5%
 + About 10%
@@ -1117,7 +1333,9 @@ A steep curve is a gift :: It is payment for risk.`,
 3. Holding to maturity spreads the loss over years, but does not remove it.
 4. Accounting can hide the loss, so ask for the market value.
 5. Whether long bonds are sensible depends on deposits and loans, and a ladder needs no forecast.`,
-      viz: { liInv: root => { const P = (c, n) => y => { let s = 0; for (let k = 1; k <= n; k++) s += c / (1 + y / 100) ** k; return s + 100 / (1 + y / 100) ** n; }; G(root, 'What is the bond worth one year later?', 'Bought at 100 in 2021', { x: [.3, 5, 'Market rate one year later, %'], y: [70, 115, 'Value'], zero: false, vline: 4.5 }, [
+      viz: { inApple: root => (() => { const P = (c, y, n) => { let s = 0; for (let i = 1; i <= n; i++) s += c / (1 + y / 100) ** i; return s + 100 / (1 + y / 100) ** n; }; Z.bars(root, { title: 'What is left of the capital of 8?', note: 'Bought for 100 in 2021, one year has passed. Coupon: 0.3% for a one-year bond, up to 1.5% for ten years.', signed: true, max: 30, sliders: [['n', 'Bond bought for … years', 1, 10, 1, 10, f(0)], ['y', 'The market now pays', .3, 7, .1, 4.5, v => f(1)(v) + '%'], ['w', 'Share of deposits invested in it', 0, 100, 5, 100, v => f(0)(v) + '%']],
+        rows: v => { const n = Math.round(v.n) - 1, c = .3 + 1.2 * n / 9, l = n ? (P(c, v.y, n) - 100) * v.w / 100 : 0; return [['Change in value', l, sg(1)(l), l < 0 ? C.bad : C.ok], ['Extra income a year', (c - .3) * v.w / 100, sg(1)((c - .3) * v.w / 100), C.hot], ['Capital, 8 before', 8 + l, sg(1)(8 + l), 8 + l < 0 ? C.bad : C.ok]]; },
+        out: v => { const n = Math.round(v.n) - 1, c = .3 + 1.2 * n / 9, l = n ? (P(c, v.y, n) - 100) * v.w / 100 : 0; return `<span>${n === 0 ? 'Repaid at 100, and it can be invested anew at the high rate.' : 8 + l < 0 ? `<b>More than everything is gone</b>, for an extra ${f(1)((c - .3) * v.w / 100)} a year.` : 'Painful, but alive.'}</span>`; } }); })(), liInv: root => { const P = (c, n) => y => { let s = 0; for (let k = 1; k <= n; k++) s += c / (1 + y / 100) ** k; return s + 100 / (1 + y / 100) ** n; }; G(root, 'What is the bond worth one year later?', 'Bought at 100 in 2021', { x: [.3, 5, 'Market rate one year later, %'], y: [70, 115, 'Value'], zero: false, vline: 4.5 }, [
         ['Ten-year bond, 1.5%', P(1.5, 9), 'The long one', 'At 4.5% only 78.'],
         ['One-year bond', () => 100, 'The short one', 'Has been repaid: 100, whatever the rate. And can now be invested at 4.5%.'],
         ['Bank bankrupt below', () => 92, 'Own capital 8', 'Above a market rate of about 2.5% the capital has been used up, at market prices.']]); } }
@@ -1125,6 +1343,9 @@ A steep curve is a gift :: It is payment for risk.`,
     price: {
       before: R`- What different sources cost: [deposits and funding](@liq:deposit).`,
       ask: R`Lending department: five-year loan, margin **1.3%**, expected loss 0.3%, costs 0.4%. "**We earn 0.6%!**" Treasury: "You **lose 0.5%**." Both have calculated correctly. **Who is right?**`,
+      like: R`**The canteen without a till.** In a firm lunch is free. Everyone takes three desserts. "It costs us nothing!" At the end of the month there is a huge bill, and it is in *nobody's* accounts. So they introduce a till. But which price? Yesterday's average price would be kind, and wrong: **what counts is what the next dessert costs today.**
+
+<viz prTill>`,
       steps: R`### Step 1. The free canteen
 If the canteen were free, everybody would take three meals and leave two. In many banks money was like that before 2008: internally everyone paid the *overnight rate*, however long they needed it. Traders bought bonds nobody else wanted and received bonuses for it. The bank carried the risk, and it appeared in *nobody's* accounts.
 
@@ -1168,6 +1389,17 @@ Suddenly the credit line "that is never used anyway" has a price.
 ### Step 7. Politics
 Everybody wants cheap money and well-paid deposits. So: one curve for all, set by an independent body, updated at least monthly. The board may subsidise mortgages if it wishes, but with a **visible cheque**, not with a falsified curve.
 > The price does not forbid anything. It makes people think.`,
+      map: R`| In the canteen | Funds transfer pricing | Our number |
+|---|---|---|
+| Dessert | five-year money | 1.1% above the reference rate |
+| No till | no internal price | +0.6% |
+| Average price of the last years | historical average | +0.1% |
+| Price of the next dessert | matched maturity, today | −0.5% |
+| Bill in nobody's accounts | liquidity risk | carried by the bank |
+
+**The parking space.** A permit until this evening costs 2, a permit for five years costs 1,000. Whoever says "I only pay for tonight, but I'll stay for five years" has not found a bargain. They have a *space until somebody comes and tows them away*.
+
+> Where the picture stops being true: a dessert has a price tag. The price of five-year money in a crisis is a guess, and both departments have an interest in how it turns out.`,
       check: R`?? A ten-year loan with a *floating* rate. Which risk does it have?
 - Interest rate risk
 + Liquidity risk
@@ -1196,7 +1428,9 @@ Treasury should earn as much as possible from it :: It is the referee. A referee
 3. An average price reacts too slowly, especially when it matters.
 4. Whoever brings stable deposits is credited, and whoever causes possible outflows pays for the reserve.
 5. Subsidies are allowed but must be visible, and the curve is set by someone independent.`,
-      viz: { liLtp: root => W(root, 'From 1.3% margin to a loss', 'The same loan', [
+      viz: { prTill: root => (() => Z.bars(root, { title: 'Does the loan really earn anything?', note: 'Margin of the five-year loan, minus 0.3 expected loss, minus 0.4 costs, minus the price of money.', signed: true, max: 1.6, sliders: [['m', 'Margin of the loan', .5, 2.5, .05, 1.3, v => f(2)(v) + '%'], ['t', 'Five-year money costs today', 0, 2, .05, 1.1, v => f(2)(v) + '%'], ['a', 'Average of old debts', 0, 2, .05, .5, v => f(2)(v) + '%']],
+        rows: v => { const b = v.m - .7; return [['No till', b], ['Yesterday\'s average', b - v.a], ['Today\'s price, same term', b - v.t]].map(r => [r[0], r[1], sg(2)(r[1]) + '%', r[1] < 0 ? C.bad : C.ok]); },
+        out: v => { const b = v.m - .7; return `<span>${b > 0 && b - v.t < 0 ? 'The lending department is celebrating a loss.' : b - v.t >= 0 ? 'Now it really earns something.' : ''} It would have to ask for at least <b>${f(2)(.7 + v.t)}%</b>.</span>`; } }))(), liLtp: root => W(root, 'From 1.3% margin to a loss', 'The same loan', [
         ['Margin', 'The customer pays 1.3% above the reference rate.', 'Margin', '1.3%', 100],
         ['After expected losses', 'One of a few hundred does not pay.', 'minus 0.3', '1.0%', 77],
         ['After costs', 'Here the lending department stops calculating.', 'minus 0.4', '0.6%', 46],

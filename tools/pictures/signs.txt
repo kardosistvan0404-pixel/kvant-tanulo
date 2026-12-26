@@ -470,3 +470,5 @@ twin-deficits: S=prS I=prI T=taxT G=govG
 dcf-property: n=nhold
 @eqidx = Index E | Stands for equity: the beta of the money that belongs to the owners.
 araroc: E=eqidx
+@depbal = Deposit balance D_t | How much of these loyal savings is still with the bank in year t.
+deposit-value: D=depbal
