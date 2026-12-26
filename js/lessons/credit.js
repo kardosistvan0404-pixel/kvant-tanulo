@@ -2,12 +2,20 @@
 (() => {
   const R = String.raw, E = Math.exp, max = Math.max, min = Math.min, sq = Math.sqrt;
   const N = x => { const t = 1 / (1 + .2316419 * Math.abs(x)), p = E(-x * x / 2) / 2.506628 * t * (.31938153 + t * (-.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))); return x > 0 ? 1 - p : p; };
+  const Z = KT.scenes, C = Z.C, f = Z.f, sg = Z.sg; // mozgatható hasonlatok (js/scenes.js)
   KT.lessons('credit', {
     basics: {
       before: R`- You know what a loan and an interest rate are.
 
 Nothing else is needed. This is the first lesson on credit risk.`,
       ask: R`A bank lends **100,000** to each of 1,000 companies. Experience says that **2 of 100** such companies fail within a year, and that the bank then gets back **40%** of its money. **How much interest must the bank add, only for the danger of default? And why is it not safe even then?**`,
+      like: R`You hire out **bicycles** on the beach, 1,000 of them. You know from experience: every year 2 out of 100 do not come back, and for these you still get 40% of the value from the deposit. Nobody knows *which* two will disappear. But the number is so regular that you do not get angry about it. You simply **add it to the price**.
+
+One summer a gang moves through the town, and 50 disappear instead of 20. You cannot have added *this* to the price, or nobody would have hired a bicycle in normal years. For this summer you need **savings of your own**.
+
+The whole of credit risk is in these two sentences. The picture shows 100 customers. Change how many fail and how much is lost:
+
+<viz crBikes>`,
       steps: R`### Step 1. Three questions about one loan
 %% The three building blocks
 \text{PD}=2\% || Will the borrower fail? **Probability of default.**
@@ -33,6 +41,22 @@ A share can surprise in both directions. A loan can at best be repaid. With a ma
 
 ### Step 5. What the market adds
 Look at a bond of such a company. It does not yield 1.2% more than a government bond but perhaps 2.5%. The rest is pay for three discomforts: losses come in recessions, when everybody is short of money; the bond is hard to sell; and nobody knows whether 2% is right. This surcharge is the **credit spread**.`,
+      map: R`| On the beach | Credit | Our number |
+|---|---|---|
+| Bicycles that do not come back | PD | 2% |
+| Part of the value that is gone | LGD | 60% |
+| Value of a bicycle | EAD | 100,000 |
+| Surcharge on every hire | expected loss | 1.2% |
+| Savings for the summer of the gang | capital for the unexpected loss | 1.8 million |
+
+%% Why multiply?
+2\text{ of }100 || How often it happens.
+\times\ 60\% || How much it hurts each time.
+=1.2\% || How much it hurts on average, spread over everybody. The honest customers pay for the others, a little each.
+%%
+**Picking up coins and dropping banknotes.** A good loan is a coin of 3, a bad one is a banknote of 60 that falls out of your pocket. You need 20 coins for one note. That is why a banker spends more time on avoiding one mistake than on finding one more customer.
+
+> Where the picture stops being true: bicycles are stolen independently of one another. Companies are not. They fail together, in a recession, just when the deposits are worth less as well. This is the subject of [credit portfolio models](@credit:portfolio).`,
       check: R`?? A loan of 1 million has a PD of 1% and a recovery of 75%. What is the expected loss?
 - 7,500
 + 2,500
@@ -63,7 +87,9 @@ A high interest rate makes a bad loan good :: The interest is paid only as long 
 3. The unexpected loss, the distance between a bad and an average year, must be covered by capital.
 4. A loan has a small limited gain and a large possible loss, so avoiding failures and spreading risk matter most.
 5. The credit spread contains expected loss and, on top, pay for bad timing, poor saleability and uncertainty.`,
-      viz: { crShape: root => { const g = (x, m, s) => E(-((x - m) ** 2) / (2 * s * s)); KT.tools.curves(root, 'Two kinds of results', 'How often a yearly result occurs (schematic)', { x: [-40, 40, 'Result of the year, %'], y: [0, 1.1, 'Frequency'], zero: false, fy: v => v.toFixed(1) }, [
+      viz: { crBikes: root => Z.crowd(root, { title: 'A hundred customers', note: 'Each figure is one borrower. The margin that covers the average loss follows from the two numbers.', sliders: [['p', 'Fail (PD)', 0, 20, 1, 2, v => f(0)(v) + '%'], ['l', 'Lost in a failure (LGD)', 0, 100, 5, 60, v => f(0)(v) + '%']],
+        groups: v => [['do not come back', v.p, C.bad], ['pay as agreed', 100 - v.p, C.water]],
+        out: v => `<span>Surcharge that everybody pays: <b>${f(1)(v.p * v.l / 100)}%</b></span><span>With a margin of 3, one failure eats up <b>${f(0)(v.l / 3)}</b> good loans.</span>` }), crShape: root => { const g = (x, m, s) => E(-((x - m) ** 2) / (2 * s * s)); KT.tools.curves(root, 'Two kinds of results', 'How often a yearly result occurs (schematic)', { x: [-40, 40, 'Result of the year, %'], y: [0, 1.1, 'Frequency'], zero: false, fy: v => v.toFixed(1) }, [
         ['Share', x => .55 * g(x, 6, 16), 'A share', 'Good and bad surprises are about equally large. The picture is almost symmetric.'],
         ['Loan portfolio', x => x > 3 ? 0 : x > 1.4 ? g(x, 1.6, .9) : .97 * E((x - 1.4) / 5), 'A loan portfolio', 'Nearly always a small gain close to the margin, never more than that. But to the left there is a long tail: rare years with large losses.']]); } }
     },
@@ -77,6 +103,13 @@ A high interest rate makes a bad loan good :: The interest is paid only as long 
 | **B** | 8% | 82% | 10% |
 
 You buy a three-year bond of an **A** company. **How likely is it to fail within three years?** The quick answer "three times 1%" is wrong, and by a lot.`,
+      like: R`Do you know the board game **snakes and ladders**? You move across the board, sometimes a ladder takes you up, sometimes a snake takes you down. On one field the game is over.
+
+A rating is a field on this board. An A company stands far from the last field. From there only one in a hundred falls directly to the end in a year. But seven slide down a snake to B, and *from B it is not far any more*: ten in a hundred.
+
+So whoever asks "how dangerous is it to stand on field A?" must not only look at the direct fall. Let 100 A companies play and watch where they stand after some years:
+
+<viz crGame>`,
       steps: R`### Step 1. Read one line
 Of 100 A companies, 92 are still A after a year, 7 have slipped to B, and 1 has failed. A rating is not a promise but a *place in an order*, and places change.
 
@@ -114,6 +147,19 @@ Each step *multiplies* the danger. Between BBB− and BB+ lies the line between 
 
 ### Step 6. Why ratings are slow on purpose
 Agencies try to look **through the cycle**: a rating should not change with every recession. Banks often measure the **current** state (point in time). The first is stable but late, the second quick but restless. Do not compare the two without care.`,
+      map: R`| In the game | Rating | Our number |
+|---|---|---|
+| Field on which you stand | rating class | A |
+| Rules for one move | transition matrix | 92, 7, 1 of 100 |
+| Snake | downgrade | 7% a year |
+| Last field, nobody comes back | default | absorbing state |
+| Several moves | matrix multiplied by itself | 4.7% after three years |
+
+**Why not three times 1%?** The first move is dangerous only for those who fall directly. In the second move those take part who have already slid down. The game becomes *more dangerous the longer it lasts*, although the rules never change. For a company that starts on B it is the other way round: whoever survives has often climbed.
+
+**The fallen angel** is a player who is thrown out of the club. Many funds have a rule: nobody below BBB. If a company slips over this line, not one but hundreds of owners must sell on the same day, like a theatre in which somebody has shouted "everybody out".
+
+> Where the picture stops being true: dice have no memory. Real companies do. Whoever has just been downgraded is downgraded again more often than others on the same field.`,
       check: R`?? A bond of a B company has fewer defaults in its *second* year than in the first, among those that survived. How can this be?
 + Some survivors have improved to A, and those are safer.
 - The table is wrong.
@@ -145,7 +191,9 @@ The three-year probability is three times the yearly one :: Migration makes it l
 3. Ratings migrate, and a transition matrix shows how often a company moves from one class to another in a year.
 4. For good companies the danger over several years is more than the yearly danger times the number of years, because they can slide first.
 5. Agencies look through the business cycle and are paid by those they rate, and both facts must be kept in mind.`,
-      viz: { crMig: root => { const a = [0], b = [0], l = [0]; let v = [1, 0, 0], w = [0, 1, 0]; const f = ([x, y, d]) => [.92 * x + .08 * y, .07 * x + .82 * y, d + .01 * x + .1 * y]; for (let i = 1; i <= 15; i++) { v = f(v); w = f(w); a.push(v[2] * 100); b.push(w[2] * 100); l.push(i); } const ip = q => t => { const i = Math.floor(t); return i >= 15 ? q[15] : q[i] + (t - i) * (q[i + 1] - q[i]); };
+      viz: { crGame: root => Z.crowd(root, { title: 'A hundred A companies play', note: 'Every year each company moves according to the table of the lesson.', sliders: [['t', 'Years', 0, 15, 1, 1, f(0)]],
+        groups: v => { let a = 100, b = 0, d = 0; for (let i = 0; i < Math.round(v.t); i++) [a, b, d] = [.92 * a + .08 * b, .07 * a + .82 * b, d + .01 * a + .1 * b]; return [['still or again A', a, C.water], ['on field B', b, C.hot], ['out of the game', d, C.bad]]; },
+        out: v => `<span>Three times 1% would be 3. After three years it is <b>4.7</b>.</span><span>Simple counting (1 a year) would say now: ${f(0)(v.t)}.</span>` }), crMig: root => { const a = [0], b = [0], l = [0]; let v = [1, 0, 0], w = [0, 1, 0]; const f = ([x, y, d]) => [.92 * x + .08 * y, .07 * x + .82 * y, d + .01 * x + .1 * y]; for (let i = 1; i <= 15; i++) { v = f(v); w = f(w); a.push(v[2] * 100); b.push(w[2] * 100); l.push(i); } const ip = q => t => { const i = Math.floor(t); return i >= 15 ? q[15] : q[i] + (t - i) * (q[i + 1] - q[i]); };
         KT.tools.curves(root, 'Failed up to year …', 'Calculated with the table of the lesson', { x: [0, 15, 'Years'], y: [0, 80, 'Defaulted, %'], zero: false }, [
           ['Quick answer: 1% per year', ip(l), 'A straight line', 'This would be right if an A company always stayed A.'],
           ['Start as A', ip(a), 'With migration', 'The line bends upwards. In the later years more and more companies have slipped to B before they fail.'],
@@ -165,6 +213,13 @@ The three-year probability is three times the yearly one :: Migration makes it l
 | EBITDA in the worst of ten years | 80 | 40 |
 
 **Who gets the money?** An investor in shares would perhaps prefer Lumen, which is growing fast. You are a lender, and you must think differently.`,
+      like: R`*"Never cross a river that is on average one metre deep."* The average does not drown you. The deepest place does.
+
+A shareholder looks at the average of the river and dreams of a boat. A lender stands on the bank and asks only: **how deep is the deepest place, and how tall is the one who wants to cross?**
+
+Kiln and Lumen had the same depth last year. Now let the water rise: move the profit of both companies downwards and watch who can still stand.
+
+<viz crRiver>`,
       steps: R`### Step 1. Turn the question around
 A shareholder asks: *how good can it get?* You ask: **how bad may it get before I do not receive my money?** If Lumen doubles its profit, you get exactly your interest and not a cent more.
 
@@ -197,6 +252,21 @@ You have now examined **capacity**. Three questions remain.
 Suppose Lumen fails and is worth 300.
 <viz crQueue>
 Also look at *which* company signs. A loan to the holding company at the top is served only after the subsidiaries have paid their own creditors (**structural subordination**).`,
+      map: R`| At the river | Credit analysis | Kiln | Lumen |
+|---|---|---|---|
+| Weight of the rucksack | debt divided by EBITDA | 2.0 | 4.5 |
+| How far the head is above the water today | interest coverage | 5.8 | 1.9 |
+| The same at the deepest place | coverage in the worst year | 4.2 | 0 |
+| Rope from the bank | covenants | rarely needed | needed early |
+| What can be pulled out of the water | collateral | kilns, land | old lamps |
+
+**A covenant is a smoke detector.** It does not put out any fire. But it makes a noise while only the curtain is burning. Without it you learn of the fire when the roof falls in.
+
+**The queue at the buffet.** If a company fails, all lenders stand in line: first those with security, then the ordinary ones, then the subordinated ones, and right at the end the shareholders. The food is the same for all, but it runs out. Somebody who has lent to the *holding company* does not even stand in the same room: first the guests of the subsidiaries eat, and what they leave is carried over.
+
+> Where the picture stops being true: the depth of a river can be measured. The worst of the last ten years is only the deepest place *so far*.
+
+Idea from: the river with the average depth is an old saying among statisticians, used often by Nassim Taleb.`,
       check: R`?? A company has a debt-to-EBITDA ratio of 2 in the best year of a boom. Its EBITDA usually halves in a recession. How do you judge it?
 - 2, comfortable.
 + 4 in the bad year, so strained.
@@ -229,7 +299,9 @@ The average of ten years is enough :: The average never fails. The worst year do
 3. The bad year decides, so calculate with it.
 4. Character, capacity, collateral and covenants belong together, and capacity is the most important.
 5. In a bankruptcy the order of claims decides who gets how much, from secured down to shareholders.`,
-      viz: { crQueue: root => KT.tools.walk(root, 'Who gets something from 300?', 'Claims: secured 200, ordinary 200, subordinated 50, and the shareholders', [
+      viz: { crRiver: root => Z.bars(root, { title: 'The water rises', note: 'EBITDA falls from 100. How many times is the interest still earned?', signed: true, max: 6, sliders: [['x', 'EBITDA falls by', 0, 80, 1, 0, v => f(0)(v) + '%']],
+        rows: v => { const k = (70 - v.x) / 12, l = (60 - v.x) / 32, c = x => x < 1 ? C.bad : x < 2 ? C.hot : C.ok; return [['Kiln: interest coverage', k, f(1)(k) + ' times', c(k)], ['Lumen: interest coverage', l, f(1)(l) + ' times', c(l)]]; },
+        out: v => { const k = v.x > 58, l = v.x > 28; return `<span>${k ? 'Now neither of them can stand.' : l ? '<b>Lumen is under water</b>: it does not earn its interest any more. Kiln still stands.' : 'Both can stand. Lumen is on tiptoe.'}</span>`; } }), crQueue: root => KT.tools.walk(root, 'Who gets something from 300?', 'Claims: secured 200, ordinary 200, subordinated 50, and the shareholders', [
         ['First the secured creditors', 'Their collateral covers the whole claim of 200. They get everything.', 'Secured: 200 of 200', '100%', 100],
         ['Then the ordinary creditors', '100 are left for claims of 200. Each gets half.', 'Ordinary: 100 of 200', '50%', 50],
         ['Then the subordinated', 'Nothing is left. They had agreed to stand behind and received a higher interest for it.', 'Subordinated: 0 of 50', '0%', 0],
@@ -239,6 +311,11 @@ The average of ten years is enough :: The average never fails. The worst year do
       before: R`- Expected loss: [credit risk from the ground up](@credit:basics).
 - The price of a bond falls when yields rise, and rises when they fall.`,
       ask: R`A corporate bond pays a coupon of **8%**, a government bond **4%**. Of bonds like this, **4 of 100** fail each year, and then **40%** come back. **How much of the 4% extra do you really keep? And what happens if the company wants to repay early?**`,
+      like: R`At the market there are two boxes of **eggs**. In the first one every egg is good, and it costs a little more. In the second one 4 of 100 are broken, and of a broken egg you can still use 40%. In exchange the second box is cheaper: you get 8 instead of 4.
+
+Is the second box a bargain? You have to take off the broken eggs first. And there is one more thing: in a *hot summer* not 4 but 10 are broken, and much less of them can be used. The bad boxes are all bad in the same summer.
+
+<viz crEggs>`,
       steps: R`### Step 1. What you keep on average
 %% The honest return
 8-4=4\% || Extra yield compared with the government bond.
@@ -269,6 +346,19 @@ Eight points of difference because of one sentence in the document. That is why 
 
 ### Step 5. Other ways to retire debt
 **Sinking fund**: each year a part is repaid, so not everything is due on one day. **Tender offer**: the company buys back from those who want to sell. For you both are harmless, or even good.`,
+      map: R`| At the market | High yield bonds | Our number |
+|---|---|---|
+| Cheaper box | higher coupon | 8 instead of 4 |
+| Broken eggs | defaults | 4 of 100 |
+| What can still be used | recovery | 40% |
+| What the box really saves | spread minus loss | 1.6 |
+| Hot summer | recession | −3 |
+
+**The call is a landlord's clause.** You have rented a cheap flat for five years. In the small print stands: "The landlord may cancel for a payment of 3." (Fixed-price call.) Or there stands: "If the landlord cancels, he pays the difference to what a similar flat costs you for the remaining years." (Make-whole call.) With the second clause you can sleep well: 111 instead of 103. The landlord with the first clause has to make the flat cheaper from the beginning.
+
+**The trustee** is the house administrator of thousands of owners who do not know one another. None of them would read the 300 pages of the contract, but one person must.
+
+> Where the picture stops being true: with eggs you see the broken ones at once. With bonds you know only after the summer whether the price was good. After three good years every box looks like a bargain.`,
       check: R`?? Default rate 5%, recovery 50%, extra yield 3%. What remains on average?
 - −2%
 + 0.5%
@@ -301,7 +391,9 @@ Recovery is a fixed number :: In bad years more companies fail *and* less comes 
 3. In recessions more bonds fail and less is recovered, so the reward is earned only over the whole cycle.
 4. A fixed-price call is a right of the company that hurts the investor when rates fall, and a make-whole call compensates for the loss.
 5. High yield comes from young companies, fallen angels and takeovers, and it reacts to company news more than to interest rates.`,
-      viz: { crCall: root => { const P = y => { let s = 0; for (let t = 1; t <= 5; t++) s += 7 / (1 + y / 100) ** t; return s + 100 / (1 + y / 100) ** 5; }; KT.tools.curves(root, 'What is the bond worth to you?', 'Coupon 7, five years to run', { x: [2, 10, 'Market yield, %'], y: [85, 126, 'Value'], zero: false }, [
+      viz: { crEggs: root => Z.bars(root, { title: 'What is left after the broken eggs?', note: 'High yield bond with 8% against a safe one with 4%.', signed: true, max: 9, sliders: [['d', 'Broken (defaults a year)', 0, 14, .5, 4, v => f(1)(v) + '%'], ['r', 'Still usable (recovery)', 0, 80, 5, 40, v => f(0)(v) + '%']], buttons: [['Normal year', (s, show, go) => go({ d: 4, r: 40 }, 600)], ['Hot summer', (s, show, go) => go({ d: 10, r: 30 }, 600)]],
+        rows: v => { const l = v.d * (1 - v.r / 100), e = 4 - l; return [['Extra coupon', 4, '+4.0', C.water], ['Lost through failures', -l, f(1)(-l), C.bad], ['Better than the safe bond by', e, sg(1)(e), e < 0 ? C.bad : C.ok]]; },
+        out: v => { const e = 4 - v.d * (1 - v.r / 100); return `<span>${e > 0 ? 'You are paid for the trouble.' : 'The safe box would have been cheaper.'}</span>`; } }), crCall: root => { const P = y => { let s = 0; for (let t = 1; t <= 5; t++) s += 7 / (1 + y / 100) ** t; return s + 100 / (1 + y / 100) ** 5; }; KT.tools.curves(root, 'What is the bond worth to you?', 'Coupon 7, five years to run', { x: [2, 10, 'Market yield, %'], y: [85, 126, 'Value'], zero: false }, [
         ['No call right', P, 'The ordinary bond', 'When yields fall, the price rises. At 4.5% it stands at 111.'],
         ['Callable at 103', y => min(P(y), 103), 'With a fixed-price call', 'As soon as the bond would be worth more than 103, the company takes it back. The upper part of your gain has been cut off.'],
         ['Make-whole call', y => P(y) + .5, 'With a make-whole call', 'You are paid the full value. For you it is almost as if there were no call. (Drawn a little higher so that both lines can be seen.)']]); } }
@@ -309,6 +401,13 @@ Recovery is a fixed number :: In bad years more companies fail *and* less comes 
     scoring: {
       before: R`- Probability of default and loss given default: [credit risk from the ground up](@credit:basics).`,
       ask: R`Two people apply for a loan. **Anna** has debts of 40% of her income and has been with her employer for 2 years. **Bela** has debts of 20% and 10 years with his employer. A bank with two million customers cannot get to know them. **How does it turn these facts into a probability, and where does it draw the line?**`,
+      like: R`A **smoke detector** has one small wheel: how sensitive should it be? If you set it very fine, it goes off when somebody makes toast. If you set it coarse, it sleeps through a fire. There is no setting without mistakes. Which one is right depends on *what a mistake costs*: false alarms annoy, a missed fire burns the house down.
+
+A scoring model is such a detector for loans. It sniffs at the data of a customer and shows a number between 0 and 1. The bank then decides at which number it says no.
+
+Set the two facts about the customer, and then the margin of the bank. The margin moves the line:
+
+<viz crSmoke>`,
       steps: R`### Step 1. Learn from old loans
 The bank takes 50,000 finished loans and lets a computer look for a formula that gives high numbers to those that failed. The result might be:
 $$z=-4+0.05\cdot\text{debt}-0.1\cdot\text{years}$$
@@ -345,6 +444,21 @@ Form all pairs of one good and one bad customer: 12 pairs. In how many does the 
 
 ### Step 5. What the AUC does not say
 It checks only the **order**. If you multiply all probabilities by three, the AUC stays the same, but every price is wrong. So a second check is needed: of the customers with "5%", have about 5 of 100 really failed? This is **calibration**.`,
+      map: R`| Smoke detector | Scoring | Our number |
+|---|---|---|
+| Amount of smoke in the air | score $z$ | −2.2 for Anna |
+| What the display shows | probability $p$ | 10.0% |
+| The wheel | cut-off | 6.25% |
+| House burnt down | loan lost | 60 |
+| Toast alarm | good customer sent away | 4 not earned |
+
+%% Why the letter e? A dimmer, not a switch
+p=\frac{1}{1+e^{-z}} || The display has to stay between 0 and 1, however thick the smoke is.
+z=0:\ 50\%,\quad z=2:\ 88\%,\quad z=4:\ 98\% || Each step brings less and less. Like a dimmer: near full light the last turns change hardly anything.
+%%
+**The AUC is a line-up.** One guilty and one innocent person stand behind the glass. How often does the witness point at the right one? 50% is a coin, 83% is a good witness. But the witness says nothing about *how often* there is a thief in the town at all. That is the second question, calibration. A thermometer that always shows ten degrees too much still knows which day was warmer.
+
+> Where the picture stops being true: smoke does not know that it is being measured. Customers do. As soon as they learn that "10 years with the same employer" helps, this fact loses a part of its value.`,
       check: R`?? 97% of all customers pay. A model says "everyone pays". What is its hit rate, and what is its AUC?
 + 97% and 50%
 - 97% and 97%
@@ -378,7 +492,9 @@ A machine is fair :: It learns from old decisions. If these were unfair, it lear
       sym: R`z | Score z | The sum of points before it is turned into a probability. The higher, the more dangerous.
 p | Probability p | The probability of default of this customer.
 m | Margin m | What the bank earns on a good loan of 100.`,
-      viz: { crRoc: root => KT.tools.curves(root, 'How well does the model sort?', 'Bad customers found, against good customers wrongly rejected', { x: [0, 100, 'Good customers rejected, %'], y: [0, 100, 'Bad customers found, %'], zero: false }, [
+      viz: { crSmoke: root => Z.bars(root, { title: 'Set the detector', note: 'The two facts give the probability. The margin of the bank gives the line.', max: 30, sliders: [['d', 'Debt, % of income', 0, 80, 1, 40, f(0)], ['j', 'Years in the job', 0, 20, 1, 2, f(0)], ['m', 'Margin on 100', 1, 15, .5, 4, f(1)]],
+        rows: v => { const p = 100 / (1 + Math.exp(4 - .05 * v.d + .1 * v.j)), k = 100 * v.m / (60 + v.m); return [['What the detector shows', p, f(1)(p) + '%', p > k ? C.bad : C.ok], ['Line: margin against a loss of 60', k, f(1)(k) + '%', C.hot]]; },
+        out: v => { const p = 100 / (1 + Math.exp(4 - .05 * v.d + .1 * v.j)), k = 100 * v.m / (60 + v.m); return `<span>${p > k ? `Alarm: no loan at this margin. It would need a margin of <b>${f(1)(60 * p / (100 - p))}</b>.` : `<b style="color:${C.ok}">No alarm:</b> the loan is worthwhile.`}</span>`; } }), crRoc: root => KT.tools.curves(root, 'How well does the model sort?', 'Bad customers found, against good customers wrongly rejected', { x: [0, 100, 'Good customers rejected, %'], y: [0, 100, 'Bad customers found, %'], zero: false }, [
         ['Coin, AUC 50%', x => x, 'Pure chance', 'Whoever rejects a third of all customers at random also catches a third of the bad ones.'],
         ['Useful model, AUC 83%', x => 100 * (x / 100) ** .2, 'A useful model', 'Rejecting 10% of the good customers is enough to find 63% of the bad ones. The area under the curve is the AUC.'],
         ['Very good model, AUC 95%', x => 100 * (x / 100) ** .05, 'A very good model', 'The curve rises almost straight up. Each point on it is one possible line between yes and no.']]) }
@@ -387,6 +503,15 @@ m | Margin m | What the bank earns on a good loan of 100.`,
       before: R`- The payoff of a call and of a put: [payoff and profit](@options:payoff).
 - The Black–Scholes–Merton formula: [the model step by step](@options:bsm). You only need to know what goes in and what comes out.`,
       ask: R`A company owns assets worth **100**. It owes a bank **80**, all due in one year. The value of the assets fluctuates by 25% a year, and the riskless rate is 5%. **What are the shares worth, what is the loan worth, and how likely is a failure?** Nobody gives you a rating or a default statistic. The answer follows from an observation about options.`,
+      like: R`You own a **house** worth 100 with a mortgage of 80 on it. Suppose the law says: if you do not want to pay, you may *put the keys into the letterbox of the bank* and leave, and nobody will come after you.
+
+If the house is worth 120 in a year, you pay the 80 and keep 40. If it is worth only 60, you would be stupid to pay 80 for it. You post the keys. **You can win without limit, but you cannot lose more than the house.** That is no ordinary ownership. That is an option.
+
+Shareholders of a company with debts are in exactly this position. Every dot in the picture is one possible value of the house in a year. The dots to the left of the line are the letterboxes with keys in them:
+
+<viz crKeys>
+
+Make the value fluctuate more. The middle hardly moves, but more keys end up in the letterbox.`,
       steps: R`### Step 1. What will the owners do in a year?
 | Assets in a year | Decision of the owners | Owners get | Bank gets |
 |---|---|---|---|
@@ -423,6 +548,20 @@ At 0.8 the cliff is close. Solid companies stand at 5 or more. The firm KMV coll
 
 ### Step 6. The hidden value
 You cannot see the 100 anywhere. You see the share price and how it fluctuates. From these two numbers one calculates backwards to the asset value and its volatility. The great advantage: share prices move every second, ratings once a year.`,
+      map: R`| The house | The company | Our number |
+|---|---|---|
+| Value of the house | assets | 100 |
+| Mortgage | debt due | 80 |
+| What belongs to you | shares $E$ | 25.4 |
+| What the mortgage is worth to the bank | loan $B$ | 74.6 |
+| Keys in the letterbox | default | 16.7% |
+| Distance from the edge | distance to default | 0.8 |
+
+**A walk along the cliff.** How dangerous a path is depends on two things: how far you are from the edge, and how much you sway. Somebody sober can walk a metre from the edge. Somebody drunk should stay ten metres away. The distance to default divides the one by the other: 20 metres to the edge, swaying by 25, gives 0.8. That is close.
+
+**Why do the owners like gambling?** You are playing roulette with a rich uncle: if you win, you keep it, and if you lose, he pays. Of course you put everything on one number. If the fluctuation rises from 25 to 35%, the owners gain 2.3, and the uncle, that is the bank, loses exactly this. That is why lenders write into the contract what may not be played.
+
+> Where the picture stops being true: the owners of a company do not wait for one fixed day. Debts fall due all the time, and long before the edge customers and suppliers begin to leave.`,
       check: R`?? The volatility of the assets rises, their value stays the same. Who gains?
 - The bank.
 + The owners.
@@ -455,7 +594,8 @@ The model needs the balance sheet :: Book values are too old. It uses the share 
 5. Distance to default counts standard deviations to the cliff, and in practice it is linked to observed default frequencies.`,
       sym: R`E | Value of the shares E | What the owners' part is worth today. In the example 25.4.
 B | Value of the loan B | What the bank's claim is worth today. In the example 74.6.`,
-      viz: { crMerton: root => KT.tools.curves(root, 'Who gets what in a year?', 'Debt of 80', { x: [0, 160, 'Value of the assets in a year'], y: [0, 160, 'Amount'], zero: false }, [
+      viz: { crKeys: root => Z.cloud(root, { title: 'When do the keys end up in the letterbox?', note: 'Possible values of the assets in a year. Dots left of the line: the owners hand over the company.', side: 'left', x: [Math.log(35), Math.log(300), 'value of the assets in a year', [50, 80, 100, 150, 200].map(Math.log), v => f(0)(Math.exp(v))], sliders: [['s', 'Fluctuation', 5, 60, 1, 25, v => f(0)(v) + '%'], ['d', 'Debt', 30, 130, 1, 80, f(0)]],
+        dist: v => ({ m: Math.log(100) + .05 - v.s * v.s / 20000, s: v.s / 100, k: Math.log(v.d) }), out: (v, p) => `<span>Keys in the letterbox: <b>${f(1)(p * 100)}%</b></span><span>Distance to the edge: <b>${f(1)((100 - v.d) / v.s)}</b> times the swaying</span>` }), crMerton: root => KT.tools.curves(root, 'Who gets what in a year?', 'Debt of 80', { x: [0, 160, 'Value of the assets in a year'], y: [0, 160, 'Amount'], zero: false }, [
         ['Assets', v => v, 'The whole cake', 'This much is there to be divided.'],
         ['Owners: max(V − 80, 0)', v => max(v - 80, 0), 'The owners', 'Below 80 nothing, above it everything that goes beyond. This is the picture of a call.'],
         ['Bank: min(V, 80)', v => min(v, 80), 'The bank', 'At most 80. If the assets fall below, the bank gets less and less. Together both lines give exactly the first one.'],
@@ -465,6 +605,13 @@ B | Value of the loan B | What the bank's claim is worth today. In the example 7
       before: R`- PD, LGD and recovery: [credit risk from the ground up](@credit:basics).
 - Compound growth: 3% less each year is not 30% less after ten years.`,
       ask: R`A bond of a company yields **1.8%** more than a government bond. If the company fails, about **40%** of the money comes back. **How likely does the market think a failure is, this year and within ten years?** You need no balance sheet, only this one number.`,
+      like: R`A long corridor is lit by **100 bulbs**. Every year 3% of those that are still burning go out. You do not know *which* bulb is next, and you cannot say *why* it was this one. But you can say very precisely how bright the corridor will be in ten years.
+
+That is the whole intensity model. It does not look into the bulb (that is what the Merton model does). It only counts.
+
+One thing is easy to get wrong: a bulb that is out cannot go out again. So after ten years it is not 30 but fewer that are dark. Let time run:
+
+<viz crBulbs>`,
       steps: R`### Step 1. Turn the spread around
 Investors ask for 1.8% more a year because they expect to lose about 1.8% a year.
 %% The most used formula of the credit market
@@ -500,6 +647,24 @@ Peeling a curve in this way is called **bootstrapping**.
 In history, companies with such a spread have failed much less often, perhaps at 0.5 to 1% a year. The 3% from the market also contains **fear** and poor saleability. So:
 - for **pricing** and hedging use the market number (risk-neutral),
 - for **reserves and capital** use observed frequencies.`,
+      map: R`| In the corridor | Model | Our number |
+|---|---|---|
+| Part of the burning bulbs that go out per year | hazard rate $\lambda$ | 3% |
+| Bulbs still burning after $t$ years | $S(t)=e^{-\lambda t}$ | 74.1 after ten years |
+| Dark after ten years | cumulative PD | 25.9 |
+| Pay of the caretaker who replaces them | credit spread $s$ | 1.8% |
+| Old glass that can still be sold | recovery $R$ | 40% |
+
+%% The formula of the caretaker
+\lambda=3\% || So many bulbs go out per year.
+1-R=60\% || So much each one costs after the old glass has been sold.
+s=\lambda\,(1-R)=1.8\% || This is what the caretaker must charge. Turned around: whoever sees the bill can count the bulbs.
+%%
+**Why a power of e?** Because the loss is always a part *of what is left*. A cup of coffee cools in the same way: fast at first, then slower, since there is less and less that can be lost.
+
+**The caretaker's bill is higher than the bulbs.** In history perhaps 0.5 to 1% went out, but 3% are charged. The caretaker is afraid of the night on which all go out at once, and wants to be paid for this fear. So never read the bill as a forecast.
+
+> Where the picture stops being true: bulbs do not infect one another. Companies do: if a big customer goes out, the lamps at the suppliers begin to flicker.`,
       check: R`?? The spread stays the same, but the assumed recovery falls from 40% to 20%. What happens to λ?
 + It falls: 1.8/0.8 = 2.25%.
 - It rises.
@@ -535,7 +700,9 @@ The 10-year probability is ten times the yearly one :: Only survivors can fail, 
 \lambda_1 | Hazard rate of year 1 | Danger of failing during the first year.
 \lambda_2 | Hazard rate of year 2 | Danger of failing during the second year, for those who survived the first.
 R | Recovery R | The part of the money that comes back after a failure. Here 40%.`,
-      viz: { crSurv: root => KT.tools.curves(root, 'How many are still alive?', 'Survival probability in percent', { x: [0, 20, 'Years'], y: [0, 100, 'Alive, %'], zero: false }, [
+      viz: { crBulbs: root => Z.crowd(root, { title: 'Who is still alight?', note: 'Out of 100 companies. Each year the same part of the survivors fails.', sliders: [['t', 'Years', 0, 40, 1, 10, f(0)], ['l', 'Hazard rate', 0, 20, .5, 3, v => f(1)(v) + '%']],
+        groups: v => { const s = 100 * Math.exp(-v.l * v.t / 100); return [['still burning', s, C.hot], ['gone out', 100 - s, C.soft]]; },
+        out: v => `<span>Simple multiplication would say: <b>${f(0)(v.l * v.t)}</b> dark.</span><span>Fair spread with 40% recovery: <b>${f(1)(v.l * .6)}%</b></span>` }), crSurv: root => KT.tools.curves(root, 'How many are still alive?', 'Survival probability in percent', { x: [0, 20, 'Years'], y: [0, 100, 'Alive, %'], zero: false }, [
         ['λ = 3%', t => 100 * E(-.03 * t), 'Our company', 'After ten years 74 of 100 are alive, after twenty 55.'],
         ['3% of the start each year', t => 100 - 3 * t, 'The common mistake', 'Subtracting 3 each year exaggerates, because it lets companies fail that have already failed.'],
         ['λ = 10%', t => 100 * E(-.1 * t), 'A weak company', 'Half have failed after seven years.'],
@@ -545,6 +712,13 @@ R | Recovery R | The part of the money that comes back after a failure. Here 40%
       before: R`- Expected and unexpected loss: [credit risk from the ground up](@credit:basics).
 - The bell curve: about 1 of 1,000 values lies more than 3.09 standard deviations below the average.`,
       ask: R`A bank has **1,000 loans** of the same size, each with a probability of default of **1%**. On average 10 fail. **How many fail in the worst year in a thousand?** One analyst says 20, another says 145. Both have calculated correctly.`,
+      like: R`A thousand people are skating on a **frozen lake**. Each of them can fall on their own: bad balance, a loose lace. If this were all, about 1 in 100 would fall every day, and never very many at the same time.
+
+But there is something that all of them have in common: **the ice**. On most days it is thick and hardly anybody has problems. One day in a thousand it is thin, and then it does not help anybody that they skate well.
+
+The analyst who said "20" had looked only at the skaters. The analyst who said "145" had looked at the ice. Make the ice thinner and change how much depends on it:
+
+<viz crIce>`,
       steps: R`### Step 1. The first analyst: everyone for themselves
 If the loans are independent like coins, the number of failures fluctuates by only $\sqrt{1000\cdot0.01\cdot0.99}=3.1$. The worst year in a thousand brings about 20 failures. If this were true, banks would need hardly any capital.
 
@@ -583,6 +757,25 @@ Look at two columns at once: with a higher correlation the **typical** year beco
 1\%\cdot0.60=0.6\% || Expected loss, already in the price.
 8.7-0.6=8.1\% || **Credit VaR**: this much of its own money the bank needs per 100 lent.
 %%`,
+      map: R`| On the lake | One-factor model | Our number |
+|---|---|---|
+| Thickness of the ice, the same for all | $M$ | −3.09 on the worst day in 1,000 |
+| Skill and luck of one skater | $Z$ | different for each |
+| How much depends on the ice | $\rho$ | 0.2 |
+| Falling on a normal day | PD | 1% |
+| Falling on the worst day | WCDR | 14.5% |
+
+%% The formula in the language of the lake
+X=\sqrt\rho\,M+\sqrt{1-\rho}\,Z || How firmly somebody stands: partly the ice, partly the person.
+X<-2.33 || Whoever is below this line falls. On average it is 1 in 100.
+M=-3.09 || Now the ice is given and very thin. For each skater only the own luck $Z$ is still open.
+N(-1.06)=14.5\% || So many do not have enough luck of their own to make up for the thin ice.
+%%
+**Why does a typical day become better when the correlation rises?** The number of falls over a whole life is the same. If many of them happen on *one* terrible day, fewer remain for the others. That is dangerous: a long time of good days proves nothing. It may be the sign of a lake on which everything depends on the ice.
+
+**A thousand skaters do not help against thin ice.** Diversification removes loose laces. It does not make the ice any thicker.
+
+> Where the picture stops being true: in the model there is only one lake. In reality there are several, for industries and countries, and in a crisis they turn out to be connected under the snow.`,
       check: R`?? The correlation rises from 0.1 to 0.2. What happens to the expected loss?
 - It doubles.
 + It stays the same.
@@ -616,7 +809,9 @@ Doubling the number of loans halves the risk :: Only the private part. The commo
 M | Economy M | The common factor. A very negative value means a deep recession.
 Z | Own luck Z | The part that concerns only this company.
 \rho | Correlation ρ | The weight of the economy in the fate of each company.`,
-      viz: { crVas: root => { const d = (r, p = .01) => x => { x = max(x, .02) / 100; const inv = q => { let a = -6, b = 6; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; N(m) < q ? a = m : b = m; } return a; }; const y = inv(x), c = inv(p); return sq((1 - r) / r) * E(.5 * y * y - .5 * ((c - sq(1 - r) * y) / sq(r)) ** 2) / 100; };
+      viz: { crIce: root => { const N = x => window.KTPlot.normCdf(x); Z.crowd(root, { title: 'A hundred skaters on the ice', note: 'Each fails with a probability of 1% on average over all days.', sliders: [['m', 'Ice (economy M)', -3.5, 2, .01, -3.09, v => (v < -2.3 ? 'very thin ' : v < -1 ? 'thin ' : v < 1 ? 'normal ' : 'thick ') + f(1)(v)], ['r', 'Depends on the ice (ρ)', 0, .6, .01, .2, f(2)]],
+        groups: v => { const p = 100 * N((-2.326 - Math.sqrt(v.r) * v.m) / Math.sqrt(1 - v.r)); return [['fall today', p, C.bad], ['stay on their feet', 100 - p, C.water]]; },
+        out: v => { const y = 1 / N(v.m); return `<span>${v.m < -.5 ? `Ice as bad as this or worse: one day in <b>${f(0)(y)}</b>.` : 'An ordinary day or better.'}</span><span>${v.r < .005 ? 'Without a common factor the ice does not matter at all.' : ''}</span>`; } }); }, crVas: root => { const d = (r, p = .01) => x => { x = max(x, .02) / 100; const inv = q => { let a = -6, b = 6; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; N(m) < q ? a = m : b = m; } return a; }; const y = inv(x), c = inv(p); return sq((1 - r) / r) * E(.5 * y * y - .5 * ((c - sq(1 - r) * y) / sq(r)) ** 2) / 100; };
         KT.tools.curves(root, 'How often does a loss rate occur?', 'Large portfolio, average always 1%', { x: [0, 6, 'Failures in a year, %'], y: [0, 1.6, 'Frequency'], zero: false, fy: v => v.toFixed(1) }, [
           ['Correlation 0.02', d(.02), 'Nearly independent', 'All years look alike: about 1%.'],
           ['Correlation 0.10', d(.1), 'A common economy', 'The peak moves to the left, so most years are better than average. In return the curve has a tail to the right.'],
@@ -626,6 +821,11 @@ Z | Own luck Z | The part that concerns only this company.
       before: R`- Hazard rate and survival: [reduced-form models](@credit:intensity).
 - Present value: 1 paid in two years at 3% is worth $1/1.03^2$ today.`,
       ask: R`You have lent a company 10 million for three years and are getting nervous. A bank offers you protection: you pay a yearly premium, and if the company fails, the bank pays what you lose. The probability of failing is **2% a year**, and **40%** would come back. **What premium is fair?**`,
+      like: R`You insure a friend's **bicycle**. On the left pan of a pair of scales you put the premiums that the friend will pay you, year after year, but only *as long as the bicycle is still there*. On the right pan you put what you have to pay if it is stolen.
+
+The fair premium is the one at which the scales are level. Nobody needs a formula for this, only patience: a little more on the left, a little less, until it fits.
+
+<viz crScale>`,
       steps: R`### Step 1. Two sides of a scale
 You pay premiums *as long as the company lives*. The bank pays once, *if it dies*. The fair premium makes both sides worth the same today.
 
@@ -657,6 +857,21 @@ Here 1.81 is the value of 1 a year for the two remaining years. This is again "n
 
 ### Step 6. In practice
 The yearly premium is standardised to 1% or 5%, so that contracts can be traded easily. The difference to the fair premium is paid once at the start (**upfront**). And unlike insurance, you may buy protection without having lent anything. Then it is a bet on trouble.`,
+      map: R`| Insurance | CDS | Our number |
+|---|---|---|
+| Premium pan | $s$ times the value of 1 a year while alive | $s\cdot2.718$ |
+| Damage pan | probability times loss times discount factor | 3.33% |
+| Premium at which the scales are level | fair spread $s$ | 1.22% |
+| The bicycle is stolen | credit event | bankruptcy, missed payment |
+| What the damaged bicycle is still worth | auction price | 35 |
+
+**Why is 2.718 less than 3?** You will receive three premiums at most. But money in three years is worth less, and if the bicycle is stolen in the first year, the friend stops paying. So three years of premiums weigh only 2.718.
+
+**Your old insurance becomes valuable.** You insured at 1.22%. A year later there are more thieves in the town, and new customers pay 2.18%. Nothing has been stolen from you. But you could sell your place in the old contract, for 0.96% a year over the two years that are left.
+
+**Insurance without a bicycle.** With a CDS you may insure the *neighbour's* bicycle, although you do not own one. This is useful for prices, since everybody can say what they think about the danger. But it also means that somebody may be pleased when it is stolen.
+
+> Where the picture stops being true: an insurer must hold reserves, and a supervisor checks this. In 2008 AIG had sold protection on hundreds of billions without such reserves, and the state had to pay the damage.`,
       check: R`?? The market suddenly fears for the company and the premium rises from 1.2% to 3%. Who gains?
 + Whoever has bought protection.
 - Whoever has sold protection.
@@ -688,7 +903,9 @@ Premium of a CDS and spread of the bond must be equal :: Nearly. The difference 
 4. The value of an existing contract is the difference between new and old premium times the value of 1 a year.
 5. Protection is only as good as the seller, and a buyer without a loan is making a bet.`,
       sym: R`s | Fair premium s | The yearly payment with which both sides are worth the same.`,
-      viz: { crCds: root => KT.tools.walk(root, 'The company fails in the third year', 'Your cash flows with protection for 10 million', [
+      viz: { crScale: root => Z.scale(root, { title: 'Look for the fair premium', note: 'Values today, per 100 of protection. PD 2% a year, 60% lost in a failure, three years.', names: ['Premiums', 'Damage'], max: 6, sens: 2, eps: .012, sliders: [['s', 'Premium a year', .1, 2.2, .001, .8, v => f(2)(v) + '%']], buttons: [['Find the balance', (s, show, go) => go({ s: 1.225 }, 800)]],
+        left: v => [['premiums', v.s * 2.718, C.water]], right: () => [['damage', 3.33, C.bad]],
+        out: v => { const d = v.s * 2.718 - 3.33; return `<span>${Math.abs(d) < .012 ? `<b style="color:${C.ok}">Level.</b> The fair premium is 1.22% a year.` : d > 0 ? 'Too dear: the seller of protection gets a present.' : 'Too cheap: nobody would sell protection at this price.'}</span>`; } }), crCds: root => KT.tools.walk(root, 'The company fails in the third year', 'Your cash flows with protection for 10 million', [
         ['Year 1', 'The company is alive. You pay the premium.', 'Premium, year 1', '−122,000'],
         ['Year 2', 'Still alive, another premium.', 'Premium, year 2', '−122,000'],
         ['Year 3: failure', 'You pay the part of the premium up to the day of the failure, here half a year.', 'Accrued premium', '−61,000'],
@@ -708,6 +925,13 @@ Premium of a CDS and spread of the bond must be equal :: Nearly. The difference 
 | 4 | −10 | −4 |
 
 **How much do you lose if the partner goes bankrupt in a year?** With a loan the answer would be simple. Here even the direction is uncertain.`,
+      like: R`You and a friend often lend each other money. On your list stands: *he owes me 12 for the concert, I owe him 9 for the dinner.* Then he goes bankrupt.
+
+If the administrator treats each line on its own, you must pay the 9 in full and may queue for the 12. If you had agreed "**only the total counts between us**", there is only a claim of 3. The same friend, the same debts, a quarter of the damage, because of one sentence that you both signed.
+
+Switch the sentence on and off. Then add a rule for collateral: *whatever is above a certain amount must be handed over in the evening.*
+
+<viz crTab>`,
       steps: R`### Step 1. One contract, two directions
 If contract 1 is worth +12 and the partner fails, you lose 12. If it is worth −10, *you* owe something, and you must still pay it to the administrator. You do not gain from the bankruptcy.
 $$\text{exposure}=\max(\text{value},\,0)$$
@@ -737,6 +961,19 @@ The average is used for *pricing*. For *limits* one asks: what is the amount tha
 ### Step 6. The shape over time
 <viz crExp>
 The hill of the interest rate swap has two causes. At first it rises, because rates have more and more time to move away. Then it falls, because fewer and fewer payments are left. With a currency swap the principal is exchanged at the end, so the second cause is missing.`,
+      map: R`| Among friends | Counterparty risk | Our number |
+|---|---|---|
+| "He owes me" | positive value | exposure |
+| "I owe him" | negative value | exposure zero, not minus |
+| Only the total counts | netting agreement | 5.75 becomes 2.75 |
+| Handing over a pledge every evening | variation margin | only the last days remain |
+| The worst evening in twenty | potential future exposure | 6 with netting |
+
+The sign $\max(\text{value},0)$ stands for a small injustice: **if he goes bankrupt, my claims shrink, but my debts do not.**
+
+**Why does a swap look like a hill?** Think of a dog on a long lead that you let go for a walk of ten years. At the beginning it is beside you. In the middle of the walk it can be far away. At the end it must be home again, since there are no more payments left. The largest distance is somewhere in the middle. With a currency swap the dog has to bring back a heavy ball at the end, the principal, and so it may still be far away on the last evening.
+
+> Where the picture stops being true: friends owe each other small amounts. Two large banks have thousands of contracts, and whether the sentence "only the total counts" really holds in court depends on the country. That is why banks pay for legal opinions about it.`,
       check: R`?? You have *sold* an option and received the premium. What is your exposure to the buyer?
 - The value of the option.
 + Zero.
@@ -766,7 +1003,9 @@ Netting works everywhere :: Only where the law recognises it. In some countries 
 3. Netting allows only the total to count, and it helps most when contracts move against each other.
 4. Collateral reduces exposure to the movement of the last few days, but it needs cash at once.
 5. Each product has its shape over time: a hill for interest rate swaps, a steady rise for currency swaps, zero for sold options.`,
-      viz: { crExp: root => KT.tools.curves(root, 'The silhouette of a contract', 'Expected exposure over a life of ten years, in percent of the notional (schematic)', { x: [0, 10, 'Years'], y: [0, 14, 'Expected exposure, %'], zero: false }, [
+      viz: { crTab: root => { const P = [[12, -9], [4, 2], [-3, 5], [-10, -4]]; Z.bars(root, { title: 'What do you lose if the partner fails?', note: 'Four equally likely cases, in millions.', max: 12, sliders: [['n', 'Only the total counts', 0, 1, 1, 0, v => v > .5 ? 'yes' : 'no'], ['k', 'Collateral above', 0, 12, 1, 12, v => v > 11.5 ? 'none' : f(0)(v)]],
+        rows: v => { const e = P.map(([a, b]) => { const x = v.n > .5 ? Math.max(a + b, 0) : Math.max(a, 0) + Math.max(b, 0); return v.k > 11.5 ? x : Math.min(x, v.k); }); return [...e.map((x, i) => [`Case ${i + 1}: values ${sg(0)(P[i][0])} and ${sg(0)(P[i][1])}`, x, f(0)(x), C.water]), ['Average: expected exposure', (e[0] + e[1] + e[2] + e[3]) / 4, f(2)((e[0] + e[1] + e[2] + e[3]) / 4), C.hot]]; },
+        out: v => `<span>${v.n > .5 ? 'One signature has more than halved the average.' : 'Without the sentence the −9 does not help you.'}</span>` }); }, crExp: root => KT.tools.curves(root, 'The silhouette of a contract', 'Expected exposure over a life of ten years, in percent of the notional (schematic)', { x: [0, 10, 'Years'], y: [0, 14, 'Expected exposure, %'], zero: false }, [
         ['Interest rate swap', t => 1.15 * sq(t) * (10 - t) / 6, 'A hill', 'First the uncertainty grows, then the remaining payments shrink. The top lies at about a third of the life.'],
         ['Currency swap', t => 4 * sq(t), 'A slope', 'The principal is still outstanding on the last day. So the exposure grows until the end, and it is several times larger.'],
         ['Swap with daily collateral', t => t < .1 || t > 9.9 ? .3 : .55 * (10 - t) / 10 + .15, 'A thin layer', 'Only the movement of a few days remains. This is why collateral has become the rule.']]) }
@@ -775,6 +1014,13 @@ Netting works everywhere :: Only where the law recognises it. In some countries 
       before: R`- Expected exposure over time: [exposure and its mitigation](@credit:exposure).
 - Probability of default and survival: [reduced-form models](@credit:intensity).`,
       ask: R`Two customers want the same three-year swap from your bank. The first is rock-solid. The second fails with a probability of **2% a year**. The expected exposure is **1.0, 1.5 and 0.8 million** in the three years, and in a failure 60% are lost. **How much less is the swap with the second customer worth to you?**`,
+      like: R`Two people want to **borrow your car** for three years and pay you for it. The first is as reliable as a clock. The second is nice, but once in fifty years such people vanish together with the car. You would lend to both, but you would ask the second one for a little more. How much more?
+
+You go through the years in your mind. *How much of my property would he have in this year? How likely is it that he vanishes in exactly this year? How much would I never see again?* Multiply, and add up the three years. This is the CVA. There is nothing more in the formula.
+
+<viz crCar>
+
+Then move the last slider. It asks: is he more likely to vanish exactly when the car is full of valuable things?`,
       steps: R`### Step 1. It is an expected loss, only spread over time
 For each year ask three questions: how much would the customer owe me then (exposure)? How likely is a failure in exactly this year? How much is lost? Then bring the answer to today.
 %% CVA year by year
@@ -804,6 +1050,21 @@ The customer calculates in the same way, about *you*. What is a loss to them is 
 
 ### Step 5. The rest of the family
 A contract without collateral must be financed (**FVA**), capital must be held for it (**KVA**), initial margin costs money (**MVA**). Together they are called **XVA**. The price of a long swap today is a riskless value plus a handful of such corrections.`,
+      map: R`| With the car | In the formula | Year 1 |
+|---|---|---|
+| What he has of yours in this year | expected exposure EE | 1.0 million |
+| He vanishes in exactly this year | PD of the year | 2.00% |
+| What you never see again | $1-R$ | 60% |
+| Money later is worth less | discount factor $D$ | 0.97 |
+| Product | one part of the CVA | 11,640 |
+
+**Wrong way and right way.** You lend your umbrella. If the borrower tends to disappear *when it rains*, you lose it just when you need it most: wrong-way risk. If he only ever disappears in sunshine, the loss hardly hurts: right-way risk. The formula multiplies as if rain and disappearing had nothing to do with each other.
+
+**The mirror (DVA).** Your friend looks at you in the same way. He thinks: "Perhaps *you* will vanish, then I need not give back what I owe." For you this counts as a gain. It is a strange kind of happiness: your debts become lighter because people trust you less.
+
+**XVA is the price list of a garage.** The car itself has a price. Then come the lines for insurance (CVA), petrol in advance (FVA), the parking space (KVA) and the deposit (MVA). Whoever compares only the price of the car is surprised by the bill.
+
+> Where the picture stops being true: you would notice a missing car. CVA moves every day without anybody vanishing. Two thirds of these losses in 2008 came from the mere fact that people were trusted *less*.`,
       check: R`?? The customer's credit spread doubles, everything else stays the same. What happens to the CVA?
 + It roughly doubles, and the bank reports a loss, although nobody has failed.
 - Nothing, as long as the customer pays.
@@ -833,7 +1094,9 @@ DVA is a real gain :: You could realise it only by failing, or by buying back yo
 3. It changes with the partner's credit spread and with the market, so it is itself a risk that must be managed.
 4. If exposure and probability rise together (wrong-way risk), the simple formula is far too low.
 5. DVA is the mirror image for one's own default, and funding, capital and margin add further corrections.`,
-      viz: { crCva: root => KT.tools.walk(root, 'From exposure to CVA', 'Three years, probability of default 2% a year', [
+      viz: { crCar: root => Z.bars(root, { title: 'What does an unreliable partner cost?', note: 'Three-year swap, 60% lost in a failure. In thousands.', max: 60, sliders: [['p', 'Fails, per year', 0, 6, .1, 2, v => f(1)(v) + '%'], ['w', 'Exposure in a failure', .5, 2.5, .1, 1, v => v > 1.05 ? f(1)(v) + '× wrong way' : v < .95 ? f(1)(v) + '× right way' : 'as usual']],
+        rows: v => { const q = v.p / 100, x = [1, 1.5, .8].map((e, i) => 1000 * e * v.w * q * (1 - q) ** i * .6 * [.97, .94, .91][i]), s = x[0] + x[1] + x[2]; return [...x.map((a, i) => [`Year ${i + 1}`, a, f(1)(a), C.water]), ['Together: the CVA', s, f(1)(s), C.hot]]; },
+        out: v => `<span>The swap is worth this much less than with a rock-solid partner.</span>${v.w > 1.05 ? '<span>Rain and disappearing come together: the simple formula would be too small.</span>' : ''}` }), crCva: root => KT.tools.walk(root, 'From exposure to CVA', 'Three years, probability of default 2% a year', [
         ['Year 1', 'The customer would owe you 1.0 million on average. In 2 of 100 cases it fails this year, and 60% are lost.', 'Year 1', '11,640', 70],
         ['Year 2', 'The exposure is highest here, at 1.5 million, so this year contributes most.', 'Year 2', '16,580', 100],
         ['Year 3', 'Few payments are left. The exposure is only 0.8 million.', 'Year 3', '8,390', 51],
@@ -843,6 +1106,13 @@ DVA is a real gain :: You could realise it only by failing, or by buying back yo
       before: R`- Credit spread and default: [credit risk from the ground up](@credit:basics).
 - The expected return on a share: riskless rate plus beta times the market premium.`,
       ask: R`Two breweries are equally good: same sales, same debts, same management. One works in a stable country, the other in a country whose government bonds pay **3%** more. **How much more return should you demand from the second one?** Is 3% right, or more, or less?`,
+      like: R`Take two seeds of the same **apple tree**. Plant one in good garden soil, the other on a slope where every few years the ground slides. The trees are twins. But would you pay the same for them?
+
+The company is the tree, the country is the soil. The soil can do something to the tree for which the tree is not to blame.
+
+And now comes the point of this lesson: what matters is not where the *trunk* stands, but **where the roots draw their water**. A tree in the garden with half of its roots under the slope needs a surcharge as well.
+
+<viz crTree>`,
       steps: R`### Step 1. What can the place do to a good company?
 The government fixes prices. The currency loses half of its value. Profits may no longer be sent abroad. A court decides for the minister's brother. None of this is in the balance sheet. This is **country risk**. A part of it is **sovereign risk**: that the state itself does not pay.
 
@@ -872,6 +1142,21 @@ You cannot auction off its palace. A state pays as long as *not* paying is more 
 - **In which currency?** Its own can be printed, dollars cannot.
 - Foreign exchange reserves, and how much is due soon.
 - Institutions and history. Japan lives with debts of about 250% of output, others have failed at 50%.`,
+      map: R`| In the garden | Country risk | Our number |
+|---|---|---|
+| Soil | country | spread of the state 3% |
+| Leaves move more than the trunk | shares fluctuate more than bonds | 24 against 16 |
+| Surcharge for the soil | country risk premium | $3\%\cdot\frac{24}{16}=4.5\%$ |
+| Part of the roots that lies there | share of sales | 100% or 40% |
+| Surcharge for this tree | exposure times premium | 4.5% or 1.8% |
+
+**Why multiply by 24/16?** The state's bonds and the shares stand in the same wind. The bonds are the trunk and sway by 16, the shares are the crown and sway by 24. Whoever sits in the crown wants one and a half times the pay for the same wind.
+
+**Why does a state pay at all?** It is like the guest who comes to the same pub every evening. Nobody can take the shirt off his back. But if he does not pay, he will not get anything more, and it is the only pub in the village. So he pays *as long as another evening is worth more to him than the bill*.
+
+**In its own currency or in dollars?** In the first case the guest may print his own beer vouchers. He will always "pay", but the vouchers may become worthless. In the second case he must bring something that he cannot print.
+
+> Where the picture stops being true: soil does not change overnight. An election, a coup or a sudden stop of foreign money can turn garden soil into a slope within a week.`,
       check: R`?? A state has debts of 60% of output, mostly in dollars, and few reserves. Another has 120%, all in its own currency. Which one is in greater danger of a formal default?
 + The first.
 - The second.
@@ -901,7 +1186,9 @@ Add the country premium *and* reduce the expected cash flows for the same danger
 3. Debt in foreign currency is more dangerous than debt in one's own.
 4. For shares one starts with the government spread and scales it up by the ratio of the volatilities.
 5. The surcharge should follow where a company earns its money, not where it is registered.`,
-      viz: { crLand: root => KT.tools.walk(root, 'From 10% to 14.5%', 'Return demanded for a brewery in the difficult country', [
+      viz: { crTree: root => Z.bars(root, { title: 'How much extra return for the soil?', note: 'Riskless rate 4%, beta 1.2, market premium 5%. Shares fluctuate 1.5 times as much as the bonds of the state.', max: 24, sliders: [['w', 'Sales in the difficult country', 0, 100, 5, 40, v => f(0)(v) + '%'], ['s', 'Spread of its bonds', 0, 9, .5, 3, v => f(1)(v) + '%']],
+        rows: v => { const c = 1.5 * v.s, x = v.w / 100 * c; return [['Return for the business itself', 10, '10.0%', C.water], ['Surcharge for a company fully in this country', c, f(1)(c) + '%', C.soft], ['Surcharge for this company', x, f(1)(x) + '%', C.bad], ['Required return', 10 + x, f(1)(10 + x) + '%', C.hot]]; },
+        out: v => `<span>${v.w < 3 ? 'No roots under the slope: no surcharge, wherever the headquarters are.' : 'The surcharge follows the roots, not the address.'}</span>` }), crLand: root => KT.tools.walk(root, 'From 10% to 14.5%', 'Return demanded for a brewery in the difficult country', [
         ['Riskless rate', 'What you get without any risk.', 'Riskless', '4.0%', 28],
         ['Business risk', 'Beta 1.2 times the premium of the world market of 5%.', '+ brewery', '10.0%', 69],
         ['The state', 'The surcharge on government bonds.', '+ government spread 3.0', '13.0%', 90],
@@ -911,6 +1198,14 @@ Add the country premium *and* reduce the expected cash flows for the same danger
       before: R`- PD, LGD and expected loss: [credit risk from the ground up](@credit:basics).
 - How a borrower is analysed: [analysing a borrower](@credit:analysis).`,
       ask: R`A bank grants a loan of **1 million** for five years. Three years later the money is lost. In the investigation nobody finds bad luck, but five small omissions. **At which points of its life can a loan be saved, and what must the bank set aside at each stage?**`,
+      like: R`Think of a loan as a **patient** and of the bank as a family doctor.
+
+- *Before the operation* the doctor asks: what is this for, is it necessary, and what do we do if it goes wrong? (Purpose, first and second way out.)
+- *The one who decides* is not the one who earns from the operation. (Separation of sales and risk.)
+- *After the operation* most of the life is still ahead: regular check-ups. Weight, pulse, blood pressure. (Monitoring.)
+- *The colour on the file*: green, yellow, red. Yellow does not mean ill. It means: come more often. (Stages 1, 2, 3.)
+
+Hardly any patient dies of something that nobody could have seen. The signs were there, and nobody had time to look.`,
       steps: R`### Step 1. Before the money flows
 - **Purpose**: "Working capital" may mean growth or a hole. Ask what the money is really for.
 - **First way out**: from which income will the loan be repaid? **Second way out**: what if this fails?
@@ -941,6 +1236,20 @@ The jump from stage 1 to stage 2 is the interesting one. The customer still pays
 
 ### Step 5. The great temptation
 A customer cannot pay. The bank grants a new loan with which the old one is paid. On paper everything is in order. This is called **evergreening**, and whole countries have lost a decade in this way. The loss does not disappear. It grows in the dark.`,
+      map: R`| At the doctor's | Loan | Our number |
+|---|---|---|
+| Healthy | stage 1: provision for one year | 9,000 |
+| Something is wrong, still on his feet | stage 2: for the whole remaining life | 54,000 |
+| In intensive care | stage 3 | 450,000 |
+| Price of the treatment | interest rate of 6.36% | cost, expected loss, work, capital |
+
+**Why does the provision jump sixfold at yellow, although the patient still walks?** With the healthy patient one asks: "What can happen before the next check-up?" With the yellow one: "What can happen in the rest of his life?" It is not the patient who has become six times as ill. The *question* has become longer.
+
+**Damp behind the wallpaper.** Evergreening is painting over a damp patch. In the evening the room looks as good as new. The water keeps running in the wall, and the next time not the wallpaper but the beam has to be replaced. Whoever paints knows it. Whoever only sees the room (the balance sheet) does not.
+
+**What does "the loan destroys value although it is repaid" mean?** You drive a friend to the airport for 5, but petrol, wear and your time cost 6.36. The friend pays honestly and on time, and you are still poorer.
+
+> Where the picture stops being true: a doctor wants the patient to get well. A bank may sometimes prefer to end the relationship early. For the customer who has only had one bad year this can be just the wrong moment.`,
       check: R`?? Which people should decide on a large loan?
 - The adviser who knows the customer best.
 + A committee whose pay does not depend on the volume of loans.

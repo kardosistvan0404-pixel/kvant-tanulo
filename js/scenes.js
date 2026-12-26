@@ -147,8 +147,15 @@
   const own = (o, v) => o.out ? o.out(v) : '';
   // csúszkák és sávok: rows(v) = [[felirat, érték, kiírás, szín]]; a leghosszabb sáv max (szám vagy a sorok legnagyobbika)
   S.bars = (root, o) => S.base(root, { ...o, draw(v, W) {
-    const R = o.rows(v), U = o.max || Math.max(...R.map(r => Math.abs(r[1])), 1e-9), lo = Math.min(0, ...R.map(r => r[1])) < 0 || o.signed, h = R.length * 46 + 10, x0 = lo ? W / 2 : 8, span = lo ? W / 2 - 12 : W - 16; let q = '';
-    R.forEach((r, i) => { const y = 8 + i * 46, w = clamp(Math.abs(r[1]) / U, 0, 1) * span, c = r[3] || C.water; q += T(8, y + 12, r[0], { a: 'start', c: C.ink }) + T(W - 8, y + 12, r[2], { a: 'end', b: 1, c }) + (lo ? '' : B(8, y + 19, W - 16, 14, C.card, .8, 4)) + B(r[1] < 0 ? x0 - w : x0, y + 19, w, 14, c, .85, 4) + (lo ? L(x0, y + 17, x0, y + 35, C.soft, 1.5) : ''); });
+    const R = o.rows(v), U = o.max || Math.max(...R.map(r => Math.abs(r[1])), 1e-9), lo = Math.min(0, ...R.map(r => r[1])) < 0 || o.signed, x0 = lo ? W / 2 : 8, span = lo ? W / 2 - 12 : W - 16; let q = '', y = 8;
+    R.forEach(r => {
+      const w = clamp(Math.abs(r[1]) / U, 0, 1) * span, c = r[3] || C.water, fit = (W - 34 - 7.6 * String(r[2]).length) / 6.9, L1 = [''];
+      // a hosszú felirat keskeny képernyőn két sorba törik, hogy ne érjen a számhoz
+      if (r[0].length > fit) r[0].split(' ').forEach(t => { const k = L1.length - 1; if ((L1[k] + ' ' + t).length > fit && k < 1) L1.push(t); else L1[k] = (L1[k] + ' ' + t).trim(); }); else L1[0] = r[0];
+      L1.forEach((t, k) => { q += T(8, y + 12 + 15 * k, t, { a: 'start' }); }); q += T(W - 8, y + 12, r[2], { a: 'end', b: 1, c }); y += 15 * (L1.length - 1);
+      q += (lo ? '' : B(8, y + 19, W - 16, 14, C.card, .8, 4)) + B(r[1] < 0 ? x0 - w : x0, y + 19, w, 14, c, .85, 4) + (lo ? L(x0, y + 17, x0, y + 35, C.soft, 1.5) : ''); y += 46;
+    });
+    const h = y + 2;
     return { svg: q, h, out: own(o, v) };
   } });
   // száz ember (vagy eset) színes csoportokban: groups(v) = [[felirat, darab, szín]]
