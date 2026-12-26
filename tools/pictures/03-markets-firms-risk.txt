@@ -106,8 +106,18 @@ Your watch shows ten past, the church clock five past. You believe that the chur
 @@ ev | Buying a house with the mortgage
 What does the whole house cost? What you pay to the owner, plus the mortgage that you **take over**, minus the money that is still in the drawer and will belong to you. Only this number can be compared with the rent, because the rent comes from the whole house and not only from the owner's part.
 
-@@ gordon | A tree that bears a little more each year
-Next year it gives $D_1$, and every year $g$ more. You want $r$ for waiting. The tree already gives you $g$ of it by growing, so the **fruit** need only bring $r-g$, and the price is $D_1/(r-g)$. If the two are close together, the price jumps at the slightest change, like a pencil standing on its tip.
+@@ gordon | Buying a fountain
+A share is like a fountain. It gives $D_1$ next year, say 10 litres of water (the dividend), and its flow grows by $g$ = 2% every year. Elsewhere your money would earn $r$ = 8% a year.
+
+How much is it worth? You buy it only if it earns as much in total as the investment at 8%. It earns in two ways:
+
+**1. The water** you take out each year. Measured against the price this is $D_1/P$.
+
+**2. The fountain itself becomes more valuable**, because it gives more water every year. This is $g$, so 2% a year.
+
+So 8% = water + 2% growth, and the water has to bring **6%**. If 10 litres are 6% of the price, the price is $10/0.06\approx167$ (also counted in litres). As a formula: $r=D_1/P+g$, and rearranged $P=D_1/(r-g)$.
+
+**Why subtract?** Growth already pays a part of the 8% you ask for. The water only has to earn the rest, $r-g$, and the smaller this rest is, the *dearer* the fountain. If $g$ comes close to $r$, growth pays almost everything, the water needs to earn almost nothing, and the price rises towards infinity. If $g\ge r$, the formula cannot be used.
 
 @@ pvgo | A café and a plan on the wall
 What would the café be worth if it stayed for ever as it is today? $E_1/r$. The rest of the price is paid for the **plan on the wall**: new branches that do not exist yet. If someone pays 80 for the café and 50 of it is for the plan, they should have a good look at the plan.
@@ -352,8 +362,8 @@ If you give it away now, it grows in the child's garden, and all the growth is n
 @@ exchange-option | The right to swap one toy for another
 You may build (pay $C$) and get the building ($V$), whenever it suits you. Both values change. What matters is not how much each one wobbles but **how much they wobble against each other**: if building costs always rise together with house prices ($\rho$ high), the right is worth little. That is the $\sigma$ under the root.
 
-@@ patent | A raffle ticket that may turn into a tree
-With probability $p$ the medicine is approved, and then money flows every year, growing by $g$, until the patent ends. First comes the ticket ($p$), then the ordinary tree $\frac{CF_1}{r-g}$. Do not mix the two up: **the chance of failure goes into $p$** and not once more into a higher interest rate, or you will punish the project twice.
+@@ patent | A raffle ticket that may turn into a fountain
+With probability $p$ the medicine is approved, and then money flows every year, growing by $g$, until the patent ends. First comes the ticket ($p$), then the growing fountain $\frac{CF_1}{r-g}$. Do not mix the two up: **the chance of failure goes into $p$** and not once more into a higher interest rate, or you will punish the project twice.
 
 @@ vol-target | Rowing with a calm and a wild sea
 On a calm sea you may hoist more sail, on a wild one less, so that the boat always **rocks about equally**. The denominator is how much one contract rocks on an ordinary day. The numerator is how much rocking you allow for this market. The signal then only decides the direction and how convinced you are.

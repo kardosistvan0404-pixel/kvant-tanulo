@@ -124,8 +124,18 @@ The first always hits the same spot, but too far to the left: **bias**. The seco
 @@ annuity | A fountain that you give back
 A fountain that gives $A$ every year for ever costs $A/r$. You only need it for $n$ years. So you buy the eternal fountain and at the same time **sell everything that flows after year $n$**. For this you get the price of a second eternal fountain, but only then, so it is worth less today. The difference between the two is the annuity.
 
-@@ growing-perp | A tree that bears a little more each year
-The tree gives $A$ next year, and every year $g$ more. Why divide by $r-g$? Because growth works against impatience: each year you want $r$ more for waiting, and the tree already gives you $g$ of it. Only the **rest** must be paid by a low price. If $g$ came near $r$, everybody would want the tree and it would have no price any more.
+@@ growing-perp | Buying a fountain
+A fountain gives $A$ of water next year, say 10 litres, and its flow grows by $g$ = 2% every year. Elsewhere your money would earn $r$ = 8% a year.
+
+How much is it worth? You buy it only if it earns as much in total as the investment at 8%. It earns in two ways:
+
+**1. The water** you take out each year. Measured against the price this is $A/P$.
+
+**2. The fountain itself becomes more valuable**, because it gives more water every year. This is $g$, so 2% a year.
+
+So 8% = water + 2% growth, and the water has to bring **6%**. If 10 litres are 6% of the price, the price is $10/0.06\approx167$ (also counted in litres). As a formula: $r=A/P+g$, and rearranged $P=A/(r-g)$.
+
+**Why subtract?** Growth already pays a part of the 8% you ask for. The water only has to earn the rest, $r-g$, and the smaller this rest is, the *dearer* the fountain. If $g$ comes close to $r$, growth pays almost everything, the water needs to earn almost nothing, and the price rises towards infinity. If $g\ge r$, the formula cannot be used.
 
 @@ fv-pv | A lift between the years
 Money in different years stands on different floors. Going up one year means multiplying by $(1+r)$, going down means dividing. Amounts can only be compared or added **when they stand on the same floor**. Present value takes everything down to today, future value takes everything up to the end. The order does not change, only the floor.

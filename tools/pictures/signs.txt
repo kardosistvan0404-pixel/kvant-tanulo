@@ -319,7 +319,8 @@ garch-forecast: σ=sig V=VL L=VL α=al β=be
 garch-lr: ω=om α=al β=be
 gbm-path: d=d12 K=strike
 geo-sum: λ=lamq
-gordon: A=tree D=divd
+@gprice = Price P | What the share costs today, that is all future dividends together.
+gordon: A=tree D=divd P=gprice
 greeks-taylor: Θ=theta ν=vega Γ=gamma
 harvest-now: x=xsec y=ymig
 hedge-bonds: B=Bs p=pz
@@ -426,7 +427,7 @@ adj-r2: q=qnew U=unr
 ar-acf: ϕ=phi
 r2-oos: R=Rj
 cem: a=aeq L=Lob
-@afirst = First payment A | What the tree gives in the first year. The later payments grow from here.
+@afirst = First payment A | What the fountain gives in the first year. The later payments grow from here.
 @qout = Number q | How many variables are left out at the same time (how many players leave the field).
 @uu = Unrestricted U | The model with all variables, before any of them is taken out.
 @kapv = Speed κ | How strongly volatility is pulled back to its usual level.
@@ -434,7 +435,8 @@ cem: a=aeq L=Lob
 @phij = Jump size weight ϕ | How strongly a sudden event moves the price.
 @Jj = Jump J | The sudden step when something unexpected happens.
 @bmat = Slope b | How strongly the capital grows with each extra year of maturity. Largest for good borrowers.
-growing-perp: A=afirst
+@fprice = Price P | What you pay today for the whole fountain, that is for all future payments together.
+growing-perp: A=afirst P=fprice
 f-joint: q=qout U=uu
 heston: κ=kapv δ=delv ϕ=phij J=Jj
 maturity-adj: b=bmat

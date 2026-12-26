@@ -71,7 +71,7 @@ An endless row of people stands there, each with a bucket $A$, each worth a litt
 You eat half a cake, then half of what is left, and so on without end. Do you eat an infinite amount? No, **exactly one cake**. Every step is the same fraction $q$ of the one before, and such a sum has an end: first term divided by $1-q$. This is why a share that pays for ever has a finite price.
 
 @@ implied-r | What does the price tell you about the buyers?
-You do not know how patient the buyers are. But you see what they pay for the tree and what it bears. So you turn the formula round: **fruit per price plus growth** is the return they must be content with. Or: how much growth have they already put into the price? If the answer is 9% for ever, they are dreaming.
+You do not know how patient the buyers are. But you see what they pay for the fountain and how much water it gives. So you turn the formula round: **water per price plus growth** ($D_1/P+g$) is the return they must be content with. Or: how much growth have they already put into the price? If the answer is 9% for ever, they are dreaming.
 
 @@ mr-line | A lower price for everybody
 To sell one more ticket you must lower the price a little, and then **for all the others too**. So one more ticket brings its price minus the discount that you have given to everyone else. That is why the line of marginal revenue falls twice as steeply as the demand curve.

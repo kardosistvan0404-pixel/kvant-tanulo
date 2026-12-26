@@ -20,7 +20,7 @@ code { font-size: .92em; background: var(--surface-2); padding: 1px 5px; border-
 .calc-f { overflow-x: auto; padding: 2px 0; }
 .calc-f .katex-display { margin: 4px 0; text-align: left; }
 .calc-f .katex-display > .katex { text-align: left; }
-.assume p { background: var(--surface-1); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 10px 14px; margin: 8px 0; }
+.assume p:not(.pic-b p) { background: var(--surface-1); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 10px 14px; margin: 8px 0; }
 .tile.t3 { border-top: 4px solid var(--series-3); } .tile.t3 svg { color: var(--series-3); }
 .sec h3 { margin: 22px 0 8px; font-size: 1.08em; }
 /* kötvény pénzáramlás-sávok (oszlopok: tőke + kamat egymásra rakva, alul az év) */

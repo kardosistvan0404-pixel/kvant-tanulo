@@ -178,7 +178,7 @@ The last line is the general rule, and it has a name: **cash flow additivity**. 
 -\frac{A}{r}\cdot\frac{1}{(1+r)^n} || You give the fountain back after $n$ years. For this you get its price back, but only then, so less today.
 =A\cdot\frac{1-(1+r)^{-n}}{r} || What you really pay for the years in between.
 %%
-**The growing perpetuity** is a fountain that gives a little more every year. It costs $A/(r-g)$. If $g$ came close to $r$, nobody could pay for it any more: the fountain would grow as fast as money can.
+**The growing perpetuity** is a fountain that gives a little more every year. It costs $A/(r-g)$. You ask for $r$, and growth already pays $g$ of it, so the water only has to earn the rest, $r-g$. If $g$ comes close to $r$, this rest becomes tiny and the price rises towards infinity.
 
 > Where the picture stops being true: snow sticks on every slope. Interest after inflation was close to zero or below it for years, and then the longest slope helps little.`,
       check: R`?? A foundation wants to give away 50,000 a year for ever. It earns 4% after inflation. How much capital does it need?
