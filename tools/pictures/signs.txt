@@ -454,3 +454,5 @@ mc-mean: g=gfun
 double-spend: z=zbl p=phon q=qatt
 diminishing-loss: d=ded
 margin-exposure: τ=taug
+@amr = Speed of return a | What share of the distance to the average is made up in one step.
+corr-meanrev: a=amr

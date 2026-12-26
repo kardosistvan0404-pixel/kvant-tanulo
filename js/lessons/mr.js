@@ -1,6 +1,7 @@
 /* Vezetett leckék a piaci kockázat moduljai köré (mezők leírása: js/theory.js eleje). */
 (() => {
   const R = String.raw, E = Math.exp, sq = Math.sqrt, max = Math.max, ph = x => E(-x * x / 2) / 2.506628;
+  const Z = KT.scenes, C = Z.C, f = Z.f, sg = Z.sg; // mozgatható hasonlatok (js/scenes.js)
   KT.lessons('mr', {
     measures: {
       before: R`- Average and **standard deviation** (volatility): the typical distance from the average.
@@ -113,6 +114,15 @@ The root-of-time rule always holds :: Only with independent days of equal volati
     methods: {
       before: R`- What VaR and ES mean: [measuring risk](@mr:measures).`,
       ask: R`You hold shares for **10 million**. Your boss wants to know the one-day VaR at 99%. Three colleagues calculate: **280,000**, **390,000** and **345,000**. All three have worked without a mistake. **What have they done differently, and which number do you hand in?**`,
+      like: R`**How high will the river rise tomorrow?** You ask three people in the village.
+
+- The **engineer** has a formula. He measures how much the water usually swings, multiplies by 2.33 and is finished before you have sat down.
+- The **old lady** has kept a diary for 500 days. She turns to the worst pages and puts her finger on the sixth.
+- The **computer man** has built a small model river in his cellar. He lets it rain a hundred thousand times and counts.
+
+They all look for the same line on the wall: the one that the water crosses on one day in a hundred. If their answers differ, this is not a quarrel. It is **information**. Turn up the storms and watch who notices it:
+
+<viz mrThree>`,
       steps: R`All three look for the same thing: the point at which the worst 1% begins. They differ only in where they get the distribution from.
 
 ### Step 1. The first colleague: a formula
@@ -144,6 +154,16 @@ The second colleague's number stands on a few days. If one of them had been diff
 
 ### Step 6. Which one do you hand in?
 Look at the portfolio: straight-line positions and short periods: formula. A mixed portfolio with a good history: diary. Options and long periods: simulation. And always look at the **difference**. Here it says: *the tails are thicker than a bell curve*. This is the most valuable information of the whole exercise. Hand in 390,000 and mention the reason.`,
+      map: R`| At the river | Method | Our number |
+|---|---|---|
+| Engineer: usual swing times 2.33 | parametric VaR | 280,000 |
+| Diary, sixth-worst page | historical simulation | 390,000 |
+| Model river in the cellar | Monte Carlo | 345,000 |
+| Finger between two pages | uncertainty of the estimate | ± 40,000 |
+
+**Why the sixth page?** The line should be crossed on 1% of 500 days, that is on five days. So five pages must lie *above* the finger, and the sixth is the line itself.
+
+> Where the picture stops being true: a river does not change its bed because the villagers read the same diary. In a market, everybody who uses the same method sells at the same moment.`,
       check: R`?? The last 500 days were unusually calm. What does historical simulation say?
 - Too high a risk.
 + Too low a risk.
@@ -176,7 +196,9 @@ Three different numbers mean that somebody has made a mistake :: They are three 
 3. Historical simulation applies past days to today's portfolio: easy to understand, but bound to what has happened.
 4. Monte Carlo draws many days from a model: flexible, but only as good as the model.
 5. Every VaR has an uncertainty, and comparing two methods often says more than any single number.`,
-      viz: { mrMeth: root => KT.tools.walk(root, 'Three numbers for one portfolio', 'One-day VaR at 99%, 10 million in shares', [
+      viz: { mrThree: root => Z.bars(root, { title: 'Three opinions about the same river', note: 'Portfolio of 10 million, daily volatility 1.2%, line for the worst day in a hundred.', max: 700, sliders: [['t', 'How wild are the extreme days?', 1, 2, .05, 1.39, v => v < 1.03 ? 'like the bell curve' : f(2)(v) + ' × the bell curve'], ['o', 'Options sold (acceleration)', 0, 100, 5, 0, f(0)]],
+        rows: v => { const g = m => v.o / 100 * 14 * m * m, a = 2.8, h = 2.8 * v.t, m = 2.8 * (1 + (v.t - 1) * .59); return [['The engineer: formula', a * 100, f(0)(a * 100) + ' thousand', C.water], ['The old lady: diary', h * 100 + g(h), f(0)(h * 100 + g(h)) + ' thousand', C.hot], ['The computer man: simulation', m * 100 + g(m), f(0)(m * 100 + g(m)) + ' thousand', C.ok]]; },
+        out: v => `<span>${v.o > 0 ? 'The engineer calculates in straight lines and <b>does not see the options at all</b>.' : v.t > 1.1 ? 'The diary contains storms that the formula considers impossible. The gap is the message.' : 'If the world followed the bell curve, all three would agree.'}</span>` }), mrMeth: root => KT.tools.walk(root, 'Three numbers for one portfolio', 'One-day VaR at 99%, 10 million in shares', [
         ['The formula', 'Bell curve with a volatility of 1.2%.', 'Parametric', '280,000', 72],
         ['The machine', 'Model with fat tails, 100,000 simulated days.', 'Monte Carlo', '345,000', 88],
         ['The diary', 'The sixth worst of the last 500 days.', 'Historical', '390,000', 100],
@@ -194,6 +216,15 @@ Three different numbers mean that somebody has made a mistake :: They are three 
 | 1.8% | 100 days |
 
 Plain historical simulation treats all days alike and says **2.2%**. But the last weeks were clearly wilder than the months before. **How can the past be used without pretending that every day of it is equally relevant?**`,
+      like: R`**What do you wear tomorrow?** You look at the weather of the last 250 days. But a cold day from last winter tells you less than yesterday. There are two ways to deal with it.
+
+**The fading ink.** Every day the writing in the diary becomes 2% paler. Yesterday's entry is easy to read, last winter's hardly at all. Nothing is torn out, it only fades.
+
+**The translator.** Last winter somebody wrote "a strong wind". But that was in a calm month. In today's stormy month the same person would have written "hurricane". So each old entry is first translated into *today's* weather.
+
+Move the sliders. Which of the four bad days carries most, and where does the line fall?
+
+<viz mrInk>`,
       steps: R`### Step 1. The plain method
 Each day has the weight $1/250=0.4\%$. Add the weights from the worst day on: 0.4, 0.8, 1.2. With the third day 1% has been passed: 2.2%.
 
@@ -224,6 +255,18 @@ Use a trick. Put the 250 days into a bag, draw 250 with replacement, calculate t
 
 ### Step 5. What no weighting can do
 A long history contains old worlds, a short one contains no crisis. If the coming danger has never occurred in the data, no weighting will find it. For this one needs stress tests.`,
+      map: R`| In the diary | Method | Our number |
+|---|---|---|
+| All pages equally readable | plain historical simulation | 2.2% |
+| Ink fades by 2% a day | age weighting, 0.98 | 2.5% |
+| Translate old wind into today's weather | volatility weighting, $3.0\cdot1.8$ | 5.4% on top |
+| Shuffle the pages and read again | bootstrap | 1.9 to 2.9% |
+
+**The ghost.** In the plain diary a page is torn out after exactly 250 days. On that morning the risk falls, although outside *nothing has happened*. With fading ink there are no ghosts.
+
+**The bag.** Bootstrap means: you put all pages into a bag, draw one, copy it, put it back, 250 times. Some pages appear twice, some not at all. If the result is different each time, your diary was thinner than you thought.
+
+> Where the picture stops being true: whichever ink you use, a storm that nobody has ever written down is not in the book.`,
       check: R`?? A crash happens tomorrow. Which method reacts most strongly the day after?
 - The plain one.
 + Volatility weighting.
@@ -254,12 +297,21 @@ The bootstrap creates new information :: It only shows how much the result depen
 3. Volatility weighting scales each past return to today's volatility, and can give losses that have never been seen.
 4. The bootstrap draws from the data again and again to show how uncertain the result is.
 5. No weighting can find a danger that is not in the data.`,
-      viz: { mrWt: root => { const D = [[3, 5.4], [2.5, 2.6], [2.2, 2.4], [1.8, 3.1]], L = ['200 days ago', '5 days ago', '20 days ago', '100 days ago'], show = (i, box) => { box.innerHTML = `<div class="ls-walk">${L.map((l, k) => { const v = i === 0 ? D[k][0] : i === 1 ? [.04, 1.86, 1.37, .27][k] : D[k][1]; return `<div class="${(i === 0 && k === 2) || (i === 1 && k === 1) || (i === 2 && k === 0) ? 'on' : ''}"><span>${l}</span><i style="width:${v / (i === 1 ? 1.86 : 5.4) * 100}%"></i><b>${v.toFixed(i === 1 ? 2 : 1)}%</b></div>`; }).join('')}</div>`; }; KT.tools.stepper(root, 'The same four days, looked at in three ways', 'The highlighted day is the one that matters', [['The losses as they were', 'Plain method: count down to the third worst day, 2.2%.'], ['The weights by age', 'Now the numbers are weights, not losses. The day five days ago has almost all the weight that matters.'], ['The losses in today’s weather', 'Each loss is divided by the volatility of its time and multiplied by today’s. The old calm-weather crash becomes the most important day.']], show); } }
+      viz: { mrInk: root => (() => { const D = [[3, 200, 1], [2.5, 5, 1.7], [2.2, 20, 1.65], [1.8, 100, 1.05]]; Z.bars(root, { title: 'The four worst pages of the diary', note: 'The length is the weight of the page in percent. You add up from the worst day until 1% is reached: there is the VaR.', max: 3, sliders: [['l', 'Ink that is left after each day', .96, 1, .002, .98, v => f(1)(v * 100) + '%']],
+        rows: v => { const w = a => v.l > .9999 ? .4 : 100 * (1 - v.l) * v.l ** (a - 1) / (1 - v.l ** 250); let s = 0, hit = false; return D.map(d => { const x = w(d[1]); s += x; const h = !hit && s >= 1 - 1e-9; if (h) hit = true; return ['Loss ' + f(1)(d[0]) + '%, ' + d[1] + ' days ago', x, f(2)(x) + '%', h ? C.bad : C.water]; }); },
+        out: v => { const w = a => v.l > .9999 ? .4 : 100 * (1 - v.l) * v.l ** (a - 1) / (1 - v.l ** 250); let s = 0, r = null; D.forEach(d => { s += w(d[1]); if (r === null && s >= 1 - 1e-9) r = d[0]; }); return `<span>${r === null ? 'These four pages together do not reach 1%: the line lies below 1.8%.' : `The line falls on the loss of <b>${f(1)(r)}%</b> (pink).`}</span>`; } }); })(), mrWt: root => { const D = [[3, 5.4], [2.5, 2.6], [2.2, 2.4], [1.8, 3.1]], L = ['200 days ago', '5 days ago', '20 days ago', '100 days ago'], show = (i, box) => { box.innerHTML = `<div class="ls-walk">${L.map((l, k) => { const v = i === 0 ? D[k][0] : i === 1 ? [.04, 1.86, 1.37, .27][k] : D[k][1]; return `<div class="${(i === 0 && k === 2) || (i === 1 && k === 1) || (i === 2 && k === 0) ? 'on' : ''}"><span>${l}</span><i style="width:${v / (i === 1 ? 1.86 : 5.4) * 100}%"></i><b>${v.toFixed(i === 1 ? 2 : 1)}%</b></div>`; }).join('')}</div>`; }; KT.tools.stepper(root, 'The same four days, looked at in three ways', 'The highlighted day is the one that matters', [['The losses as they were', 'Plain method: count down to the third worst day, 2.2%.'], ['The weights by age', 'Now the numbers are weights, not losses. The day five days ago has almost all the weight that matters.'], ['The losses in today’s weather', 'Each loss is divided by the volatility of its time and multiplied by today’s. The old calm-weather crash becomes the most important day.']], show); } }
     },
     evt: {
       before: R`- VaR and expected shortfall: [measuring risk](@mr:measures).
 - Raising a number to a negative power: $0.05^{-0.3}$ means 1 divided by $0.05^{0.3}$.`,
       ask: R`You have **1,000 days** of data. On 20 of them the loss was larger than 3%. Your boss asks for the loss that is exceeded only on **one day in 1,000**, and next for one in 10,000. **There are practically no data about that. Can one say anything at all?**`,
+      like: R`**How high must a door be?** You have measured 1,000 visitors. You could describe all of them, but children and people of average height do not hit their heads. Only the tall ones matter. So you send away everybody under 1.90 m and look only at those who remain: *by how much are they above it?*
+
+Now comes the surprising thing. In every country in the world these leftovers fall away in **one of only a few ways**. Either it ends soon (nobody is taller than 2.60 m), or it goes on evenly, or it never really ends. With body height it ends. With losses it does not end, and that is the whole trouble.
+
+How slowly the edge fades is a single number, $\xi$. Turn it and look at the visitors who come once in 1,000 and once in 10,000 days:
+
+<viz mrDoor>`,
       steps: R`### Step 1. The problem of dykes
 The Dutch had the same question after the flood of 1953: how high must a dyke be that holds for a thousand years, if you have only a hundred years of measurements? The answer rests on a surprising law: **whatever a distribution looks like as a whole, its far edge always has one of only a few shapes.** So study the edge and forget the rest.
 
@@ -294,6 +346,17 @@ Too low: then you are not at the edge, and the law does not hold. Too high: then
 
 ### Step 6. What do you tell the boss?
 "One day in 1,000: about 7%, perhaps 5, perhaps 10. One in 10,000: I can calculate a number, but do not build anything on its second digit." EVT is not a crystal ball. It is an orderly way of saying: *it can get worse than anything we have seen, and roughly this much worse.*`,
+      map: R`| At the door | Extreme value theory | Our number |
+|---|---|---|
+| 1.90 m: only the tall ones stay | threshold $u$ | 3% |
+| How far they usually stick out | $\beta$ | 0.8% |
+| How slowly it ends | $\xi$ | 0.3 |
+| The visitor of a thousand days | VaR 99.9% | 6.9% |
+| Average of those who are even taller | ES | 9.7% |
+
+**Where should the bar hang?** Too low, and ordinary people get into the group, who say nothing about giants. Too high, and three people remain from whom you want to learn everything. So you try several heights and look whether $\xi$ stays the same.
+
+> Where the picture stops being true: tomorrow's visitors come from the same people. Tomorrow's losses may come from a market that did not exist yesterday.`,
       check: R`?? Which statement about the tail index is right?
 - The larger ξ, the safer.
 + The larger ξ, the slower large losses become rare.
@@ -327,7 +390,9 @@ The law holds for the whole distribution :: Only beyond a high threshold.`,
       sym: R`u | Threshold u | From this loss on we speak of the edge. Here 3%.
 \beta | Scale β | The typical size by which the threshold is exceeded.
 \xi | Tail index ξ | How slowly the edge fades. Zero is thin, 0.3 is typical for shares.`,
-      viz: { mrTail: root => { const g = (x, b) => b === 0 ? 3 + .8 * Math.log(1 / x) : 3 + .8 / b * (x ** -b - 1); KT.tools.curves(root, 'How large is the loss that is exceeded only once in … days?', 'Threshold 3%, exceeded every 50 days', { x: [1.7, 4, 'Days: 50 (1.7), 100 (2), 1,000 (3), 10,000 (4), as powers of ten'], y: [0, 24, 'Loss, %'], zero: false, fx: v => v.toFixed(1) }, [
+      viz: { mrDoor: root => (() => { const q = (x, p) => 3 + (x < .005 ? .8 * Math.log(.02 / p) : .8 / x * ((p / .02) ** -x - 1)); Z.bars(root, { title: 'How tall can the visitors get?', note: 'Threshold 3%, exceeded on 20 of 1,000 days, typical excess 0.8%.', max: 26, sliders: [['x', 'ξ: how slowly the edge fades', 0, .5, .01, .3, f(2)]],
+        rows: v => [['Threshold: 20 days in 1,000', 3, '3.0%', C.soft], ['One day in 1,000', q(v.x, .001), f(1)(q(v.x, .001)) + '%', C.water], ['One day in 10,000', q(v.x, .0001), f(1)(q(v.x, .0001)) + '%', C.bad]],
+        out: v => `<span>Ten times rarer means here: <b>${f(1)(q(v.x, .0001) / q(v.x, .001))} times</b> as large. ${v.x < .1 ? 'This is a tame world.' : v.x > .4 ? 'Here a single day can cost more than years of ordinary days together.' : ''}</span>` }); })(), mrTail: root => { const g = (x, b) => b === 0 ? 3 + .8 * Math.log(1 / x) : 3 + .8 / b * (x ** -b - 1); KT.tools.curves(root, 'How large is the loss that is exceeded only once in … days?', 'Threshold 3%, exceeded every 50 days', { x: [1.7, 4, 'Days: 50 (1.7), 100 (2), 1,000 (3), 10,000 (4), as powers of ten'], y: [0, 24, 'Loss, %'], zero: false, fx: v => v.toFixed(1) }, [
         ['Bell curve, volatility 1.2%', p => { const q = 10 ** -p; const t = sq(-2 * Math.log(q)); return 1.2 * (t - (2.30753 + .27061 * t) / (1 + .99229 * t + .04481 * t * t)); }, 'The bell curve', 'Even the worst day in 10,000 brings only 4.5%. History has seen far more.'],
         ['Tail index 0', p => g(10 ** -p / .02, 0), 'An edge that fades quickly', 'The line rises evenly: each step to a ten times rarer day adds the same amount.'],
         ['Tail index 0.3', p => g(10 ** -p / .02, .3), 'A typical share', 'Each step adds more than the one before.'],
@@ -336,6 +401,13 @@ The law holds for the whole distribution :: Only beyond a high threshold.`,
     backtest: {
       before: R`- What VaR says: [measuring risk](@mr:measures).`,
       ask: R`A bank claims that its one-day VaR at 99% is right. In the last **250 days** the loss was larger than the VaR on **7 days**. **Is the model wrong, or has the bank been unlucky?**`,
+      like: R`**Is the coin false?** A friend claims that his coin is honest. You toss it ten times and get seven heads. Is he a cheat? Honest coins do such a thing in every sixth evening. With seventy heads out of a hundred you would no longer believe him.
+
+A judge has the same problem. There are **two mistakes**: to punish an innocent person, and to let a guilty one go. If he becomes stricter, he makes fewer of the second kind and more of the first. Only *more evidence* makes both smaller.
+
+The accused is the bank's model. Set how bad it really is and how many exceptions you forgive:
+
+<viz mrJudge>`,
       steps: R`### Step 1. How many would be normal?
 $1\%\cdot250=2.5$ days. Seven is almost three times as many. Suspicious, but chance can do a lot.
 
@@ -365,6 +437,17 @@ If the 7 days are scattered over the year, the level is perhaps a little too low
 
 ### Step 6. And now?
 Do not repair the model at once. Ask: bad luck, a new kind of market, a missing risk, wrong data? And compare with the right result: what would yesterday evening's portfolio have earned *without* today's trades and fees? Only this result tests the model.`,
+      map: R`| In court | Backtest | Our number |
+|---|---|---|
+| "How often do honest people do this?" | probability of 7 or more | 1.4% |
+| Two stories, which one fits better? | Kupiec test, $LR$ | 5.5 against 3.84 |
+| Convicting an innocent person | type I error | 5% |
+| Letting a guilty one go | type II error | 13% for a 3% model |
+| Were all the thefts in one week? | Christoffersen test | exceptions in clusters |
+
+**The doorman.** Seven people slip past the doorman in a year. If they are spread over the year, he is a little inattentive. If all seven came on the same evening, he had fallen asleep. The number is the same, the diagnosis is not.
+
+> Where the picture stops being true: a coin is always the same coin. The bank's portfolio is a different one every day, so today's exceptions judge many models at once.`,
       check: R`?? A model has no exception at all in 250 days. What do you think?
 - Perfect.
 + Possible with a probability of 8%, but perhaps the VaR is far too high, which costs capital and says little.
@@ -396,12 +479,21 @@ More confidence, better test :: At 99.9% one expects one exception in four years
 3. The Kupiec test asks whether the number is right, the Christoffersen test whether the exceptions are independent.
 4. With one year of data some good models are rejected and some bad ones pass.
 5. After an exception one looks for the reason: chance, a changed market, a missing risk or wrong data.`,
-      viz: { mrLight: root => { const P = p => { const o = []; let c = 1; for (let k = 0; k <= 14; k++) { o.push(c * p ** k * (1 - p) ** (250 - k) * 100); c = c * (250 - k) / (k + 1); } return o; }, A = P(.01), B = P(.03); KT.tools.stepper(root, 'How many exceptions in 250 days?', 'Probability in percent for each number', [['A correct model (1%)', 'Two or three are most likely. But five or six happen too.'], ['A bad model (3%)', 'Here seven or eight are most likely. But the two pictures overlap: between 4 and 7 you cannot be sure.'], ['The traffic light', 'Green up to 4, yellow from 5 to 9, red from 10. The borders accept that some good ones are stopped and some bad ones pass.']], (i, box) => { const D = i === 1 ? B : A; box.innerHTML = `<div style="display:flex;align-items:flex-end;gap:4px;height:190px;padding:0 4px">${D.slice(0, 13).map((v, k) => `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;min-width:0"><i style="display:block;width:100%;height:${v / 27 * 150}px;border-radius:4px 4px 0 0;background:${i === 2 ? (k < 5 ? 'var(--series-3)' : k < 10 ? 'var(--neon-amber)' : 'var(--series-2)') : i === 1 ? 'var(--series-2)' : 'var(--series-1)'}"></i><span>${k}</span></div>`).join('')}</div>`; }); } }
+      viz: { mrJudge: root => (() => { const pb = (n, p, k) => { let c = (1 - p) ** n, s = c; for (let i = 1; i <= k; i++) { c *= (n - i + 1) / i * p / (1 - p); s += c; } return Math.min(1, s); }; Z.bars(root, { title: 'Two mistakes of the judge', note: 'An honest model is exceeded on 1% of the days.', max: 100, sliders: [['k', 'Exceptions that are still forgiven', 0, 15, 1, 5, f(0)], ['p', 'The guilty model is exceeded on', 1.5, 5, .1, 3, v => f(1)(v) + '% of days'], ['n', 'Days of evidence', 250, 1000, 250, 250, f(0)]],
+        rows: v => { const a = 100 * (1 - pb(v.n, .01, v.k)), b = 100 * pb(v.n, v.p / 100, v.k); return [['Innocent, but convicted', a, f(1)(a) + '%', C.hot], ['Guilty, but let go', b, f(1)(b) + '%', C.bad]]; },
+        out: v => `<span>${v.n > 250 ? 'With more days you must also forgive more exceptions: look for the number at which both bars become short.' : 'With 250 days one of the two bars is always long. Now add evidence.'}</span>` }); })(), mrLight: root => { const P = p => { const o = []; let c = 1; for (let k = 0; k <= 14; k++) { o.push(c * p ** k * (1 - p) ** (250 - k) * 100); c = c * (250 - k) / (k + 1); } return o; }, A = P(.01), B = P(.03); KT.tools.stepper(root, 'How many exceptions in 250 days?', 'Probability in percent for each number', [['A correct model (1%)', 'Two or three are most likely. But five or six happen too.'], ['A bad model (3%)', 'Here seven or eight are most likely. But the two pictures overlap: between 4 and 7 you cannot be sure.'], ['The traffic light', 'Green up to 4, yellow from 5 to 9, red from 10. The borders accept that some good ones are stopped and some bad ones pass.']], (i, box) => { const D = i === 1 ? B : A; box.innerHTML = `<div style="display:flex;align-items:flex-end;gap:4px;height:190px;padding:0 4px">${D.slice(0, 13).map((v, k) => `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;min-width:0"><i style="display:block;width:100%;height:${v / 27 * 150}px;border-radius:4px 4px 0 0;background:${i === 2 ? (k < 5 ? 'var(--series-3)' : k < 10 ? 'var(--neon-amber)' : 'var(--series-2)') : i === 1 ? 'var(--series-2)' : 'var(--series-1)'}"></i><span>${k}</span></div>`).join('')}</div>`; }); } }
     },
     mapping: {
       before: R`- VaR with volatilities and correlations: [three ways to calculate VaR](@mr:methods).
 - Present value of a bond: each payment is discounted with the rate for its date.`,
       ask: R`You own a two-year bond with a coupon of 6%, issued last month. **Its price has no history. How do you nevertheless calculate its VaR?** You know the one-year rate (4%), the two-year rate (5%), and how strongly one-year and two-year money fluctuates.`,
+      like: R`**What does a fruit salad cost tomorrow?** Nobody keeps a price history for *your* fruit salad. But everybody knows the prices of apples, bananas and grapes of the last ten years. So you take the salad apart: so many grams of this, so many of that. The risk of the salad is the risk of its fruit.
+
+A bond, a swap, an option: all of them are salads. The few fruits from which everything is made are called **risk factors**.
+
+How finely do you cut? You can say "it is all apple" (principal method), "on average pear" (duration), or weigh every piece. Choose a bond and compare:
+
+<viz mrSalad>`,
       steps: R`### Step 1. Take it apart
 A bond is a bundle of single payments. Each single payment is a simple thing with a long history: money that is due in one or in two years.
 %% The parts today
@@ -434,6 +526,16 @@ With this short bond the difference is small. With a 20-year bond with high coup
 
 ### Step 5. What gets lost
 You have bought the *old* ten-year government bond and sold the *new* one, because the old one is a bit cheaper. Mapping puts both at the same point, "ten years". The two amounts cancel: **risk zero**. But the difference between them was exactly your bet. So the rule is: mapping must be as fine as the strategy that it is to measure.`,
+      map: R`| In the kitchen | Risk management | Our number |
+|---|---|---|
+| Fruit salad without a price history | the bond | 101.92 |
+| Fruit with a long price history | risk factors | one-year and two-year money |
+| Weighing the pieces | mapping | 5.77 and 96.15 |
+| Risk of the whole bowl | VaR with correlation 0.9 | 0.988 |
+
+**What gets lost when you cut.** Somebody bets that *red* apples will become dearer than *green* ones: he buys red and sells green. In your table there is only "apple". Bought and sold cancel, and you write down: risk zero. Mapping must know the difference on which somebody has bet.
+
+> Where the picture stops being true: apples do not change their share of the salad when their price rises. In an option the shares change all the time, and you have to weigh again.`,
       check: R`?? How do you map a forward purchase of dollars in six months against forints?
 - As a dollar position only.
 + As a claim in six-month dollar money and a debt in six-month forint money.
@@ -463,7 +565,9 @@ What lies on the same point is hedged :: Only as far as this point describes bot
 3. Forwards, swaps and options can be taken apart in the same way.
 4. The rougher the mapping, the simpler the calculation and the more is lost.
 5. Differences between positions at the same point disappear, so strategies that live from them need finer factors.`,
-      viz: { mrMap: root => KT.tools.walk(root, 'What is inside?', 'Positions, taken apart into simple factors', [
+      viz: { mrSalad: root => (() => { const vol = t => 1.05 * t ** .93 * .5, V = (n, c) => { const y = t => .035 + .015 * Math.min(1, t / 10), P = Array.from({ length: n }, (_, i) => [i + 1, (c + (i === n - 1 ? 100 : 0)) / (1 + y(i + 1)) ** (i + 1)]), tot = P.reduce((a, p) => a + p[1], 0), D = P.reduce((a, p) => a + p[0] * p[1], 0) / tot; return [tot * vol(n) / 100, tot * vol(D) / 100, P.reduce((a, p) => a + p[1] * vol(p[0]) / 100, 0), D]; }; Z.bars(root, { title: 'Three ways to cut the salad', note: 'VaR of a bond in units per 100, with a simplified table of how strongly money of each maturity fluctuates.', sliders: [['n', 'Years to maturity', 2, 30, 1, 20, f(0)], ['c', 'Coupon', 0, 12, 1, 6, v => f(0)(v) + '%']],
+        rows: v => { const r = V(Math.round(v.n), v.c); return [['"All apple": everything at the end', r[0], f(2)(r[0]), C.bad], ['"On average pear": duration', r[1], f(2)(r[1]), C.hot], ['Every piece weighed: cash flows', r[2], f(2)(r[2]), C.ok]]; },
+        out: v => { const r = V(Math.round(v.n), v.c); return `<span>The rough method exaggerates by <b>${f(0)(100 * (r[0] / r[2] - 1))}%</b>. The money comes back after ${f(1)(r[3])} years on average, not after ${f(0)(v.n)}.</span>`; } }); })(), mrMap: root => KT.tools.walk(root, 'What is inside?', 'Positions, taken apart into simple factors', [
         ['A corporate bond in dollars', 'Seen from Budapest it reacts to three things, and in addition to news about this one company.', 'Dollar bond of a company', 'dollar rates + credit spread + exchange rate'],
         ['A currency forward', 'You receive dollars and pay forints, both later.', 'Forward purchase of dollars', 'dollar money − forint money'],
         ['A swap in which you receive fixed', 'As if you owned a fixed bond, financed with a floating loan.', 'Interest rate swap', 'fixed bond − floating bond'],
@@ -473,6 +577,15 @@ What lies on the same point is hedged :: Only as far as this point describes bot
     decomp: {
       before: R`- VaR of two positions with correlation: [three ways to calculate VaR](@mr:methods).`,
       ask: R`Two departments. **A** holds 6 million with a volatility of 2%, **B** 2 million with 5%, correlation 0.1. Alone, A has a VaR of **198,000** and B **165,000**. Together it is not 363,000 but **270,000**. The boss asks: **"Which department is responsible for how much?"** And: "What happens if I close B?"`,
+      like: R`**Three people share a taxi.** Anna would pay 20 alone, Bela 16. Together the trip costs 27, because most of the way is the same. How much does each pay? Three different questions, three different answers:
+
+- *What would you have paid alone?* 20 and 16. Together 36, too much.
+- *What becomes cheaper if you get out?* Less than you think, because the taxi drives anyway.
+- *What is your fair share of this trip?* Only this one adds up to 27.
+
+With risk it is the same: 198, 165 and together 270. Change how similar the ways of the two are:
+
+<viz mrTaxi>`,
       steps: R`### Step 1. The whole
 %% Portfolio risk (in thousands)
 6{,}000\cdot2\%=120,\qquad2{,}000\cdot5\%=100 || Standard deviations of A and B.
@@ -508,6 +621,19 @@ A earns 300,000 a year above the riskless rate, B 250,000. Per unit of risk cont
 
 ### Step 6. A surprise
 A position C fluctuates strongly, but always *against* the others. Its component is **negative**. The boss wants to close it, "so volatile!" But then the risk of the whole would rise. C is a hedge.`,
+      map: R`| In the taxi | Risk | Our number |
+|---|---|---|
+| Fare alone | stand-alone VaR | 198 and 165 |
+| Fair share of the trip | component VaR | 157 and 113 |
+| Price of one more kilometre | marginal VaR | 2.6 and 5.6 cents |
+| What is saved if B gets out | incremental VaR | 72 |
+| The meter at the end | VaR of the portfolio | 270 |
+
+**Why exactly half of the common part?** Under the root stands Anna's own piece, Bela's own piece, and *twice* the common one. Twice, because each of them has something in common with the other. So each takes one of the two halves. Nobody has to argue.
+
+**The passenger who shows a short cut.** A position with a negative component is somebody who knows the way: the whole trip gets cheaper because of them. Whoever throws them out because they "talk so much" (high volatility) pays more afterwards.
+
+> Where the picture stops being true: the fare is settled at the end. The correlation of two departments can change in the middle of the trip.`,
       check: R`?? You want to divide a risk budget of 10 million among departments so that the sum is right. Which measure?
 - Individual VaR
 - Incremental VaR
@@ -538,7 +664,9 @@ Marginal VaR is valid for large changes :: It is the slope at today's point, lik
 3. Component VaR is marginal VaR times size, and the components add up exactly to the whole.
 4. Incremental VaR says what happens if a position is added or removed completely.
 5. In an optimal portfolio each position earns the same per unit of risk contributed.`,
-      viz: { mrComp: root => KT.tools.walk(root, 'Four numbers for department B', 'In thousands; VaR of the whole: 270', [
+      viz: { mrTaxi: root => (() => { const R = r => { const s = Math.sqrt(24400 + 2 * r * 12000), k = 1.65; return [k * s, k * (14400 + r * 12000) / s, k * (10000 + r * 12000) / s]; }; Z.bars(root, { title: 'What does department B cost?', note: 'In thousands. A alone: 198, B alone: 165. Similarity of the ways = correlation.', signed: true, max: 180, sliders: [['r', 'Correlation of A and B', -.9, 1, .05, .1, f(2)]],
+        rows: v => { const r = R(v.r); return [['B alone', 165, '165', C.soft], ['Fair share of B (component)', r[2], f(0)(r[2]), C.hot], ['Saving if B gets out (incremental)', r[0] - 198, f(0)(r[0] - 198), C.water]]; },
+        out: v => { const r = R(v.r); return `<span>Whole trip: <b>${f(0)(r[0])}</b> = A ${f(0)(r[1])} + B ${f(0)(r[2])}. ${r[0] < 198 ? '<b style="color:' + C.ok + '">B makes the trip cheaper:</b> it is a hedge.' : v.r > .97 ? 'Nothing in common is saved: all three answers agree.' : ''}</span>`; } }); })(), mrComp: root => KT.tools.walk(root, 'Four numbers for department B', 'In thousands; VaR of the whole: 270', [
         ['Alone', 'B as if there were no A. This number ignores all diversification.', 'Individual VaR of B', '165', 100],
         ['As part of the whole', 'What B contributes today. Together with A’s 157 it is exactly 270.', 'Component VaR of B', '113', 68],
         ['If it is closed', 'The VaR falls from 270 to 198.', 'Incremental VaR of B', '72', 44],
@@ -548,6 +676,11 @@ Marginal VaR is valid for large changes :: It is the slope at today's point, lik
       before: R`- **Correlation**: +1 always together, 0 independent, −1 always against each other.
 - **Volatility** of a portfolio: smaller than the average of its parts if these do not move together.`,
       ask: R`A fund holds **20 shares** in equal amounts, each with a volatility of 20%. In normal times their average correlation is 0.2, and the fund fluctuates by only **9.8%**. Its manager says: "We have halved the risk by diversification." **What happens to this statement in a crisis?**`,
+      like: R`**Twenty umbrellas on one beach.** Each owner says: "The chance that my umbrella is blown over is small, and I have twenty, so on average hardly anything happens." This is true as long as each umbrella falls for its *own* reason: a loose screw, a ball, a dog. But when a storm comes, all twenty fall at the same minute.
+
+Diversification protects against screws, balls and dogs. It does **not** protect against wind. The correlation tells you how much is wind. Add umbrellas, and then let the wind rise:
+
+<viz mrBeach>`,
       steps: R`### Step 1. Where do the 9.8% come from?
 %% Volatility of an equally weighted portfolio
 \sigma_p=\sigma\,\sqrt{\frac1n+\left(1-\frac1n\right)\rho} || The first term is private luck: it shrinks with the number n. The second is common, and it stays.
@@ -578,6 +711,16 @@ Yes. In a **correlation swap** one pays a fixed value, for example 0.3, and rece
 
 ### Step 6. The conclusion
 Never calculate a stress test with everyday correlations. Ask: what would our risk be if all correlations went to 0.8? If the answer is unbearable, then diversification was the largest position in the portfolio, and nobody had noticed it.`,
+      map: R`| On the beach | Formula | Our number |
+|---|---|---|
+| Screws, balls, dogs | $\frac1n$, private luck | 0.05 with 20 shares |
+| Wind | $\left(1-\frac1n\right)\rho$ | 0.19 on normal days |
+| How much the beach shakes | $\sigma_p$ | 9.8% |
+| Storm: more wind and wilder umbrellas | $\rho=0.8$, volatility 40% | 36% |
+
+**Insurance with the neighbour.** You insure your umbrella with the man next to you. On an ordinary day this is sensible. In the storm his umbrella flies away as well, and with it the money he owes you. This is *wrong-way risk*.
+
+> Where the picture stops being true: one can see and measure wind. Correlation can only be calculated afterwards, when the umbrellas are already lying there.`,
       check: R`?? You increase the number of shares from 20 to 200, with a correlation of 0.2. How much does volatility fall?
 - By two thirds.
 + Hardly: from 9.8% to 9.0%.
@@ -612,7 +755,9 @@ In the long run correlations are stable, so I can ignore them :: You must surviv
 \rho | Average correlation ρ | How strongly the shares move together on average.
 \sigma | Volatility of one share | In the example 20% for each.
 \sigma_p | Volatility of the portfolio | How much the whole fund fluctuates.`,
-      viz: { mrCor: root => { const f = r => n => 20 * sq(1 / n + (1 - 1 / n) * r); KT.tools.curves(root, 'How much does diversification help?', 'Volatility of a portfolio of equal parts, each 20%', { x: [1, 40, 'Number of shares'], y: [0, 22, 'Volatility, %'], zero: false }, [
+      viz: { mrBeach: root => (() => { const s = v => v.s * Math.sqrt(1 / v.n + (1 - 1 / v.n) * v.r); Z.bars(root, { title: 'How much does the whole beach shake?', note: 'Equal amounts, average correlation = the share of wind.', max: 45, sliders: [['n', 'Number of shares', 1, 100, 1, 20, f(0)], ['r', 'Wind (correlation)', 0, 1, .05, .2, f(2)], ['s', 'Volatility of each share', 10, 45, 1, 20, v => f(0)(v) + '%']], buttons: [['Normal day', (s, show, go) => go({ r: .2, s: 20 })], ['Crisis', (s, show, go) => go({ r: .8, s: 40 })]],
+        rows: v => { const w = v.s * Math.sqrt(v.r), t = s(v); return [['A single share', v.s, f(1)(v.s) + '%', C.soft], ['The whole fund', t, f(1)(t) + '%', C.hot], ['Of this never diversifiable: wind', w, f(1)(w) + '%', C.bad]]; },
+        out: v => `<span>Protection by diversification: <b>${f(0)(100 * (1 - s(v) / v.s))}%</b> of the risk has disappeared. ${v.n > 60 ? 'Further shares hardly change anything: only wind is left.' : ''}</span>` }); })(), mrCor: root => { const f = r => n => 20 * sq(1 / n + (1 - 1 / n) * r); KT.tools.curves(root, 'How much does diversification help?', 'Volatility of a portfolio of equal parts, each 20%', { x: [1, 40, 'Number of shares'], y: [0, 22, 'Volatility, %'], zero: false }, [
         ['Correlation 0', f(0), 'The dream', 'Every additional share helps. With enough of them almost nothing is left.'],
         ['Correlation 0.2', f(.2), 'Normal times', 'The first ten help a lot, and after that hardly anything happens. The line stops at 8.9%.'],
         ['Correlation 0.8', f(.8), 'The crisis', 'The whole protection is almost gone, however many shares there are.']]); } }
@@ -621,6 +766,13 @@ In the long run correlations are stable, so I can ignore them :: You must surviv
       before: R`- Default probability: [credit risk from the ground up](@credit:basics).
 - The bell curve: 5% of all values lie below −1.645.`,
       ask: R`Company A fails with a probability of **5%** within a year, company B also with **5%**. **How likely is it that both fail?** You will find that the question cannot be answered, and then you will learn what is missing.`,
+      like: R`**Two people are late for work.** Each of them is late on 5 days out of 100. How often are *both* late? You cannot know. If one lives in the north and comes by bicycle and the other in the south and comes by car, it is a quarter of a day. If they are a couple who share a car, it is five days.
+
+Both numbers of 5% are complete, and yet something is missing: **how the two belong together**. This missing piece, and only this, is the copula.
+
+Think of a hidden "health of the morning" for each: weather, sleep, traffic. If it falls below a line, the person is late. Now let part of the morning be common to both:
+
+<viz mrLate>`,
       steps: R`### Step 1. The two extremes
 %% Two worlds
 5\%\cdot5\%=0.25\% || If they have nothing to do with each other.
@@ -656,6 +808,18 @@ In the world of the bell curve extreme events are almost independent. If A falls
 
 ### Step 6. What happened in 2008?
 Thousands of tranches had been valued with the harmless version, with *one* correlation for the whole world. Everybody used the same formula, so everybody made the same mistake. It was not the mathematics that failed, but the convenience of not asking what it leaves out.`,
+      map: R`| In the office | Copula | Our number |
+|---|---|---|
+| Each is late on 5 of 100 days | single probabilities | 5% and 5% |
+| Hidden quality of the morning | $X_A$, $X_B$ | late below −1.645 |
+| How much of the morning is shared | correlation of the healths | 0.3 |
+| Both chairs empty | joint failure | 0.71% instead of 0.25% |
+
+**Two dancers.** The single probabilities say how each dances alone. The copula is the *hold*: at arm's length, close together, or tied by the feet. The same two dancers, entirely different pictures.
+
+**The weakness of the Gaussian hold.** It holds them firmly together in quiet music and lets go when the music gets wild. In a crisis it is the other way round: people who hardly know each other suddenly all run to the same door. The *t copula* holds on also in the wild parts.
+
+> Where the picture stops being true: with a couple you can ask whether they share a car. For two companies the connection has to be guessed from share prices, and in 2008 everybody guessed the same.`,
       check: R`?? What does a copula contain?
 - The single probabilities.
 + Only the way in which the variables are connected.
@@ -688,12 +852,21 @@ The formula caused the crisis :: It was used where nobody had checked its assump
 5. Before 2008 one formula with one number was used for everything, and its blind spot became everybody's blind spot.`,
       sym: R`X_A | Health of A | A hidden bell-shaped number. Below the limit the company fails.
 X_B | Health of B | The same for company B.`,
-      viz: { mrCop: root => { let D; const mk = r => { let s = 9; const u = () => (s = (s * 16807) % 2147483647) / 2147483647, g = () => sq(-2 * Math.log(u())) * Math.cos(6.28318 * u()); return Array.from({ length: 500 }, () => { const a = g(); return [a, r * a + sq(1 - r * r) * g()]; }); }; const { draw, C1, C2, C4, n0 } = KT.tools;
+      viz: { mrLate: root => (() => { const N = KTPlot.normCdf, J = r => { const k = -1.645, a = Math.sqrt(r), b = Math.sqrt(1 - r); let s = 0; for (let i = -600; i <= 600; i++) { const z = i / 100; s += Math.exp(-z * z / 2) / 2.5066 * .01 * N((k - a * z) / b) ** 2; } return 100 * s; }; Z.crowd(root, { title: '400 mornings', note: 'Each figure is one morning. Each of the two is late on exactly 5% of them, whatever you set.', n: 400, per: 40, sliders: [['r', 'How much of the morning is common', 0, .98, .01, .3, f(2)]],
+        groups: v => { const j = J(v.r); return [['Both late', 4 * j, C.bad], ['Only Anna', 4 * (5 - j), C.hot], ['Only Bela', 4 * (5 - j), C.water], ['Both on time', 400 - 4 * (10 - j), C.line]]; },
+        out: v => { const j = J(v.r); return `<span>Both late on <b>${f(2)(j)}%</b> of the mornings, that is ${f(1)(j / .25)} times as often as with two strangers (0.25%).</span>`; } }); })(), mrCop: root => { let D; const mk = r => { let s = 9; const u = () => (s = (s * 16807) % 2147483647) / 2147483647, g = () => sq(-2 * Math.log(u())) * Math.cos(6.28318 * u()); return Array.from({ length: 500 }, () => { const a = g(); return [a, r * a + sq(1 - r * r) * g()]; }); }; const { draw, C1, C2, C4, n0 } = KT.tools;
         KT.tools.stepper(root, 'Five hundred possible years', 'Health of A (to the right) and of B (upwards); the limits lie at −1.645', [['Independent', 'Each point is a possible year. To the left of the vertical line A fails, below the horizontal line B. Both fail only in the lower left corner, which is almost empty.'], ['Correlation 0.6', 'The cloud becomes narrower and leans. The number of failures of A and of B is unchanged. But in the corner there are now more points.'], ['Correlation 0.9', 'Now one failure almost always means the other.']], (i, box) => { D = D || [0, .6, .9].map(mk); const inC = p => p[0] < -1.645 && p[1] < -1.645, ok = p => Math.abs(p[0]) < 3.5 && Math.abs(p[1]) < 3.5; draw(box, { height: 270, x: { domain: [-3.5, 3.5], label: 'Health of A', format: n0 }, y: { domain: [-3.5, 3.5], label: 'Health of B', format: n0 }, legend: [{ label: 'Possible year', color: C1 }, { label: 'Both fail', color: C2 }], series: [{ type: 'line', data: [[-3.5, -1.645], [3.5, -1.645]], color: C4, width: 1.5 }, { type: 'vline', value: -1.645, color: C4 }, { type: 'points', data: D[i].filter(p => ok(p) && !inC(p)), color: C1, size: 2 }, { type: 'points', data: D[i].filter(p => ok(p) && inC(p)), color: C2, size: 4 }] }); }); } }
     },
     frtb: {
       before: R`- VaR and expected shortfall: [measuring risk](@mr:measures).`,
       ask: R`In 2006 a bank held the same bond in two drawers. In the drawer "loans" it needed **8** of its own capital for 100. In the drawer "trading" it needed less than **1**. In which drawer did the bank put it? **And how must a rule be built that closes this door, and three others as well?**`,
+      like: R`**The luggage rule of an airline.** For a suitcase you pay 8, for hand luggage almost nothing. Nobody checks which is which. What happens? People carry wardrobes into the cabin. This is not a question of bad people. It is a bad rule.
+
+The new rule repairs four things. *A line on the floor* says what is hand luggage. The *scales* show not only whether something is too heavy but also by how much. One does not weigh in summer but with *winter clothes*. And whoever has something that **cannot be carried out quickly** in an emergency pays more.
+
+The last point is the interesting one for the formula. Set how long it takes to get rid of the things:
+
+<viz mrBag>`,
       steps: R`### Step 1. The four holes of the old rule
 1. **Two drawers**, and the bank could choose. Hard-to-sell credit ended up in the trading drawer.
 2. **VaR** looks only to the fence and not behind it.
@@ -719,6 +892,17 @@ So whatever is hard to sell becomes expensive.
 
 ### Step 5. What it changes
 Risk factors for which there are too few real prices need capital of their own, without any diversification. So exotic products have become more expensive or have disappeared, and many banks have given up the internal model for most desks.`,
+      map: R`| At the airport | FRTB | Our number |
+|---|---|---|
+| Free choice between suitcase and hand luggage | banking book and trading book | 8 against less than 1 |
+| Line on the floor | fixed boundary between the books | no free change |
+| "By how much too heavy?" | expected shortfall instead of VaR | 97.5% |
+| Weighing with winter clothes | data from a period of stress | not the last calm year |
+| How long does the evacuation take? | liquidity horizons | 6 becomes 8.4 |
+
+**Why does one add squares?** Three groups leave the building one after the other: first ten days with everybody, then ten with those who are slower, then twenty with the slowest. Each stretch brings *new* luck. New luck adds up like the sides of a right-angled triangle, not like the length of a rope.
+
+> Where the picture stops being true: a passenger cannot build his suitcase in such a way that it just fits the rule. A bank can, and it will try it with this rule too.`,
       check: R`?? Why does the rule now use expected shortfall at 97.5% instead of VaR at 99%?
 - Because it is easier to test.
 + Because it also counts how large the losses behind the fence are.
@@ -748,7 +932,9 @@ The liquidity horizon says how long a bank will hold a position :: It says how l
 3. Expected shortfall in a stressed period replaces VaR of the recent past.
 4. Liquidity horizons from 10 to 120 days make hard-to-sell risks more expensive.
 5. Internal models are allowed desk by desk and only after two tests, and all others use the standardised approach.`,
-      viz: { mrRep: root => KT.tools.walk(root, 'Four holes, four repairs', 'What was wrong, and what the rule does now', [
+      viz: { mrBag: root => (() => { const E = v => [36, 16 * (v.b - 10) / 10, 9 * (v.x - v.b) / 10].map(x => Math.max(0, x)); Z.bars(root, { title: 'What cannot be carried out quickly costs more', note: 'Squares, because risk grows with the square root of time. Shares can be sold in ten days.', max: 100, sliders: [['b', 'Days to sell the bonds', 10, 60, 10, 20, f(0)], ['x', 'Days to sell exotic credit', 20, 120, 10, 40, f(0)]],
+        rows: v => { const e = E({ b: v.b, x: Math.max(v.x, v.b) }); return [['Everything, first ten days: 6²', e[0], f(0)(e[0]), C.water], ['Bonds and exotic credit after that', e[1], f(0)(e[1]), C.hot], ['Exotic credit alone at the end', e[2], f(0)(e[2]), C.bad]]; },
+        out: v => { const e = E({ b: v.b, x: Math.max(v.x, v.b) }), t = Math.sqrt(e[0] + e[1] + e[2]); return `<span>Together: √${f(0)(e[0] + e[1] + e[2])} = <b>${f(1)(t)}</b>, that is ${f(0)(100 * (t / 6 - 1))}% more than if everything could be sold in ten days.</span>`; } }); })(), mrRep: root => KT.tools.walk(root, 'Four holes, four repairs', 'What was wrong, and what the rule does now', [
         ['The boundary', 'A list says what belongs where. Moving later is almost impossible and never lowers the capital.', 'Two drawers', 'a firm wall'],
         ['The measure', 'It looks behind the fence.', 'VaR at 99%', 'expected shortfall at 97.5%'],
         ['The data', 'Not last year but the worst twelve months for exactly this portfolio.', 'Calm year', 'stressed period'],
@@ -758,6 +944,11 @@ The liquidity horizon says how long a bank will hold a position :: It says how l
       before: R`- VaR and its limits: [measuring risk](@mr:measures).
 - **Duration**: by how many percent a bond falls if its yield rises by one point.`,
       ask: R`A small bank has **60 million** of its own capital. Its VaR at 99% is 3 million. The board is relaxed: "Twenty times covered." **Which question has nobody asked?**`,
+      like: R`**The fire drill.** The caretaker of a school says: "In the last 500 days there was no fire. So everything is fine." His statistics are correct and useless. A fire drill does not ask *how likely* a fire is. It asks: **if it burns, do all get out?** And while practising one finds out that the back door is locked.
+
+VaR is the statistics of the caretaker. A stress test is the fire drill. Set off your own alarm for our small bank:
+
+<viz mrFire>`,
       steps: R`### Step 1. VaR describes ordinary days
 It was calculated from the last 500 days, and in these there was no crisis. A stress test asks differently: *what if?* It does not say how likely that is. This is no weakness, because only so can one think about things that are not in the data.
 
@@ -783,6 +974,17 @@ Ask: *what would have to happen for us to fail?* Here: a rise of rates by three 
 
 ### Step 6. So that it does not end up in a drawer
 Decide *before* the calculation what follows: "If the loss exceeds 30 million, we shorten the duration." In 2006 many banks had calculated falling house prices. The results were called unrealistic, because nobody liked the consequence.`,
+      map: R`| At the school | Stress test | Our number |
+|---|---|---|
+| "No fire in 500 days" | VaR from the last two years | 3 million |
+| Drill with a story: where does it burn, who is where? | consistent scenario | +2 points, −30%, 5% failures |
+| The locked back door | the hidden weakness | bonds lose 40 of 60 |
+| Panic on the stairs | second-round effects | withdrawals, forced sales |
+| "What fire would we not survive?" | reverse stress test | +3 points are enough |
+
+**The doctor on the treadmill.** At rest almost every heart looks healthy. So the doctor puts you on a treadmill and makes it steeper. He does not claim that you climb a mountain every day. He wants to see *what gives way first*.
+
+> Where the picture stops being true: with a fire drill everybody knows that it is a drill. A bank that announces a failed stress test may set off the fire itself.`,
       check: R`?? What is the advantage of a historical scenario such as March 2020?
 + Nobody can say that it is impossible.
 - It will repeat itself.
@@ -812,7 +1014,9 @@ Passed means safe :: It means: safe in *this* story.`,
 3. A good scenario tells a coherent story, fits the bank's weaknesses and includes second-round effects.
 4. VaR controls ordinary days, stress tests protect survival.
 5. A stress test is useful only if it is decided beforehand what follows from a bad result.`,
-      viz: { mrStr: root => KT.tools.walk(root, 'What is left of 60 million?', 'Capital of the bank after each part of the story', [
+      viz: { mrFire: root => Z.tub(root, { title: 'How much capital is left?', note: 'The bank has 60 million of its own. Bonds 500 million (duration 4), shares 50, property loans 300.', low: .25, sliders: [['r', 'Interest rates rise by', 0, 4, .25, 0, v => f(2)(v) + ' points'], ['s', 'Shares fall by', 0, 60, 5, 0, v => f(0)(v) + '%'], ['d', 'Property loans that fail', 0, 15, 1, 0, v => f(0)(v) + '%']], buttons: [['Our story', (s, show, go) => go({ r: 2, s: 30, d: 5 })], ['All quiet', (s, show, go) => go({ r: 0, s: 0, d: 0 })]],
+        level: v => (60 - 20 * v.r - .5 * v.s - 1.2 * v.d) / 60, outflow: v => { const l = 20 * v.r + .5 * v.s + 1.2 * v.d; return ['Loss ' + f(0)(l), Math.min(1, l / 60)]; }, marks: [[.05, 'one day’s VaR: 3']],
+        out: v => { const x = 60 - 20 * v.r - .5 * v.s - 1.2 * v.d; return `<span>Left: <b style="color:${x < 0 ? C.bad : C.ok}">${f(0)(x)} million</b>. ${x < 0 ? 'The bank is finished, although its VaR was right.' : 'Of the losses, bonds make up ' + f(0)(20 * v.r) + '.'}</span>`; } }), mrStr: root => KT.tools.walk(root, 'What is left of 60 million?', 'Capital of the bank after each part of the story', [
         ['Before', 'The bank looks well protected. VaR: 3 million.', 'Capital', '60 m', 100],
         ['Rates +2 points', 'The bonds, bought as the safest part of the bank, lose 40 million.', 'After the bonds', '20 m', 33],
         ['Shares −30%', 'Another 15.', 'After the shares', '5 m', 8],
