@@ -734,11 +734,11 @@ The work ends with the signature :: It begins there. Most synergies are lost dur
 4. Higher earnings per share after a deal are no proof of value.
 5. Leverage multiplies the result of a buyout in both directions, and separating parts can create value too.`,
       viz: { coDeal: root => W(root, 'Who gets the 60?', 'For different prices of B', [
-        ['Price 200', 'Nobody sells at this price.', 'Gain of A / gain of B', '60 / 0', 0],
-        ['Price 230', 'A fair division.', 'Gain of A / gain of B', '30 / 30', 50],
-        ['Price 260', 'The offer. The usual premium of 30%.', 'Gain of A / gain of B', '0 / 60', 100],
-        ['Price 290', 'A competitor joined in, and nobody wanted to lose.', 'Gain of A / gain of B', '−30 / 90', 100],
-        ['And if the 60 do not come', 'At 260, half of the synergies are not realised.', 'Gain of A / gain of B', '−30 / 60', 100]]) }
+        ['Price 200', 'Nobody sells at this price.', 'Price 200: gain of A / of B', '60 / 0', 0],
+        ['Price 230', 'A fair division.', 'Price 230: gain of A / of B', '30 / 30', 50],
+        ['Price 260', 'The offer. The usual premium of 30%.', 'Price 260: gain of A / of B', '0 / 60', 100],
+        ['Price 290', 'A competitor joined in, and nobody wanted to lose.', 'Price 290: gain of A / of B', '−30 / 90', 100],
+        ['And if the 60 do not come', 'At 260, half of the synergies are not realised.', 'Price 260, synergies of 30: A / B', '−30 / 60', 100]]) }
     },
   });
 })();
