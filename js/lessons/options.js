@@ -12,6 +12,9 @@ Nothing else is needed. This is the first lesson on options.`,
       ask: R`A share costs 100 today. A bank shows you eight contracts on this same share, all running for one year. Their prices lie between 5.32 and 17.22. It is the same share, the same year and the same bank. **Why does one contract cost three times as much as another?**
 
 By the end of the lesson you can answer this for every line of the bank's list, without any formula, just by asking what the contract lets you do.`,
+      like: R`Think of **train tickets**. All of them take you to the same town. Still one costs 20 and another 70. The cheap one is valid on one train only. The dear one is valid on any train of the day, may be returned, and may be passed on to a friend. Nobody asks why it is dearer: *you are allowed to do more with it.*
+
+Options are tickets of this kind. The town is always the same (the share), and only the rules on the back of the ticket differ. In this lesson you learn to read the back of the ticket.`,
       steps: R`We take one ordinary contract, learn to read it, and then change **one** property at a time. After each change we ask a single question: did the holder gain or lose something?
 
 ### Step 1. Read the contract
@@ -41,6 +44,19 @@ You have used the same thought eight times:
 > Every additional freedom of the holder makes an option dearer or leaves its price unchanged. Every additional condition makes it cheaper or leaves it unchanged.
 
 With this rule you can place a contract that you have never seen. What does it let you do that the ordinary one does not? What does it take away?`,
+      map: R`| On the ticket | Kind of option | Price against the ordinary one |
+|---|---|---|
+| Valid on one train only | European | the starting point |
+| Valid on any train of the day | American | dearer or equal |
+| Valid on a few named trains | Bermudan | in between |
+| Not valid if you have changed trains in one certain town | barrier (knock-out) | cheaper |
+| You pay the average fare of the month | Asian | cheaper |
+| At the end of the day you may choose the best train | lookback | much dearer |
+| The one who has to run the train | the writer | *receives* the money |
+
+**Intrinsic value and time value on the platform.** Your ticket fixes a fare of 100, and today's fare at the counter is 112. If you travelled now, the ticket would save you 12: the intrinsic value. But the ticket is still valid for months, and the fare may rise further. For this chance people pay another 6: the time value. When the last train is in the station, there is no chance left, only what the ticket saves now.
+
+> Where the picture stops being true: a train ticket is used up when you travel. Most options are never "travelled" at all. They are sold on before the last day or settled in money, just like a ticket whose fare difference is paid out.`,
       check: R`?? You have sold a put with an exercise price of 100. The share falls to 70. What happens?
 - You may sell the share for 100.
 - Nothing, because you can let the right lapse.
@@ -99,6 +115,15 @@ time value | The part of the price above the intrinsic value. It pays for what m
 | Put: the right to sell at 50 | 3 |
 
 **From which share price on do you really earn money, and how much can go wrong?** The question has four answers, one for each position. We work out the first one in full, and the other three then follow almost by themselves.`,
+      like: R`A bicycle shop sells you a **voucher for 4**: with it you may buy a certain bicycle for 50 in three months, whatever its price is then.
+
+- The bicycle costs 60 then: the voucher saves you 10. You paid 4 for it, so you are 6 better off.
+- It costs 52: the voucher saves only 2. You *still use it*, although you are 2 worse off than without the whole story. Throwing it away would cost you the full 4.
+- It costs 40: you buy the bicycle without the voucher and throw the voucher away.
+
+The voucher is a call. The put is the opposite paper: a second-hand dealer **promises to take your bicycle for 50**, however old it looks by then. Move the price and watch all four people: the two who bought a paper, and the two who sold it.
+
+<viz optShop>`,
       steps: R`### Step 1. Go through some final prices
 Do not start with a formula. Ask what a sensible holder of the **call** does at different final prices.
 | Share at the end | What do you do? | Payoff | Minus premium | Profit |
@@ -125,6 +150,19 @@ S_T-K-c=0\ \Rightarrow\ S_T=K+c || Break-even: set the profit to zero. Here 50 +
 
 ### Step 4. Check with one number
 Take a final price of 44 and read all four positions: long call −4, short call +4, long put 6 − 3 = +3, short put −3. The two call results add up to zero, and so do the two put results. This must be so at every price, because the money only moves between buyer and writer.`,
+      map: R`| In the shop | Sign | Our number |
+|---|---|---|
+| Price printed on the voucher | $K$ | 50 |
+| Price of the bicycle in three months | $S_T$ | unknown |
+| Price of the voucher | $c$ | 4 |
+| What the voucher saves you | $\max(S_T-K,\,0)$ | 10 if the bicycle costs 60 |
+| Bicycle price at which you have your money back | $K+c$ | 54 |
+
+The strange sign $\max$ is nothing but **the drawer into which you put a useless voucher**. The saving $S_T-K$ could be −10, but nobody forces you to use the voucher, so the worst value is 0.
+
+**The shop has the mirror image.** What you save, the shop loses. It kept your 4 in every case, and for this it must stand by its promise on the day on which the bicycle costs 90.
+
+> Where the picture stops being true: a shop hands out vouchers to bring in customers and does not mind the loss. The writer of an option wants to earn with the 4 and has no other business that would pay for the damage.`,
       check: R`?? A put with exercise price 50 was bought for 3. At the end the share costs 48. What is right?
 - Do not use it, because you make a loss anyway.
 + Use it: the payoff is 2 and the loss shrinks to 1.
@@ -158,7 +196,9 @@ The writer of a put bets on rising prices :: It is enough if the price does not 
 3. The kink always lies at the exercise price, the break-even point is the premium further out.
 4. Buyer and writer have mirror images, and their results add up to zero at every price.
 5. Whether to exercise depends only on the payoff, never on the premium already paid.`,
-      viz: { optFour: root => KT.tools.curves(root, 'Four positions, one after the other', 'Exercise price 50, call premium 4, put premium 3', { x: [30, 70, 'Share price at expiration'], y: [-20, 20, 'Result'] }, [
+      viz: { optShop: root => { const C = KT.scenes.C, p = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(0); KT.scenes.bars(root, { title: 'Four people and one bicycle', note: 'Exercise price 50, the call costs 4, the put 3. Profit of each person at the end.', signed: true, max: 26, sliders: [['s', 'Price at the end', 30, 75, 1, 52, v => v.toFixed(0)]],
+        rows: v => { const c = Math.max(v.s - 50, 0) - 4, q = Math.max(50 - v.s, 0) - 3; return [['Bought the voucher (long call)', c], ['Sold the voucher (short call)', -c], ['Has the promise to sell at 50 (long put)', q], ['Gave this promise (short put)', -q]].map(r => [r[0], r[1], p(r[1]), r[1] < 0 ? C.bad : C.ok]); },
+        out: v => `<span>${v.s > 54 ? 'The voucher has paid for itself.' : v.s > 50 ? 'The voucher is used, but it has not paid for itself.' : 'The voucher goes into the drawer.'}</span><span>Buyer and seller together are always at zero.</span>` }); }, optFour: root => KT.tools.curves(root, 'Four positions, one after the other', 'Exercise price 50, call premium 4, put premium 3', { x: [30, 70, 'Share price at expiration'], y: [-20, 20, 'Result'] }, [
         ['Payoff of the call', S => max(S - 50, 0), 'What the call brings at the end', 'Flat up to 50, because you do not use the right. From 50 on it rises by 1 for every 1 of the share.'],
         ['Profit, long call', S => max(S - 50, 0) - 4, 'Deduct the premium', 'The whole line moves down by 4. It crosses zero at 54: this is the break-even point. The kink is still at 50.'],
         ['Profit, short call', S => 4 - max(S - 50, 0), 'Turn it upside down: the writer', 'What you win, the writer loses. At most 4 are earned, and to the right the loss has no end.'],
@@ -172,6 +212,11 @@ The writer of a put bets on rising prices :: It is enough if the price does not 
       ask: R`A share costs 100, the riskless rate is 5%. Somebody offers you a call with an exercise price of 90 and one year to run, **for 12**. You have no model, no forecast, and no idea how much the share fluctuates.
 
 **Can you still say whether 12 is a sensible price?** Yes. You can even earn money with it that nobody can take from you.`,
+      like: R`Two hotels stand side by side. Room A has a view of the sea. Room B has the same view, *and* on rainy days you get a free dinner. Nobody knows how often it will rain. But one thing you know without any forecast: **B cannot be cheaper than A.** If it were, you would rent B for a season, let it to the guests of A, and keep the difference.
+
+That is the whole method of this lesson. We do not calculate what the dinner is worth. We only look for two packages, one of which is *never worse* than the other. Put both on a pair of scales and play with the price of the call.
+
+<viz optHotel>`,
       steps: R`### Step 1. A first try
 The right to buy at 90 something that costs 100 seems to be worth at least 10. So 12 looks fine. But the thought forgets something: you pay the 90 only **in a year**.
 
@@ -206,6 +251,18 @@ Nobody pays more than 100 for the right to *buy* something that costs 100. So th
 Now use the bound for a new question. You hold an **American** call and could exercise it today. It would bring $100-90=10$. But the bound says that the call is worth at least 14.39. Whoever exercises throws away at least 4.39: the interest on the 90, which you would pay a year too early. So an American call on a share without dividends is never exercised early. If you no longer want it, sell it.
 
 With a **put** it is the other way round, because there you *receive* the exercise price. Waiting costs interest. If the share has fallen almost to zero, take the money.`,
+      map: R`| Hotel | Finance | Our numbers |
+|---|---|---|
+| Room A: sea view | one share | 100 |
+| Room B: sea view and more | call and 85.61 in the bank | at least 100 |
+| Rainy day with a free dinner | the share ends below 90: you keep 90 in money, which is more than the share | 20 if the share ends at 70 |
+| B cheaper than A | arbitrage | 2.39 at a call price of 12 |
+
+$c\ge S_0-Ke^{-rT}$ is therefore only the sentence "B is at least as dear as A", with the money in the bank moved to the other side.
+
+**Why not exercise early?** An American call is like an invitation to dinner that is valid all year, for which you pay the bill of 90 only when you come. Whoever comes today pays the bill today. Whoever waits until the last evening gets the same dinner and keeps 90 in the bank for a year. With a put you do not pay the bill, you *receive* it, and then it may be good to come early.
+
+> Where the picture stops being true: hotels have different owners and you cannot let a room for them. The argument needs a market in which everybody can buy, sell and borrow at once and almost without costs.`,
       check: R`?? What is the lower bound for a European put with exercise price 110 on the same share (100, 5%, one year)?
 - 10
 + 4.64
@@ -239,7 +296,8 @@ The bounds are the price :: They only say what is impossible. Where between them
 3. A put is worth at least the exercise price in today's money minus the share price, and at most the exercise price.
 4. Without dividends an American call is never exercised early, because selling it brings more.
 5. An American put can be worth exercising early, because the holder receives the money sooner.`,
-      viz: { optBounds: root => KT.tools.curves(root, 'Where the price of the call can lie', 'Exercise price 90, one year, interest 5%', { x: [50, 130, 'Share price today'], y: [0, 100, 'Price of the call'] }, [
+      viz: { optHotel: root => { const C = KT.scenes.C, g = v => v.toFixed(2); KT.scenes.scale(root, { title: 'Two rooms on the scales', note: 'Left: the share. Right: the call and 85.61 in the bank. B is never worse, so its pan must not be the lighter one.', names: ['A: share', 'B: call + bank'], sens: 25, eps: .01, sliders: [['c', 'Price of the call', 5, 30, .1, 12, g]],
+        left: () => [['share', 100, C.water]], right: v => [['bank', 85.61, C.ok], ['call', v.c, C.hot]], out: v => v.c < 14.385 ? `<span><b style="color:${C.bad}">Impossible price.</b> B is better and cheaper. Whoever buys B and sells A keeps <b>${g(14.39 - v.c)}</b> for certain.</span>` : `<span><b style="color:${C.ok}">Possible.</b> The extra <b>${g(v.c - 14.39)}</b> is the price of the free dinners, and only a model can say whether it is fair.</span>` }); }, optBounds: root => KT.tools.curves(root, 'Where the price of the call can lie', 'Exercise price 90, one year, interest 5%', { x: [50, 130, 'Share price today'], y: [0, 100, 'Price of the call'] }, [
         ['Upper bound: the share', S => S, 'The ceiling', 'The right to buy the share can never cost more than the share itself.'],
         ['Exercise now: S − 90', S => max(S - 90, 0), 'A floor that is too low', 'What immediate exercise would bring. It is a floor for the American call, but not the best one.'],
         ['Lower bound: S − 85.61', S => max(S - 85.61, 0), 'The real floor', 'The exercise price is paid later, so it costs only 85.61 in today’s money. The floor lies 4.39 higher than before.'],
@@ -251,6 +309,16 @@ The bounds are the price :: They only say what is impossible. Where between them
       ask: R`A share costs 100. A call with exercise price 100 and one year to run costs 10.45. The riskless rate is 5%. **What must the put with the same exercise price and date cost?**
 
 You are not told how much the share fluctuates. Still the answer is a single number, correct to the cent.`,
+      like: R`You want to go to an open-air concert, but you do not want to get wet. There are two ways:
+
+- **Anna** buys a seat in the open and an *insurance against rain*: if it rains, she may move to a covered seat.
+- **Ben** buys a *covered seat* and the right to *move into the open* if the sun shines.
+
+In the sun both sit in the open. In the rain both sit under the roof. Whatever the weather, they sit side by side. So the two packages must cost the same. If they did not, people would buy the cheap one and sell the dear one until they did.
+
+Nobody had to look at the weather forecast for this. Now put the two packages on the scales and find the price of the put.
+
+<viz optConcert>`,
       steps: R`### Step 1. Two people with different baskets
 **Anna** owns the share and buys the put. The put is her insurance: she can always sell for 100.
 **Ben** owns no share. He puts $100\cdot0.9512=95.12$ into the bank, which will be 100 in a year, and buys the call.
@@ -284,6 +352,22 @@ Bring the terms to other sides, and each time a new sentence appears.
 - $S_0=c-p+Ke^{-rT}$: a share can be rebuilt from a bought call, a sold put and money in the bank.
 - $p=c-S_0+Ke^{-rT}$: whoever can price calls can also price puts.
 - $c-p=S_0-Ke^{-rT}$: call minus put is a contract to buy the share at $K$ in every case, that is, a **forward**.`,
+      map: R`| At the concert | In the market | Our number |
+|---|---|---|
+| Open seat | the share, $S_0$ | 100 |
+| Insurance against rain | the put, $p$ | 5.57 |
+| Covered seat | $K$ certain at the end: $Ke^{-rT}$ in the bank | 95.12 |
+| Right to move into the open | the call, $c$ | 10.45 |
+| The weather | the share price at the end | does not matter |
+
+%% The formula is a pair of scales
+S_0+p=c+Ke^{-rT} || Anna's pan and Ben's pan are level.
+p=c+Ke^{-rT}-S_0 || Take the share off Anna's pan. To keep the balance, take the same off Ben's pan.
+c-p=S_0-Ke^{-rT} || Or take the put and the bank money off both pans: what is left is a contract to buy the share later, a forward.
+%%
+Every way of writing the parity is one way of taking weights off *both* pans at the same time.
+
+> Where the picture stops being true: the scales are exact only for European options. If Anna may change her seat at any time during the concert (American options), the two are no longer always side by side, and only a range is left. Dividends are a sandwich that only the owner of the open seat gets: they must be put on the scales as well.`,
       check: R`?? In the example the call becomes dearer by 1, share and rate stay the same. What happens to the put?
 - It becomes cheaper by 1.
 + It becomes dearer by 1.
@@ -316,7 +400,8 @@ The bond in the equation is worth K :: It is worth K *at the end*. Today it is t
 3. If you know three of the four prices, you know the fourth, without any assumption about volatility.
 4. Call minus put with the same exercise price is a forward purchase of the share.
 5. Dividends are deducted from the share price, and with American options only an interval remains.`,
-      viz: { optParity: root => KT.tools.curves(root, 'Two baskets, one line', 'Values in one year, exercise price 100', { x: [50, 150, 'Share price at the end'], y: [0, 160, 'Value'] }, [
+      viz: { optConcert: root => { const C = KT.scenes.C, g = v => v.toFixed(2); KT.scenes.scale(root, { title: 'Anna and Ben on the scales', note: 'Both packages bring the same in every future. Move the price of the put until the scales are level.', names: ['Anna', 'Ben'], sens: 12, eps: .015, sliders: [['p', 'Price of the put', 0, 12, .01, 9, g]], buttons: [['Find the balance', (s, show, go) => go({ p: 5.57 }, 800)]],
+        left: v => [['share', 100, C.water], ['put', v.p, C.bad]], right: () => [['bank', 95.12, C.ok], ['call', 10.45, C.hot]], out: v => { const d = 100 + v.p - 105.57; return `<span>${Math.abs(d) < .015 ? `<b style="color:${C.ok}">Level.</b> The put costs 5.57.` : d > 0 ? `Anna’s package is <b>${g(d)}</b> too dear: sell it, buy Ben’s, keep the difference.` : `Anna’s package is <b>${g(-d)}</b> too cheap: buy it, sell Ben’s, keep the difference.`}</span>`; } }); }, optParity: root => KT.tools.curves(root, 'Two baskets, one line', 'Values in one year, exercise price 100', { x: [50, 150, 'Share price at the end'], y: [0, 160, 'Value'] }, [
         ['Share', S => S, 'Anna’s share', 'It is worth what it is worth: a straight line.'],
         ['Put', S => max(100 - S, 0), 'Anna’s put', 'It pays what is missing up to 100.'],
         ['Share + put', S => max(S, 100), 'Anna’s basket', 'Add the two heights at every price. Below 100 the put fills the gap exactly, so the sum is flat at 100.'],
@@ -330,6 +415,13 @@ The bond in the equation is worth K :: It is worth K *at the end*. Today it is t
       ask: R`A share costs 100. In a year it will cost either **110** or **90**, nothing else is possible. The bank pays and charges 2%. **What is a call with exercise price 100 worth today?**
 
 It pays 10 in the good case and 0 in the bad one. Most people ask first: how likely is the good case? You will see that this question is not needed.`,
+      like: R`Two teams play. A **bookmaker** takes bets, but does not care at all who wins. The bookmaker looks at the money on the table and sets the odds so that the result is the same whichever team wins. An expert comes along and says: "The first team will win for sure!" The bookmaker shrugs. The odds do not follow the *truth*, they follow from *what can be balanced*.
+
+The seller of an option is such a bookmaker. The "match" has two results: share at 110 or share at 90. Instead of collecting bets on the other team, the seller buys some shares and borrows some money, until both results come to the same.
+
+**You are the bookmaker now.** Find the number of shares and the loan with which your basket brings exactly what the call brings: 10 in the good case and 0 in the bad case.
+
+<viz optBook>`,
       steps: R`### Step 1. Copy the call with things that have a price
 We look for a basket of shares and bank money that brings 10 in the good case and 0 in the bad one. How many shares?
 %% Find the basket
@@ -370,6 +462,21 @@ Turn to an **American put** with exercise price 100. At the end it pays 0, 1 or 
 Ten is more than 8.04, so you use it, and you write **10** at this point. At the upper point waiting is worth $0.4\cdot1/1.02=0.39$. Today: $(0.6\cdot0.39+0.4\cdot10)/1.02=4.15$. The European put, which has to wait, is worth 3.38. The freedom to act early costs 0.77.
 
 > This comparison at every point is the whole method for American options. No formula can do it, a tree can.`,
+      map: R`| At the bookmaker's | In the tree | Our number |
+|---|---|---|
+| The two results of the match | $u$ and $d$ | 1.10 and 0.90 |
+| What must be paid if the first team wins | the call in the good case | 10 |
+| Counter-bet that balances the book | $\Delta$ shares and a loan | 0.5 and 44.12 |
+| The odds the bookmaker writes on the board | $\pi$ | 0.6 |
+| The opinion of the expert | the true probability | is not used |
+
+**Why exactly half a share?** The share *swings* by 20 between the two results, the call by 10. If you want to balance a child of 10 kilos on one side with a child of 20 kilos on the other, you need half the lever. That is all that $\Delta$ says.
+
+**What is $\pi$, then?** Turn the odds on the board into probabilities and you get numbers that add up to 1, but they describe the *board*, not the match. In the same way $\pi=0.6$ describes the share price of 100 and the bank rate of 2%. Whoever believes in 80% may be right, and still the call costs 5.88.
+
+> Where the picture stops being true: a real bookmaker adds a margin and may be left with an unbalanced book. The seller in the tree can always balance it exactly, because there are only two results. With jumps or many possible results this is no longer so.
+
+Idea from: the parable of the bookmaker in Baxter and Rennie, *Financial Calculus*; also used in the [MIT lecture on risk-neutral valuation](https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/e7f5a44f61593657a8215a9b824a705b_TnS8kI_KuJc.pdf).`,
       check: R`?? The good case becomes much more likely, but the share still costs 100 and still goes to 110 or 90. What happens to the call?
 - It becomes dearer.
 + Its price stays 5.88.
@@ -407,7 +514,9 @@ Two possible prices are nonsense, so the model is useless :: With 50 or 500 smal
 \pi | Risk-neutral probability π | The probability with which the share earns exactly the bank rate. In the example 0.6. Not a forecast.
 u | Factor for a rise | The share price is multiplied by it in the good case. In the example 1.1.
 d | Factor for a fall | The share price is multiplied by it in the bad case. In the example 0.9.`,
-      viz: { optTree: root => KT.tools.walk(root, 'From the back to the front', 'Call with exercise price 100, probability 0.6 up and 0.4 down, interest 2% a year', [
+      viz: { optBook: root => { const C = KT.scenes.C, g = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(2); KT.scenes.bars(root, { title: 'Balance the book', note: 'Your basket: some shares at 100, partly paid with a loan at 2%. Make it bring 10 and 0.', signed: true, max: 60, sliders: [['n', 'Shares', 0, 1, .01, .8, v => v.toFixed(2)], ['b', 'Loan today', 0, 100, .01, 60, v => v.toFixed(2)]], buttons: [['Show the solution', (s, show, go) => go({ n: .5, b: 44.12 }, 900)]],
+        rows: v => { const a = v.n * 110 - v.b * 1.02, z = v.n * 90 - v.b * 1.02; return [['Basket if the share goes to 110 (goal: 10)', a, g(a), Math.abs(a - 10) < .06 ? C.ok : C.water], ['Basket if the share goes to 90 (goal: 0)', z, g(z), Math.abs(z) < .06 ? C.ok : C.water], ['What the basket costs you today', v.n * 100 - v.b, g(v.n * 100 - v.b), C.hot]]; },
+        out: v => { const w = v.n * 20, ok = Math.abs(v.n - .5) < .003 && Math.abs(v.b - 44.12) < .06; return `<span>Difference between the two cases: <b>${g(w)}</b> (the call: 10.00)</span><span>${ok ? `<b style="color:${C.ok}">Balanced.</b> The copy costs 5.88, so the call costs 5.88.` : Math.abs(w - 10) < .1 ? 'The swing is right. Now set the loan.' : w > 10 ? 'Too many shares: the basket swings more than the call.' : 'Too few shares: the basket swings less than the call.'}</span>`; } }); }, optTree: root => KT.tools.walk(root, 'From the back to the front', 'Call with exercise price 100, probability 0.6 up and 0.4 down, interest 2% a year', [
         ['The last column', 'After two years the share costs 121, 99 or 81. The call pays only at 121.', 'End: payoffs at 121 / 99 / 81', '21 / 0 / 0', 100],
         ['The upper point', 'The share stands at 110. From here it goes to 121 or 99. Discounted average: (0.6 · 21 + 0.4 · 0) / 1.02.', 'After one year, share at 110', '12.35', 59],
         ['The lower point', 'The share stands at 90. From here it goes to 99 or 81, and the call pays nothing in either case.', 'After one year, share at 90', '0.00', 0],
@@ -420,6 +529,16 @@ d | Factor for a fall | The share price is multiplied by it in the bad case. In 
       ask: R`A trader has **sold 1,000 calls** at 10.45 each (share 100, exercise price 100, one year, 5% interest, 20% volatility). The trader does not want to bet on the share. Tomorrow the share may cost 98 or 102.
 
 **What must the trader do today so that tomorrow does not matter, and which dangers remain?** Every Greek is the answer to one part of this question.`,
+      like: R`Sit down at the wheel of a **car**. The instruments tell you what is happening to you:
+
+- The **speedometer** says how far you get if nothing changes: that is **delta**.
+- The **accelerator** changes the speed itself: that is **gamma**. A racing car changes its speed in a moment, a lorry slowly.
+- The **fuel gauge** falls while you simply stand in the queue with the engine running: that is **theta**.
+- The **weather** outside makes the road more dangerous or calmer without any change in your driving: that is **vega**.
+
+A driver who looks only at the speedometer knows where the car will be in a second, but not in a minute. Our trader makes exactly this mistake after buying the 637 shares. Move the share, the days and the nervousness of the market, and watch what each instrument contributes.
+
+<viz optDash>`,
       steps: R`### Step 1. Delta: how much does one call move?
 Put 101 instead of 100 into the formula: the call costs 11.10 instead of 10.45, about 0.64 more. This number is **delta**. If the share rises by 1, a thousand sold calls cost the trader about 637. A thousand *shares* would bring 1,000, so 637 shares bring exactly 637. The trader buys **637 shares**.
 
@@ -452,6 +571,29 @@ The share does not move at all, but the market becomes nervous and calculates wi
 ### Step 6. All in one line
 $$\Delta V\approx \Delta\,\delta S+\tfrac12\Gamma\,(\delta S)^2+\Theta\,\delta t+\nu\,\delta\sigma+\rho\,\delta r$$
 Read it slowly: the change in value is the straight part, plus the bend, plus the time, plus the mood, plus the interest. Nothing more is in it than the steps you have just done.`,
+      map: R`At school you learned how far a car gets when it accelerates: *speed times time plus half the acceleration times time squared*. Put this next to the formula of the option trader:
+%% The same formula twice
+\text{way}\approx \text{speed}\cdot t+\tfrac12\,\text{acceleration}\cdot t^2 || The car.
+\Delta V\approx \Delta\,\delta S+\tfrac12\,\Gamma\,(\delta S)^2 || The option. The "time" of the car is now the movement of the share.
+0.637\cdot2+\tfrac12\cdot0.0188\cdot2^2=1.31 || With our numbers: this is how much dearer the call becomes if the share rises by 2.
+%%
+The half stands there for the same reason in both: the speed grows *gradually*, so on the way it is on average only half as much larger as at the end.
+
+| In the car | Greek | One sold call, hedged |
+|---|---|---|
+| Speedometer | delta $\Delta$ | cancelled by 0.637 shares |
+| Accelerator | gamma $\Gamma$ | loses in both directions |
+| Fuel used while standing | theta $\Theta$ | +0.018 a day for the seller |
+| Weather | vega $\nu$ | −0.375 per point |
+| Slope of the road | rho $\rho$ | −0.53 per point |
+
+**Delta hedging is cruise control.** It keeps the speed at zero now. But the road bends, and the control must be adjusted again and again. Whoever adjusts rarely is surprised in the curves. Whoever adjusts all the time pays for every adjustment.
+
+**The hourglass.** The sand of theta does not run evenly. For an option at the money it runs faster and faster towards the end, because the last days contain a larger part of the remaining chance.
+
+> Where the picture stops being true: a car has one speed. An option has another speed at every share price, and it can be driven by five things at the same time.
+
+Idea from: [the options dashboard of the Options Industry Council](https://www.optionseducation.org/videolibrary/introducing-the-greeks-your-options-dashboard) and [the metaphors at IBKR Campus](https://ibkrcampus.com/campus/traders-insight/no-math-no-problem-learning-options-greeks-through-metaphors/).`,
       check: R`?? Tomorrow the share stands at 102. What does the trader do to be safe again?
 + Buy about 36 more shares.
 - Sell about 36 shares.
@@ -487,7 +629,9 @@ Vega is largest for short options :: Vega grows with the time to run. Gamma is t
 3. Gamma measures the bend: the buyer of options gains from it in both directions, the seller loses.
 4. Theta is the price of gamma, paid by the buyer for each day.
 5. Vega and rho measure the danger from volatility and interest, and shares cannot hedge them.`,
-      viz: { optGreek: root => KT.tools.curves(root, 'Why a straight hedge cannot cover a bent price', 'Call with exercise price 100, one year', { x: [80, 120, 'Share price'], y: [-5, 30, 'Price of the call'] }, [
+      viz: { optDash: root => { const C = KT.scenes.C, g = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(0); KT.scenes.bars(root, { title: 'The dashboard of the trader', note: '1,000 calls sold and 637 shares bought. What does each instrument add to the result?', signed: true, max: 1000, sliders: [['s', 'Share moves by', -10, 10, .5, 4, v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1)], ['d', 'Days pass', 0, 30, 1, 1, v => v.toFixed(0)], ['v', 'Volatility changes by', -5, 5, .5, 0, v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1)]],
+        rows: v => { const a = -637 * v.s + 637 * v.s, m = -500 * .0188 * v.s * v.s, t = 17.6 * v.d, w = -375 * v.v; return [['Delta: hedged away', a], ['Gamma: the bend', m], ['Theta: the days', t], ['Vega: the nervousness', w], ['Together', a + m + t + w]].map((r, i) => [r[0], r[1], g(r[1]), i === 4 ? C.hot : r[1] < 0 ? C.bad : C.ok]); },
+        out: v => `<span>${v.s ? `The movement costs ${(9.4 * v.s * v.s).toFixed(0)}, a quiet day brings 18.` : 'The share stands still: the trader earns the sand in the hourglass.'}</span>` }); }, optGreek: root => KT.tools.curves(root, 'Why a straight hedge cannot cover a bent price', 'Call with exercise price 100, one year', { x: [80, 120, 'Share price'], y: [-5, 30, 'Price of the call'] }, [
         ['Price of the call', S => bs(S), 'The curve', 'This is what one call costs at different share prices. It bends upwards.'],
         ['Hedge: 0.637 shares', S => 10.4506 + .6368 * (S - 100), 'The straight line', 'The shares move along a straight line that touches the curve at 100. Near this point you can hardly see a difference.'],
         ['What the seller loses', S => bs(S) - 10.4506 - .6368 * (S - 100), 'The gap', 'The distance between the two. It is zero at 100 and grows on both sides. This is gamma.'],
@@ -501,6 +645,15 @@ Vega is largest for short options :: Vega grows with the time to run. Gamma is t
       ask: R`A share costs 100. A call with exercise price 100 and one year to run is traded at **11.20**. Over the last weeks the share has fluctuated in a way that corresponds to 20% a year, and with 20% the formula gives only 10.45.
 
 **Is the option too dear, or does the market know something?** To answer, you need two different numbers that are both called volatility.`,
+      like: R`There are two ways to learn how stormy the coast is.
+
+**First way:** read the *weather diary* of the last weeks. This is the **historical volatility**. It is exact, but it speaks about yesterday.
+
+**Second way:** ask an *insurer* what a storm insurance costs for the coming year. If the premium has doubled since last month, the insurer expects something, even if the sky is blue today. You can turn the premium back into the number of storms the insurer must have had in mind. This is the **implied volatility**.
+
+The formula of Black, Scholes and Merton is the machine that turns storms into premiums. We need the machine the other way round, and it has no reverse gear. So one does what one does with an old radio: *turn the knob until the station comes in clearly.*
+
+<viz optKnob>`,
       steps: R`### Step 1. Measure the past
 Six daily returns of another share, in percent: +1.0, −2.0, +1.5, −0.5, −1.0, +1.0. How strongly does it fluctuate?
 %% From six days to a yearly number
@@ -531,6 +684,21 @@ Take options on the same share with the same date, but with other exercise price
 
 ### Step 5. Why is the curve not flat?
 The formula assumes that log returns follow a bell curve. A bell curve practically excludes a crash. Buyers remember 1987 and 2008 and pay more for puts far below the price than the formula says. The only number in the formula that can absorb this surcharge is volatility. So the skew does not say that the share has several volatilities. It says **how the market corrects a model that is too simple.**`,
+      map: R`| On the coast | In the option market | Our number |
+|---|---|---|
+| Weather diary | historical volatility | 20% |
+| Insurance premium | price of the option | 11.20 |
+| Storms the insurer has in mind | implied volatility $\sigma$ | 22% |
+| Margin of the insurer | risk premium | about 2 points |
+| Houses close to the water pay more | the skew | low exercise prices |
+
+**Why is the insurer usually above the diary?** Because somebody has to be paid for carrying the damage of the bad year. If the premium were only the average damage, nobody would write insurance. This is why implied volatility is on average above the volatility that then happens.
+
+**What is the smile?** One and the same insurer covers a hut on the hill and a house on the beach. If you calculate back from each premium, you get "more storms" for the house on the beach. Of course there is only *one* weather. But the machine knows only one knob, so everything that it does not understand (floods, broken dikes) ends up in the number of storms.
+
+**And the root of 252?** A sleepwalker who takes one step a day, to the left or to the right, is not 252 steps away after 252 days, but only about 16. That is why a daily volatility of 1.38% becomes 21.9% and not 348%.
+
+> Where the picture stops being true: an insurer cannot call off a storm, and neither can the customers. But option traders react to one another, and their fear can itself move the price of the share.`,
       check: R`?? The implied volatility of an option is 30%, the share has fluctuated by 20% so far. What do you know for certain?
 - The option is too dear.
 - The share will fluctuate by 30%.
@@ -563,7 +731,9 @@ Call and put with the same exercise price have different implied volatilities ::
 3. The implied number contains a forecast and a premium for risk, so it is usually above what then happens.
 4. Different exercise prices give different implied volatilities: a skew for shares, a smile for currencies.
 5. The smile shows where the bell curve of the model is wrong, above all in the case of a crash.`,
-      viz: { optSmile: root => KT.tools.curves(root, 'One share, many implied volatilities', 'Implied volatility in percent for options with the same date', { x: [70, 130, 'Exercise price (share at 100)'], y: [10, 40, 'Implied volatility, %'], zero: false }, [
+      viz: { optKnob: root => { const C = KT.scenes.C, N = x => window.KTPlot.normCdf(x), c = s => { const d = .05 / s + s / 2; return 100 * N(d) - 95.1229 * N(d - s); }; KT.scenes.bars(root, { title: 'Turn the knob until the price fits', note: 'Share 100, exercise price 100, one year, 5%. The market price of the call is 11.20.', max: 20, sliders: [['s', 'Volatility you put in', 5, 45, .1, 12, v => v.toFixed(1) + '%']], buttons: [['Search as the computer does', (s, show, go) => go({ s: 22 }, 1200)]],
+        rows: v => { const p = c(v.s / 100), ok = Math.abs(p - 11.2) < .025; return [['Price from the formula', p, p.toFixed(2), ok ? C.ok : C.water], ['Price in the market', 11.2, '11.20', C.hot]]; },
+        out: v => { const d = c(v.s / 100) - 11.2; return `<span>${Math.abs(d) < .025 ? `<b style="color:${C.ok}">Clear reception.</b> The implied volatility is 22%.` : d < 0 ? `Too low by ${(-d).toFixed(2)}: turn the knob up by about ${(-d / .375).toFixed(1)} points.` : `Too high by ${d.toFixed(2)}: turn the knob down by about ${(d / .375).toFixed(1)} points.`}</span>`; } }); }, optSmile: root => KT.tools.curves(root, 'One share, many implied volatilities', 'Implied volatility in percent for options with the same date', { x: [70, 130, 'Exercise price (share at 100)'], y: [10, 40, 'Implied volatility, %'], zero: false }, [
         ['What the model says', () => 22, 'The model', 'One share, one volatility. The line is flat at 22%.'],
         ['Shares: skew', k => 22 - .22 * (k - 100) + .0022 * (k - 100) ** 2, 'What the share market says', 'Low exercise prices have higher volatilities: protection against a crash is in demand. The line falls to the right.'],
         ['Currencies: smile', k => 22 + .011 * (k - 100) ** 2, 'What the currency market says', 'Here large moves in both directions are feared, so both ends rise.'],
@@ -580,6 +750,17 @@ Call and put with the same exercise price have different implied volatilities ::
 | **Year B** (smooth) | 100 | 106 | 112 | 118 | 104 |
 
 Seven contracts, all with an exercise price of 100, run through these two years. **Which contract pays how much, and why do they not agree which year was better?** If you can do this with two years, you can also do it with 100,000 simulated ones, and then you have their price.`,
+      like: R`Two hikers start at a height of 100 metres and walk for a year. Hiker A goes up and down a lot and ends high. Hiker B rises steadily and falls back at the end. At the finish stand several **judges**, and each has another rule for the prize:
+
+- The first judge looks only at the *height at the finish*.
+- The second takes the *average height* of the whole walk.
+- The third pays from the *lowest point* of the walk up to the finish.
+- The fourth has drawn a *river* at 90 metres: whoever gets wet feet is out.
+- The fifth pays *only* those with wet feet.
+
+The hikers are the same, the walks are the same. Only the judges differ. That is all that "exotic" means. Choose a walk and move the river.
+
+<viz optHike>`,
       steps: R`### Step 1. The ordinary call looks only at the end
 Year A: $116-100=16$. Year B: $104-100=4$. For this contract A was the better year, and what happened on the way does not matter.
 
@@ -610,6 +791,21 @@ For each contract you meet, ask three questions.
 1. **Only the end, or also the way?** If the way counts, you need simulation or a special formula.
 2. **How many things does it depend on?** With two shares the correlation becomes an input.
 3. **Can I build it from known pieces?** Then you know the price at once, as with knock-in and knock-out.`,
+      map: R`| On the walk | Contract | Year A | Year B |
+|---|---|---|---|
+| Height at the finish | ordinary call | 16 | 4 |
+| Average height | Asian call | 1 | 10 |
+| From the lowest point to the finish | lookback call | 28 | 4 |
+| Dry feet needed | down-and-out call | 0 | 4 |
+| Wet feet needed | down-and-in call | 16 | 0 |
+
+**Why are knock-in and knock-out together the ordinary option?** Every hiker has either wet or dry feet. So for every walk exactly *one* of the two judges pays, and pays the same as the first one. Whoever has both judges on their side does not have to care about the river.
+
+**Why is the average cheaper?** One stormy afternoon can throw the finish far up or down, but hardly the average of the year. An average is calm, and calm makes options cheap.
+
+**And how do you find the price?** Send 100,000 hikers on their way by computer, let your judge pay each of them, and take the average, discounted to today. For this method it does not matter how odd the judge is.
+
+> Where the picture stops being true: hikers do not know where the river is. Near a barrier the traders do know, and their own hedging can push the price into the water.`,
       check: R`?? Why is the Asian call cheaper than the ordinary one, although it did better in year B?
 - Because it pays later.
 + Because an average fluctuates less than a single price, and options live from fluctuation.
@@ -645,7 +841,9 @@ If it can be priced, it can be hedged :: Close to a barrier delta jumps from one
 5. A calculated price is no promise that the contract can be hedged, especially close to a barrier.`,
       terms: R`barrier | A price level. If the share touches it, the contract comes to life (knock-in) or ends (knock-out).
 simulation | Letting the computer draw very many random price paths and averaging what the contract pays.`,
-      viz: { optExo: root => { let p = null; const m = 60, runs = 2000; const sim = () => { let s = 7; const u = () => (s = (s * 16807) % 2147483647) / 2147483647, g = () => Math.sqrt(-2 * Math.log(u())) * Math.cos(2 * Math.PI * u()); const o = []; for (let i = 0; i < runs; i++) { let S = 100, a = 0, lo = 100; for (let j = 0; j < m; j++) { S *= Math.exp(.03 / m + .2 / Math.sqrt(m) * g()); a += S; lo = Math.min(lo, S); } o.push([max(S - 100, 0), max(a / m - 100, 0), S - lo, S > 100 ? 10 : 0, lo > 90 ? max(S - 100, 0) : 0]); } return o; };
+      viz: { optHike: root => { const C = KT.scenes.C, Y = [[100, 88, 104, 96, 116], [100, 106, 112, 118, 104]]; KT.scenes.bars(root, { title: 'One walk, five judges', note: 'Prizes in metres above 100. The river is the barrier.', max: 28, sliders: [['y', 'Walk', 1, 2, 1, 1, v => v < 1.5 ? 'A, rough' : 'B, smooth'], ['b', 'River at', 80, 99, 1, 90, v => v.toFixed(0)]],
+        rows: v => { const w = Y[v.y < 1.5 ? 0 : 1], e = Math.max(w[4] - 100, 0), wet = Math.min(...w) <= v.b, a = Math.max((w[1] + w[2] + w[3] + w[4]) / 4 - 100, 0); return [['Height at the finish (ordinary call)', e, C.water], ['Average height (Asian)', a, C.water], ['From the lowest point (lookback)', w[4] - Math.min(...w), C.water], ['Only with dry feet (knock-out)', wet ? 0 : e, C.ok], ['Only with wet feet (knock-in)', wet ? e : 0, C.bad]].map(r => [r[0], r[1], r[1].toFixed(0), r[2]]); },
+        out: v => { const w = Y[v.y < 1.5 ? 0 : 1]; return `<span>Heights on the way: <b>${w.join(', ')}</b></span><span>The last two judges together always pay as much as the first.</span>`; } }); }, optExo: root => { let p = null; const m = 60, runs = 2000; const sim = () => { let s = 7; const u = () => (s = (s * 16807) % 2147483647) / 2147483647, g = () => Math.sqrt(-2 * Math.log(u())) * Math.cos(2 * Math.PI * u()); const o = []; for (let i = 0; i < runs; i++) { let S = 100, a = 0, lo = 100; for (let j = 0; j < m; j++) { S *= Math.exp(.03 / m + .2 / Math.sqrt(m) * g()); a += S; lo = Math.min(lo, S); } o.push([max(S - 100, 0), max(a / m - 100, 0), S - lo, S > 100 ? 10 : 0, lo > 90 ? max(S - 100, 0) : 0]); } return o; };
         const L = ['Ordinary call', 'Asian call', 'Lookback call', 'Digital, pays 10', 'Knock-out call, 90'], NN = [1, 10, 100, 2000];
         KT.tools.stepper(root, 'More and more simulated years', 'Average payoff in today’s money, 60 observations a year', NN.map((n, i) => [`${n === 1 ? 'One simulated year' : n + ' simulated years'}`, ['A single year says nothing about the price. It is one ticket of a lottery.', 'Ten years already show an order, but it would look different with ten other years.', 'With a hundred years the averages come close to the prices of the list.', 'With two thousand years they are close to the calculated prices 10.45, 5.78, 17.22, 5.32 and 8.67. The lookback call stays a little lower and the knock-out call a little higher, because the computer looks only 60 times a year at the lowest price and at the barrier.'][i]]), (i, box) => { p = p || sim(); const n = NN[i], av = L.map((_, k) => p.slice(0, n).reduce((t, r) => t + r[k], 0) / n * .9512), M = max(...av, 1); box.innerHTML = `<div class="ls-walk">${L.map((l, k) => `<div class="${i === 3 ? 'on' : ''}"><span>${l}</span><i style="width:${av[k] / M * 100}%"></i><b>${av[k].toFixed(2)}</b></div>`).join('')}</div>`; }); } }
     },
@@ -661,6 +859,15 @@ simulation | Letting the computer draw very many random price paths and averagin
 | 110 | 6.04 | 10.68 |
 
 **What can you do, what does it cost, and what do you give up?** From this one situation we build, step by step, all important strategies.`,
+      like: R`Imagine the value of your share as a balloon in a **room**. Without options the room has neither floor nor ceiling: the balloon can rise without end and fall without end.
+
+- **Buying a put** puts in a *floor*. The balloon cannot fall below it. Somebody has to build the floor, and that costs money.
+- **Selling a call** puts in a *ceiling*. Somebody pays you for it, because everything above the ceiling now belongs to them.
+- **Both together** make a room with a floor and a ceiling: the collar. The money for the ceiling pays for the floor.
+
+Every strategy with options is such a building made of the same four bricks. Move the share and see how the bricks add up.
+
+<viz optRoom>`,
       steps: R`### Step 1. The only technique you need
 A strategy is a sum. Write the result of each piece for some final prices and **add the lines**. As an example, share plus a put at 90:
 | Share at the end | Share | Put 90 (cost 2.31) | Together |
@@ -691,6 +898,21 @@ Something will happen, but you do not know what. Buy call *and* put at 100: $10.
 
 ### Step 5. Choose by opinion, not by name
 Ask two questions: do I expect the price to go up, down or nowhere? And do I expect more or less fluctuation than the market? The answer to both leads to the strategy. No strategy is better in itself. In each possible future another one wins.`,
+      map: R`| In the building | Strategy | Our numbers |
+|---|---|---|
+| Floor at 90 | protective put | costs 2.31 |
+| Ceiling at 110 | covered call | brings 6.04 |
+| Floor and ceiling | collar | brings 3.73, result between −6.27 and +13.73 |
+| A staircase from 100 to 110 that ends there | bull spread | costs 4.41 |
+| Two slides, one to each side | straddle | costs 16.02 |
+
+**The insurance on the car** says the same as the floor. A put at 90 is a policy with a *deductible* of 10: small scratches you pay yourself. A put at 100 has no deductible and therefore costs 5.57 instead of 2.31.
+
+**The covered call is a flat with a tenant.** You receive rent every month, but on the day on which the house becomes really valuable, the tenant has the right to buy it at the old price.
+
+**The straddle is a bet on a noisy party.** You do not care which neighbour plays the music, as long as it is loud. But the market has already printed "loud" on the entrance ticket: only if it becomes *louder than 16.02* do you earn anything.
+
+> Where the picture stops being true: floor and ceiling stand only on the last day exactly where you have drawn them. Before that they are of rubber, because the options still contain time value.`,
       check: R`?? You own the share and sell the call at 110 for 6.04 (covered call). The share falls to 60. What is your result?
 - +6.04
 + −33.96
@@ -724,7 +946,9 @@ Selling options with a high chance of success is a safe business :: Many small g
 3. Spreads limit cost and gain, so they fit moderate opinions.
 4. Straddles and strangles bet on the size of the move, and it must be larger than the market expects.
 5. No strategy is best in itself: choose the one that expresses your opinion and whose loss you can bear.`,
-      viz: { optStrat: root => KT.tools.curves(root, 'From the share to the collar', 'Profit compared with a share price of 100', { x: [60, 140, 'Share price at expiration'], y: [-40, 40, 'Profit'] }, [
+      viz: { optRoom: root => { const C = KT.scenes.C, g = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2); KT.scenes.bars(root, { title: 'Floor and ceiling', note: 'You own a share bought at 100, a put at 90 (cost 2.31) and have sold a call at 110 (received 6.04).', signed: true, max: 42, sliders: [['s', 'Share at the end', 60, 140, 1, 75, v => v.toFixed(0)]],
+        rows: v => { const a = v.s - 100, p = Math.max(90 - v.s, 0) - 2.31, c = 6.04 - Math.max(v.s - 110, 0); return [['The share alone', a], ['The floor (put at 90)', p], ['The ceiling (call sold at 110)', c], ['All together: the collar', a + p + c]].map((r, i) => [r[0], r[1], g(r[1]), i === 3 ? C.hot : r[1] < 0 ? C.bad : C.ok]); },
+        out: v => `<span>${v.s < 90 ? 'You stand on the floor: whatever the share does, you lose 6.27.' : v.s > 110 ? 'You touch the ceiling: more than 13.73 is not possible.' : 'Between floor and ceiling you move freely with the share.'}</span>` }); }, optStrat: root => KT.tools.curves(root, 'From the share to the collar', 'Profit compared with a share price of 100', { x: [60, 140, 'Share price at expiration'], y: [-40, 40, 'Profit'] }, [
         ['Share alone', S => S - 100, 'Where you start', 'Every 1 up is a gain of 1, every 1 down a loss of 1.'],
         ['With a put at 90', S => S - 100 + max(90 - S, 0) - 2.31, 'Protective put', 'The loss stops at 12.31. On the right you are always 2.31 below the share alone: this is the premium.'],
         ['With a sold call at 110', S => S - 100 - max(S - 110, 0) + 6.04, 'Covered call', 'On the left 6.04 better than the share alone, on the right the gain stops at 16.04.'],

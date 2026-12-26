@@ -2,6 +2,10 @@
      KT.scenes.seesaw(root, { … })   libikóka: átlagidő        KT.scenes.springs   rúd rugókon: regresszió
      KT.scenes.dog      póráz: kointegráció                   KT.scenes.tower     pezsgőtorony: sorrendi kifizetés
      KT.scenes.dike     gát: VaR és expected shortfall        KT.scenes.milk      tej a kávéban: szórás és N(d2)
+   Általános jelenetek, amelyekből leckénként saját kép állítható össze (mindegyik { title, note, sliders, buttons, out(v) } mezőkkel):
+     bars   rows(v) = [[felirat, érték, kiírás, szín]]        crowd  groups(v) = [[felirat, darab, szín]] száz emberből
+     tub    level(v) 0–1, inflow/outflow(v) = [felirat, erősség 0–1], marks = [[szint, felirat]]
+     scale  left/right(v) = [[felirat, súly, szín]]           cloud  dist(v) = { m, s, k }, x = [tól, ig, felirat, osztások]
    Új jelenet a KT.scenes.base-szel készül: csúszkák + draw(értékek, szélesség) => { svg, h, out }. A rajz a tároló
    valódi szélességéhez igazodik, ezért a feliratok telefonon is olvasható méretűek. */
 (function () {
@@ -138,4 +142,45 @@
       },
     });
   };
+
+  // ---- általános jelenetek
+  const own = (o, v) => o.out ? o.out(v) : '';
+  // csúszkák és sávok: rows(v) = [[felirat, érték, kiírás, szín]]; a leghosszabb sáv max (szám vagy a sorok legnagyobbika)
+  S.bars = (root, o) => S.base(root, { ...o, draw(v, W) {
+    const R = o.rows(v), U = o.max || Math.max(...R.map(r => Math.abs(r[1])), 1e-9), lo = Math.min(0, ...R.map(r => r[1])) < 0 || o.signed, h = R.length * 46 + 10, x0 = lo ? W / 2 : 8, span = lo ? W / 2 - 12 : W - 16; let q = '';
+    R.forEach((r, i) => { const y = 8 + i * 46, w = clamp(Math.abs(r[1]) / U, 0, 1) * span, c = r[3] || C.water; q += T(8, y + 12, r[0], { a: 'start', c: C.ink }) + T(W - 8, y + 12, r[2], { a: 'end', b: 1, c }) + (lo ? '' : B(8, y + 19, W - 16, 14, C.card, .8, 4)) + B(r[1] < 0 ? x0 - w : x0, y + 19, w, 14, c, .85, 4) + (lo ? L(x0, y + 17, x0, y + 35, C.soft, 1.5) : ''); });
+    return { svg: q, h, out: own(o, v) };
+  } });
+  // száz ember (vagy eset) színes csoportokban: groups(v) = [[felirat, darab, szín]]
+  S.crowd = (root, o) => S.base(root, { ...o, draw(v, W) {
+    const n = o.n || 100, per = o.per || (W < 480 ? 20 : 25), d = Math.min(22, (W - 16) / per), G = o.groups(v), rowsN = Math.ceil(n / per), pic = []; let left = n, acc = 0, used = 0;
+    G.forEach(g => { acc += g[1]; const k = clamp(Math.round(acc) - used, 0, left); used += k; left -= k; for (let i = 0; i < k; i++) pic.push(g[2]); }); while (pic.length < n) pic.push(C.line);
+    const x0 = (W - per * d) / 2; let q = pic.map((c, i) => { const x = x0 + (i % per + .5) * d, y = 10 + (Math.floor(i / per) + .5) * d * 1.25; return `<g fill="${c}"><circle cx="${x.toFixed(1)}" cy="${(y - d * .22).toFixed(1)}" r="${(d * .19).toFixed(1)}"/><path d="M${(x - d * .3).toFixed(1)} ${(y + d * .42).toFixed(1)} q0 ${(-d * .42).toFixed(1)} ${(d * .3).toFixed(1)} ${(-d * .42).toFixed(1)} q${(d * .3).toFixed(1)} 0 ${(d * .3).toFixed(1)} ${(d * .42).toFixed(1)} z"/></g>`; }).join(''), y = 26 + rowsN * d * 1.25;
+    G.forEach(g => { q += B(x0, y - 10, 12, 12, g[2], 1, 3) + T(x0 + 20, y, `${g[0]}: <tspan font-weight="700">${f(g[1] % 1 ? 1 : 0)(g[1])}</tspan>`, { a: 'start' }); y += 21; });
+    return { svg: q, h: y - 6, out: own(o, v) };
+  } });
+  // kád: befolyó és kifolyó víz, szint, jelölt vonalak
+  S.tub = (root, o) => S.base(root, { ...o, draw(v, W) {
+    const w = Math.min(W - 40, 420), x = (W - w) / 2, top = 66, H = 170, l = clamp(o.level(v), 0, 1.06), i = o.inflow && o.inflow(v), u = o.outflow && o.outflow(v), low = l < (o.low ?? -1), y = top + H * (1 - Math.min(l, 1));
+    let q = B(x + 4, y, w - 8, top + H - y, low ? C.bad : C.water, .55, 6) + `<path d="M${x} ${top - 6} V${top + H - 14} q0 16 16 16 H${x + w - 16} q16 0 16 -16 V${top - 6}" fill="none" stroke="${C.soft}" stroke-width="4" stroke-linecap="round"/>`;
+    if (i) q += (i[1] > 0 ? B(x + 48 - i[1] * 11, 34, i[1] * 22, Math.max(0, y - 34), C.water, .75) : '') + B(x + 6, 22, 58, 12, C.soft, 1, 4) + T(x + 74, 32, i[0], { a: 'start', c: C.water, b: 1 });
+    if (u) q += B(x + w - 60, top + H + 2, 26, 8, C.soft, 1, 2) + (u[1] > 0 ? B(x + w - 47 - u[1] * 11, top + H + 10, u[1] * 22, 34, C.hot, .8) : '') + T(x + w - 78, top + H + 32, u[0], { a: 'end', c: C.hot, b: 1 });
+    (o.marks || []).forEach(m => { const z = typeof m[0] === 'function' ? m[0](v) : m[0], yy = top + H * (1 - z); q += L(x + 4, yy, x + w - 4, yy, C.hot, 1.5, '6 5') + T(x + w - 12, yy - 6, typeof m[1] === 'function' ? m[1](v) : m[1], { a: 'end', c: C.ink, s: 12 }); });
+    return { svg: q, h: top + H + 52, out: own(o, v) };
+  } });
+  // kétkarú mérleg: left(v), right(v) = [[felirat, súly, szín]]
+  S.scale = (root, o) => S.base(root, { ...o, draw(v, W) {
+    const A = o.left(v), Z = o.right(v), s = a => a.reduce((t, r) => t + r[1], 0), a = s(A), b = s(Z), U = o.max || Math.max(a, b, 1e-9), cx = W / 2, arm = Math.min(W * .27, 190), tilt = clamp((b - a) / (o.sens || U * .25) * 12, -12, 12), H = 118, pw = Math.min(W * .4, 200), rad = tilt * Math.PI / 180, even = Math.abs(a - b) < (o.eps || U * .004);
+    const pan = (sg, R) => { const px = cx + sg * arm * Math.cos(rad), py = 44 + sg * arm * Math.sin(rad), base = py + 158; let y = base, q = L(px, py, px - pw / 2, base, C.soft, 1.2) + L(px, py, px + pw / 2, base, C.soft, 1.2) + L(px - pw / 2 - 4, base + 2, px + pw / 2 + 4, base + 2, C.soft, 4); R.forEach(r => { const z = r[1] / U * H; if (z <= 0) return; y -= z; q += B(px - pw * .33, y, pw * .66, z - 1.5, r[2] || C.water, .78, 3); q += z > 15 ? T(px, y + z / 2 + 4, r[0], { c: '#070914', b: 1, s: 12 }) : z > 3 ? T(px + pw * .33 + 5, y + z / 2 + 4, r[0], { c: r[2] || C.water, a: 'start', s: 11 }) : ''; }); return q + T(px, base + 21, f(o.d ?? 2)(s(R)), { b: 1, c: even ? C.ok : C.ink }); };
+    const q = `<path d="M${cx} 40 L${cx} 246 M${cx - 34} 248 H${cx + 34}" stroke="${C.soft}" stroke-width="5" stroke-linecap="round"/>` + `<g transform="rotate(${tilt.toFixed(2)} ${cx} 44)">${L(cx - arm, 44, cx + arm, 44, even ? C.ok : C.hot, 6)}</g><circle cx="${cx}" cy="44" r="6" fill="${C.ink}"/>` + pan(-1, A) + pan(1, Z);
+    return { svg: q + T(cx - arm, 16, o.names[0], { b: 1 }) + T(cx + arm, 16, o.names[1], { b: 1 }), h: 268, out: own(o, v) };
+  } });
+  // pontfelhő haranggörbe szerint, vonallal: dist(v) = { m, s, k, side } ; x = [tól, ig, felirat, [osztások], kiíró]
+  S.cloud = (root, o) => { const n = o.n || 400, r = K().rng(o.seed || 5), Z = Array.from({ length: n }, (_, i) => K().normInv((i + .5) / n)), Y = Z.map(() => r()); S.base(root, { ...o, draw(v, W) {
+    const D = o.dist(v), [lo, hi, lab, tk, fm = f(0)] = o.x, X = p => 14 + (W - 28) * (clamp(p, lo, hi) - lo) / (hi - lo), left = (D.side || o.side) === 'left'; let m = 0, q = B(8, 12, W - 16, 160, C.card, .7, 12, C.line);
+    q += `<g fill="${o.color || C.water}">` + Z.map((z, i) => { const p = D.m + D.s * z, u = D.k === undefined || (left ? p < D.k : p > D.k); if (u) m++; return `<circle cx="${X(p).toFixed(1)}" cy="${(24 + 136 * Y[i]).toFixed(1)}" r="2.4" fill="${u && D.k !== undefined ? C.bad : o.color || C.water}" fill-opacity="${u ? .95 : .5}"/>`; }).join('') + '</g>';
+    if (D.k !== undefined) q += L(X(D.k), 12, X(D.k), 172, C.hot, 2.5); if (o.centre !== false) q += L(X(D.m), 12, X(D.m), 172, C.soft, 1.2, '4 4');
+    q += tk.map(p => L(X(p), 174, X(p), 180, C.soft, 1.5) + T(X(p), 195, fm(p), { c: C.soft })).join('') + T(W / 2, 216, lab, { c: C.soft });
+    return { svg: q, h: 224, out: o.out ? o.out(v, m / n) : '' };
+  } }); };
 })();
