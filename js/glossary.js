@@ -112,7 +112,7 @@
   // a *-gal végződő azonosító (pl. frm1*) minden így kezdődő fejezetre érvényes, a legáltalánosabb utolsóként
   function extend(id, impl) {
     const g = impl && impl.glossary, T = KT.symTable || {}, L = (T[id] || []).concat(...Object.keys(T).filter(k => k.endsWith('*') && id.startsWith(k.slice(0, -1))).sort((a, b) => b.length - a.length).map(k => T[k])); if (!L.length || !g || g.more) return; g.more = true; g.defs = g.defs || {}; const S = g.symbols = (g.symbols || []).slice();
-    L.forEach(([t, name, text], i) => { const k = 'm~' + i; g.defs[k] = [name, text]; S.push(KT.symRule([t[0] === '/' ? new RegExp(t.slice(1, -1)) : t, k])); });
+    L.forEach(([t, name, text], i) => { const k = 'm.' + i; g.defs[k] = [name, text]; S.push(KT.symRule([t[0] === '/' ? new RegExp(t.slice(1, -1)) : t, k])); });
   }
   // Hatókörök: ha egy oldalon több fejezet szakaszai állnak (js/explore.js), minden blokk a saját magyarázatait mutatja.
   // scope(név, készlet) eltárolja a készletet; a [data-gscope=név] elemben az érvényes, a vezérlők mozgatásakor is.
@@ -120,7 +120,7 @@
   const scope = (name, o) => { if (!SCOPES[name]) { const prev = LOCAL; setLocal(o); SCOPES[name] = LOCAL; LOCAL = prev; } return name; };
   function useScope(el) { const s = el && el.closest && el.closest('[data-gscope]'); if (s && SCOPES[s.dataset.gscope]) LOCAL = SCOPES[s.dataset.gscope]; }
   ['pointerdown', 'mouseover', 'focusin', 'input', 'click', 'keydown'].forEach(e => document.addEventListener(e, ev => useScope(ev.target), true));
-  // összetett kulcsok a közös szótárhoz: n~név, u~műveleti jel, x~általános jel, i~index, l~felső határ, d~/h~/b~/w~ + egy saját jel kulcsa
+  // összetett kulcsok a közös szótárhoz: n.név, u.műveleti jel, x.általános jel, i.index, l.felső határ, d./h./b./w. + egy saját jel kulcsa
   function common(key) {
     const c = key[0], r = key.slice(2), D = KT.dict;
     if (c === 'n') return D.names[r]; if (c === 'u') return D.syms[r].slice(1); if (c === 'x') return D.soft[r];
@@ -132,7 +132,7 @@
   }
   function define(key) {
     if (LOCAL.defs[key]) return LOCAL.defs[key];
-    if (key[1] === '~') return KT.dict ? common(key) : null;
+    if (key[1] === '.') return KT.dict ? common(key) : null;
     if (LOCAL.own) return null;
     const D = LOCAL.en ? EN : { SPECIAL, BASE, SUB };
     if (D.SPECIAL[key]) return D.SPECIAL[key];
@@ -173,7 +173,7 @@
   // --- közös szótár (js/terms.js) az angol oldalakon
   const DICT = () => (LOCAL.en && KT.dict) || null;
   let SYMS = null;
-  const syms = () => SYMS || (SYMS = KT.dict.syms.map(([t], i) => [new RegExp(t.replace(/\\/g, '\\\\') + '(?![A-Za-z])', 'g'), () => 'u~' + i]));
+  const syms = () => SYMS || (SYMS = KT.dict.syms.map(([t], i) => [new RegExp(t.replace(/\\/g, '\\\\') + '(?![A-Za-z])', 'g'), () => 'u.' + i]));
   // egy betű vagy \parancs helyi meghatározásának kulcsa
   function keyOf(t) {
     if (LOCAL.kc[t] !== undefined) return LOCAL.kc[t]; let k = null;
@@ -183,10 +183,10 @@
   // Összeírt betűk (rT, NPV): saját név, szótári név, vagy külön jelek, ha mindegyiknek van jelentése
   function word(w, nx) {
     const D = DICT(), k = keyOf(w); if (k) return `{\\htmlData{g=${k}}{${w}}}`;
-    if (D && Object.prototype.hasOwnProperty.call(D.names, w)) return `{\\htmlData{g=n~${w}}{${w}}}`;
-    if (w.length === 2 && w[0] === 'd' && keyOf(w[1]) && !keyOf('d')) return `{\\htmlData{g=d~${keyOf(w[1])}}{${w}}}`;
+    if (D && Object.prototype.hasOwnProperty.call(D.names, w)) return `{\\htmlData{g=n.${w}}{${w}}}`;
+    if (w.length === 2 && w[0] === 'd' && keyOf(w[1]) && !keyOf('d')) return `{\\htmlData{g=d.${keyOf(w[1])}}{${w}}}`;
     // leghosszabb ismert kezdőszelet, majd a maradék
-    const cut = (r, n) => { if (!r) return []; for (let l = r.length; l; l--) { const q = keyOf(r.slice(0, l)) || (r === 'e' && nx === '^' && 'x~e'); if (q) { const t = cut(r.slice(l), 0); if (t) return [[r.slice(0, l), q], ...t]; } } return null; };
+    const cut = (r, n) => { if (!r) return []; for (let l = r.length; l; l--) { const q = keyOf(r.slice(0, l)) || (r === 'e' && nx === '^' && 'x.e'); if (q) { const t = cut(r.slice(l), 0); if (t) return [[r.slice(0, l), q], ...t]; } } return null; };
     const c = /^[A-Z]{3,}$/.test(w) ? null : cut(w, 0);
     return c ? c.map(([t, q]) => `{\\htmlData{g=${q}}{${t}}}`).join('') : w;
   }
@@ -233,9 +233,9 @@
       if (kp && !m[4]) { re.lastIndex = kp[1]; continue; }
       if (m[1]) {
         const b = m[2] || m[3], k = a < at ? keyOf(b) : null; if (!k) { if (a >= at) return null; re.lastIndex = a + 1 + m[1].length; continue; }
-        return { out: `${pre}{\\htmlData{g=${/hat/.test(m[1]) ? 'h' : /tilde/.test(m[1]) ? 'w' : 'b'}~${k}}{${t}}}`, i: a + t.length };
+        return { out: `${pre}{\\htmlData{g=${/hat/.test(m[1]) ? 'h' : /tilde/.test(m[1]) ? 'w' : 'b'}.${k}}{${t}}}`, i: a + t.length };
       }
-      if (m[4]) { const q = a < at && keyOf(m[4]); if (q) return { out: `${pre}{\\htmlData{g=${q}}{${t}}}`, i: a + t.length }; if (a < at && Object.prototype.hasOwnProperty.call(KT.dict.names, m[4])) return { out: `${pre}{\\htmlData{g=n~${m[4]}}{${t}}}`, i: a + t.length }; if (a >= at) return null; continue; }
+      if (m[4]) { const q = a < at && keyOf(m[4]); if (q) return { out: `${pre}{\\htmlData{g=${q}}{${t}}}`, i: a + t.length }; if (a < at && Object.prototype.hasOwnProperty.call(KT.dict.names, m[4])) return { out: `${pre}{\\htmlData{g=n.${m[4]}}{${t}}}`, i: a + t.length }; if (a >= at) return null; continue; }
       if (t[0] === '_' || t[0] === '^') {
         if (a >= at) return null;
         if (m[5] && close(tex, a + 1) >= tex.length) { re.lastIndex = a + 2; continue; }  // a zárójel a kézzel jelölt tag (@{…}) után zárul
@@ -247,14 +247,14 @@
         return { out: `${pre}${t[0]}{${inner}}`, i: e };
       }
       if (a >= at) return null;
-      if (t[0] === '\\') { if (t === '\\Delta' && KT.dict.soft.Delta) return { out: `${pre}{\\htmlData{g=x~Delta}{\\Delta}}`, i: a + 6 }; if (t === '\\pi') return { out: `${pre}{\\htmlData{g=x~pi}{\\pi}}`, i: a + 3 }; continue; }
-      if (t.length > 1) { if (ctx === 'sub' && /^[a-z]{3,}$/.test(t) && !keyOf(t)) return { out: `${pre}{\\htmlData{g=s~${t}}{${t}}}`, i: a + t.length }; const w = word(t, tex[a + t.length]); if (w !== t) return { out: pre + w, i: a + t.length }; if (Object.prototype.hasOwnProperty.call(KT.dict.labels, t)) return { out: `${pre}{\\htmlData{g=s~${t}}{${t}}}`, i: a + t.length }; if (ctx !== 'sub' || ![...t].every(c => IDX[c])) continue; return { out: pre + [...t].map(c => `{\\htmlData{g=i~${c}}{${c}}}`).join(''), i: a + t.length }; }
+      if (t[0] === '\\') { if (t === '\\Delta' && KT.dict.soft.Delta) return { out: `${pre}{\\htmlData{g=x.Delta}{\\Delta}}`, i: a + 6 }; if (t === '\\pi') return { out: `${pre}{\\htmlData{g=x.pi}{\\pi}}`, i: a + 3 }; continue; }
+      if (t.length > 1) { if (ctx === 'sub' && /^[a-z]{3,}$/.test(t) && !keyOf(t)) return { out: `${pre}{\\htmlData{g=s.${t}}{${t}}}`, i: a + t.length }; const w = word(t, tex[a + t.length]); if (w !== t) return { out: pre + w, i: a + t.length }; if (Object.prototype.hasOwnProperty.call(KT.dict.labels, t)) return { out: `${pre}{\\htmlData{g=s.${t}}{${t}}}`, i: a + t.length }; if (ctx !== 'sub' || ![...t].every(c => IDX[c])) continue; return { out: pre + [...t].map(c => `{\\htmlData{g=i.${c}}{${c}}}`).join(''), i: a + t.length }; }
       // szokásos helyzetek, amelyekben a betű jelentése egyértelmű
-      const nx = tex.slice(a + 1, a + 12), pv = tex.slice(Math.max(0, a - 8), a), P = !ctx || ctx === 'pow', soft = !P ? '' : /^\s*(\\ )?:/.test(nx) && /^[A-Z]$/.test(t) ? 'c~' + t
-        : t === 'N' && /^\s*(\\!)?\s*(\\[bB]igg?l?)?\s*\(\s*(\{\\color|-?[\d.]|-?\{?d_)/.test(nx) ? 'x~N' : t === 'E' && /^\s*(\\[bB]igg?l?|\\left)?\s*[([]/.test(nx) ? 'x~E' : /^[ri]$/.test(t) && /1\s*\+\s*$/.test(pv) ? 'x~r' : t === 'n' && /\\sqrt\s*\{?$/.test(pv) ? 'x~n' : ctx === 'pow' && /^[tnTN]$/.test(t) ? 'x~per' : '';
+      const nx = tex.slice(a + 1, a + 12), pv = tex.slice(Math.max(0, a - 8), a), P = !ctx || ctx === 'pow', soft = !P ? '' : /^\s*(\\ )?:/.test(nx) && /^[A-Z]$/.test(t) ? 'c.' + t
+        : t === 'N' && /^\s*(\\!)?\s*(\\[bB]igg?l?)?\s*\(\s*(\{\\color|-?[\d.]|-?\{?d_)/.test(nx) ? 'x.N' : t === 'E' && /^\s*(\\[bB]igg?l?|\\left)?\s*[([]/.test(nx) ? 'x.E' : /^[ri]$/.test(t) && /1\s*\+\s*$/.test(pv) ? 'x.r' : t === 'n' && /\\sqrt\s*\{?$/.test(pv) ? 'x.n' : ctx === 'pow' && /^[tnTN]$/.test(t) ? 'x.per' : '';
       if (soft) return { out: `${pre}{\\htmlData{g=${soft}}{${t}}}`, i: a + 1 };
-      if (t === 'e' && tex[a + 1] === '^') return { out: `${pre}{\\htmlData{g=x~e}{e}}`, i: a + 1 };
-      if (ctx === 'sub' && IDX[t] || ctx === 'lim') return { out: `${pre}{\\htmlData{g=${ctx === 'lim' ? 'l' : 'i'}~${t}}{${t}}}`, i: a + 1 };
+      if (t === 'e' && tex[a + 1] === '^') return { out: `${pre}{\\htmlData{g=x.e}{e}}`, i: a + 1 };
+      if (ctx === 'sub' && IDX[t] || ctx === 'lim') return { out: `${pre}{\\htmlData{g=${ctx === 'lim' ? 'l' : 'i'}.${t}}{${t}}}`, i: a + 1 };
     }
     return null;
   }
