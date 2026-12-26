@@ -468,3 +468,5 @@ price-index: D=divD
 twin-deficits: S=prS I=prI T=taxT G=govG
 @nhold = Holding period n | The number of years for which you keep the building before you sell it.
 dcf-property: n=nhold
+@eqidx = Index E | Stands for equity: the beta of the money that belongs to the owners.
+araroc: E=eqidx
