@@ -178,6 +178,8 @@ So both are right. Neither price can be forecast, but their *distance* can.`,
 
 **Correlation is not the lead.** Two strangers in the same wind take similar steps: their *steps* are correlated. But every small difference stays for ever, and after a night they are miles apart. The lead does not make the steps alike. It makes sure that differences do not remain.
 
+**A leaf on the water.** Drop a leaf into a pond with a drain in the middle. The wind pushes it about, but the current always draws it back towards the middle. This is a series with a memory below 1. Now close the drain. The water stands still, only the wind is left, and the leaf ends up somewhere. This is the **unit root**, a memory of exactly 1. And with a memory above 1 the current runs *outwards*: the further away the leaf is, the faster it goes. You see from this why the test is so difficult: with a very weak current you must watch the leaf for a long time before you can say that there is one. (After [an answer on Cross Validated](https://stats.stackexchange.com/a/29129), where Winnie-the-Pooh throws fir cones into the river.)
+
 > Where the picture stops being true: a real lead has a fixed length and jerks only at its end. This one is like rubber: it always pulls, and harder at a greater distance. And a lead can break: a merger, a new law, and the distance never returns.
 
 Idea from: Michael P. Murray, *A Drunk and Her Dog*, The American Statistician, 1994; retold [here](https://www.r-bloggers.com/2011/04/introduction-to-cointegration-and-pairs-trading/) and [here](https://economia.uc3m.es/jgonzalo/teaching/EconometriaII/cointegration.HTM).`,

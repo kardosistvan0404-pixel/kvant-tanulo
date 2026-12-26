@@ -633,6 +633,8 @@ A position C fluctuates strongly, but always *against* the others. Its component
 
 **The passenger who shows a short cut.** A position with a negative component is somebody who knows the way: the whole trip gets cheaper because of them. Whoever throws them out because they "talk so much" (high volatility) pays more afterwards.
 
+**The short way and the real way.** Marginal VaR is to incremental VaR as duration is to the true price of a bond. Both ask "what if?", but one looks only at the *slope at the place where you stand*, and the other really walks there. Here: the slope says that closing B saves $2{,}000\cdot5.6\%\approx113$. Really walking there saves only 72. For a small change the slope is quick and good enough. For closing a whole department you have to calculate again. (After a remark by David Harper in [the Bionic Turtle forum](https://forum.bionicturtle.com/threads/difference-between-marginal-and-incremental-var.8395/), who himself calls the comparison a weak one.)
+
 > Where the picture stops being true: the fare is settled at the end. The correlation of two departments can change in the middle of the trip.`,
       check: R`?? You want to divide a risk budget of 10 million among departments so that the sum is right. Which measure?
 - Individual VaR

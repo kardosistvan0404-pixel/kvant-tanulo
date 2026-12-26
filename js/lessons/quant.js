@@ -278,6 +278,8 @@ This is how correlation behaves in practice: in calm times it looks moderate, in
 
 **Correlation is dancing.** +1: both dancers make the same step at the same time. −1: one goes forward when the other goes back. 0: they do not hear the same music. The two funds danced together at 0.63 in ordinary months, and when the lights went out, they held on to each other: 0.97.
 
+**The lottery ticket in the savings book.** A portfolio goes up or down by 1 every month. Its kurtosis is 1, the smallest possible. Now put a single lottery ticket in it, which pays 30 in one month out of a thousand. In a drawing of the distribution you see *no difference*: the middle looks exactly as before. But the kurtosis jumps to more than 200. So kurtosis does not tell you how pointed the middle is, although many books say so. It tells you **how far out the rare things lie**. It is a lever: a small weight far outside lifts more than a crowd near the pivot. (After [an answer on Quantitative Finance Stack Exchange](https://quant.stackexchange.com/a/45344).)
+
 > Where the picture stops being true: coins stay where they lie. The next month brings a new coin, and it can lie further out than all the others so far.
 
 Idea from: [Martin, The use of analogies in teaching introductory statistics](https://jse.amstat.org/v11n2/martin.html).`,
@@ -387,6 +389,8 @@ Two loans with a failure probability of 2% each. If they have nothing to do with
 
 **The expected value is a casino's view.** A single player wins or loses. The casino sees a million games and knows almost to the cent what comes out. The bank is the casino, Miller is one game.
 
+**The penalty taker.** A new player takes the first penalty and misses. Does the player score 0% of all penalties? Nobody believes that. You have seen thousands of penalties, and about 75 of 100 go in. So you start *as if* this player had already taken 100 penalties and scored 75. After the miss it is 75 of 101, which is 74%. After 40 real penalties with 36 goals it is $\frac{75+36}{100+40}=79\%$, not 90%. The longer the player plays, the less the invented 100 matter. A bank needs exactly this trick: a new class of customers with 30 loans and no failure does not have a failure rate of 0%. If you begin with 2 of 100, it is $\frac{2+0}{100+30}=1.5\%$. This way of learning is called the **beta distribution**. (After [an answer on Cross Validated](https://stats.stackexchange.com/a/47782), where it is told with baseball.)
+
 > Where the picture stops being true: the second witness helps only if she is independent. If she has just been woken by the same alarm, she has not told you anything new.`,
       check: R`?? In a country 1 of 10,000 people is a terrorist. A test recognises 99% of them and has 1% false alarms. Somebody is reported. Probability that it is a terrorist?
 - 99%
@@ -495,6 +499,8 @@ A share changes by a small *percentage* each day. Percentages are multiplied, an
 **And if the pushes multiply?** Then things cannot become negative, but they can become very large, like the size of towns or the price of a share: lognormal.
 
 **Off the peg.** Choosing a distribution is like buying a jacket. First the cut (which story?), then the size (which parameters?). The right size of the wrong cut still does not fit.
+
+**The bus stop.** A bus comes every 15 minutes on average. With a timetable you wait 7.5 minutes on average. But if the buses arrive completely at random, you wait **15 minutes**, however long the others at the stop have been standing there. There are two reasons. First, a random bus has no memory and does not know that it is "due". Second, you more often arrive in a *long* gap than in a short one, simply because long gaps take up more of the day. The same holds for a loan with a constant danger of failure: three quiet years do not bring the failure closer, and they do not push it away. This is what "exponential" means. (After [an answer on Cross Validated](https://stats.stackexchange.com/a/122725).)
 
 > Where the picture stops being true: at a party you would see the storm. In the data of nine quiet years there is no sign that a tenth one is coming.
 
@@ -735,6 +741,8 @@ Write the 60 returns on slips of paper. Draw 60 times *with replacement*, note t
 
 **Bootstrap is a bag of slips.** You have only one spoonful and cannot get another. So you pour it into a small bowl and take spoons *from the bowl* again and again. How much these differ tells you how much spoons from the pot would have differed.
 
+**Two ways of being 95% sure.** On the shelf stand four kinds of biscuit tins with different mixtures. You draw one biscuit and have to say which tin it came from. The *first* player looks for a rule that is right in 95 of 100 games, **whichever tin stands on the table**. For a rare biscuit the rule may then name a strange set of tins, but the promise holds. The *second* player asks only: "Given *this* biscuit, which tins are likely?" That is right in 95 of 100 games on average over all tins, but with one particular tin it may almost always be wrong. The first is the **confidence interval**, the second the **credible interval** of the Bayesians. They answer different questions, and each finds the other's answer absurd. (After [an answer on Cross Validated](https://stats.stackexchange.com/a/2287).)
+
 > Where the picture stops being true: soup does not change while you taste it. A fund does: another manager, more money, another market. Sixty months may come from five different pots.
 
 Idea from: the archer is from [Martin, The use of analogies in teaching introductory statistics](https://jse.amstat.org/v11n2/martin.html).`,
@@ -969,6 +977,8 @@ b=\frac{22}{18}=1.22 || Covariance divided by variance.
 **R² is released energy.** Hold the rod level at 0.4: the springs store 29.2. Let go: 2.31 are left. So 92% of the energy has disappeared, and this is $R^2$.
 
 **The error of the slope is wobble.** If the nails stand far apart to the left and right, the rod is held firmly at both ends. If they stand close together, a small push turns it. That is why the error is $s$ divided by $\sqrt{18}$, the spread of the market.
+
+**Some nails have a longer arm.** The rod always turns about the point of the means, like a seesaw. Whoever sits far out moves it, whoever sits near the middle hardly does. Lift the nail of week 1 (market −3) by 1, and the rod rises by 0.7 at that place. Lift the nail of week 3 (market 0) by 1, and the rod rises by only 0.2 and does not turn at all. This number is called **leverage**. It is dangerous in a quiet way: because an outer nail pulls the rod towards itself, its own spring looks short afterwards. An error far out hides itself. (After [an answer on Cross Validated](https://stats.stackexchange.com/a/65864).)
 
 > Where the picture stops being true: springs tell where the rod rests, not whether a straight rod was the right thing to use. If the nails form an arc, it still comes to rest, quietly, in the wrong place.
 

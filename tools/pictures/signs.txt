@@ -472,3 +472,12 @@ dcf-property: n=nhold
 araroc: E=eqidx
 @depbal = Deposit balance D_t | How much of these loyal savings is still with the bank in year t.
 deposit-value: D=depbal
+@tmult = Multiplier t | How many standard errors you go to each side. For 95% and many observations it is about 1.96, for few observations a little more.
+conf-interval: t=tmult
+@pdff = Density f | The height of the curve at one place.
+@cdfF = Distribution function F | The probability of everything up to this value.
+@intva = Lower limit a | The value at which the interval begins.
+@intvb = Upper limit b | The value at which the interval ends.
+pdf-cdf: f=pdff F=cdfF a=intva b=intvb
+@cprice = Call price c | The price of the call: with "market" what is really paid, with a volatility in brackets what the formula gives.
+implied-vol: c=cprice

@@ -474,6 +474,8 @@ Ten is more than 8.04, so you use it, and you write **10** at this point. At the
 
 **What is $\pi$, then?** Turn the odds on the board into probabilities and you get numbers that add up to 1, but they describe the *board*, not the match. In the same way $\pi=0.6$ describes the share price of 100 and the bank rate of 2%. Whoever believes in 80% may be right, and still the call costs 5.88.
 
+**Two raffle tickets.** Imagine that two tickets are on sale. The "good" one pays 1 if the share rises, the "bad" one pays 1 if it falls. They cost 0.588 and 0.392. Whoever buys both gets 1 for certain and pays 0.980, exactly $1/1.02$. Now *everything* is a shopping list. The share is 110 good and 90 bad tickets: $110\cdot0.588+90\cdot0.392=100$. The call is 10 good ones: $10\cdot0.588=5.88$. And where is $\pi$? Divide the price of the good ticket by the price of both: $0.588/0.980=0.6$. So a **risk-neutral probability is a ticket price**, only rescaled so that both together make 1. It says what a ticket costs, not how often it wins. (After [an answer on Quantitative Finance Stack Exchange](https://quant.stackexchange.com/a/201).)
+
 > Where the picture stops being true: a real bookmaker adds a margin and may be left with an unbalanced book. The seller in the tree can always balance it exactly, because there are only two results. With jumps or many possible results this is no longer so.
 
 Idea from: the parable of the bookmaker in Baxter and Rennie, *Financial Calculus*; also used in the [MIT lecture on risk-neutral valuation](https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/e7f5a44f61593657a8215a9b824a705b_TnS8kI_KuJc.pdf).`,
@@ -590,6 +592,8 @@ The half stands there for the same reason in both: the speed grows *gradually*, 
 **Delta hedging is cruise control.** It keeps the speed at zero now. But the road bends, and the control must be adjusted again and again. Whoever adjusts rarely is surprised in the curves. Whoever adjusts all the time pays for every adjustment.
 
 **The hourglass.** The sand of theta does not run evenly. For an option at the money it runs faster and faster towards the end, because the last days contain a larger part of the remaining chance.
+
+**The bet during the match.** Your team is one goal behind. After ten minutes the bet on it is still worth something. If nothing happens, it is worth less with every minute, although nobody has scored: that is **theta**. Two minutes before the end nobody will buy it from you. **Vega** can be seen here as well. Suppose word gets round that goals fall more often in this league than everybody thought. Ten minutes into the match this makes your bet clearly more valuable. In the last minute it no longer helps, because there is no time left in which the goals could fall. That is why options with a long life react so strongly to volatility and those about to expire hardly at all. (After answers on [Personal Finance](https://money.stackexchange.com/a/98446) and [Quantitative Finance Stack Exchange](https://quant.stackexchange.com/a/16802).)
 
 > Where the picture stops being true: a car has one speed. An option has another speed at every share price, and it can be driven by five things at the same time.
 

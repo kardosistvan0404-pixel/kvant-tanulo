@@ -381,6 +381,8 @@ Quality improvements are measured imperfectly, so measured 2% is a little less i
 
 **Why turn by more than it has got hotter?** If inflation rises by 2 and the rate by only 2, borrowing has not become dearer in real terms. The tap has only followed the boiler. To cool, one has to turn further.
 
+**Who gets the new money first?** Ten people have 10 each, and ten loaves are for sale. A loaf costs 10. Now everybody is to receive 40 more. If all get it at the same moment, a loaf costs 50 and nobody is better off. But the money is handed out *one after the other*. The first one has 50 and quickly buys five loaves at the old price. The other nine then have 450 together for the remaining five loaves, so 90 each. The amount of money and bread is the same, and yet the first eats five loaves and most of the others none. New money does not reach all prices and wages at the same time, and whoever is paid last pays the bill. (After [an answer on Personal Finance Stack Exchange](https://money.stackexchange.com/a/7842). The numbers are ours.)
+
 > Where the picture stops being true: water does not listen. People do: if everybody believes that it will soon be pleasantly warm, they already behave as if it were.`,
       check: R`?? Inflation rises from 3 to 6%, the rate from 4 to 6%. Policy has become …
 - tighter

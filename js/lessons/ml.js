@@ -269,6 +269,8 @@ The same calculation with 30 rates gives a level (85 to 90%), a slope (6 to 10%)
 
 **An orchestra** plays 30 instruments. Whoever listens in the street does not hear 30 notes but "loud, bright, fast". Level, slope and curvature are these words for the yield curve.
 
+**Describing wine.** You want to describe a hundred wines to a friend with *one* number each. Which one? Two demands seem sensible. The number should **differ a lot** between the wines ("is liquid" is true of all of them and tells nothing). And your friend should be able to **guess the rest** from it, such as colour, strength and age. The surprising thing about principal components is that both demands lead to the same number. You see it in our example: the first component carries 95% of the movement, and whoever knows only this one makes an error of exactly the remaining 5% when guessing the rest. (After [an answer on Cross Validated](https://stats.stackexchange.com/a/140579), told there at a family dinner.)
+
 > Where the picture stops being true: with socks you see at once whether the piles make sense. The computer *always* finds two piles if you ask for two, even in a basket in which all socks are the same.`,
       check: R`?? You start k-means with other points and get other groups. What does this mean?
 - The program has an error.

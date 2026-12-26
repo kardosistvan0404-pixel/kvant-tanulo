@@ -269,6 +269,8 @@ With 1,000 shares there are 499,500 correlations. With five factors one needs 5,
 
 **Two shops, one soup.** If two shops sell a soup with *exactly the same ingredients*, one for 10 and one for 9, somebody buys in the one and sells in the other until the prices are the same. Therefore the price of a soup can depend only on its ingredients. This is all that arbitrage pricing theory says.
 
+**The unknown knob.** You find an old stereo with a knob without a label. Does it do anything? If you turn it a little, you hear nothing, because the music itself keeps changing. So you turn it *all the way to the right*, then *all the way to the left*, and compare. This is how SMB and HML are built: buy the companies at one end of the scale, sell those at the other end, and look at the difference. What all shares have in common, the music, cancels out. What remains is the knob. (After [an answer on Quantitative Finance Stack Exchange](https://quant.stackexchange.com/a/35139).)
+
 > Where the picture stops being true: one can count carrots. Sensitivities are estimated from old returns, and a fund can change its recipe without telling you.`,
       check: R`?? A fund has an alpha of +3% against the market alone, and 0% against five factors. What is it?
 - A talented manager
