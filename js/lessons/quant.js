@@ -685,6 +685,15 @@ One may look at the data first and then formulate the hypothesis :: Then the hyp
       before: R`- Covariance and variance: [describing data](@quant:moments).
 - The standard error and the t-test: [hypothesis testing](@quant:testing).`,
       ask: R`In five weeks the market moved by **−3, −1, 0, 2 and 2%**, and a share by **−4, 0, 1, 2 and 3%**. **If the market rises by 3% next week, what do you expect from the share, and how sure are you?**`,
+      like: R`Hammer five nails into a board, one for every week: the further to the right, the better the market, and the higher up, the better the share. Now take a **straight rod** and tie it to every nail with a **spring**. All springs are equal, and they can only stretch *up and down*.
+
+Let go of the rod. The springs pull it up and down, it swings a little and comes to rest somewhere. **That place is the regression line.** Nobody has to calculate anything: the springs do it.
+
+Try it: turn and lift the rod with the two sliders, watch the energy in the springs, then let go.
+
+<viz quSpr>
+
+Now move the nail of week 1 far down, to −10, and let go again. This nail holds the *end* of the rod, so it can turn the whole line. A nail in the middle could only lift the rod, but not turn it.`,
       steps: R`### Step 1. Draw a line, but which one?
 Five points in a picture: market to the right, share upwards. They lie roughly on a rising line. For every possible line one measures how far the points are away *vertically*, squares the distances and adds them up. The best line is the one with the smallest sum. This is **least squares**.
 
@@ -731,6 +740,30 @@ Two uncertainties are added: the line itself is uncertain, and points do not lie
 
 ### Step 7. Look at the residuals
 Before believing the line, plot the residuals. They should look like pure chance. If they form an arc, the relationship is not a straight line (often logarithms help). If they fan out, the spread changes. If a wave can be seen, the weeks depend on each other. And one distant point can turn the whole line: here week 1 contributes 13.2 of the 22.`,
+      map: R`| On the board | In the formula | Our numbers |
+|---|---|---|
+| Nail | one week $(x_i,\,y_i)$ | five weeks |
+| Rod | the line $a+b\,x_i$ | $0.4+1.22\,x_i$ |
+| Stretch of a spring | residual $e_i$ | −0.73, +0.82, … |
+| Energy in a spring | $e_i^2$ (up to a constant) | 0.54, 0.68, … |
+| Energy in all springs | sum of squares | 2.31 at rest |
+
+**Why squares?** A spring that is stretched twice as far pulls twice as hard, *and* over twice the way. So it stores four times the energy. Least squares is nothing but least energy, and nature always looks for it.
+
+**When does the rod stay still?** When nothing lifts it and nothing turns it. These two sentences are the two formulas of regression:
+%% The formulas come out of the picture
+\sum e_i=0 || Nothing lifts the rod: the springs above pull as much as those below. So the rod passes through the point of the means, (0; 0.4).
+\sum x_i\,e_i=0 || Nothing turns it: each pull counts times its distance from the middle.
+22-b\cdot18=0 || Put in the residuals. 22 is the turning force of the nails on a level rod, and 18 says how much force one unit of tilt needs.
+b=\frac{22}{18}=1.22 || Covariance divided by variance.
+%%
+**R² is released energy.** Hold the rod level at 0.4: the springs store 29.2. Let go: 2.31 are left. So 92% of the energy has disappeared, and this is $R^2$.
+
+**The error of the slope is wobble.** If the nails stand far apart to the left and right, the rod is held firmly at both ends. If they stand close together, a small push turns it. That is why the error is $s$ divided by $\sqrt{18}$, the spread of the market.
+
+> Where the picture stops being true: springs tell where the rod rests, not whether a straight rod was the right thing to use. If the nails form an arc, it still comes to rest, quietly, in the wrong place.
+
+Idea from: [Least squares as springs, Joshua Loftus](https://joshualoftus.com/posts/2020-11-23-least-squares-as-springs/least-squares-as-springs.html).`,
       check: R`?? Slope 1.22, R² 0.25. What is certainly true?
 - The share is hardly affected by the market.
 + The share reacts strongly to the market, but three quarters of its movements have other causes.
@@ -763,12 +796,16 @@ The intercept is always meaningful :: It is the value at zero. If zero lies far 
 3. R² tells which part of the ups and downs is explained, the slope tells how strong the reaction is.
 4. The slope divided by its error is a t-test for whether the connection exists.
 5. Residuals must look like chance, and a regression never proves a cause.`,
-      sym: R`b | Slope b | By how much the share moves when the market moves by 1. Here 1.22.
+      sym: R`x_i | Market in week i | How the market moved in this week: the position of the nail to the left or right.
+y_i | Share in week i | How the share moved in this week: the height of the nail.
+e_i | Residual eᵢ | Distance of the point from the line, measured vertically: the stretch of this spring.
+\sum | Sum | Add up over all five weeks.
+b | Slope b | By how much the share moves when the market moves by 1. Here 1.22.
 a | Intercept a | The value of the line where the market does not move. Here 0.4.
 s | Typical distance s | Standard error of the regression: how far points usually lie from the line. Here 0.88.
 t | Test statistic t | The slope divided by its own error.
 R^2 | Explained part R² | Share of the ups and downs that the line explains, between 0 and 1.`,
-      viz: { quReg: root => { const f = x => .4 + 1.2222 * x, w = x => 3.182 * .8777 * sq(1.2 + x * x / 18), c = x => 3.182 * .8777 * sq(.2 + x * x / 18); G(root, 'The line and its uncertainty', 'Our five weeks', { x: [-5, 5, 'Market, %'], y: [-12, 12, 'Share, %'], vline: 3 }, [
+      viz: { quSpr: root => KT.scenes.springs(root, { pts: [[-3, -4], [-1, 0], [0, 1], [2, 2], [2, 3]] }), quReg: root => { const f = x => .4 + 1.2222 * x, w = x => 3.182 * .8777 * sq(1.2 + x * x / 18), c = x => 3.182 * .8777 * sq(.2 + x * x / 18); G(root, 'The line and its uncertainty', 'Our five weeks', { x: [-5, 5, 'Market, %'], y: [-12, 12, 'Share, %'], vline: 3 }, [
         ['Best line', f, 'The best line', 'It passes through (0; 0.4) with slope 1.22. At 3 it shows 4.07.'],
         ['Line, upper limit', x => f(x) + c(x), 'Where the true line may lie', 'Narrow in the middle, wide outside: near the data one knows more.'],
         ['Line, lower limit', x => f(x) - c(x), 'And its lower limit', 'The true line lies between the two in 95 of 100 cases.'],

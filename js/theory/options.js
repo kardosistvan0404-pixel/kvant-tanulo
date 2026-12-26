@@ -20,6 +20,7 @@ KT.theory('options', {
   ],
   viz: {
     // a fa egyre több lépéssel: a végső árak eloszlása és a call ára
+    bsmMilk(root) { KT.scenes.milk(root); },
     bsmTree(root) {
       const { draw, stepper, n2, n0, p0, C1, C2, MUTED } = KT.tools, M = [1, 2, 3, 5, 20, 100];
       const fact = n => { let s = 0; for (let i = 2; i <= n; i++) s += Math.log(i); return s; };
@@ -600,6 +601,20 @@ A share costs **100** today. Somebody offers you a contract: in one year you may
 
 The answer will be 10.45. The goal is that at the end you can explain to somebody else where it comes from.
 
+## Picture it: a drop of milk in the coffee
+Pour a drop of milk into a cup of black coffee. At first it is a small white spot, exactly where you poured it. Then it spreads, in all directions, by itself. After a while you cannot say where any *single* milk particle is. But you can say very precisely how wide the *cloud* is.
+
+A share price does the same in time. Today it is a point: 100. In a year it is somewhere, and nobody knows where. But the cloud of all possible prices has a shape that can be calculated. This is not only a nice comparison: the equation for milk in coffee, or for heat in a metal rod, *is* the equation of Black, Scholes and Merton in other letters.
+
+Now draw a line on the cup at the exercise price. **What part of the milk is to the right of the line?** These are the futures in which you use the call. Pour the milk again and watch.
+
+<viz bsmMilk>
+
+Three things to try:
+- **Time.** At a quarter of a year the cloud is 10% wide, at one year 20%. Four times the time gives only *twice* the width, because the particles do not run away, they stumble to and fro. That is where the root in $\sigma\sqrt T$ comes from.
+- **Stirring.** The harder you stir, the wider the cloud. This is volatility. Stirring does not carry the milk to one side, it only spreads it, and still it makes the call more valuable.
+- **Exercise price.** Move the line to the right: less milk lies behind it, and the call is used less often.
+
 ## Step 1: a world with only two outcomes
 Let's make the problem as small as possible. In a year the share is worth either 120 or 80, nothing else. The call then gives 20 or 0.
 
@@ -715,6 +730,27 @@ Check with put–call parity: $p=c+@{pvK|K@{disc|e^{-rT}}}-S_0=10.45+95.12-100=5
 + In the risk-neutral world the call is exercised in 30 of 100 cases
 = N(d₂) counts cases. The number of shares would be N(d₁), which is always larger. In the real world the probability is usually a little higher, because shares grow faster than the bank account on average.
 ??
+
+## The picture and the formula side by side
+| In the cup | In the formula | Our number |
+|---|---|---|
+| Where you pour the milk | $S_0$ | 100 |
+| How hard you stir | $\sigma$ | 20% |
+| How long you wait | $T$ | 1 year |
+| Width of the cloud | $\sigma\sqrt T$ | 20% |
+| The cup is carried slowly to one side | $@{off|(r-@{half|\sigma^2/2})T}$ | 3% |
+| Line on the cup | $K$ | 100 |
+| Distance from the line to the middle of the cloud, in widths | $d_2$ | 0.15 |
+| Part of the milk behind the line | $N(d_2)$ | 0.5596 |
+| Part of the *weight* behind the line, if particles at higher prices are heavier | $N(d_1)$ | 0.6368 |
+
+The last two rows are the whole secret of the two different $N$. $N(d_2)$ **counts** the particles behind the line: how often do you pay $K$? $N(d_1)$ **weighs** them: a particle at 150 is one and a half times as heavy as one at 100. What you receive is a share, so for this part the weight matters. What you pay is always the same 100, so for that part counting is enough.
+
+**Why is it calculated backwards?** With coffee one knows the beginning and asks for the end. With an option it is the other way round: the *end* is known exactly, because on the last day the call is worth $\max(S_T-K,0)$, a line with a sharp kink at $K$. The equation runs the film from there to today, and on the way the kink becomes smoother and smoother, like the edge of the milk. So the price today is a smooth curve and no longer has a corner.
+
+> Where the picture stops being true: milk moves outwards evenly, and nobody pushes the cup. Real prices sometimes jump (somebody knocks against the table), and the stirring changes from day to day. Both make the edges of the cloud thicker than the formula believes. This is what the volatility smile shows.
+
+Idea from: [A cup of coffee and an option pricing model](https://www.mheducation.com.au/anz-finance-blog-option-pricing) (McGraw Hill) and [From heat transfer to stock options](https://utkarsh4tech.github.io/blog/2025/from-heat-transfer-to-stock-options).
 
 ## Step 6: the derivation, line by line
 You can use the formula without this step. But if you want to know why $@{off1|@{half|\sigma^2/2}}$ has a plus sign in $d_1$ and a minus sign in $d_2$, it's here. On the left stands the line, on the right what we did and why we were allowed to.

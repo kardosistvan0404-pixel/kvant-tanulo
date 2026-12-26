@@ -355,6 +355,15 @@ f | Forward rate for the third year | The rate that can be fixed today for the y
     duration: {
       before: R`- Price and yield move in opposite directions: [pricing a bond](@bonds:pricing).`,
       ask: R`You need money in about three years and buy the bond you already know: coupon **6**, three years, market rate 5%, price **102.72**. **If rates rise by one point tomorrow, how much do you lose? And is there a moment at which this no longer matters to you?**`,
+      like: R`Think of a **seesaw**. The plank is a time axis: at its left end is today, and every metre is one year. Now put a glass on the plank for every payment, at the year in which it is paid. For our bond that is a small glass at year 1, a small one at year 2, and a very tall one at year 3.
+
+Fill each glass with water, but not to the top. The *height of the glass* is the money that will be paid. The *water* is what this money is worth today. The later the payment, the more of the glass stays empty.
+
+Only the water has weight. **Where must you put the support so that the plank stays level?** Not in the middle, because the heavy glass stands at the far end. Try it, then change the coupon and the market rate.
+
+<viz boSaw>
+
+Two things to try. Raise the coupon to 40: the front glasses become heavier, and the balance point moves towards today. Raise the market rate: water evaporates, most of all from the farthest glass, and the balance point moves towards today again.`,
       steps: R`### Step 1. How long do you wait for your money?
 You receive 6, 6 and 106 after one, two and three years. Weight every waiting time by what the payment is worth today.
 %% The average waiting time
@@ -403,6 +412,28 @@ Longer maturity: more. Higher coupon: less, because more comes back early. Highe
 
 ### Step 6. When payments themselves react
 If the borrower may repay early, falling rates change not only the discount but the payments. Then the waiting-time calculation fails. One raises and lowers the curve a little, values the bond both times with a model, and looks at the difference. This **effective duration** always works.`,
+      map: R`| On the seesaw | In the formula | Our bond |
+|---|---|---|
+| Position of a glass | time $t$ of the payment | year 1, 2, 3 |
+| Height of the glass | the payment | 6, 6, 106 |
+| Water in the glass | its present value $PV_t$ | 5.71, 5.44, 91.57 |
+| All the water together | the price | 102.72 |
+| Balance point | Macaulay duration $D$ | 2.84 years |
+
+A child who sits twice as far from the support pushes twice as hard. So the force of a glass is its water times its distance from the support. This one rule of the seesaw gives the formula:
+%% The formula comes out of the picture
+PV_t\cdot(t-D) || Turning force of one glass: weight times distance. To the left of the support it is negative.
+\sum_t PV_t\,(t-D)=0 || The plank is level when all the forces cancel.
+D=\frac{\sum_t t\cdot PV_t}{\sum_t PV_t} || Solve for the support: this is the definition of duration, word for word.
+\frac{1\cdot5.71+2\cdot5.44+3\cdot91.57}{102.72}=2.84 || With our numbers.
+%%
+**Why does the balance point also tell the loss?** Let the market rate rise by one point. Now water evaporates: about 1% from the glass at year 1, 2% from year 2 and 3% from year 3. All the water together loses the percentage that belongs to the *average* position, and that is the balance point: about 2.8%, or 2.7% after the division by 1.05.
+
+**And convexity?** It measures how far the glasses stand from the support. Two planks can balance at the same point, one with all the water in the middle and one with water at both ends. The second is more convex.
+
+> Where the picture stops being true: on a real seesaw nothing changes while you look at it. Here the market rate changes the amount of water, so the support has to be moved again after every large move. When a coupon is paid, a glass disappears at the front, and the balance point jumps a little further away from today.
+
+Idea from: [Fixed Income Mathematics, the duration analog](https://touro.pressbooks.pub/fixedincomemathematics/chapter/9-14-the-duration-analog/) and the [Wolfram seesaw demonstration](https://demonstrations.wolfram.com/MacaulayDurationAsTheBalancingPointOfASeesaw/).`,
       check: R`?? Modified duration 7, convexity 60. Rates fall by 2 points. Estimated change?
 - +14.0%
 + +15.2%
@@ -435,9 +466,12 @@ A portfolio with duration 5 is protected against every movement of the curve :: 
 3. The true relationship is a curve, and convexity corrects the straight line, always to your advantage.
 4. Price risk and reinvestment risk cancel out at a horizon equal to the Macaulay duration.
 5. If the payments themselves depend on interest rates, one needs effective duration from a model.`,
-      sym: R`t | Time of a payment | In how many years a payment arrives.
+      sym: R`PV_t | Present value of one payment | What the payment of year t is worth today: the water in this glass. Here 5.71, 5.44 and 91.57.
+D | Duration D | The balance point of all payments on the time axis, in years. Here 2.84.
+\sum | Sum | Add up over all payments.
+t | Time of a payment | In how many years a payment arrives.
 y | Yield y | The market rate with which the payments are discounted. Here 5%.`,
-      viz: { boConv: root => KT.tools.curves(root, 'The straight line and the truth', 'A 30-year bond with a coupon of 5, valued at different market rates', { x: [1, 10, 'Market rate, %'], y: [0, 220, 'Price'], vline: 5 }, [
+      viz: { boSaw: root => KT.scenes.seesaw(root, { n: 3, c: 6, y: 5, s: 2 }), boConv: root => KT.tools.curves(root, 'The straight line and the truth', 'A 30-year bond with a coupon of 5, valued at different market rates', { x: [1, 10, 'Market rate, %'], y: [0, 220, 'Price'], vline: 5 }, [
         ['Exact price', y => P(y, 30, 5), 'The curve', 'At 5% the price is 100. To the left it rises more and more steeply, to the right it flattens.'],
         ['Duration only', y => 100 - 15.37 * (y - 5), 'The straight line', 'Modified duration 15.37. Near 5% it is excellent, at 2% or 9% it is far too pessimistic.'],
         ['With convexity', y => 100 - 15.37 * (y - 5) + .5 * 350.5 * (y - 5) ** 2 / 100, 'The corrected line', 'With the convexity of 350 the estimate follows the curve much longer. Only at very large movements does it leave it.']]) }

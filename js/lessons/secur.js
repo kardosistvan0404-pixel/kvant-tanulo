@@ -209,6 +209,15 @@ IO and PO are opposites, so both together are riskless :: Both together are agai
       before: R`- Tranches and the waterfall: [securitisation step by step](@secur:process).
 - Why defaults come together: [credit portfolio models](@credit:portfolio).`,
       ask: R`Three loans of 1 each. Each fails with a probability of **10%**, and then everything is lost. Three investors take the losses in turn: **Anna** the first, **Bela** the second, **Cili** the third. **What premium must each demand?** One small word in the question is missing, and it decides everything.`,
+      like: R`At a wedding the glasses are stacked into a **champagne tower**, and one bottle is poured into the glass at the very top. When it is full, the champagne runs over into the tray below, and from there into the lowest tray.
+
+The bottle holds what the borrowers pay. The top glass belongs to **Cili**, the middle tray to **Bela**, and the lowest tray to **Anna**. If all three loans are paid, the bottle is just enough for everybody. If one loan fails, there is less in the bottle. Who notices? **Anna, at the bottom.** Cili's glass is always filled first.
+
+Let one loan fail, then two, then three. Afterwards move the second slider: *do the loans fail one at a time, or together?*
+
+<viz seTow>
+
+Anna does not do this out of kindness. For the risk of an empty glass she gets the best champagne, which means the highest interest, on evenings when there is enough.`,
       steps: R`### Step 1. If the loans are independent
 %% Count the cases
 0.9^3=72.9\% || No failure: nobody pays.
@@ -244,6 +253,24 @@ In 2006 the middle tranches of a hundred securitisations were put into a new poo
 
 ### Step 5. What has survived: the CLO
 A **collateralised loan obligation** contains loans to 150 to 250 real companies from different industries. Two things protect it: cushions below the senior tranche, and **tests**. If the value of the loans falls below a limit, the money for the lower tranches is redirected to the top. AAA tranches of CLOs have not lost any principal, not even in 2008 or 2020.`,
+      map: R`| At the wedding | In securitisation | Our example |
+|---|---|---|
+| Champagne in the bottle | payments of the loans | 3, minus the failed ones |
+| Glass at the top | senior tranche | Cili, empty in 0.1% of cases |
+| Middle tray | mezzanine tranche | Bela, 2.8% |
+| Lowest tray | equity tranche | Anna, 27.1% |
+| Order of pouring | the waterfall | top first |
+| One waiter drops all the bottles | high correlation | all three: 10% |
+
+**Why is the top glass so safe?** Not because the champagne is better. All three glasses are filled from the *same bottle*. It is safe only because others stand below it. The rating of the top glass is a statement about the *tower*, not about the champagne.
+
+**Why does correlation matter so much?** Three waiters each carry one bottle, and each stumbles on one evening out of ten. If they stumble independently, it practically never happens that all three fall on the same evening. If they are tied together with a rope, all of them fall at once: more rarely, but then even the top glass stays empty. The number of broken bottles in a year is the same.
+
+**The second tower (step 4).** Before 2008 somebody had an idea: collect the middle trays of a hundred weddings, pour them together and build a *new tower* from them. The new top glass was again called perfectly safe. But the middle trays run dry in the same bad year, all at once. Then nothing at all reaches the second tower, not even its top glass.
+
+> Where the picture stops being true: here a glass is either full or empty, because we have three equal loans. With hundreds of loans the trays empty little by little. And in reality it is poured every month, with separate rules for interest and principal, and with tests that keep champagne back for the top.
+
+Idea from: Paddy Hirsch of Marketplace, who explained CDOs with champagne glasses in 2008 ([a report on it](https://consumerist.com/2008/10/09/what-are-collateralized-debt-obligations-watch-these-champagne-glasses/)).`,
       check: R`?? The market suddenly expects a higher correlation. Which tranche gains in value?
 + The equity tranche.
 - The senior tranche.
@@ -274,7 +301,7 @@ A high correlation is bad for all :: For the equity tranche it is good.`,
 3. Correlation moves the expected loss from the equity to the senior tranche, without changing the total.
 4. Slicing the middle tranches again concentrated the same bet, and this was at the heart of 2008.
 5. CLOs of company loans have survived crises thanks to cushions, real diversification and tests that redirect cash.`,
-      viz: { seCorr: root => { const T = [[27.1, 2.8, .1], [21, 7, 2], [15, 9.5, 5.5], [10, 10, 10]], L = ['independent', 'a little together', 'mostly together', 'always together']; KT.tools.stepper(root, 'The same losses, distributed differently', 'Probability in percent that each investor pays; the sum is always 30', T.map((t, i) => [`The loans fail ${L[i]}`, ['Anna pays often, Cili practically never.', 'Anna has it a little better, Bela and Cili worse.', 'The differences become small. Yet the premium that Cili receives is still that of a "safe" investment.', 'All three carry the same risk. The queue has lost its meaning. (The two middle steps are illustrative.)'][i]]), (i, box) => { box.innerHTML = `<div class="ls-walk">${['Anna, first loss', 'Bela, second loss', 'Cili, third loss'].map((n, k) => `<div class="${k === 2 ? 'on' : ''}"><span>${n}</span><i style="width:${T[i][k] / .3}%"></i><b>${T[i][k]}%</b></div>`).join('')}</div>`; }); } }
+      viz: { seTow: root => KT.scenes.tower(root, { p: .1, names: [['Cili: senior', 'Cili, top glass'], ['Bela: mezzanine', 'Bela, middle tray'], ['Anna: equity', 'Anna, lowest tray']] }), seCorr: root => { const T = [[27.1, 2.8, .1], [21, 7, 2], [15, 9.5, 5.5], [10, 10, 10]], L = ['independent', 'a little together', 'mostly together', 'always together']; KT.tools.stepper(root, 'The same losses, distributed differently', 'Probability in percent that each investor pays; the sum is always 30', T.map((t, i) => [`The loans fail ${L[i]}`, ['Anna pays often, Cili practically never.', 'Anna has it a little better, Bela and Cili worse.', 'The differences become small. Yet the premium that Cili receives is still that of a "safe" investment.', 'All three carry the same risk. The queue has lost its meaning. (The two middle steps are illustrative.)'][i]]), (i, box) => { box.innerHTML = `<div class="ls-walk">${['Anna, first loss', 'Bela, second loss', 'Cili, third loss'].map((n, k) => `<div class="${k === 2 ? 'on' : ''}"><span>${n}</span><i style="width:${T[i][k] / .3}%"></i><b>${T[i][k]}%</b></div>`).join('')}</div>`; }); } }
     },
     transfer: {
       before: R`- Expected loss and exposure: [credit risk from the ground up](@credit:basics).

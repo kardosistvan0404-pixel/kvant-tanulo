@@ -14,6 +14,13 @@ Nothing else is needed.`,
 | Bela | 40 | 15 | 8 | 3 | 2 | 1.9 |
 
 The usual risk report shows the *same number* for both. **Which number is this, and what must one ask in addition?**`,
+      like: R`Two villages lie by the sea. Each has written down the height of the highest tide on 100 days, and each builds a **dike**. The rule is the same: *water may come over the dike on 5 days out of 100, not more.*
+
+By this rule both villages need a dike of exactly the same height, 1.9. On paper they are equally safe. But what happens on the five days on which the water does come over? In Anna's village people get wet feet. In Bela's village the water stands above the roofs.
+
+<viz mrDike>
+
+Pull the slider to the left: a stricter rule, fewer days over the dike. Only now do the two dikes begin to differ. But even the highest one says nothing about the water *behind* it.`,
       steps: R`### Step 1. Value at risk: where does the bad region begin?
 The report asks: *which loss is not exceeded on 95 of 100 days?* Leave out the five worst days. The next one is 1.9, for both.
 $$\text{VaR}_{95\%}=1.9$$
@@ -50,6 +57,25 @@ VaR punishes diversification here, which is nonsense. ES never does this: 80 and
 
 ### Step 5. Three questions for every risk number
 Over which **time**? With which **probability**? From which **data**? "Our VaR is 4 million" without these is like "it is 30": degrees, kilometres or minutes?`,
+      map: R`| By the sea | In risk management | Anna and Bela |
+|---|---|---|
+| Height of the tide | loss of one day | up to 3 and up to 40 |
+| Height of the dike | value at risk | 1.9 for both |
+| Days over the dike | 100% minus the confidence level | 5 of 100 |
+| Average flood on these days | expected shortfall | 2.5 and 13.6 |
+| Who wrote down the tides, and how long | the data | 100 days |
+
+%% Two questions to the same list of tides
+\text{VaR: the 6th highest tide}=1.9 || How high must the dike be, so that only five tides are higher?
+\text{ES}=\frac{40+15+8+3+2}{5}=13.6 || And how high does the water stand on average when it does come over?
+%%
+The dike is a *border*, the flood is a *depth*. A border between ordinary and bad days can never tell how bad the bad days are. The fund manager David Einhorn said the same with a car: VaR is like an airbag that always works, except when you have an accident.
+
+**Why do the data matter?** After the flood of 1953 the Dutch wanted dikes that are too low only once in 10,000 years. Nobody has records for 10,000 years. One has to continue the list of tides beyond everything that was ever measured. This is exactly the task of [extreme value theory](@mr:evt).
+
+> Where the picture stops being true: the sea does not read the building plan of the dike, but a trader does. Whoever has a limit on VaR can choose positions that stay below the dike on 99 days and flood the village on the hundredth. With water this cannot happen.
+
+Idea from: [the dike example of TU Delft](https://interactivetextbooks.tudelft.nl/risk-reliability/risk-evaluation/example-dike-height.html) and [Einhorn's airbag](https://www.clucerf.org/?p=948).`,
       check: R`?? The one-day VaR at 99% is 1 million. What is right?
 - The largest possible loss is 1 million.
 + On about 1 of 100 days more than 1 million is lost.
@@ -80,7 +106,7 @@ The root-of-time rule always holds :: Only with independent days of equal volati
 3. Expected shortfall is the average loss in the cases that are worse than VaR.
 4. VaR can punish diversification, expected shortfall cannot, and so it is a coherent measure.
 5. A risk number is meaningful only with its period, its probability and its data.`,
-      viz: { mrMeas: root => KT.tools.curves(root, 'The same fence, different cliffs', 'How often a loss occurs; to the right it gets worse', { x: [-4, 9, 'Loss'], y: [0, .5, 'Frequency'], zero: false, vline: 2.33, fy: v => v.toFixed(1) }, [
+      viz: { mrDike: root => KT.scenes.dike(root, { max: 42, v: [['Anna', [3, 2.8, 2.5, 2.2, 2, 1.9]], ['Bela', [40, 15, 8, 3, 2, 1.9]]] }), mrMeas: root => KT.tools.curves(root, 'The same fence, different cliffs', 'How often a loss occurs; to the right it gets worse', { x: [-4, 9, 'Loss'], y: [0, .5, 'Frequency'], zero: false, vline: 2.33, fy: v => v.toFixed(1) }, [
         ['Anna: bell curve', x => ph(x), 'A thin tail', 'The vertical line is the VaR at 99%. To the right of it hardly anything follows.'],
         ['Bela: rare large losses', x => x < 2.33 ? 1.15 * ph(x * 1.15) : .013 * E(-(x - 2.33) / 4.5), 'A long tail', 'The same line, the same probability of being to the right of it. But there the curve goes on and on. ES measures this.']]) }
     },

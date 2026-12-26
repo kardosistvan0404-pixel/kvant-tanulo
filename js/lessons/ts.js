@@ -89,6 +89,15 @@ x_{t-1} | Value a month before | The previous value of the series.
       ask: R`Two shares, both of electricity companies. For years the first cost about **twice** as much as the second. Today the first costs 52 and the second 24, so 52 instead of 48. A trader wants to sell the first and buy the second. A statistician warns: **"Both prices wander at random. You cannot forecast either of them."**
 
 Can both be right?`,
+      like: R`A walker leaves the pub at night and has had too much to drink. Each step goes somewhere, and nobody can say where the walker will be in an hour. This is a **random walk**. The best answer to "where will you find the walker?" is: *where you last saw them*, and the longer ago that was, the larger the area you have to search.
+
+A dog without a lead wanders in the same way, after one smell and then another. A second random walk.
+
+But this dog **belongs** to the walker and is on a **lead**. Whenever the distance grows, the lead pulls. Where the two will be in an hour is as unknown as before. But if you find the walker, you know that the dog is not far away.
+
+<viz tsDog>
+
+Do this: watch the largest distance, then take the lead off. Each of the two walks as before, but nothing holds them together any more.`,
       steps: R`### Step 1. A price without a home
 Take one share alone. Tomorrow's price is today's price plus a surprise. Its memory coefficient is **1**.
 %% What a memory of exactly 1 does
@@ -124,6 +133,29 @@ Each of the two shares wanders. But look at the **difference** "first minus two 
 <viz tsLead>
 
 So both are right. Neither price can be forecast, but their *distance* can.`,
+      map: R`| At night on the street | In the statistics | The trader's example |
+|---|---|---|
+| The walker | a random walk $w_t$ | two times the second share: 48 |
+| The dog | a second random walk $d_t$ | the first share: 52 |
+| The lead | cointegration | both sell electricity |
+| Metres between them | the distance $d_t-w_t$ | $52-48=4$ |
+| Pull of the lead | speed of correction | a fifth of the distance a day |
+| The dog without a lead | spurious regression | two unrelated prices |
+
+%% The error correction in the language of the street
+\Delta d_t=-0.2\,(d_{t-1}-w_{t-1})+\varepsilon_t || The next step of the dog: a fifth of the distance back, plus whatever it smells.
+4\cdot0.8=3.2 || After one step 80% of the distance is left on average.
+4\cdot0.8^5=1.31 || After five steps. The surprises come on top, but on average they cancel.
+%%
+**How large is the area to search?** For the walker alone it is $\sigma\sqrt{100}=10\,\sigma$ after 100 steps, and it goes on growing. For the distance it stays at about 1.7 typical steps for ever, however long you wait.
+
+**Two strangers in the same street.** Two walkers who have never met may both drift to the right for half an hour. Whoever watches them for this half hour thinks that they belong together. This is the spurious regression of step 4. The test for it: look at the *distance*. If it wanders as well, there is no lead.
+
+**Correlation is not the lead.** Two strangers in the same wind take similar steps: their *steps* are correlated. But every small difference stays for ever, and after a night they are miles apart. The lead does not make the steps alike. It makes sure that differences do not remain.
+
+> Where the picture stops being true: a real lead has a fixed length and jerks only at its end. This one is like rubber: it always pulls, and harder at a greater distance. And a lead can break: a merger, a new law, and the distance never returns.
+
+Idea from: Michael P. Murray, *A Drunk and Her Dog*, The American Statistician, 1994; retold [here](https://www.r-bloggers.com/2011/04/introduction-to-cointegration-and-pairs-trading/) and [here](https://economia.uc3m.es/jgonzalo/teaching/EconometriaII/cointegration.HTM).`,
       check: R`?? A regression of two price levels gives an R² of 85%. What do you check first?
 - Whether the sample is large enough.
 + Whether the residuals are stationary.
@@ -155,7 +187,13 @@ A lead never breaks :: A merger, a new law, a scandal: then the old distance doe
 3. The Dickey–Fuller test asks whether high levels are followed by falls, and it uses its own critical values.
 4. Regressions between independent random walks often look significant although there is nothing, so use changes.
 5. If a combination of wandering series is stationary, they are cointegrated, and their distance can be forecast.`,
-      sym: R`x_0 | Value today x₀ | The starting value.
+      sym: R`\Delta d_t | Next step of the dog | Where the dog is now minus where it was one step earlier.
+d_{t-1} | The dog one step earlier | Its position before this step.
+w_{t-1} | The walker one step earlier | The position before this step.
+d_t | Position of the dog | In the example the price of the first share.
+w_t | Position of the walker | In the example two times the price of the second share.
+\varepsilon_t | Surprise εₜ | The unpredictable part of this step.
+x_0 | Value today x₀ | The starting value.
 x_1 | Value tomorrow | Today's value plus one surprise.
 x_{100} | Value after 100 days | Today's value plus all 100 surprises.
 \varepsilon_1 | First surprise | The unpredictable change of the first day.
@@ -165,7 +203,7 @@ x_{100} | Value after 100 days | Today's value plus all 100 surprises.
 \gamma | Pull γ | How much of the level disappears per step. Zero means random walk, negative means return.
 \alpha | Constant α | Allows for an average level different from zero.
 \Delta x_t | Change Δx | Today's value minus yesterday's.`,
-      viz: { tsLead: root => { const g = (() => { let s = 11; const u = () => (s = (s * 16807) % 2147483647) / 2147483647; return () => sq(-2 * Math.log(u())) * Math.cos(6.28318 * u()); })(), b = [24], d = [0]; for (let i = 0; i < 160; i++) { b.push(b[i] + .22 * g()); d.push(d[i] * .8 + .55 * g()); } const B = t => b[Math.min(160, Math.round(t))], A = t => 2 * B(t) + d[Math.min(160, Math.round(t))];
+      viz: { tsDog: root => KT.scenes.dog(root), tsLead: root => { const g = (() => { let s = 11; const u = () => (s = (s * 16807) % 2147483647) / 2147483647; return () => sq(-2 * Math.log(u())) * Math.cos(6.28318 * u()); })(), b = [24], d = [0]; for (let i = 0; i < 160; i++) { b.push(b[i] + .22 * g()); d.push(d[i] * .8 + .55 * g()); } const B = t => b[Math.min(160, Math.round(t))], A = t => 2 * B(t) + d[Math.min(160, Math.round(t))];
         KT.tools.curves(root, 'A drunk and a dog', 'Simulated prices of 160 days', { x: [0, 160, 'Day'], y: [-5, 65, 'Price'] }, [
           ['Second share', B, 'The first wanderer', 'It goes somewhere, without a goal. Nobody can say where it will be on day 160.'],
           ['First share', A, 'The second wanderer', 'It wanders as well. But look: always in the same direction as the other, only twice as far.'],

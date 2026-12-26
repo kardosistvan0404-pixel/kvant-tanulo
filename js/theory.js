@@ -9,6 +9,7 @@
      terms [[szó, magyarázat] vagy [szó, cím, magyarázat]]: a szövegben rámutatásra megjelenő fogalmak
    Vezetett lecke: js/lessons/<család>.js, KT.lessons('család', { kulcs: { … } }) egy modul köré írja a tanulási ívet.
    Mezői szövegként: before (előismeretek), ask (a kérdés), idea (hétköznapi kép; ha nincs, a modul „From the ground up” része),
+   like (hasonlat: a képlet hétköznapi képe, a lépések előtt), map (a kép és a képlet jelei egymás mellett, a lépések után; hol nem igaz a kép),
    steps (végigvitt számpélda), check (?? kérdések), traps („tévhit :: helyesen”), try (feladat, ++ Solution), sum (öt mondat),
    sym és terms soronként „jel | név | magyarázat”, illetve „szó | magyarázat”; viz { név: fn(elem, eszközök) }.
    A modul többi szakasza a lépések után, „The full picture” címmel következik. Kész családok: GUIDED.
@@ -27,7 +28,7 @@
     const [f, k] = ref.split(':'), F = FAM[f], m = F && F.mods[k]; if (!m) return null;
     const g = (LES[f] || {})[k], o = { ref, f, k, F, ...m }; if (!g || m.lesson) return o;
     const S = KT.explore.split(m.x), part = (h, t) => t ? `## ${h}\n${t.trim()}\n` : '';
-    o.front = part('Before you start', g.before) + '\n' + part('The question', g.ask) + '\n' + part('The idea in everyday words', g.idea || S.ground) + '\n' + part('Step by step', g.steps);
+    o.front = part('Before you start', g.before) + '\n' + part('The question', g.ask) + '\n' + part('The idea in everyday words', g.idea || S.ground) + '\n' + part('Picture it', g.like) + '\n' + part('Step by step', g.steps) + '\n' + part('The picture and the formula', g.map);
     o.tail = part('Stop and check', g.check) + '\n' + part('Where people get stuck', g.traps) + '\n' + part('Now do it yourself', g.try) + '\n' + part('The lesson in five sentences', g.sum);
     o.body = t => t ? `<full>\n${t}\n</full>` : ''; o.x = [o.front, '## The full picture', 'You now have the core of the subject. This part collects everything around it: exact definitions, further kinds, rules and special cases. On a first reading you may jump to **Stop and check** and come back here afterwards.', o.body([S.intro, ...S.parts.map(p => p.replace(/^## /, '### '))].join('\n\n')), o.tail].join('\n\n');
     o.lsym = rows(g.sym, 3); o.terms = rows(g.terms, 2).concat(m.terms || []); o.viz = { ...F.viz, ...g.viz }; o.parts = { ...m.parts, ...g.parts }; o.guided = true;
@@ -64,7 +65,7 @@
     s = s.replace(/"([^"]*)"/g, '“$1”').replace(/'/g, '’');
     s = s.replace(/&(?!\w+;|#)/g, '&amp;').replace(/<(?=[\s\d=])/g, '&lt;')
       .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[\s(“])\*([^\s*][^*]*?)\*/g, '$1<i>$2</i>')
-      .replace(/\[([^\]]+)\]\((#[^)]+)\)/g, '<a href="$2">$1</a>')
+      .replace(/\[([^\]]+)\]\((#[^)]+)\)/g, '<a href="$2">$1</a>').replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
       .replace(/\[([^\]]+)\]\(@(\w+:\w+)\)/g, (_, t, r) => `<a class="th-link" data-to="${r}" href="${where(r)}">${t}</a>`);
     return s.replace(/\u0001(\d+)\u0001/g, (_, i) => math[i]);
   }
