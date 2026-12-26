@@ -303,7 +303,7 @@ So a ratio of 0.6 does not mean "cheap", but: "we do not believe that this compa
 A bank buys shares in Tokyo, locks them away and issues certificates in dollars: **depository receipts**. If the company cooperates, they are *sponsored* and you may vote. The currency risk remains: whoever buys a Japanese company in dollars still owns a piece of yen.
 
 ### Step 7. Listed or private
-Private: no daily price, less information, difficult to sell, in return more time and direct influence. More in [private equity](@pe:process).`,
+Private: no daily price, less information, difficult to sell, in return more time and direct influence. More in [private equity](@pe:basics).`,
       check: R`?? A company skips the dividend on cumulative preference shares of 5 for two years. In the third year things go well. What do ordinary shareholders get?
 - The usual dividend at once
 + Nothing until 15 per preference share have been paid
