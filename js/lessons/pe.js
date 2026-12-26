@@ -1,10 +1,16 @@
 /* Vezetett leckék a magántőke, a magánhitel és a digitális eszközök moduljai köré (mezők leírása: js/theory.js eleje). */
 (() => {
   const R = String.raw, W = (...a) => KT.tools.walk(...a), G = (...a) => KT.tools.curves(...a);
+  const Z = KT.scenes, C = Z.C, f = Z.f, sg = Z.sg; // mozgatható hasonlatok (js/scenes.js)
   KT.lessons('pe', {
     basics: {
       before: R`- Nothing. This is a starting point. Helpful: [what alternative investments are](@alts:overview).`,
       ask: R`A dairy with 80 employees has belonged to one family for forty years. The children do not want it. For the stock exchange it is too small, and a bank lends but does not buy. **Who takes over, invests in new machines, and sells it for more in five years? And why should they be able to do what the family could not?**`,
+      like: R`**The foster family for companies.** A tired dairy arrives with ten thousand distant relatives (shareholders), each of whom sends a card at Christmas. Nobody checks the homework. Now it moves in with a strict foster family: *three people sitting at the kitchen table every evening*, with a plan, their own money at stake, and a date on the calendar on which the child has to stand on its own feet. **Closeness and a deadline**: that is the whole idea.
+
+For the investors the arrangement feels like this:
+
+<viz baFoster>`,
       steps: R`### Step 1. One owner who is there
 With a listed company there are ten thousand shareholders, and nobody feels responsible. With a fund there are three people on the board who earn if things go well, who have a plan and a **deadline**. This *active ownership* is the real argument for **private equity**. If it is missing, only an expensive form of share with debts remains.
 
@@ -45,6 +51,17 @@ With share funds, 2 to 3 points lie between the best and the worst quarter. Here
 
 ### Step 7. If you want to get out all the same
 The **secondary market**: another investor buys your share *and* takes over your remaining commitments. In good times at 90 to 100% of value, in bad ones 60 to 80%. For buyers it is attractive: they see what is inside and skip the first bad years.`,
+      map: R`| In the family | Private equity | Our number |
+|---|---|---|
+| Parents at the kitchen table | $GP$, the manager | 1 to 3% of their own money |
+| Relatives who pay and may not interfere | $LP$, the investors | pay when called |
+| Promise to pay when the telephone rings | commitment | 100 |
+| Moving in | investment period | years 1 to 5 |
+| Moving out | exit | years 5 to 10 |
+
+**The gym with a contract.** Some join because of the machines. What really helps is that they have paid for ten years and somebody notices if they do not come. With a listed share you can run away at the first pain. Here you cannot, and *for many this is not a disadvantage*.
+
+> Where the picture stops being true: a foster family does not sell the child to the highest bidder. And not all of them are strict and loving. Some only take out a loan in the child's name.`,
       check: R`?? What does an LP owe after signing for 10 million?
 - 10 million at once
 + Up to 10 million, whenever called, for years
@@ -75,13 +92,20 @@ Past top managers remain at the top :: Formerly often. In recent years less than
 3. The GP decides, the LPs pay when called.
 4. The fixed end forces managers to turn estimates into money.
 5. The gap between good and poor managers is so large that the average says little.`,
-      viz: { peLife: root => G(root, 'Ten years of a fund', 'Schematic, per 100 promised', { x: [0, 12, 'Year'], y: [0, 170, 'Total so far'] }, [
+      viz: { baFoster: root => (() => { const c = [25, 20, 20, 15, 10, 0, 0, 0, 0, 0], d = [0, 0, 5, 10, 20, 30, 35, 35, 25, 20]; Z.bars(root, { title: 'Ten years at the kitchen table', note: 'You have promised 100. Millions paid in and returned, year by year.', signed: true, max: 100, sliders: [['t', 'Year', 1, 10, 1, 4, f(0)]], buttons: [['Let ten years pass', (s, show, go) => { s.t.value = 1; show(); go({ t: 10 }, 3000); }]],
+        rows: v => { const t = Math.round(v.t), s = a => a.slice(0, t).reduce((x, y) => x + y, 0), n = s(d) - s(c); return [['Paid in so far', -s(c), f(0)(-s(c)), C.hot], ['Returned so far', s(d), f(0)(s(d)), C.water], ['Your purse', n, sg(0)(n), n < 0 ? C.bad : C.ok]]; },
+        out: v => { const t = Math.round(v.t); return `<span>${t <= 3 ? 'Investment period: the telephone rings, and you have ten days to pay.' : t <= 5 ? 'The deepest point of the J-curve. Many get cold feet here.' : t <= 7 ? 'The first children leave home and send money.' : 'Now one can see whether it was a good family.'}</span>`; } }); })(), peLife: root => G(root, 'Ten years of a fund', 'Schematic, per 100 promised', { x: [0, 12, 'Year'], y: [0, 170, 'Total so far'] }, [
         ['Paid in', t => 95 * (1 - Math.exp(-((t / 3.1) ** 1.6))), 'Money goes in', 'Mainly in the first five years.'],
         ['Paid out', t => 165 / (1 + Math.exp(-.95 * (t - 7.2))), 'Money comes back', 'From year four or five on. In year seven or so everything paid in has been returned. After that comes the profit.']]) }
     },
     venture: {
       before: R`- Kinds of private equity: [basics](@pe:basics).`,
       ask: R`An investor puts one million into each of **ten** young companies. **Five** fail completely, **three** just return the money. A terrible balance? The average return is **16% a year**. **How is this possible, and why does this investor reject a business that would double with certainty?**`,
+      like: R`**The turtle on the beach.** A turtle lays a hundred eggs. Most of the little ones do not even reach the water. Is the turtle a bad mother? She has simply understood how things are here: **it is enough if a single one lives for eighty years.** She does not ask of an egg "how certain is it that you will hatch?" but "how large can you become?"
+
+Set what becomes of the ten eggs:
+
+<viz veTurt>`,
       steps: R`### Step 1. Add it up
 %% Ten companies, seven years later
 5\cdot0+3\cdot1+1\cdot5+1\cdot20=28 || From 10 million.
@@ -130,6 +154,17 @@ The company is sold for **30**, that is, below the last valuation. Investors B (
 
 ### Step 7. What does it mean for investors in such funds?
 Because one of ten pays for everything, a fund with five companies is a lottery ticket. And because the best founders can choose their investors, success repeats itself more here than with buyouts.`,
+      map: R`| On the beach | Venture capital | Our number |
+|---|---|---|
+| Eggs | companies | 10 |
+| Those that do not reach the water | total losses | 5 |
+| The one that lives for eighty years | the best investment | 20 times |
+| All together | multiple | $\frac{28}{10}=2.8$ |
+| Per year | IRR | 15.8% |
+
+**The pizza that grows.** You own the whole pizza, but it is a small one. An investor brings dough for a slice of 20%. Now you own only four fifths, *of a larger pizza*. Post-money is the pizza after the dough has been added, pre-money the pizza before. Whoever counts only the percentage goes home hungry in the end, and whoever holds on to 100% of a biscuit does too.
+
+> Where the picture stops being true: the turtle does not help any egg. A good investor makes telephone calls, finds staff, and leaves the hopeless cases in time.`,
       check: R`?? An investor pays 6 million, pre-money 18. Their share?
 - 33%
 + 25%
@@ -159,7 +194,9 @@ Post-money is the value of the company :: It is the price of the newest shares t
 3. Pre-money plus investment is post-money, and the share is calculated on the latter.
 4. Money comes in stages, and at each stage one can stop.
 5. Liquidation preferences decide who gets what if the sale is disappointing.`,
-      viz: { pePower: root => W(root, 'Where do the 28 come from?', 'Ten investments of 1 million each', [
+      viz: { veTurt: root => (() => { const S = v => { const f0 = Math.round(v.f), o = 10 - f0 - 2; return { f0, o, tot: Math.max(0, o) * 1 + 5 + v.b }; }; Z.bars(root, { title: 'What becomes of ten companies?', note: 'One million into each. After seven years.', max: 60, sliders: [['f', 'Total failures', 0, 8, 1, 5, f(0)], ['b', 'The best one returns', 0, 50, 1, 20, v => f(0)(v) + ' times']],
+        rows: v => { const s = S(v); return [[`${s.f0} fail`, 0, '0', C.bad], [`${s.o} return the money`, s.o, f(0)(s.o), C.soft], ['1 does well', 5, '5', C.water], ['1 is the turtle that lives', v.b, f(0)(v.b), C.ok]]; },
+        out: v => { const s = S(v), r = (s.tot / 10) ** (1 / 7) - 1; return `<span>From 10 come <b>${f(0)(s.tot)}</b>: ${sg(1)(100 * r)}% a year. Without the best one: ${f(0)(s.tot - v.b)}. ${v.b >= 20 ? 'Add one more failure: hardly anything changes. Halve the best one: everything changes.' : ''}</span>`; } }); })(), pePower: root => W(root, 'Where do the 28 come from?', 'Ten investments of 1 million each', [
         ['Five failures', 'Gone.', 'Five companies', '0', 0],
         ['Three just make it', 'Seven years for nothing.', 'Three companies', '3', 15],
         ['One goes well', 'Five times. Elsewhere this would be a sensation.', 'One company', '5', 25],
@@ -169,6 +206,11 @@ Post-money is the value of the company :: It is the price of the newest shares t
       before: R`- Leverage: [capital structure](@corp:structure).
 - EBITDA and multiples: [valuation by multiples](@equity:multiples).`,
       ask: R`You buy a flat for **200,000**: 60,000 of your own, 140,000 borrowed. After seven years you sell it for **exactly the same price**. And yet you have **gained 83%**. **How can that be, if nothing has become more valuable?**`,
+      like: R`**Three people push the swing.** After five years the swing is high up: the 60 have become 179. Who pushed? One pushed honestly: the business earns more (*growth*). One simply got up a little every month and paid off debts (*repayment*). And the third is the **wind**: buyers happen to be paying more per euro of earnings this year. The height is the same, whoever pushed. But only the first two will come again next time.
+
+Find out who is pushing:
+
+<viz boSwing>`,
       steps: R`### Step 1. Somebody else repaid your debt
 The tenant paid interest and repayment. The debt fell from 140,000 to 90,000. So $200-90=110$ is left, from 60. That is a **leveraged buyout** in miniature. The tenant is the *cash flow of the company*.
 
@@ -209,6 +251,17 @@ It puts in one or two annual salaries of its own and receives 10 to 15% of the s
 ### Step 7. Good or bad?
 Studies: productivity rises on average, employment falls slightly in formerly listed companies and rises slightly in family firms, bankruptcies are more frequent with high debts. Neither locusts nor angels. The question for each case is: **which of the three taps is it?**`,
       sym: R`EBITDA | Operating earnings before interest, taxes and depreciation | Rough measure of the cash that a company earns.`,
+      map: R`| On the playground | Buyout | Our number |
+|---|---|---|
+| Honest pusher | more $EBITDA$ | $(26-20)\cdot8=48$ |
+| Wind | higher multiple | $(9-8)\cdot26=26$ |
+| A little every month | repayment | $100-55=45$ |
+| Height | gain | 119 |
+| Lighter child flies higher | little own money | 60 instead of 160 |
+
+**The house with a lodger.** The lodger pays your instalments, and one day the house is yours. Splendid, as long as the lodger pays. If they move out, the bank wants its instalment nevertheless, and does not ask how nice the house is. *The debt disciplines, and it does not forgive.*
+
+> Where the picture stops being true: the lodger does not get worse because you have debts. A company does: whoever has to pay so much to the bank saves on training, repairs and research.`,
       check: R`?? A fund plans 25% a year, of which 15 from a higher selling multiple. What do you think?
 + It is betting on the mood of the market
 - Good plan
@@ -240,7 +293,9 @@ High returns prove that the manager is good :: With three times leverage in a ri
 3. The same leverage turns a moderate fall in value into a heavy loss.
 4. Steady companies with little need for investment are suitable.
 5. Ownership by management and the pressure of debt change behaviour, for better or worse.`,
-      viz: { peTaps: root => W(root, 'From 60 to 179', 'Millions', [
+      viz: { boSwing: root => Z.bars(root, { title: 'Who pushed the swing?', note: 'Bought at 8 × 20 = 160, of which 100 borrowed. After five years.', signed: true, max: 80, sliders: [['e', 'EBITDA', 10, 36, 1, 26, f(0)], ['m', 'Sold at … times', 5, 12, .5, 9, f(1)], ['d', 'Remaining debt', 20, 110, 5, 55, f(0)]],
+        rows: v => { const a = (v.e - 20) * 8, b = (v.m - 8) * v.e, c = 100 - v.d, q = x => x < 0 ? C.bad : C.ok; return [['Growth: the honest pusher', a, sg(0)(a), q(a)], ['Higher multiple: the wind', b, sg(0)(b), b < 0 ? C.bad : C.hot], ['Repayment: a little every month', c, sg(0)(c), c < 0 ? C.bad : C.water]]; },
+        out: v => { const E = v.e * v.m - v.d, r = E > 0 ? (E / 60) ** .2 - 1 : -1; return `<span>60 have become <b>${f(0)(Math.max(0, E))}</b>${E <= 0 ? ': the bank takes over.' : `, ${f(1)(E / 60)} times, ${sg(0)(100 * r)}% a year.`}</span>`; } }), peTaps: root => W(root, 'From 60 to 179', 'Millions', [
         ['Own money', 'The rest of the 160 came from lenders.', 'Beginning', '60', 34],
         ['Growth of earnings', 'EBITDA from 20 to 26, at the old multiple of 8.', '+ growth', '+48', 27],
         ['Repayment', 'Five years of cash flow: debts from 100 to 55.', '+ repayment', '+45', 25],
@@ -251,6 +306,11 @@ High returns prove that the manager is good :: With three times leverage in a ri
       before: R`- How profit arises: [buyouts](@pe:buyout).
 - Issuing shares: [IPO](@equity:issuance).`,
       ask: R`Two offers for your company. **A**, a fund: **100 million**, in four weeks. **B**, the largest competitor: **115 million**, but the competition authority has to agree, which takes nine months and succeeds in 80% of cases. If not, only about 70 will be paid after all the unrest. **Which one?**`,
+      like: R`**The bird in the hand.** Two men want your bicycle. One puts 100 on the table and rides off. The other offers 115, but he must first ask his wife, and she will answer in nine months. In four of five cases she agrees. If not, the bicycle has been standing in the rain, and everyone in the village knows that somebody did not want it: 70.
+
+115 is therefore not 115. Translate the promise into money on the table:
+
+<viz exBird>`,
       steps: R`### Step 1. Calculate
 %% Offer B, honestly
 0.8\cdot115+0.2\cdot70=106 || Expected.
@@ -291,6 +351,17 @@ And: guarantees, liability, how long the founder has to stay on.
 
 ### Step 7. The question before the purchase
 "Who will want this in five years, and why will they pay more than I do?" Whoever has no answer should not buy.`,
+      map: R`| With the bicycle | Exit | Our number |
+|---|---|---|
+| Money on the table | fund that pays at once | 100 |
+| The wife has to agree | competition authority | 80% |
+| Bicycle that stood in the rain | failed sale | 70 |
+| Perhaps | expected value | $0.8\cdot115+0.2\cdot70=106$ |
+| Nine months of waiting | discounting | $\frac{106}{1.2^{0.75}}=92$ |
+
+**Moving out after the party.** An IPO is a splendid party: music, photographers, champagne. The next morning 70% of your furniture is still in the flat, and the landlord does not let you move out for six months. The party was not the move.
+
+> Where the picture stops being true: the buyer of a bicycle has no secrets to steal. Your strongest competitor has read all your customer lists during the nine months, whatever the end.`,
       check: R`?? A fund sells to another fund, which sells to another fund. What should the third one be able to answer?
 + What it can do that the first two did not
 - Nothing, it is routine
@@ -318,13 +389,20 @@ $0.85\cdot95+0.15\cdot60=89.75$; $/1.15^{0.5}=83.7$. **B**, but only just, and o
 3. An IPO is the beginning of an exit, since most shares are sold later.
 4. Preparation takes one to two years and raises the price more than negotiating does.
 5. Compare offers by price, probability and time, not by the largest number.`,
-      viz: { peExit: root => G(root, 'What does the seller really have?', 'Share price after the IPO, 100 at issue', { x: [0, 30, 'Months after the IPO'], y: [0, 110, 'Index / per cent'] }, [
+      viz: { exBird: root => (() => { const X = v => v.p / 100 * v.b + (1 - v.p / 100) * 70, Y = v => X(v) / (1 + v.r / 100) ** (v.m / 12); Z.bars(root, { title: 'What is the promise worth today?', note: 'Offer A: 100, now. Offer B: more, later, perhaps. If it fails, 70 remain.', max: 145, sliders: [['b', 'Offer B', 100, 140, 1, 115, f(0)], ['p', 'It succeeds in', 40, 100, 5, 80, v => f(0)(v) + '%'], ['m', 'Waiting', 0, 18, 1, 9, v => f(0)(v) + ' months'], ['r', 'Your money has to earn', 0, 30, 1, 20, v => f(0)(v) + '%']],
+        rows: v => [['On the paper', v.b, f(0)(v.b), C.soft], ['Including the wife who says no', X(v), f(0)(X(v)), C.hot], ['And including the wait', Y(v), f(1)(Y(v)), C.water], ['Bird in the hand', 100, '100', C.ok]],
+        out: v => `<span>${Y(v) > 100 ? '<b>Wait for B.</b>' : '<b>Take A.</b>'} The higher number loses ${f(0)(v.b - Y(v))} on the way to your table.</span>` }); })(), peExit: root => G(root, 'What does the seller really have?', 'Share price after the IPO, 100 at issue', { x: [0, 30, 'Months after the IPO'], y: [0, 110, 'Index / per cent'] }, [
         ['Share price (example)', t => 100 - 38 / (1 + Math.exp(-.6 * (t - 9))) + 3 * Math.sin(t), 'The price', 'After the lock-up everybody sells at the same time, and then the mood turns.'],
         ['Shares still held', t => t < 6 ? 70 : t < 12 ? 50 : t < 18 ? 30 : t < 24 ? 12 : 0, 'The remaining shares', '30% at the issue, and then packages every six months. Most of them are sold at the lower price. The success existed on paper.']]) }
     },
     credit: {
       before: R`- Expected loss: [default and loss](@credit:basics).`,
       ask: R`A medium-sized company needs **60 million** within three weeks. Its bank says "perhaps 25, in three months". The bond market does not begin below 300. A fund lends the 60, at **10.5%** instead of 8. **Why does the company agree? And how much of the 10.5 really remains with you, the investor of the fund?**`,
+      like: R`**The chemist's at night.** An aspirin costs a little more at the night chemist's. Nobody complains, because nobody goes there for the aspirin, they go because it is *two o'clock*. The company does not pay 10.5% for money. Money costs 8. It pays 2.5% for **speed and certainty**.
+
+But not everything the customer pays reaches you. Something drips out at every joint of the pipe:
+
+<viz crPipe>`,
       steps: R`### Step 1. What the company pays for
 **Speed** (three weeks), **certainty** (one signature instead of twenty), **discretion**, and somebody to talk to if things get difficult. For a takeover in which others are bidding, this is worth 2 to 3 points.
 
@@ -371,6 +449,17 @@ From 300 to 1,700 billion dollars in 15 years. Banks have had to hold more capit
 
 ### Step 7. Three questions for the manager
 How many of your loans changed their terms last year? How many pay in kind? What did you *recover* from the last five that failed?`,
+      map: R`| At night | Private credit | Our number |
+|---|---|---|
+| Aspirin by day | bank loan | 8% |
+| Night surcharge | speed, certainty | 2 to 3 points |
+| Customers who do not pay | expected loss | $3\%\cdot45\%=1.35$ |
+| Wages of the night chemist | fee | 1.5 |
+| In the till in the morning | net | 8.35% |
+
+**The oil lamp on the dashboard.** The engine is still running. But a red light comes on, and you *must* go to the garage. Annoying, expensive, and it saves the engine. A covenant is this lamp. "Covenant-lite" means: somebody has taken out the bulb, and you notice the lack of oil by the smell.
+
+> Where the picture stops being true: a chemist sells the aspirin and forgets you. A lender remains tied to the customer for years, and in the worst case suddenly owns the company.`,
       check: R`?? A private loan pays 11%, a listed one of the same quality 9%. What are the 2 points for?
 + Illiquidity, small size, effort, and perhaps a risk you have not seen
 - They are a gift
@@ -399,7 +488,9 @@ Private credit does not fluctuate :: It is not valued every day.`,
 3. Covenants bring both sides to the table before it is too late.
 4. The further down the ladder, the more interest and the less protection.
 5. Rising payment in kind, constant extensions and motionless valuations are warning signs.`,
-      viz: { peCover: root => G(root, 'How much room is there?', 'EBITDA divided by interest; debt of 60', { x: [6, 14, 'Interest rate, %'], y: [0, 3.5, 'Coverage'], vline: 10.5 }, [
+      viz: { crPipe: root => (() => { const R = v => { const g = v.r + .7, l = v.d * .45; return [g, l, 1.5, g - l - 1.5]; }; Z.bars(root, { title: 'From the customer to you', note: 'In % a year. If a loan fails, 45% of it is lost.', signed: true, max: 14, sliders: [['r', 'Interest', 6, 13, .25, 10.5, v => f(2)(v) + '%'], ['d', 'Loans that fail each year', 0, 20, .5, 3, v => f(1)(v) + '%']],
+        rows: v => { const x = R(v); return [['The company pays, with the arrangement fee', x[0], f(2)(x[0]), C.soft], ['Lost in failed loans', -x[1], f(2)(-x[1]), C.bad], ['The fund', -x[2], f(2)(-x[2]), C.hot], ['What reaches you', x[3], f(2)(x[3]), C.water]]; },
+        out: v => { const x = R(v); return `<span>${x[3] < 4 ? 'A savings book would have been simpler.' : x[3] < 8 ? 'Still reasonable, but no longer a gift.' : 'A good price for the night shift.'} Everything is gone at a failure rate of ${f(0)((x[0] - 1.5) / .45)}%.</span>`; } }); })(), peCover: root => G(root, 'How much room is there?', 'EBITDA divided by interest; debt of 60', { x: [6, 14, 'Interest rate, %'], y: [0, 3.5, 'Coverage'], vline: 10.5 }, [
         ['EBITDA 12', r => 1200 / (60 * r), 'Today', 'At 10.5%: 1.9.'],
         ['EBITDA 9.6 (−20%)', r => 960 / (60 * r), 'A weak year', 'At 10.5% still 1.52, just above the limit. At 12.5%: 1.28.'],
         ['Covenant 1.5', () => 1.5, 'The alarm', 'Below this line the lender may intervene. Two moderate misfortunes at the same time are enough to cross it.'],
@@ -408,6 +499,11 @@ Private credit does not fluctuate :: It is not valued every day.`,
     assetlend: {
       before: R`- What a lender looks at normally: [private credit](@pe:credit).`,
       ask: R`A wholesaler makes hardly any profit. No bank wants to lend on the basis of its forecast. But it has **2.0 million** in invoices, goods for **1.2 million** and machines for **0.8 million**. **Can it borrow, and how much?**`,
+      like: R`**The pawnbroker.** You put a watch on the counter. The pawnbroker does not ask what you do for a living, or whether you will be able to redeem it. They only ask: **"If you don't come back: what will I get for it on Saturday?"** The watch cost 1,000, on Saturday it brings 600, so you get 500. The conversation is over after three minutes.
+
+A company puts invoices, goods and machines on the counter:
+
+<viz alPawn>`,
       steps: R`### Step 1. A different question
 Not "how will your business do?" but "**if you do not pay: what can I sell, and what will it bring?**"
 
@@ -452,6 +548,16 @@ The fourth sounds silly. In some of the largest frauds in this business invoices
 
 ### Step 7. What does it bring?
 Usually 2 to 4 points more than similar bonds, short maturities, and low losses *if one does the work*. The return is a wage, not a gift.`,
+      map: R`| At the counter | Borrowing base | Our number |
+|---|---|---|
+| Watch | invoices, goods, machines | 1,700, 1,200, 800 |
+| "What will I get on Saturday?" | value in a forced sale | 85%, 60%, 75% |
+| Money on the counter | limit of the loan | 2,765 |
+| Watch loses a hand | fewer invoices | 433 to be repaid |
+
+**The dog on a lead that gets shorter.** On a wide meadow the lead is long. At the roadside it is pulled in. For the owner that is safety, for the dog it is just when it wanted to run. A loan that shrinks by itself protects the lender at precisely the moment at which the borrower needs air.
+
+> Where the picture stops being true: the pawnbroker holds the watch in their hand. Invoices can be invented, and goods can be pledged twice. That is why somebody drives out and counts.`,
       check: R`?? On which security would you lend the highest percentage?
 - Fashion from last season
 + Invoices to three large supermarkets, due in 30 days
@@ -481,7 +587,9 @@ Paper proves existence :: Only a visit does.`,
 3. It is recalculated constantly, so the loan shrinks together with the business.
 4. The same idea works with aircraft, royalties, consumer loans and lawsuits.
 5. The decisive work is legal and practical: ownership, registration, double pledging, existence.`,
-      viz: { peBase: root => W(root, 'How much can be borrowed?', 'Thousand', [
+      viz: { alPawn: root => (() => { const X = v => [1700 * v.s / 100 * .85, 1200 * v.g / 100, 800 * .75]; Z.bars(root, { title: 'What does the pawnbroker give?', note: 'Thousands. Sound invoices 1,700 (85% of which is lent), goods 1,200, machines 800 (75%).', max: 1500, sliders: [['s', 'Sales, compared with today', 40, 120, 5, 100, v => f(0)(v) + '%'], ['g', 'Goods in a clearance sale', 20, 90, 5, 60, v => f(0)(v) + '%']],
+        rows: v => { const x = X(v); return [['On invoices', x[0], f(0)(x[0]), C.water], ['On goods', x[1], f(0)(x[1]), C.ok], ['On machines', x[2], f(0)(x[2]), C.soft]]; },
+        out: v => { const t = X(v).reduce((a, b) => a + b, 0); return `<span>Together <b>${f(0)(t)}</b>. ${t < 2764 ? `Whoever had borrowed 2,765 has to pay back ${f(0)(2765 - t)} now.` : t > 2766 ? 'More than before: growth finances itself.' : 'This is the limit of the loan.'}</span>`; } }); })(), peBase: root => W(root, 'How much can be borrowed?', 'Thousand', [
         ['On paper', 'Invoices 2,000, goods 1,200, machines 800.', 'Book value', '4,000', 100],
         ['Good invoices', '300 are too old. 85% of the rest.', '+ invoices', '1,445', 36],
         ['Goods', '60% of the value: a clearance sale is not a shop window.', '+ goods', '720', 18],
@@ -492,6 +600,11 @@ Paper proves existence :: Only a visit does.`,
       before: R`- Order of payment: [private credit](@pe:credit).`,
       ask: R`A company is worth **300**. It owes **200** to a bank with security and **250** to bondholders without. It cannot pay. The unsecured bonds are traded at **28** per 100. **Who gets what? And how does one buy a whole company for 70, although it is worth 300?**`,
       sym: R`p | Probability of bankruptcy | After the alarm of the model.`,
+      like: R`**The bathtub that is too small for everyone.** 300 litres of hot water, but the family needs 450. Grandmother goes first, that was agreed long ago, and she gets her full 200. The children share what is left: 100 litres instead of 250. Father, who built the house, stands there with a towel. **Whoever sits at the place where the water runs out decides about the bathroom from now on**, because it is they who care how much warm water there will be tomorrow.
+
+Move the amount of water and look where it runs out:
+
+<viz dsTub>`,
       steps: R`### Step 1. What is sick: the business or the balance sheet?
 A good product, satisfied customers and too many debts: this company needs different owners, not a funeral (**restructuring**). A manufacturer of typewriters: no debt relief will help (**liquidation**). Everything else depends on this distinction.
 
@@ -538,6 +651,17 @@ p=\frac{2\%\cdot85\%}{2\%\cdot85\%+98\%\cdot10\%}=15\% || Only one alarm in seve
 
 ### Step 7. In practice
 Shareholders often receive a few per cent, although they are owed nothing, so that they do not delay everything. The strict order is the starting point for negotiation, not its result.`,
+      map: R`| In the bathroom | Insolvency | Our number |
+|---|---|---|
+| Warm water | value of the company | 300 |
+| Grandmother first | secured bank | 200 of 200 |
+| Children share the rest | unsecured bonds | $\frac{100}{250}=40\%$ |
+| Father with a towel | shareholders | 0 |
+| Place at which the water runs out | fulcrum security | these bonds, bought at 28 |
+
+**The broken tap and the dry well.** If the tap drips, you call a plumber. If the well is dry, no plumber helps. Too many debts are a broken tap. A product that nobody wants is a dry well. Most money in this business is lost by people who order very good plumbers for dry wells.
+
+> Where the picture stops being true: the water stays warm for as long as people argue about it. A company does not: customers leave, the best people first, and the lawyers bathe along with everyone else.`,
       check: R`?? Value 180, secured 200, unsecured 100. Which is the fulcrum security?
 + The secured loan
 - The unsecured bonds
@@ -567,7 +691,9 @@ The strict order always applies :: Whoever can delay gets something as well.`,
 3. Whoever buys this class cheaply buys the company through the back door.
 4. A small error in the valuation of the company has a large effect on this class.
 5. Insolvency law exists because voluntary agreement fails when each creditor waits for the others.`,
-      viz: { peFulcrum: root => G(root, 'Who gets what?', 'Payment depending on the value of the company', { x: [0, 600, 'Value of the company'], y: [0, 270, 'Amount'], vline: 300 }, [
+      viz: { dsTub: root => (() => { const S = v => { const b = Math.min(v.v, 200), u = Math.min(Math.max(v.v - 200, 0), 250), e = Math.max(v.v - 450, 0); return [b, u, e]; }; Z.bars(root, { title: 'Where does the water run out?', note: 'Bank 200, bondholders 250, then the shareholders. You bought all the bonds.', max: 250, sliders: [['v', 'Value of the company', 100, 600, 5, 300, f(0)], ['p', 'You paid per 100', 5, 95, 1, 28, f(0)]],
+        rows: v => { const s = S(v); return [['Bank (200)', s[0], `${f(0)(s[0] / 2)}%`, C.ok], ['Bondholders (250)', s[1], `${f(0)(s[1] / 2.5)}%`, C.water], ['Shareholders', s[2], f(0)(s[2]), C.hot]]; },
+        out: v => { const s = S(v), c = 2.5 * v.p; return `<span>Paid ${f(0)(c)}, received ${f(0)(s[1])}: <b style="color:${s[1] < c ? C.bad : C.ok}">${sg(0)(100 * (s[1] / c - 1))}%</b>. ${v.v < 200 ? 'The water runs out at the bank: it becomes the owner.' : v.v < 450 ? 'The bondholders become the owners.' : 'Enough for all, the shareholders keep the house.'}</span>`; } }); })(), peFulcrum: root => G(root, 'Who gets what?', 'Payment depending on the value of the company', { x: [0, 600, 'Value of the company'], y: [0, 270, 'Amount'], vline: 300 }, [
         ['Secured: 200', v => Math.min(v, 200), 'The bank', 'Complete from 200 on.'],
         ['Unsecured: 250', v => Math.min(250, Math.max(0, v - 200)), 'The bondholders', 'Between 200 and 450 every additional unit of value belongs to them alone. They are the real owners now.'],
         ['Shareholders', v => Math.max(0, v - 450), 'The shareholders', 'Only above 450. At 300 they are far away from it, but they still have a vote and patience.'],
@@ -578,6 +704,11 @@ The strict order always applies :: Whoever can delay gets something as well.`,
       ask: R`If I give you a coin, I no longer have it. If I send you a photo, we *both* have it. **How can there be digital money without a bank that keeps the books?** And: if you put **5%** of your wealth into it, how much of your *risk* is that? Not 5%.`,
       sym: R`q | Share of the attacker | Part of all computing power that belongs to the forger.
 w | Share in the portfolio | Percentage invested in Bitcoin.`,
+      like: R`**The village chronicle that everybody writes.** There is no town hall. Every inhabitant keeps the *same* chronicle at home. On each page the first line is a summary of the page before. If somebody wants to change what they bought last May, they must rewrite May, and June, because it begins with a summary of May, and July … and all this **faster than the rest of the village goes on writing**.
+
+How likely is it that a forger catches up?
+
+<viz diChron>`,
       steps: R`### Step 1. Everybody keeps the books
 Instead of one bank with one ledger: thousands of computers, each with the *entire* ledger. If I want to spend my coin twice, everyone sees it. Remaining question: what if two ledgers contradict each other?
 
@@ -621,6 +752,17 @@ So decide on the basis of *loss*: with 2%, a fall of 75% costs 1.5% of your weal
 
 ### Step 7. How does one hold it?
 **Yourself** (lose the key, lose the money: millions of coins are gone for ever). **On a trading platform** (FTX, 2022: customers' money was gone). **Through a fund** or a regulated custodian (fees, but familiar rules). The technology has hardly ever been broken. The people around it have.`,
+      map: R`| In the village | Blockchain | Our number |
+|---|---|---|
+| Page | block | every few minutes |
+| Summary of the previous page | hash | changes completely with one letter |
+| Copy in every house | distributed ledger | thousands |
+| Share of the forger's pens | $q$ | 30% |
+| Six pages behind, each one harder | $\left(\frac{q}{1-q}\right)^6$ | 0.6% |
+
+**The chilli in the soup.** 5% chilli in the soup is not 5% of the taste. A spoonful of something that is five times as hot as everything else decides about the dinner. Ask with every ingredient not how much it *weighs* but how much **taste** it brings.
+
+> Where the picture stops being true: the chronicle proves who bought the coin. It says nothing about whether the coin is worth anything, and whoever loses the key to the house loses everything, without a town hall to complain to.`,
       check: R`?? What does a blockchain protect against?
 + Changing old entries unnoticed
 - Losing one's key
@@ -650,7 +792,9 @@ Anonymous :: Every transaction is public for ever. Whoever knows the address kno
 3. The right to write costs electricity or a deposit, and this makes cheating unprofitable.
 4. Without cash flows there is no agreed way of valuing most coins.
 5. Because of the large fluctuation, a small share of the money is a large share of the risk.`,
-      viz: { peCoin: root => { const v = w => (100 * (1 - w)) * (1 - w) + 4900 * w * w + 420 * w * (1 - w); G(root, 'A little is a lot', 'Portfolio with 10% fluctuation, coin with 70%, correlation 0.3', { x: [0, 20, 'Share of money in the coin, %'], y: [0, 80, 'Share of risk, %'], vline: 5 }, [
+      viz: { diChron: root => (() => { const P = v => { const q = v.q / 100; return q >= .5 ? 1 : (q / (1 - q)) ** Math.round(v.n); }; Z.bars(root, { title: 'Can the forger catch up?', note: 'The forger is some pages behind and writes with the chosen share of all pens in the village.', max: 100, sliders: [['q', 'Share of the pens', 5, 60, 1, 30, v => f(0)(v) + '%'], ['n', 'Pages behind', 1, 12, 1, 6, f(0)]],
+        rows: v => { const p = 100 * P(v); return [['Pens of the forger', v.q, f(0)(v.q) + '%', C.bad], ['Pens of the village', 100 - v.q, f(0)(100 - v.q) + '%', C.water], ['Chance of catching up', p, p < .01 ? 'under 0.01%' : f(p < 1 ? 2 : 1)(p) + '%', C.hot]]; },
+        out: v => `<span>${v.q >= 50 ? '<b>Whoever has half of all pens writes history.</b>' : `Each further page multiplies the chance by ${f(2)(v.q / (100 - v.q))}.`} After one page: ${f(0)(100 * Math.min(1, v.q / (100 - v.q)))}%.</span>` }); })(), peCoin: root => { const v = w => (100 * (1 - w)) * (1 - w) + 4900 * w * w + 420 * w * (1 - w); G(root, 'A little is a lot', 'Portfolio with 10% fluctuation, coin with 70%, correlation 0.3', { x: [0, 20, 'Share of money in the coin, %'], y: [0, 80, 'Share of risk, %'], vline: 5 }, [
         ['Share of money', x => x, 'The money', 'As such a harmless line.'],
         ['Share of risk', x => { const w = x / 100; return 100 * (4900 * w * w + 210 * w * (1 - w)) / v(w); }, 'The risk', '5% of the money is 18% of the risk. From about 13% on, half of all fluctuation comes from the coin.']]); } }
     },
@@ -658,6 +802,11 @@ Anonymous :: Every transaction is public for ever. Whoever knows the address kno
       before: R`- Blockchain and smart contracts: [digital assets](@pe:digital).`,
       ask: R`A currency exchange without staff. In a glass cabinet there are **100 apples** and **200 pears**. A notice says: "**The product of the two numbers must always be 20,000.**" You take 10 apples. **How many pears do you have to put in? And why does the owner of the cabinet lose when apples become dearer?**`,
       sym: R`x | Price ratio | New price divided by the old one.`,
+      like: R`**The seesaw made of fruit.** In the glass cabinet apples and pears sit on a strange seesaw: whoever takes something from the one side must put so much on the other that the *product* stays the same. The first apples are easy to take. The more you take, the more stubbornly the seesaw resists. The last apple cannot be had for all the pears in the world. **Nobody fixes a price. The scarcity does it.**
+
+Take apples:
+
+<viz dfFruit>`,
       steps: R`### Step 1. The rule sets the price
 %% You take 10 apples
 100\cdot200=20{,}000 || The rule.
@@ -704,6 +853,17 @@ Always ask this question.
 
 ### Step 6. The sober brother: tokenisation
 *Real* things (government bonds, fund shares, houses) are recorded as digital tokens. Divisible, transferable in seconds, goods and payment at the same moment. The limit is not technical but legal: a token for a house is worth only as much as a court's willingness to recognise it. In 2025 tokenised money market funds already amounted to billions, tokenised houses to hardly anything.`,
+      map: R`| In front of the cabinet | Automated market maker | Our number |
+|---|---|---|
+| Apples and pears | the two currencies | 100 and 200 |
+| Rule on the notice | constant product | 20,000 |
+| Ten apples taken | trade | 22.2 pears |
+| Pears per apple | price | 2, later 2.47 |
+| Owner is always left with what nobody wants | impermanent loss | −5.7% if the price doubles |
+
+**The stubborn market trader.** They have promised never to refuse a trade. If everyone wants apples, they sell apples, and are left with pears. If the taste changes, they are left with apples. *They always own what nobody wants at the moment.* They live on the small fee for each exchange, and only as long as many people exchange back and forth.
+
+> Where the picture stops being true: fruit does not disappear through a mistake in the notice. The notice here is a program, and more than once somebody has found a gap in its wording and taken all the fruit at once.`,
       check: R`?? Cabinet with 50 apples and 50 pears. You want 10 apples. How many pears?
 - 10
 + 12.5
@@ -732,7 +892,9 @@ Overcollateralised loans are safe :: For the lender, as long as the sale is quic
 3. Whoever provides the goods automatically sells what rises, and this loss must be covered by fees.
 4. Loans are liquidated by programs within seconds, which works until everyone is affected at once.
 5. Ask of every yield where it comes from, and of every token which court recognises it.`,
-      viz: { peLoss: root => G(root, 'Cabinet or cupboard?', 'Value in pears, 400 at the beginning', { x: [0, 8, 'Price of an apple in pears'], y: [0, 1000, 'Value'], vline: 2 }, [
+      viz: { dfFruit: root => Z.bars(root, { title: 'The glass cabinet', note: 'Apples × pears must always be 20,000. At the start 100 and 200.', max: 1050, sliders: [['a', 'Apples taken', -80, 80, 1, 10, v => v < 0 ? 'put in ' + f(0)(-v) : f(0)(v)]], buttons: [['Until an apple costs 4 pears', (s, show, go) => go({ a: 100 - Math.sqrt(5000) }, 900)]],
+        rows: v => { const x = 100 - v.a, y = 20000 / x; return [['Apples inside', x, f(1)(x), C.bad], ['Pears inside', y, f(1)(y), C.ok]]; },
+        out: v => { const x = 100 - v.a, y = 20000 / x, p = y / x, h = 100 * p + 200, il = (x * p + y) / h - 1; return `<span>${Math.abs(v.a) < .5 ? '' : `Exchanged: ${f(1)(Math.abs(y - 200))} pears for ${f(1)(Math.abs(v.a))} apples, ${f(2)((y - 200) / v.a)} each.`} The next apple costs <b>${f(2)(p)}</b>. The owner of the cabinet compared with simply keeping the fruit: <b style="color:${C.bad}">${f(1)(100 * il)}%</b>.</span>`; } }), peLoss: root => G(root, 'Cabinet or cupboard?', 'Value in pears, 400 at the beginning', { x: [0, 8, 'Price of an apple in pears'], y: [0, 1000, 'Value'], vline: 2 }, [
         ['Kept in the cupboard', p => 100 * p + 200, 'Holding', '100 apples and 200 pears, untouched.'],
         ['In the cabinet', p => 2 * Math.sqrt(20000 * p), 'In the cabinet', 'It touches the line at the price of 2 and lies below it everywhere else, upwards and downwards. The distance is the loss.'],
         ['In the cabinet with fees of 8%', p => 2 * Math.sqrt(20000 * p) * 1.08, 'With fees', 'In a quiet zone around the old price one is ahead. Outside it one would have done better with the cupboard.']]) }
@@ -740,6 +902,11 @@ Overcollateralised loans are safe :: For the lender, as long as the sale is quic
     special: {
       before: R`- Selling options: [strategies](@options:strategies) (helpful).`,
       ask: R`A bond that is not repaid if a **hurricane** hits Florida. A contract that pays if the **stock exchange fluctuates**. A certificate with "**8% interest, unless the worst of three shares falls by 40%**". **What do the three have in common? And which would you buy?**`,
+      like: R`**The three umbrellas you lend out.** You sit by the road and rent out protection. The first is against *hurricanes*: hardly ever used, but if it is, it is gone. The second is against *panic*: you earn a coin on each quiet day. The third is a beautifully painted one, and in the small print it says that you have to stand in the rain yourself if one of three clouds bursts. All three pay you 8 to 12%. **You are not an investor here, you are an insurer.** So calculate like one.
+
+How many quiet years does one storm eat up?
+
+<viz spUmb>`,
       steps: R`### Step 1. Three questions for all three
 In each case you take over a risk that *somebody else wants to get rid of*. So:
 1. **Whose** risk is it, and why do they pay?
@@ -787,6 +954,18 @@ You sell insurance for *less* than it is worth. Where is the rest? In the margin
 9.0-1.0-2.0-1.0=5.0\% || Withholding tax, currency hedging, administration.
 %%
 And: may the money leave the country? Which court decides? An investment that is excellent for a local may be poor for you.`,
+      map: R`| By the road | Special product | Our number |
+|---|---|---|
+| Rent for the umbrella | coupon | 12% |
+| Day of the hurricane | probability | 3% |
+| Umbrella gone | loss | 100% |
+| What remains on average | expected return | 8.6% |
+| Reward for the risk | above the safe rate | +3.6% |
+| Rains just when you have lost your job | correlation in a crisis | panic umbrella: 22 periods gone |
+
+**The free dessert.** The menu says "dessert free of charge". Who pays for it? If you cannot find the place in the bill where it is hidden, you have paid the most for it. With the painted umbrella the question is always the same: *what would the parts cost individually?*
+
+> Where the picture stops being true: an umbrella that has blown away can be bought again. If your whole capital was in it, there is no next year as an insurer. So never more than a small part.`,
       check: R`?? A cat bond has paid 12% for eight years without a loss. What do you know about its risk?
 - That it is small
 + Almost nothing
@@ -817,7 +996,8 @@ Complicated products are for professionals and therefore better :: Professionals
 3. Natural disasters are independent of the economy, which makes them valuable for diversification.
 4. Selling volatility brings many small gains and rare large losses, at the worst moment.
 5. Dissect complicated products into parts, because the hidden margin grows with complexity.`,
-      viz: { peVar: root => G(root, 'Selling fluctuation', 'Result per unit, sold at 20%', { x: [5, 65, 'Fluctuation that then occurs, %'], y: [-95, 15, 'Result'], vline: 20 }, [
+      viz: { spUmb: root => (() => { const E = v => (1 - v.p / 100) * v.c - v.p / 100 * v.l; Z.crowd(root, { title: 'One hundred years as an insurer', note: 'Quiet years bring the coupon, storm years cost the loss.', sliders: [['p', 'Storm years in 100', 1, 20, 1, 3, f(0)], ['c', 'Coupon', 4, 20, .5, 12, v => f(1)(v) + '%'], ['l', 'Loss in a storm', 10, 100, 5, 100, v => f(0)(v) + '%']], groups: v => [['Quiet years', 100 - v.p, C.water], ['Storm years', v.p, C.bad]],
+        out: v => `<span>On average <b>${f(1)(E(v))}%</b> a year, compared with 5% without risk: <b style="color:${E(v) < 5 ? C.bad : C.ok}">${sg(1)(E(v) - 5)}</b>. One storm eats up ${f(0)(v.l / v.c)} quiet years. Ten quiet years in a row: ${f(0)(100 * (1 - v.p / 100) ** 10)}%, and they prove nothing.</span>` }); })(), peVar: root => G(root, 'Selling fluctuation', 'Result per unit, sold at 20%', { x: [5, 65, 'Fluctuation that then occurs, %'], y: [-95, 15, 'Result'], vline: 20 }, [
         ['Variance swap', s => (400 - s * s) / 40, 'Variance swap', 'To the left at most +10. To the right a curve that becomes ever steeper: at 60 it is −80.'],
         ['Volatility swap', s => 20 - s, 'Volatility swap', 'A straight line. In a crash the loss is half as large. The square makes the difference.']]) }
     },
