@@ -12,7 +12,7 @@
   const K = () => window.KTPlot, S = KT.scenes = {}, C = { water: 'var(--neon-cyan)', hot: 'var(--neon-amber)', bad: 'var(--neon-pink)', ok: 'var(--neon-lime)', ink: 'var(--text-primary)', soft: 'var(--text-secondary)', line: 'var(--border)', card: 'var(--surface-2)' };
   S.C = C;
   const f = (d = 2) => v => { const t = (Math.round(v * 10 ** d) / 10 ** d).toFixed(d); return (/^-[0.]+$/.test(t) ? t.slice(1) : t).replace('-', '−'); }, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  S.f = f;
+  S.f = f; S.sg = (d = 2) => v => (v > 0 && f(d)(v) !== f(d)(0) ? '+' : '') + f(d)(v);
   const T = (x, y, s, o = {}) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${o.c || C.ink}" font-size="${o.s || 13}" text-anchor="${o.a || 'middle'}"${o.b ? ' font-weight="700"' : ''}>${s}</text>`;
   const L = (x1, y1, x2, y2, c, w = 2, d) => `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="${w}"${d ? ` stroke-dasharray="${d}"` : ''} stroke-linecap="round"/>`;
   const B = (x, y, w, h, c, o = 1, r = 0, st) => `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(0, w).toFixed(1)}" height="${Math.max(0, h).toFixed(1)}" rx="${r}" fill="${c}" fill-opacity="${o}"${st ? ` stroke="${st}" stroke-width="1.5"` : ''}/>`;

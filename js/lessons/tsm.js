@@ -1,6 +1,7 @@
 /* Vezetett leckék a kamatlábmodellek moduljai köré (mezők leírása: js/theory.js eleje). */
 (() => {
   const R = String.raw, E = Math.exp, sq = Math.sqrt;
+  const Z = KT.scenes, C = Z.C, f = Z.f, sg = Z.sg; // mozgatható hasonlatok (js/scenes.js)
   KT.lessons('tsm', {
     trees: {
       before: R`- How an option is copied with a share and a loan: [binomial trees](@options:binomial).
@@ -8,6 +9,13 @@
       ask: R`The one-year interest rate is 4% today. In a year it will be either **5%** or **3%**. A two-year zero-coupon bond costs **92.30** today. **What is the right to buy this bond in a year for 96 worth?**
 
 Economists tell you that both cases are equally likely. You will see that calculating with 50% gives a wrong price.`,
+      like: R`You want to weigh a letter, but you do not trust your **scales**. What do you do? You put something on them whose weight you *know*, a packet of butter with 250 grams. If the scales show 260, you turn the little screw until they show 250. Only then do you put on the letter.
+
+That is exactly what traders do with a tree of interest rates. The butter is the two-year bond: everybody knows that it costs 92.30. The screw is the probability $q$. The letter is the option, whose price nobody knows yet.
+
+With the screw at 50% the scales say that the butter weighs 92.46. So something is wrong, however reasonable 50% may sound. Turn the screw:
+
+<viz tsmButter>`,
       steps: R`### Step 1. What will the bond be worth in a year?
 Then it has one year left and pays 100.
 %% Two values
@@ -41,6 +49,22 @@ The 59% is no forecast. It contains the opinion *and* the dislike of rising rate
 A real tree has many steps, and at **each point another interest rate** for discounting. That is the difference to a share tree, where the rate is fixed.
 <viz tsmTree>
 Two more words you now understand at once. **Calibration**: choose the rates in the tree so that all simple bonds of today come out right. **Option-adjusted spread**: the constant surcharge on all rates in the tree with which the calculated price of a bond with rights equals its market price.`,
+      map: R`| At the scales | In the tree | Our number |
+|---|---|---|
+| Packet of butter, weight known | price of the two-year bond | 92.30 |
+| The screw | risk-neutral probability $q$ | 0.592 |
+| Turning until the butter is right | calibration | from 0.50 to 0.592 |
+| The letter | the option | 0.43 |
+
+%% Why the screw is not a forecast
+\frac{0.5\cdot95.24+0.5\cdot97.09}{1.04}=92.46 || Screw at 50%: the butter is 0.16 too heavy.
+\frac{0.592\cdot95.24+0.408\cdot97.09}{1.04}=92.30 || Screw at 59.2%: the butter is right.
+%%
+Nobody would say: "The screw stands at 59.2, so I *believe* in 59.2." It stands where the scales are right. In the same way $q$ is a setting, and it contains both what people expect and what they are afraid of.
+
+**A real tree has many screws.** For each known bond there is one packet of butter, and for each year one screw. When all the packets come out right, one weighs the complicated letters. And if a *dear* letter still shows a difference, one writes it down as the option-adjusted spread.
+
+> Where the picture stops being true: scales that are right for butter are right for letters too. A model can price all simple bonds exactly and still be wrong for an option, if it gets the *fluctuation* wrong. For this one needs other packets of butter: traded options.`,
       check: R`?? A colleague is certain that rates will fall and says: "For me the option is worth more." Is the colleague right?
 - Yes, the price depends on the forecast.
 + No. It can be copied for 0.43, whoever is right about rates.
@@ -75,7 +99,9 @@ Discount everything with today's rate :: At each point use the rate of that poin
 5. Bonds with rights are valued from back to front, and at each point the holder of the right takes what is better.`,
       sym: R`q | Risk-neutral probability q | The probability of rising rates with which the simple bond has its market price. Here 0.592.
 x | Piece of the bond x | How much of the two-year bond the basket contains.`,
-      viz: { tsmTree: root => KT.tools.walk(root, 'A three-year bond with a call right, from back to front', 'Coupon 4, may be redeemed at 100 by the issuer; probability 0.5 each, for simplicity', [
+      viz: { tsmButter: root => Z.scale(root, { title: 'Set the scales with a known weight', note: 'Left: what the bond costs in the market. Right: what the tree says. Turn the screw q until they agree.', names: ['Market price', 'Price in the tree'], max: 92.6, sens: .6, eps: .006, sliders: [['q', 'Probability of rising rates', .2, 1, .001, .5, f(3)]], buttons: [['Calibrate', (s, show, go) => go({ q: .592 }, 900)]],
+        left: () => [['bond', 92.30, C.water]], right: v => [['bond', (v.q * 95.238 + (1 - v.q) * 97.087) / 1.04, C.hot]],
+        out: v => { const p = (v.q * 95.238 + (1 - v.q) * 97.087) / 1.04, d = p - 92.3; return `<span>${Math.abs(d) < .006 ? `<b style="color:${C.ok}">The scales are right.</b>` : `The tree is wrong by <b>${sg(2)(d)}</b>.`}</span><span>The option with this screw: <b>${f(2)((1 - v.q) * 1.087 / 1.04)}</b>${Math.abs(d) < .006 ? '' : ', which you cannot trust yet'}</span>`; } }), tsmTree: root => KT.tools.walk(root, 'A three-year bond with a call right, from back to front', 'Coupon 4, may be redeemed at 100 by the issuer; probability 0.5 each, for simplicity', [
         ['The last step', 'In year 2 the rate is 6%, 4% or 2.5%. The bond pays 104 a year later. Discount with the rate of each point.', 'Year 2: 104/1.06, 104/1.04, 104/1.025', '98.11 / 100 / 101.46', 100],
         ['The issuer looks', 'At 101.46 the issuer redeems the bond at 100, because new money is cheaper. So write 100.', 'Year 2 after the right', '98.11 / 100 / 100', 98],
         ['One year back', 'At 5%: ((98.11 + 100)/2 + 4)/1.05 = 98.15. At 3%: (100 + 4)/1.03 = 100.97, again redeemed at 100.', 'Year 1, rates 5% and 3%', '98.15 / 100', 96],
@@ -88,6 +114,13 @@ x | Piece of the bond x | How much of the two-year bond the basket contains.`,
       ask: R`The short-term rate is **2%** today. Over decades it has been around **5%**. In one year it typically moves by 1 percentage point at random. **Where will it be in ten years, and how certain are you?**
 
 Every term structure model is an answer to this question. They differ in only three ingredients.`,
+      like: R`Tie a swarm of bees to a post with **rubber bands**. The post stands at 5%, but somebody has pulled the whole swarm to 2% and now lets go.
+
+Two things happen at once. The rubber pulls the swarm *back to the post*, fast at first, then more and more slowly. And every single bee buzzes about *at random*, so the swarm becomes wider. But not wider and wider for ever: a bee that flies far away is pulled back all the more strongly.
+
+Without rubber bands ($k=0$) the swarm stays around 2% and spreads for ever. Let time run, and then change the strength of the rubber:
+
+<viz tsmBees>`,
       steps: R`### Step 1. Ingredient one: chance alone
 Suppose the rate only wanders at random, by 1 point a year. After ten years the best guess is still 2%. The uncertainty grows with the root of time: $1\cdot\sqrt{10}=3.2$ points. After 30 years it is 5.5 points. So minus 4% or plus 13% would be quite normal. This is the simplest model, and in the long run its answer is hardly credible.
 
@@ -118,6 +151,25 @@ A surprise raises the short rate by 1 point today. How much does the ten-year ra
 
 ### Step 6. And today's curve?
 A model with constant numbers for $k$, $\theta$ and $\sigma$ gives *some* curve, not exactly today's. Whoever wants to judge which bond is dear accepts this (**equilibrium model**). Whoever prices options needs the bonds to come out exactly right, and lets the drift change over time until they do (**arbitrage-free model**). The question is never which model is true, but which error does not matter for your purpose.`,
+      map: R`| With the bees | In the Vasicek model | Our number |
+|---|---|---|
+| The post | long-run level $\theta$ | 5% |
+| Where the swarm is let go | today's rate $r$ | 2% |
+| Strength of the rubber | speed $k$ | 0.2 a year |
+| Buzzing of one bee | $\sigma\,dw$ | 1 point a year |
+| Time until half the way is done | half-life | 3.5 years |
+| Final width of the swarm | $\sigma/\sqrt{2k}$ | 1.6 points |
+
+%% The formula is the rubber band
+k(\theta-r) || The pull: the further from the post, the stronger. At the post it is zero.
+0.2\cdot(5-2)=0.6 || Today the swarm is pulled by 0.6 points a year.
++\ \sigma\,dw || And the buzzing, which has no direction.
+%%
+**Why do long rates move less than short ones?** Somebody claps, and the whole swarm jumps up by one point. In a year most of this is still there. In ten years the rubber has pulled almost everything back. A ten-year rate is the *average height of the swarm over ten years*, so it feels only 0.43 of the jump.
+
+**The three models are three kinds of bees.** With Vasicek they buzz equally everywhere, even below the ground: negative rates. With Cox, Ingersoll and Ross they become tired near the ground and do not pass it.
+
+> Where the picture stops being true: the post does not move, and the rubber never wears out. In reality the central bank moves the post: around 2020 it stood near zero for years.`,
       check: R`?? With the pull, the short rate jumps from 5% to 7%. What does the model expect after 3.5 years?
 - 7%
 + 6%
@@ -155,7 +207,8 @@ More factors are always better :: They fit the past better, but have more number
 dr | Change of the rate | By how much the short rate moves in the next instant.
 dw | Random push dw | A normal random number with average zero.
 dt | A tiny piece of time | So short that the rate hardly changes within it.`,
-      viz: { tsmFan: root => KT.tools.curves(root, 'Where will the rate be?', 'Expected path and the band that contains about two thirds of all cases', { x: [0, 30, 'Years from today'], y: [-4, 10, 'Short-term rate, %'] }, [
+      viz: { tsmBees: root => { const s = v => v.k < .005 ? sq(v.t) : sq((1 - E(-2 * v.k * v.t)) / (2 * v.k)); Z.cloud(root, { title: 'A swarm on rubber bands', note: 'Each dot is one possible interest rate. Dashed line: middle of the swarm. The post stands at 5%.', side: 'left', color: C.hot, x: [-7, 13, 'interest rate, %', [-5, 0, 5, 10]], sliders: [['t', 'Years', 0, 30, .1, 1, f(1)], ['k', 'Rubber (speed k)', 0, 1, .05, .2, f(2)]], buttons: [['Let go', (S, show, go) => { S.t.value = 0; show(); go({ t: 15 }, 4000); }]],
+        dist: v => ({ m: 5 - 3 * E(-v.k * v.t), s: s(v) }), out: v => `<span>Middle of the swarm: <b>${f(2)(5 - 3 * E(-v.k * v.t))}%</b></span><span>Width: <b>${f(2)(s(v))}</b> points</span><span>${v.k < .005 ? 'Without rubber the width grows for ever.' : `It never gets wider than ${f(2)(1 / sq(2 * v.k))}.`}</span>` }); }, tsmFan: root => KT.tools.curves(root, 'Where will the rate be?', 'Expected path and the band that contains about two thirds of all cases', { x: [0, 30, 'Years from today'], y: [-4, 10, 'Short-term rate, %'] }, [
         ['Without pull: upper edge', t => 2 + sq(t), 'Only chance, upper edge', 'The band widens for ever. After 30 years its upper edge is at 7.5%.'],
         ['Without pull: lower edge', t => 2 - sq(t), 'Only chance, lower edge', 'And the lower edge is at −3.5%. The model does not know that rates usually return.'],
         ['With pull: expected path', t => 5 - 3 * E(-.2 * t), 'The pull', 'The expected rate moves towards 5%, quickly at first and then more and more slowly.'],
@@ -166,6 +219,18 @@ dt | A tiny piece of time | So short that the rate hardly changes within it.`,
       before: R`- **Spot rate**: the yearly rate for money that is lent today for a certain number of years.
 - Present value: divide by one plus the interest, once for each year.`,
       ask: R`The one-year rate is **3%**. The two-year rate is **4.23%** a year. A newspaper writes: "The market expects rising interest rates." **How much of the 4.23% is expectation, and what is the rest?**`,
+      like: R`A **thermometer hangs in the sun** and shows 32 degrees. Is it 32 degrees warm? No. The thermometer shows the air *plus* the sun on the glass, *minus* a little wind. Whoever wants to know the air must take the other things off.
+
+The yield curve is a thermometer that hangs in the sun. It shows 4.23%, and the newspaper writes "the market expects rising rates". But in the 4.23 there are four things at once:
+
+- the **air of today**: the rate of 3%,
+- the **air of tomorrow**: the expected change,
+- the **sun**: the premium that investors want for their fear,
+- a little **wind** that cools: convexity.
+
+Mix the four yourself. Then try to reach 4.23 *without* any expected change.
+
+<viz tsmTherm>`,
       steps: R`### Step 1. Expectation alone
 Suppose everyone expects the one-year rate to be 5% in a year. Then two years bring the same as one year at 3% and then one at 5%.
 %% The two-year rate from expectation
@@ -205,6 +270,19 @@ So the newspaper is mostly right here. But a curve of the same shape could also 
 
 ### Step 5. Use it: rolling down
 If nothing changes at all, a two-year bond becomes a one-year bond after a year. It then yields 3% instead of 4.23%, so its price has risen more than by its yield. You earn 5.5% in this year: $0.97087/0.92051=1.0547$. This sounds like a present. But it happens only if rates do *not* rise as expected. You have made a bet against the forward rate.`,
+      map: R`| Thermometer | Yield curve | Our number |
+|---|---|---|
+| What it shows | two-year rate | 4.23% |
+| Air today | one-year rate | 3.00 |
+| The air will get warmer | expected rise, half of it in the average | +1.00 |
+| Sun on the glass | risk premium | +0.25 |
+| Wind | convexity | −0.02 |
+
+**Where does the wind come from?** Think of a **seat on a swing**. A bond price reacts to rates along a curve that bends upwards: if rates fall, you win a little more than you lose if they rise by the same amount. So movement in itself is pleasant, in whichever direction. For something pleasant one pays, and paying more means a lower yield. The more the swing moves (higher uncertainty) and the longer the ropes (longer maturity), the more it is worth.
+
+**Rolling down is standing still on a hill.** If the thermometer shows the same tomorrow, your two-year bond has become a one-year bond, and one-year bonds yield less, so they are dearer. You gain only because *nothing happened*. If rates rise as the market expects, the gain is gone.
+
+> Where the picture stops being true: with a thermometer you can move into the shade and check. Nobody has ever seen the pure expectation of the market. The split into four parts comes from a model, and different models give different answers.`,
       check: R`?? The curve is inverted: one year 5%, ten years 4%. What is the most likely reading?
 - Long bonds have become riskless.
 + The market expects falling short-term rates.
@@ -236,7 +314,9 @@ Convexity is a detail :: At two years yes. At thirty years it bends the end of t
 3. Convexity lowers long yields, and the effect grows with the square of the maturity and with volatility.
 4. The risk premium usually raises long yields, but it can be negative when long bonds serve as insurance.
 5. From the curve alone the three cannot be separated, so a rising curve does not prove expected rises.`,
-      viz: { tsmShape: root => { const e = T => 5 - 2 * (1 - E(-.3 * T)) / (.3 * T), c = T => -.0012 * T * T, p = T => 1.3 * (1 - E(-T / 9)); KT.tools.curves(root, 'A curve is built from three forces', 'Yields in percent, invented but typical numbers', { x: [.5, 30, 'Maturity in years'], y: [2.5, 6.5, 'Yield, %'], zero: false, fy: v => v.toFixed(1) }, [
+      viz: { tsmTherm: root => Z.bars(root, { title: 'What is in the reading?', note: 'The one-year rate is 3%. Mix the two-year rate.', signed: true, max: 5, sliders: [['e', 'Expected rate in a year', 1, 8, .1, 5, v => f(1)(v) + '%'], ['u', 'Uncertainty, plus or minus', 0, 6, .5, 2, f(1)], ['p', 'Premium for the first year', 0, 3, .1, .5, f(1)]],
+        rows: v => { const y = (m, d, p) => 100 * (1 / sq((1 / (1 + (m + d) / 100) + 1 / (1 + (m - d) / 100)) / 2 / (1 + (3 + p) / 100)) - 1), a = y(v.e, 0, 0), b = y(v.e, v.u, 0), c = y(v.e, v.u, v.p); return [['Air today', 3], ['Expected change', a - 3], ['Wind: convexity', b - a], ['Sun: premium', c - b], ['The thermometer shows', c]].map((r, i) => [r[0], r[1], i ? (i === 4 ? f(2)(r[1]) : sg(2)(r[1])) : '3.00', i === 4 ? C.hot : r[1] < 0 ? C.bad : C.water]); },
+        out: v => `<span>${Math.abs(v.e - 3) < .05 ? 'Nobody expects a change, and still the curve is not flat.' : v.e > 3 ? 'Part of the slope is expectation, part is fear.' : 'Rates are expected to fall. A premium can hide this.'}</span>` }), tsmShape: root => { const e = T => 5 - 2 * (1 - E(-.3 * T)) / (.3 * T), c = T => -.0012 * T * T, p = T => 1.3 * (1 - E(-T / 9)); KT.tools.curves(root, 'A curve is built from three forces', 'Yields in percent, invented but typical numbers', { x: [.5, 30, 'Maturity in years'], y: [2.5, 6.5, 'Yield, %'], zero: false, fy: v => v.toFixed(1) }, [
         ['Short rate stays at 3%', () => 3, 'Nothing expected, nothing feared', 'If everyone were sure that the short rate stays at 3%, the curve would be flat.'],
         ['+ expected rise to 5%', e, 'Expectation', 'Long rates are averages of the coming short rates, so the curve approaches 5% slowly.'],
         ['+ risk premium', T => e(T) + p(T), 'The price of fear', 'Investors want more for longer uncertainty. The whole curve rises, and most of all at long maturities.'],
