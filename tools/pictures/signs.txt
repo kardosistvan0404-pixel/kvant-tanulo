@@ -481,3 +481,5 @@ conf-interval: t=tmult
 pdf-cdf: f=pdff F=cdfF a=intva b=intvb
 @cprice = Call price c | The price of the call: with "market" what is really paid, with a volatility in brackets what the formula gives.
 implied-vol: c=cprice
+@nzero = Years to maturity n | How many years pass until the bond pays its single amount.
+zero: n=nzero
