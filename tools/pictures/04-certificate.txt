@@ -1014,3 +1014,198 @@ A coin on the table is heads or tails. A spinning one is **both, in a certain mi
 @@ harvest-now | A letter that must stay secret for longer than the lock holds
 $x$: how long must the content stay secret? $y$: how long do you need to change all the locks? $z$: when will there be a key for every old lock? If $x+y>z$, **you are already too late**, because somebody can copy the locked letter today and open it later.
 
+@@ hedge-value | A helmet that is not only good for the head
+The insurance costs $C$. It brings two things: the danger of **going under** falls by $\Delta P$, and going under would cost $K$ (lawyers, lost customers). And you pay less tax if your income does not jump about. So hedging is only worth it because falling hurts more than the damage itself. If falling cost nothing extra, you could save the helmet.
+
+@@ hedge-mix | Half an umbrella
+With $h$ you fix how much is under the umbrella. That part gets the price $F$, whatever happens, **the rest gets wet or sunny** with $S$. With an option instead of a forward you may close the umbrella again when the sun comes out, but you have paid for this right with $c$.
+
+@@ risk-appetite | How much may you drink?
+What you **have drunk** (profile), what you **want to drink at most** (appetite), and what you can take **before you fall over** (capacity). Between the first and the second there must be air, and between the second and the third even more. Whoever sets the second equal to the third has not understood what evenings are like.
+
+@@ aggregate-exposure | Five friends lend to the same person
+Each of five friends has lent somebody 100, and each thinks: it is only 100. Only when they sit at **one table** do they see that it is 500. In a bank the friends are called systems. Before anybody measures risk, somebody must make sure that the same customer has the same name everywhere.
+
+@@ diminishing-loss | A bucket under a dripping roof
+The deeper the deductible or the damage, the less each further unit adds, and the curve approaches a ceiling $m$. As with a bucket: the first litres are quickly in it, **the last ones run over**. After $m$ there is hardly anything left to gain, however much $d$ grows.
+
+@@ ruin | A tall ladder and a small gust
+The gust itself is harmless. **The height of the ladder makes the fall.** A small surprise ($\Delta y$) times duration times a mountain of assets on a thin layer of capital, and it is over. If in addition the ladder is only borrowed from day to day (short funding), the lender takes it away at just the moment of the gust.
+
+@@ bank-run | The queue at the counter
+Of 100 deposits $c$ is there in cash, and only $100-b$ can leave quickly. If more than this share wants to get out, the last ones get nothing. **Because everybody knows this, everybody wants to be first.** So the run can begin although nothing has happened yet, only because somebody believes that others are already running.
+
+@@ trust | A bridge with two pillars
+Competence and integrity are **multiplied**: if one of them is zero, the whole is zero. A brilliant cheat is as dangerous as an honest surgeon who has never studied. One pillar alone does not carry a bridge, however thick it is.
+
+@@ complement | What is left of the pizza?
+If you know how much has been eaten, you know what is left: together it is **always one pizza**. Often it is much easier to count the opposite: "at least one six" is hard, "no six at all" is easy. Then take it away from 1.
+
+@@ indep | Two dice in two rooms
+What the first shows says nothing about the second. Then you may **multiply**: half of the half. If both rooms have the same heating (common cause $C$), they only become independent once you know how warm it is. This is conditional independence, and hardly anybody checks it before multiplying.
+
+@@ bernoulli | A single toss of a crooked coin
+$p^y(1-p)^{1-y}$ is a switch: with $y=1$ only $p$ is left, with $y=0$ only $1-p$. And the uncertainty $np(1-p)$ is greatest with a **fair** coin: if you know for sure what is coming, nothing scatters. With $p=1\%$ you are almost certain, and still it is these rare cases from which banks die.
+
+@@ normal-pdf | A hill made of sand
+Let sand trickle onto one spot. The hill is highest in the middle, symmetrical, and runs out ever more thinly. $\mu$ is where you stand, $\sigma$ how **wide** the hill becomes. The exponent says that every further step outwards costs more than the last one. The fraction in front only makes sure that there is always exactly one bucket of sand.
+
+@@ chi-t-f | Three relatives of the normal hill
+**Chi-squared**: throw several darts and add up the squared misses. **Student's t**: a distance measured with a ruler that you had to make yourself from few data, so it is sometimes wrong, hence the fat tails. **F**: two such sums of misses divided by each other: who scatters more? Everything comes from the same bucket of sand.
+
+@@ beta-mean | Goals scored and goals missed
+Imagine $\alpha$ hits and $\beta$ misses in advance. The estimate of the hit rate is **hits divided by all attempts**. With 1 and 1 you know nothing, with 80 and 20 you are pretty sure of 80%. Every new shot simply raises one of the two numbers by one.
+
+@@ tail-ratio | How many times more often than allowed?
+The bell curve says: once in 100 years. The market says: every two years. The ratio is a **measure of how much the bell curve lies** out there. In the middle it is right, at the edge by factors wrong, and it is at the edge that you go bankrupt.
+
+@@ mixture | Two classes in one school photo
+Children aged six and sixteen in one photo. The distribution of heights has two humps, although each class by itself is quite ordinary. A mixture means: first a coin decides **which class**, then you draw a child from it. So calm days and stormy days together make fat tails, without either of them having any.
+
+@@ pdf-cdf | A heap of sand and the water level
+$f$ is how high the sand lies **at this place**. $F$ is how much sand lies **to the left of here altogether**. The first may be above 1, the second goes from 0 to 1 and never falls. The probability between $a$ and $b$ is the sand between two walls: $F(b)-F(a)$. All of the sand together is one bucket.
+
+@@ quantile | Where is the person who is taller than 95%?
+You walk along the row, sorted by height, until exactly the share $\alpha$ stands behind you. This is the quantile: the **CDF read backwards**. $F$ asks "what share is below this height?", $Q$ asks "what height belongs to this share?". VaR is nothing else.
+
+@@ linear-transform | Celsius and Fahrenheit
+Move the zero point ($a$), and the average moves too, but **the scatter stays the same**. Stretch the scale ($b$), and both are stretched. Whether it is warmer in Rome than in Oslo does not depend on the thermometer. The sign of $b$ does not matter for the scatter, hence $|b|$.
+
+@@ joint-density | A town map with hills
+$f_{X,Y}$ is a landscape above two streets. If you push all the sand onto **one** street, you get the marginal distribution. If you cut a slice through the landscape at the place $x$ and make it one bucket again, you get the conditional one. If all slices have the same shape, then $X$ says nothing about $Y$: independent.
+
+@@ zero-corr-dep | A horseshoe
+A horseshoe is a clear shape: if you know $x$, you know almost exactly where $y=x^2$ is. Still the correlation is **zero**, because on the left it goes down as much as it goes up on the right. Correlation only asks about a straight line. So "uncorrelated" does not mean "has nothing to do with it".
+
+@@ clt | Many small pushes
+Whatever a single shove looks like: if you add up **many independent ones**, a bell-shaped hill comes out in the end. That is why the average of 100 dice behaves almost like a normal distribution, although a single die is as flat as a table. The formula only measures the result in units of its own scatter.
+
+@@ coskew | Who lets go when the ship sways?
+Coskewness: is $Y$ bad just when $X$ **moves violently** (squared, so in either direction)? Someone who always falls over on stormy days is no help on board, however nice he is in calm weather. Cokurtosis: do **both** move violently at the same time? Correlation hears neither of the two.
+
+@@ p-value | How strange would that be in an innocent world?
+You act as if there were nothing. Then you ask: **how often would chance alone produce something this strange?** The 2 stands there because the strange thing could also have happened in the other direction. It is not the probability that you are wrong. It is a measure of astonishment.
+
+@@ fdr | A stricter and stricter doorman
+You have tested $m$ ideas and put them in order of their p-values. The best must pass a very strict door, the second a slightly less strict one, and so on: $\frac{i\alpha}m$. In this way you accept that among those let in **a small share are frauds**, instead of letting nobody in for fear of a single one.
+
+@@ power | How strong must the lamp be to find the key?
+The key is there ($\delta$). Will you find it? That depends on **how large it is** and how long you search ($\sqrt n$), minus the caution you have imposed on yourself ($C_\alpha$). With a weak lamp the sentence "I found nothing" is worth very little. Before searching, calculate whether you could have found it at all.
+
+@@ omitted-var | The praise for the pepper
+The colleague gives the salt the praise for the taste, although the pepper did half of it. How large is the mistake? **The effect of the forgotten thing ($\beta_2$) times how much it goes together with yours.** If the pepper has no effect, or has nothing to do with the salt, there is no mistake. More data do not help: you only get the wrong number more precisely.
+
+@@ cooks | Who tips the whole table over?
+Take one guest away and see how much **the conversation of all the others** changes. That is Cook's distance for this point. A loud guest in the middle changes little, a quiet one at the end of the table can lift the entire board. Large value: go and see whether it is a typing error or the most important guest of all.
+
+@@ ljung-box | Is somebody still whispering?
+After your model has taken away the melody, only noise should be left. You listen to several echoes at the same time ($\hat\rho_1,\hat\rho_2,\dots$), square them and add them up. If the sum is **too large for pure noise**, somebody is still whispering, and your model has missed something.
+
+@@ arma | A swing and an echo
+The AR part is a swing that keeps **swinging for a long time** by itself. The MA part is an echo that comes back **once**. Together they describe many movements with only two numbers. And the pure swing can also be read as an endless row of ever fainter echoes: that is the second line.
+
+@@ ar-forecast-se | How far may the forecast be off?
+In the first step only one surprise is added, in the second another one, and the old one is still there, a little weaker ($\phi$). So the uncertainty **grows, but more and more slowly**, until it reaches the usual fluctuation of the series. With a random walk there is no such ceiling.
+
+@@ rw-var | Where is the drunk after a week?
+Every day another step of the variance $\sigma^2$, and none is ever taken back. So the circle in which you must look for him grows **without limit**: after four days it is twice as wide as after one. This is the difference from a swing, which always stays in the same garden.
+
+@@ power-law | Towns, villages and megacities
+There are thousands of villages, a hundred towns, a few megacities. If you double the size, the number falls **always by the same factor** ($2^{-\alpha}$). Losses behave like this too. The bell curve says: a person ten metres tall is impossible. The power law says: rare, and one has to reckon with it. $\alpha$ small means: the giant is not even that rare.
+
+@@ kendall | Do two judges agree about every pair?
+Take any two skaters: do both judges place **the same one ahead**? Then the pair is concordant. If not, discordant. The difference, divided by the number of all pairs, is Kendall's tau. Points do not matter, only who is before whom. 1: always in agreement. 0: like tossing a coin.
+
+@@ mc-mean | Counting instead of calculating
+You want to know the area of an oddly shaped pond. You throw stones at the field blindly and count how many **splash**. $\hat E[g]$ is nothing else: draw at random, look at what $g$ gives, and take the average. The odder the pond, the greater the advantage over any calculation.
+
+@@ inv-transform | From a fair wheel of fortune to any distribution
+The wheel gives a number between 0 and 1, all equally likely. You ask: **which height belongs to this rank?** ($\Phi^{-1}$). Rank 0.5 is the middle, rank 0.99 a giant. So ordinary random numbers turn into any world you like, just by reading the table backwards.
+
+@@ variance-reduction | Weighing with a counterweight
+**Antithetic**: with each throw you also play its mirror image. Mistakes to the left and right cancel, the more the more opposite they are ($\rho$ negative). **Control variate**: next to the unknown thing you weigh one whose weight you know. If the scales show 2 too much there, you correct the unknown as well. Both are cheaper than playing a hundred times as many games.
+
+@@ cost-threshold | When do you take the umbrella?
+Getting wet costs $C_{FN}$, carrying it for nothing costs $C_{FP}$. If a wetting is ten times as bad, take it with you **from a probability of about 9%** and not only at 50%. So the right threshold does not come from statistics but from the question of which mistake hurts more.
+
+@@ silhouette | Do I sit at the right table?
+$a$ is how far I sit from the people at my own table, $b$ how far from the next one. If my own are much closer, I am sitting right (near 1). If both are equally far, I am **sitting in the aisle** (0). Negative: I should get up and change.
+
+@@ life-premium | A thousand people and one common pot
+Every year a few of the thousand die, and their families get something from the pot. What must each one pay in **so that it comes out even**? Payments out, weighted with the probability of dying, divided by one unit a year, weighted with that of still being alive. Everything taken down to today. The single person knows nothing, the pot knows almost everything.
+
+@@ db-pension | Points for faithful years
+For every year in the firm you collect $b$ per cent of the last wage. The amount is the promise: **years times rate times wage**. The firm bears what happens afterwards: how long you live and what interest does. With a savings plan it is you who bears it.
+
+@@ clearing-sum | A round table with one cashier
+Everybody owes something to somebody. If all of it goes through **one cashier**, only one number is left for each guest. All plus and all minus together are zero: the cashier herself has no opinion. She only must be able to bear it if a guest goes through the window.
+
+@@ initial-margin | How much does the parcel weigh on a bad day?
+The cashier needs time to get rid of the position of a guest who has fled: $h$ days. How much can the price move until then, on a **bad but not impossible** day? Value times volatility times root of the days times $z$. That is the security that everybody has to leave with her in advance.
+
+@@ lease-rate | What does the borrowed gold cost?
+Interest, plus storage, minus the use of having it in the house: that is what it costs to hold a commodity. If you turn the formula round, you can read from spot and futures prices how much **the market is willing to pay for having it now**. A high value is the sign of nearly empty cellars.
+
+@@ split | Changing a note into coins
+From one 100 note you make five of 20. You have more paper and **not a cent more**. With a split the strike is divided and the number multiplied, so that nobody wins or loses. If somebody is happy about the many coins, let them.
+
+@@ box | A gift with a fixed content
+Two spreads together always pay $K_2-K_1$, **whatever happens**. That is a savings certificate dressed up as four options. So it must cost exactly the present value of this amount. If it costs less, look for the small print: American options can be exercised early, and then the certificate is not one.
+
+@@ principal-protected | Interest exchanged for a lottery ticket
+You get at least your money back. For this, $Ne^{-rT}$ goes into a safe bond. **What is left, the interest given up, buys the option.** When interest is low, hardly anything is left, and the ticket becomes tiny. The protection is genuine, and it is paid for by you.
+
+@@ digital-parts | One option made of two bricks
+The first brick pays a **fixed amount** if you are above the line ($Qe^{-rT}N(d_2)$). The second gives you **the share** if you are above the line ($S_0e^{-qT}N(d_1)$). An ordinary call is the second minus $K$ of the first. If the line and the price to pay are different, you simply take two different numbers: a gap option.
+
+@@ mbs-oas | A thousand possible lives of a loan
+The customers repay when it suits **them**. So you play through a thousand paths of interest rates, see for each what the customers would do, and discount. The OAS is the constant extra which makes the average of all lives equal to **the price in the shop window**. It is what is left when the option has been paid for.
+
+@@ swap-two-bonds | Two loans to each other
+A swap is as if A had given B a fixed loan and B had given A a floating one of the same size. The amounts cancel, **the value is the difference between the two bonds**. With currencies you have to translate one of them first ($S_0$). So nothing new is needed: only two bonds and a minus sign.
+
+@@ float-reset | A flat with a new rent from the next quarter on
+On the next day of adjustment, the floating bond is worth **exactly its face value** again, because from then on it pays what the market pays. So you only need to look at the next payment and nothing beyond. That is the most convenient short cut in the whole theory of swaps.
+
+@@ boot-forward | Extending the road by one stretch
+You know the way up to $T_i$. The next stretch is described by the future ($F_i$). So the average up to $T_{i+1}$ is **old way plus new stretch, divided by the total time**. In this manner you lay the curve piece by piece, each new piece on the end of the last one.
+
+@@ coherent | Four rules for a fair pair of scales
+**Monotonic**: who always loses more must weigh more. **Cash**: put a euro on it, and it gets lighter by just one euro. **Size**: twice the parcel, twice the weight. **Subadditive**: packed together it never weighs more than separately. Scales that break one of the rules can be cheated. VaR breaks the last one, ES none.
+
+@@ spectral | How much does which pain count?
+Sort all outcomes from good to bad and give each a weight $w(u)$. VaR looks through a keyhole: **only one single point** counts. ES averages everything behind it equally. A spectral measure lets the worst count most. The rule for a sensible one: whatever is worse may never count less.
+
+@@ delta-equiv | How many shares does it feel like?
+The option reacts at the moment like $\delta$ shares. So you replace it with **$\delta S$ dollars of the share** and go on calculating as if there were no options. For small movements excellent, for large ones the substitute lies, because $\delta$ itself changes on the way.
+
+@@ country-spread | A neighbour whom nobody trusts
+Two neighbours borrow the same amount for the same time. One pays 3, the other 7. The 4 in between are **what the whole village thinks** of the second. No expert opinion is quicker. But the village is sometimes hysterical, and now and then it also overlooks something.
+
+@@ transition | A lift that can go up or down one floor
+Every year each borrower moves with certain probabilities one floor up, down, or stays. The matrix is **the timetable of the lift**. Multiply it by itself, and you have two years. At the bottom is the cellar, default, and from there no lift goes up again.
+
+@@ stress-ratio | Does the ship still float after the storm?
+Not: is the wall high enough today? But: capital **after the losses of the storm**, divided by the risks, which also become larger in the storm. The top gets smaller and the bottom gets bigger at the same time. Those who are still above 4.5% then may go on paying dividends.
+
+@@ default-sd-corr | How strongly does a very large crowd sway?
+With infinitely many small loans, individual bad luck disappears completely. What is left is only the **common part**: $\sqrt\rho$ of what a single one would have. So even the bank with a million customers has a floor below which its risk does not fall. This floor is called correlation.
+
+@@ euler | How much of the bill is due to whom?
+A table of ten eats together, and the total depends on who sits next to whom. The fair division: each pays **what the bill would rise by if they ate a little more**, times what they have eaten. For all risk measures that double with size, these parts add up exactly to the whole. That is Euler's theorem as a waiter.
+
+@@ realised-yield | The purse on the day of return
+You reinvest every coupon. At the end there is a certain amount in the purse. **At which steady rate would the initial price have grown to this?** That is the realised return. It agrees with the yield only if you could reinvest every coupon at exactly this yield. That hardly ever happens.
+
+@@ rss | Errors that do not know of each other
+Two inaccuracies of 3 and 4 metres that have nothing to do with each other make not 7 but **5**: the long side of the right-angled triangle. Independent errors stand at right angles to each other. If they all push in the same direction, this friendly calculation no longer holds.
+
+@@ growth-factor | The current in the river
+What the share grows by per step **in the bookmaker's world**: interest $r$, minus what flows out on the way (dividend $q$ or foreign interest $r_f$). Everything else in the tree stays the same. So one single exchanged number makes the tree for shares into one for indices, currencies or futures.
+
+@@ early-ex-div | Eat the cake before the slice is cut off?
+Shortly before the dividend the holder of an American call considers: exercise now and get the dividend, or wait and **earn interest on $K$**? If the dividend is smaller than the interest saved, waiting is always better. That is why without a dividend a call is never exercised early.
+
+@@ port-delta | Several people pull on one rope
+Each pulls with their own strength ($\Delta_i$), and there are $w_i$ of them. The total pull is just the sum. A comfortable thing: Greeks of the same share may be **simply added**, without any correlation, because they all hang on the same rope.
+
