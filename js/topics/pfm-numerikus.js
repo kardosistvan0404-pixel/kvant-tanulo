@@ -110,7 +110,7 @@
   <div><b>Standard hiba</b><i>standard error, SE</i><p>A becslés szórása: $s/\sqrt{n}$, ahol s a minta szórása. A 95%-os konfidenciaintervallum $\hat{C} \pm 1{,}96\,\mathrm{SE}$. A hiba felezéséhez négyszer annyi minta kell.</p></div>
   <div><b>Szóráscsökkentés</b><i>variance reduction</i><p>Olyan átalakítás, amely a becslés várható értékét nem változtatja, de a szórását csökkenti. Egy k-szoros szóráscsökkentés k-szor kevesebb mintát jelent ugyanakkora pontossághoz.</p></div>
   <div><b>Görögök: delta, gamma, théta</b><i>Δ, Γ, Θ</i><p>Az ár első és második deriváltja az árfolyam szerint, illetve a deriváltja az idő szerint. A delta–gamma közelítés ezekből becsli a portfólió értékváltozását.</p></div>
-  <div><b>VaR</b><i>Value at Risk</i><p>Az a veszteségszint, amelyet adott időtávon csak α valószínűséggel lépünk túl (például 99%-os egynapos VaR). A portfólió értékváltozásának α-kvantilise (előjelet váltva).</p></div>
+  <div><b>VaR</b><i>Value at Risk</i><p>Az a veszteségszint, amelyet adott időtávon csak α valószínűséggel lépünk túl (például 99%-os egynapos VaR, itt α = 1%). A portfólió értékváltozásának α-kvantilise (előjelet váltva).</p></div>
   <div><b>Laplace-transzformált</b><i>Laplace transform</i><p>$\hat{f}(\lambda) = \int_0^\infty e^{-\lambda t}f(t)\,dt$. Deriválást szorzássá alakít ($\widehat{f'} = \lambda\hat{f} - f(0)$), ezért egy időbeli differenciálegyenletből algebrai vagy közönséges differenciálegyenletet csinál.</p></div>
   <div><b>Numerikus inverzió</b><i>numerical inversion</i><p>Ha $\hat{f}$ ismert, de f nem, f értékét $\hat{f}$ néhány pontbeli értékéből számoljuk. Ez rosszul kondicionált feladat: a kis hibák felnagyítódnak.</p></div>
 </div>
@@ -133,7 +133,7 @@ $$v_i^{n+1} = p_u v_{i+1}^n + p_m v_i^n + p_d v_{i-1}^n, \quad p_{u,d} = \Delta\
 <p><b>3. Fa-értelmezés.</b> $p_u + p_m + p_d = 1 - r\Delta\tau \approx e^{-r\Delta\tau}$: ez egy trinomiális fa diszkontált várható értéke, ahol $p_u, p_m, p_d$ (normálva) a kockázatsemleges átmenet-valószínűségek. Az első két momentum stimmel: a várható elmozdulás $\nu\Delta\tau$, a szórásnégyzet $\sigma^2\Delta\tau$.</p>
 <p><b>4. Stabilitás.</b> Ha mindhárom együttható nemnegatív, az új érték a régiek konvex kombinációja (szorozva $\le 1$-gyel), tehát a hibák nem nőnek: $\max_i|e_i^{n+1}| \le \max_i|e_i^n|$. A $p_m \ge 0$ feltétel:</p>
 $$\lambda = \frac{\sigma^2\Delta\tau}{\Delta x^2} \le \frac{1}{1 + r\Delta x^2/\sigma^2} \approx 1, \qquad p_d \ge 0 \iff \Delta x \le \frac{\sigma^2}{|\nu|}$$
-<p>Ha $p_m \lt 0$, a „valószínűségek” egyike negatív, és a Neumann-analízis szerint a legnagyobb frekvenciájú hibakomponens $|1 - 2\lambda| \gt 1$-szeresére nő minden lépésben: a megoldás felrobban. Ez a CFL-feltétel: a térlépés felezése négyszer annyi időlépést követel.</p>
+<p>Ha $p_m \lt 0$, a „valószínűségek” egyike negatív, és a Neumann-analízis szerint a legnagyobb frekvenciájú hibakomponens $|1 - 2\lambda| \gt 1$-szeresére nő minden lépésben, ha λ > 1: a megoldás felrobban. Ez a CFL-feltétel: a térlépés felezése négyszer annyi időlépést követel.</p>
 </details>
 
 <h3>A módszerek feltevései, és miért kellenek</h3>
@@ -170,7 +170,7 @@ $$\lambda = \frac{\sigma^2\Delta\tau}{\Delta x^2} \le \frac{1}{1 + r\Delta x^2/\
 <p><b>1. Thomas-algoritmus.</b> Az $A v_{i-1} + B v_i + C v_{i+1} = d_i$ rendszert előre elimináljuk: $c'_1 = C/B$, $d'_1 = d_1/B$, majd $c'_i = \frac{C}{B - Ac'_{i-1}}$, $d'_i = \frac{d_i - Ad'_{i-1}}{B - Ac'_{i-1}}$. Visszahelyettesítéssel $v_{M-1} = d'_{M-1}$, $v_i = d'_i - c'_iv_{i+1}$. Átlós dominancia ($|B| \ge |A| + |C|$) mellett a nevező sosem lesz 0, és a hibák nem nőnek.</p>
 <p><b>2. Neumann-analízis.</b> Tegyünk egy $e^{\mathrm{i}k x_j}$ hullámot a sémába (a sodrást és r-t elhanyagolva). A második differencia sajátértéke $-\frac{4}{\Delta x^2}\sin^2\frac{k\Delta x}{2}$, így egy lépés erősítési tényezője $\lambda = \sigma^2\Delta\tau/\Delta x^2$ és $s = \sin^2(k\Delta x/2)$ mellett</p>
 $$g(k) = \frac{1 - 2(1 - \theta)\lambda s}{1 + 2\theta\lambda s}$$
-<p><b>3. Következtetés.</b> $\theta = 0$-nál $|g| \le 1$ csak $\lambda \le 1/2$ mellett (sodrás nélkül; a fenti $p_m \ge 0$ feltétel a $\lambda \le 1$ a teljes fára). $\theta \ge 1/2$-nél $|g| \le 1$ minden λ-ra: feltétel nélkül stabil. Crank–Nicolsonnál viszont nagy λ mellett a legmagasabb frekvenciákra $g \to -1$: ezek a hibák nem csillapodnak, csak előjelet váltanak minden lépésben. Ez okozza az oszcillációt a kifizetés törésénél; az implicit lépésekkel való indítás (Rannacher) ezeket gyorsan kioltja ($\theta = 1$-nél $g \to 0$).</p>
+<p><b>3. Következtetés.</b> $\theta = 0$-nál $|g| \le 1$ csak $\lambda \le 1$ mellett ($g = 1 - 2\lambda s$, és s legfeljebb 1); r-től eltekintve ez éppen a fenti $p_m \ge 0$ feltétel. $\theta \ge 1/2$-nél $|g| \le 1$ minden λ-ra: feltétel nélkül stabil. Crank–Nicolsonnál viszont nagy λ mellett a legmagasabb frekvenciákra $g \to -1$: ezek a hibák nem csillapodnak, csak előjelet váltanak minden lépésben. Ez okozza az oszcillációt a kifizetés törésénél; az implicit lépésekkel való indítás (Rannacher) ezeket gyorsan kioltja ($\theta = 1$-nél $g \to 0$).</p>
 </details>
 <div class="viz" id="viz-cn"></div>
 </section>
@@ -207,7 +207,7 @@ $$\Delta V \approx \Theta\,\Delta t + \Delta\cdot\Delta S + \tfrac{1}{2}\Gamma\,
 <div class="fgrid">
   <div class="fcard"><span class="flabel">Post–Widder és Gaver</span>$$f(t) = \lim_{n\to\infty}\frac{(-1)^n}{n!}\Big(\frac{n}{t}\Big)^{n+1}\hat{f}^{(n)}\Big(\frac{n}{t}\Big)$$<p>Gaver ezt véges differenciákkal közelítette: a $\hat{f}(k\ln 2/t)$ értékekből képzett $f_n(t)$ sorozat f(t)-hez tart, de lassan, $O(1/n)$ hibával.</p></div>
   <div class="fcard"><span class="flabel">Stehfest gyorsítása</span>$$f(t) \approx \frac{\ln 2}{t}\sum_{k=1}^{N}V_k\,\hat{f}\Big(\frac{k\ln 2}{t}\Big)$$<p>A $V_k$ súlyok a Gaver-sorozat Salzer-féle extrapolációjából jönnek; csak N-től függenek (N páros), $\sum_k V_k = 0$, és nagyok, váltakozó előjelűek.</p></div>
-  <div class="fcard"><span class="flabel">A súlyok</span>$$V_k = (-1)^{k + \frac{N}{2}}\sum_{j=\lfloor\frac{k+1}{2}\rfloor}^{\min(k, \frac{N}{2})}\frac{j^{N/2}(2j)!}{(\frac{N}{2} - j)!\,j!\,(j-1)!\,(k-j)!\,(2j-k)!}$$<p>N = 14-nél a legnagyobb $|V_k|$ nagyságrendje $10^{6}$; d jegyű számolásnál körülbelül $d \cdot 0{,}9$ jegy veszik el, ezért kétszeres pontosságnál (16 jegy) N ≈ 14–16 az optimum.</p></div>
+  <div class="fcard"><span class="flabel">A súlyok</span>$$V_k = (-1)^{k + \frac{N}{2}}\sum_{j=\lfloor\frac{k+1}{2}\rfloor}^{\min(k, \frac{N}{2})}\frac{j^{N/2}(2j)!}{(\frac{N}{2} - j)!\,j!\,(j-1)!\,(k-j)!\,(2j-k)!}$$<p>N = 14-nél a legnagyobb $|V_k|$ nagyságrendje $10^{8}$; N súly használatához körülbelül $1.1N$ jegy pontosságú számolás kell, ezért kétszeres pontosságnál (16 jegy) N ≈ 14–16 az optimum.</p></div>
 </div>
 <details class="derive"><summary>Levezetés: a Black–Scholes call Laplace-transzformáltja a lejárat szerint</summary>
 <p><b>1. A transzformált egyenlet.</b> A hátralévő idő szerint a call ára $v_\tau = \tfrac{1}{2}\sigma^2s^2v_{ss} + rsv_s - rv$, $v(0, s) = (s - K)^+$. Legyen $\hat{v}(\lambda, s) = \int_0^\infty e^{-\lambda\tau}v(\tau, s)\,d\tau$. A $\widehat{v_\tau} = \lambda\hat{v} - v(0, s)$ szabállyal közönséges differenciálegyenletet kapunk s-ben:</p>
@@ -254,7 +254,7 @@ $$\tfrac{1}{2}\sigma^2s^2\hat{v}'' + rs\hat{v}' - (r + \lambda)\hat{v} = -(s - K
 <details><summary>Írd le a Thomas-algoritmust! Mekkora a műveletigénye?</summary>
 <div class="ans">Előre elimináció: $c'_i = C/(B - Ac'_{i-1})$, $d'_i = (d_i - Ad'_{i-1})/(B - Ac'_{i-1})$; visszahelyettesítés: $v_i = d'_i - c'_iv_{i+1}$. $O(M)$ művelet rétegenként; átlós dominancia mellett stabil.</div></details>
 <details><summary>Hogyan kezeljük az amerikai putot véges differenciával?</summary>
-<div class="ans">Minden időréteg után $v_i = \max(v_i, K - S_i)$ (explicitnél ez pontosan a dinamikus programozás). Implicit/CN sémánál ez közelítés; pontosan a projektált SOR vagy egy lineáris komplementaritási feladat megoldásával kapjuk. A bal perem $K - S_{\min}$.</div></details>
+<div class="ans">Minden időréteg után $v_i = \max(v_i, K - S_i)$ (explicitnél ez pontosan a dinamikus programozás). Implicit/CN sémánál ez közelítés; a pontos diszkrét megoldást a projektált SOR vagy egy lineáris komplementaritási feladat megoldásával kapjuk. A bal perem $K - S_{\min}$.</div></details>
 <details><summary>Mennyi az antitetikus becslés szórása, és mikor éri meg?</summary>
 <div class="ans">$\mathbb{D}^2 = \frac{\sigma^2}{2n}(1 + \rho)$, ahol ρ a $f(Z)$ és $f(-Z)$ korrelációja (n pár, 2n kifizetés). Ugyanannyi munkával (2n sima mintával) a szórásnégyzet $\sigma^2/(2n)$, tehát akkor éri meg, ha $\rho \lt 0$; monoton kifizetésnél ez teljesül.</div></details>
 <details><summary>Vezesd le az optimális kontrollváltozó-együtthatót és a szóráscsökkenést!</summary>

@@ -157,7 +157,7 @@
 <p><b>3. Eredmény.</b></p>
 $$\mathrm{Var}[r(t)\mid r_0] = r_0\frac{\sigma^2}{\beta}\big(e^{-\beta t} - e^{-2\beta t}\big) + \frac{\alpha\sigma^2}{2\beta^2}\big(1 - e^{-\beta t}\big)^2$$
 <p>Az első tag a kezdeti szinttől függ: magasabb $r_0$, nagyobb ingadozás. Ez a szintfüggő volatilitás nyoma. $t \to \infty$ mellett a stacionárius szórásnégyzet $\alpha\sigma^2/(2\beta^2)$; a házi feladat paramétereivel $\sqrt{0{,}004\cdot 0{,}0475^2/(2\cdot 0{,}09^2)} = 2{,}36\%$, megint ugyanannyi, mint a Vasicek-feladatban.</p>
-<p><b>4. A teljes eloszlás.</b> Legyen $\kappa = \frac{2\beta}{\sigma^2(1 - e^{-\beta t})}$. Ekkor $2\kappa\,r(t)$ nem centrális χ²-eloszlású $2\nu = 4\alpha/\sigma^2$ szabadságfokkal és $\eta = 2\kappa r_0e^{-\beta t}$ nemcentralitási paraméterrel. Ennek várható értéke $2\nu + \eta$; κ-val visszaosztva éppen $m(t)$ jön ki. A bizonyítás a momentumgeneráló függvényen át megy: $\mathbb{E}[e^{-ur(t)}]$ is affin-exponenciális, és egyezik a nem centrális χ²-ével.</p>
+<p><b>4. A teljes eloszlás.</b> Legyen $\kappa = \frac{2\beta}{\sigma^2(1 - e^{-\beta t})}$. Ekkor $2\kappa\,r(t)$ nem centrális χ²-eloszlású $2\nu = 4\alpha/\sigma^2$ szabadságfokkal és $\eta = 2\kappa r_0e^{-\beta t}$ nemcentralitási paraméterrel. Ennek várható értéke $2\nu + \eta$; 2κ-val visszaosztva éppen $m(t)$ jön ki. A bizonyítás a momentumgeneráló függvényen át megy: $\mathbb{E}[e^{-ur(t)}]$ is affin-exponenciális, és egyezik a nem centrális χ²-ével.</p>
 </details>
 
 <h3>A modell feltevései, és miért kellenek</h3>

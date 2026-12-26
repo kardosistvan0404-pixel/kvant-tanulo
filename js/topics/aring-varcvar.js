@@ -423,7 +423,7 @@
 
   // ---------- 3. CVaR: a Rockafellar–Uryasev-függvény ----------
   function vizRU(root) {
-    const f = frame(root, 'A CVaR mint minimum: F(C) = C + E(X − C)⁺ / (1 − α)', 'Bal oldalon a veszteség eloszlása, a VaR (szaggatott) és a VaR fölötti farok (kiemelve), amelynek átlaga a CVaR. Jobb oldalon a Rockafellar–Uryasev-függvény: a minimumhelye a VaR, a minimumértéke a CVaR. Diszkrét eloszlásnál a minimum egy egész szakaszon felvett lehet (a VaR nem egyértelmű).');
+    const f = frame(root, 'A CVaR mint minimum: F(C) = C + E(X − C)⁺ / (1 − α)', 'Bal oldalon a veszteség eloszlása, a VaR (szaggatott) és a VaR fölötti farok (kiemelve), amelynek átlaga a CVaR. Jobb oldalon a Rockafellar–Uryasev-függvény: a minimumhelye a VaR, a minimumértéke a CVaR. Diszkrét eloszlásnál a minimum egy egész szakaszon felvett lehet (a minimumhely nem egyértelmű).');
     const sA = slider(f.ctr, { label: 'α', min: 0.8, max: 0.995, step: 0.005, value: 0.95, format: v => num(3)(v) }, upd);
     const getD = choice(f, [['norm', 'normális'], ['t4', 't₄'], ['disc', 'diszkrét (az előadás Z-je)']], 't4', upd);
     const [Lp, Rp] = twin(f);
@@ -632,7 +632,7 @@
         k: ['k (skálázás)', 'A t-eloszlás szorzója, amellyel a szórása a normáliséval egyenlő lesz: Vσ_d·√((ν − 2)/ν).'],
         V: ['V (pozíció értéke)', 'A portfólió piaci értéke; a VaR pénzben kifejezve V-szerese a hozamokban mért VaR-nak.'],
         q: ['q (t-kvantilis)', 'A t_ν-eloszlás α-kvantilise.'],
-        J: ['J (információs mátrix)', 'A log-likelihood második deriváltjának várható értéke a valódi paraméternél; a QML-becslő aszimptotikus kovarianciája (κ_ε − 1)J⁻¹/n.'],
+        J: ['J (információs mátrix)', 'A (negatív) log-likelihood második deriváltjának várható értéke a valódi paraméternél; a QML-becslő aszimptotikus kovarianciája (κ_ε − 1)J⁻¹/n.'],
         ell: ['ℓ_t', 'A t-edik megfigyelés (negatív) log-likelihood-hozzájárulása: ½(log σ_t² + x_t²/σ_t²).'],
         thp: ['θ (GARCH-paramétervektor)', 'θ = (ω, α₁, …, α_q, β₁, …, β_p)ᵀ. θ₀ a valódi érték, a kalapos a QML-becslés.'],
         the: ['θ (extremális index)', '0 < θ ≤ 1; P(max X_t ≤ u_n) ≈ F(u_n)^{nθ}. 1/θ az átlagos klaszterméret: független sorra θ = 1, GARCH-ra θ < 1.'],

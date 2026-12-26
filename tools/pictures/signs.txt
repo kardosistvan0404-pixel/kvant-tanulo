@@ -1,0 +1,489 @@
+# A hasonlatok jeleinek magyarázata (a buborékhoz). @név = Cím | magyarázat ; majd hasonlatonként: azonosító: jel=név jel=név
+@eigl = Eigenvalue λ_j | How much of all the movement goes in this one common direction.
+@strike = Strike price K | The price fixed today at which the option or the forward is settled later.
+@eps = Specific part ε | The part that no common cause explains: pure luck or skill of this one case.
+@w = Weight w | The share of the whole that is in this part.
+@wind = Weight w in the index-relative bet | How much more (or less) of this part you hold than the benchmark.
+@score = Score S | How good the tip is, measured in standard deviations: 0 is ordinary, 2 is very good.
+@pay = Payment A | The equal amount that is paid each time.
+@phi = Persistence φ | The share of a deviation that is still there one step later.
+@mu = Mean μ | The level to which things return in the long run.
+@const = Constant δ | What is added at every step.
+@cohend = Standardised difference d | The distance of the two group averages, measured in standard deviations.
+@barrier = Barrier H | The price level at which the option comes into being or dies.
+@lamexp = Exponent λ | A number made of interest, dividend and volatility: it says how strongly the reflected path is weighted.
+@p = Probability p | How likely the event is, between 0 and 1.
+@y01 = Outcome y | 1 if the event happens, 0 if not.
+@n = Number n | How many observations, attempts or periods there are.
+@corr = Correlation ρ | How closely two things move together: 1 always, 0 no connection, -1 exactly opposite.
+@k = Number of hits k | How many times the event happens.
+@callu = Option value c after a move | The small letter shows the case: u after a rise, d after a fall.
+@up = Case up u | The price has risen in this step.
+@down = Case down d | The price has fallen in this step.
+@omega = Uncertainty of the views Ω | How unsure you are about your own opinions. A large value means: listen more to the market.
+@tau = Trust in the market τ | A small number that says how uncertain the market's own estimate is.
+@coupon = Coupon C | The interest payment of the bond.
+@zero = Spot rate z | The interest rate for exactly this maturity.
+@q = Default probability q | The chance that the borrower does not pay in this period.
+@yieldx = Extra yield y | What the risky bond pays more than the safe one.
+@d12 = Distance d₁, d₂ | The distance of today's price from the strike in standard deviations. The two differ by one σ√T.
+@deriv = Option value f | The value of the option. The sign ∂f means how it changes when only one thing changes.
+@tiny = Tiny change d | The small d in front of a letter means a very small change.
+@noise = Random shock z | A tiny push of chance with mean zero.
+@theta = Theta Θ | What the option loses in value per unit of time when nothing else happens.
+@gamma = Gamma Γ | How quickly delta changes when the share moves: the bend of the curve.
+@vega = Vega ν | How much the value changes when volatility changes by one unit.
+@s0 = Today's price S₀ | The price of the share now.
+@qT = Dividend yield times time qT | What flows out to the owner of the share until maturity.
+@port = Portfolio P | The small letter shows that the value belongs to the portfolio.
+@free = Risk-free f | The small letter shows the safe investment.
+@ret = Return R | The percentage gain of an investment.
+@kcost = Cost factor k | How strongly each additional amount pushes the return down.
+@aum = Size A | The money that the manager looks after.
+@fixfee = Fixed cost F | The cost that does not depend on the size.
+@alpha = Alpha α | The extra return beyond what the risk explains.
+@offer = Offer O | The price that is offered in the deal.
+@income = Income I | What the holding pays in cash during the period.
+@conv = Convenience yield y | The benefit of having the goods in the house.
+@storage = Storage cost u | What it costs to keep the goods.
+@divy = Dividend yield q | What the share pays out per year, in per cent of its price.
+@carry = Cost of holding c | All costs of holding together, per year.
+@carryfee = Performance share c | The share of the profit which the manager gets.
+@rec = Recovery rate R | The share that you get back after a default.
+@lamnum = Grid ratio λ | How large the time step is compared with the squared price step.
+@E = Expected count E | How many cases there should be in this cell if there were no connection.
+@O = Observed count O | How many cases were really counted in this cell.
+@sig = Standard deviation σ | The usual size of a deviation from the average.
+@Z = Random number Z | A standard normal draw: mean 0, scatter 1.
+@dof = Degrees of freedom δ | How many independent squares are added up in the picture.
+@assetp = First price p | One of the two prices that belong together.
+@assets = Second price s | The other one of the two prices that belong together.
+@freq = Frequency λ | How many events there are per year on average.
+@loss = Size of one loss X | How much a single event costs.
+@m = Periods per year m | How many times a year interest is added or a coupon is paid.
+@evB = Event B | The thing you already know.
+@evA = Event A | The thing whose chance you ask for.
+@os = Covariances o, s | The link between the other factors (o) and the stressed ones (s).
+@Sigma = Covariance matrix Σ | The table of all variances and joint movements.
+@s = Sample standard deviation s | The scatter measured from the data.
+@u = Rank u | A number between 0 and 1: which share of the cases lies below.
+@r = Correlation in the sample r | The connection measured from the data.
+@X = Variable X | The first of the two quantities, or the explanatory one.
+@Y = Variable Y | The second quantity, or the one to be explained.
+@lamc = Country factor λ | How strongly this firm is exposed to the risk of the country.
+@crate = Coupon rate c | The yearly interest of the bond in per cent of the face value.
+@callc = Call price c | What the call option costs today.
+@Xs = Strike price X | The price at which the option may be exercised.
+@gain = Loot G | What the cheat gains if nobody notices.
+@dt = Time step t | The length of one step in the tree.
+@H = Highest share H | How many seats, or votes for a seat, are needed.
+@votes = Number of votes S | All shares that are voted.
+@pd = Default probability P | The chance that the other side fails in this period.
+@prim = Primary balance p | With the letter b: the budget balance without interest, in per cent of GDP.
+@bb = Balance b | The second letter of pb, the primary balance.
+@rr = Interest rate r | What the debt costs per year.
+@g = Growth rate g | By how many per cent it grows each year.
+@delta = Delta δ | How many shares the option feels like at the moment.
+@Qpay = Fixed amount Q | What is paid if the price ends above the line.
+@e = Number e | About 2.718. With a negative exponent it discounts.
+@Xex = Exercise price X | What the holder of the option pays per share.
+@Savg = Average price S | The average share price of the period.
+@prem = Premium p | What is paid on top for control.
+@D = Duration D | The balancing point of the payments in years: how strongly the price reacts to interest.
+@t = Time t | The date or the number of years.
+@T = Length of time T | How long the period or the sample is.
+@betap = Persistence β | How much of this year's result is still there next year.
+@ddist = Dog d | The logarithm of one of the two linked series.
+@wdrunk = Drunk w | The logarithm of the other linked series.
+@N = Number N | How many there are.
+@lamev = Eigenvalue λ | How much of the common movement lies in one direction.
+@j = Number of the direction j | Which of the directions is meant.
+@lamdec = Decay factor λ | How much of the old estimate is kept every day.
+@Cg = Exchange value C | The value of the thing you may demand.
+@Vg = Value given up V | The value of the thing you give in return.
+@msr = Mean square of the regression MSR | The explained variation per explanatory variable.
+@F = Test value F | The ratio of two scatters. Near 1 means: no difference.
+@factor = Factor F | A common cause that moves many returns at the same time.
+@b = Sensitivity b | How strongly the return reacts to one unit of the cause.
+@spend = Spending rate s | The share that is spent every year.
+@kpop = Growth of the family k | By how many per cent the number of heads grows each year.
+@mf = Management fee m | The fixed yearly share of the fund.
+@pf = Performance fee p | The manager's share of the profit.
+@xbar = Average of X | The mean of the explanatory variable: the centre of the data.
+@ell = Loss ℓ | By how many per cent this part falls.
+@fr = Forward rate f | The interest rate fixed today for a later period.
+@cc = Coupon c | The interest payment; Tc is the length of a coupon period.
+@RC = Contribution rate RC | The share of the open commitment that is called this year.
+@RD = Distribution rate RD | The share of the value that is paid out this year.
+@FF = Forward price F | The price agreed now for delivery later.
+@FC = In foreign currency FC | The value measured in the foreign money.
+@gammaw = Weight γ | How much the long-run level counts.
+@om = Constant ω | The part of the variance that is added every day.
+@al = Weight of the last shock α | How strongly yesterday's surprise counts.
+@be = Weight of the old variance β | How much of yesterday's variance stays.
+@VL = Long-run variance V_L | The level to which the variance returns.
+@ul = Last return u | Yesterday's surprise.
+@lamq = Ratio λ | Every term is this many times the one before, between 0 and 1.
+@tree = Annuity A | The yearly amount.
+@divd = Dividend D | What the share pays out next year.
+@xsec = Secrecy time x | How long the content must stay secret.
+@ymig = Changeover time y | How long it takes to replace all locks.
+@Bs = Rate sensitivity B | How strongly the price of the bond reacts to the short rate.
+@pz = Bond price p | The price of the zero-coupon bond.
+@ab = Shares a and b | The market shares of the two merging firms.
+@Pr = Price P | The price at the time shown by the small number.
+@psurv = Survival chance p | The probability of still being at work in year t.
+@C = Common cause C | Something that influences both.
+@h = Days h | How long it takes to close the position.
+@lamh = Default intensity λ | The chance per year that a borrower who is still alive fails.
+@bret = Retention b | The share of earnings that stays in the firm.
+@rreq = Required return r | What the owners demand per year.
+@PC = Positive claim PC | What has been gained on the protection.
+@NV = Exceedances N | On how many days the loss was larger than VaR.
+@elast = Elasticity ε | By how many per cent the quantity changes when the price changes by one per cent.
+@Eq = Equity E | The owners' part.
+@De = Debt D | The lenders' part.
+@L = Leverage L | Assets divided by your own money.
+@retx = Return a | What the asset earns.
+@kk = Cost of the loan k | The interest that you pay for the borrowed part.
+@Ix = Investment I | The small letter shows the thing in which the money is invested.
+@Bx = Borrowing B | The small letter shows the loan.
+@rx = Return or rate r | The yearly percentage. The small letter shows of what.
+@kconf = Safety factor k | How bad a day you want to be prepared for, in standard deviations.
+@M = Market M | The small letter shows the market or the comparison measure.
+@MM = Maintenance margin MM | The lowest share of your own money that the broker accepts.
+@ych = Yield y | The interest rate of the bond. Δy is its change.
+@vd = Daily volume V_d | How much is traded on an ordinary day.
+@Xexp = Exports X | The small letter shows the elasticity of exports.
+@Mimp = Imports M | The small letter shows the elasticity of imports.
+@V = Value of the firm V | What everything the firm owns is worth.
+@DF = Debt due D | What has to be paid back at the end.
+@A = Risk aversion A | How much you dislike risk.
+@SS = Spot S | The small letter shows the thing to be hedged.
+@Fut = Future F | The small letter shows the future used for hedging.
+@Bb = Part B | The second of the two investments.
+@Aa = Part A | The first of the two investments.
+@dd = Debt d | The small letter shows the cost of debt.
+@cmpc = Share spent c | How much of each additional euro is spent again.
+@lamrisk = Risk aversion λ | How much you dislike risk: the larger, the more careful the mix.
+@mdraw = State of the world m | One value of the common cause: good or bad weather.
+@Zv = Own value Z | The total of common and individual part. Below a limit it means default.
+@Mm = Common cause M | The factor which all share.
+@putp = Put price p | What the put option costs today.
+@Llow = Lower strike | The small letter L shows the lower of the two strikes.
+@Hhigh = Higher strike | The small letter H shows the higher of the two strikes.
+@px = Movement x | The movement of the first quantity.
+@py = Movement y | The movement of the second quantity.
+@perc = Percentile y | The share of the queue that should stand behind you.
+@inp = Input x | The value that comes into the neuron.
+@bias = Threshold b | It shifts the point from which the neuron answers.
+@hs = Number of shares h | How many shares you need to imitate the option.
+@res = Error e | The distance between the point and the line.
+@Bk = Book value B | The equity as it stands in the accounts.
+@rp = Return r | What an investment is expected to earn.
+@dK = Small step δ | A small distance between two neighbouring strikes.
+@RL = Lowest acceptable return R_L | Below this you do not want to fall.
+@Es = Accepted error E | How far the estimate may be off.
+@zc = Confidence value z | How many standard errors the interval is wide on each side.
+@fdens = Density f | How many observations live near this point.
+@qq = Quantile q | The point at which the density is read.
+@Btarget = Target B | Only results below this level count as bad.
+@betai = Beta β | How strongly the return follows the market.
+@smooth = Smoothing ρ | How much of the last reported value is carried over.
+@i = Number i | Which of the observations is meant.
+@drank = Rank difference d | How far apart the two places of the same person are.
+@fees = Costs c | The yearly costs in per cent.
+@wsm = Weight of the rule w | How much last year's spending counts.
+@lams = Safety factor λ | How bad a spread you want to be prepared for.
+@LR = Long-run expected shortfall LRMES | With the letters RMES: by how much the share would fall in a long market crisis.
+@C2 = Tail amount C | How much probability lies in the right (+) or left (-) tail.
+@Lslow = Slowly varying function L | A factor that hardly changes far out.
+@rstar = Neutral rate r* | The real interest rate at which the economy neither overheats nor cools.
+@Sterp = Old price S | The share price before the rights issue.
+@att = Attachment point a | From this loss on, the tranche begins to suffer.
+@det = Detachment point d | At this loss the tranche is used up.
+@gdf = Pull γ | How strongly the series is drawn back. Zero means: not at all.
+@za = Tail level α | How rare the bad case is, for example 1%.
+@LV = Size of the bet L | How much money is paid per unit of difference.
+@VK = Agreed variance V | The variance fixed in the contract, or the one that was realised.
+@kpull = Speed k | How strongly the value is pulled back home.
+@tht = Home level θ | The value towards which the rate is pulled.
+@w0 = Random step w | The tiny random push of the path.
+@Rj = Explained share R² | How well this variable can be explained by the others.
+@gexp = Exponent γ | It decides how the size of the movement depends on the level of the rate.
+@ee = Equity e | The small letter shows the cost of equity.
+@Nn = Normal distribution N | N(x) is the share of the bell curve to the left of x; N⁻¹ reads it backwards.
+@ustab = Random angle U | A number drawn evenly from an interval of angles.
+@wstab = Waiting time W | A number drawn from the exponential distribution.
+@astab = Tail index α | How fat the tails are: 2 is the normal distribution, smaller means wilder.
+@scalest = Common scale A | A random size that is shared by all the variables.
+@q0 = Risk ratio q₀ | True risk of the portfolio divided by the smallest risk that was possible.
+@Nold = Old shares N | How many shares there are now.
+@Mnew = New shares M | How many shares are created by the warrants.
+@xfar = Large value x | A point far out in the tail.
+@lev2 = Leverage L | How many times the daily return is multiplied.
+@w1 = Weight w | How strongly the input counts.
+@ashr = Cost of the deliberate mistake a | How much error the pulling towards zero adds.
+@bshr = Cost of the trembling b | How much error comes from the uncertainty of the estimate.
+@Lliab = Obligations L | What has to be paid out in the future.
+@Aass = Assets A | What is there today.
+@phid = Bell curve φ | The height of the bell curve at this place.
+@qnew = Number of tested variables q | How many variables are left out at the same time.
+@unr = Unrestricted U | The small letter shows the model with all variables.
+@aeq = Assets A | What the pension fund owns today.
+@Lob = Obligations L | What the pension fund has promised.
+
+active-parts: ε=eps
+active-return: w=wind
+alpha-refine: S=score
+annuity: A=pay
+ar1: ϕ=phi μ=mu
+ar1-mean: δ=const ϕ=phi
+balance-check: d=cohend
+barrier-price: H=barrier λ=lamexp
+bernoulli: p=p y=y01 n=n
+beta: ρ=corr
+binomial: p=p k=k n=n
+binomial-step: c=callu u=up d=down
+black-litterman: Ω=omega τ=tau
+bond-pv: C=coupon z=zero
+breakeven-credit: q=q y=yieldx
+bsm-d: d=d12
+bsm-formula: d=d12 K=strike
+bsm-hedge: f=deriv d=tiny z=noise
+bsm-integral: d=d12
+bsm-pde: K=strike Θ=theta Γ=gamma
+bsm-variants: S=s0 qT=qT d=d12
+cal: P=port f=free R=ret
+capacity: k=kcost A=aum F=fixfee α=alpha
+capm: R=ret f=free
+capture: O=offer
+carry-forward: I=income y=conv u=storage q=divy c=carry
+catchup: c=carryfee
+cds-spread: R=rec
+cfl: λ=lamnum
+chi2-table: E=E O=O
+chi2-var: σ=sig
+cholesky: Z=Z ρ=corr
+cir-dist: δ=dof
+cointegration-spread: p=assetp s=assets
+commodity-storage: y=conv
+compound-loss: λ=freq X=loss
+compounding-freq: m=m
+cond-prob: B=evB A=evA
+cond-stress: os=os Σ=Sigma
+conf-interval: s=s
+copula: u=u
+corr-test: r=r
+correlation: s=s X=X Y=Y
+country-risk: λ=lamc
+coupon-calc: c=crate m=m
+covered-call: X=Xs c=callc
+crime-pays: G=gain
+crr-steps: σ=sig t=dt
+cumul-voting: H=H S=votes
+cva: P=pd
+debt-dynamics: p=prim b=bb r=rr g=g
+default-corr: p=p
+delta-equiv: δ=delta
+digital-parts: Q=Qpay e=e d=d12 qT=qT
+diluted-eps: X=Xex S=Savg
+diversify-limit: n=n
+dloc: p=prem
+duration-seesaw: D=D t=t
+dw: T=T
+earnings-persist: β=betap
+ecm: d=ddist w=wdrunk
+eff-breadth: N=N
+eigen-clean: λ=lamev
+eigen-share: j=j λ=eigl
+ewma: λ=lamdec
+exchange-option: C=Cg V=Vg
+f-regression: MSR=msr
+f-test-var: F=F
+factor-model: F=factor b=b ε=eps α=alpha
+family-wealth: s=spend k=kpop
+fee-inverse: m=mf p=pf c=carryfee
+forecast-interval: X=xbar
+fr-shock: ℓ=ell D=D
+fra: f=fr
+full-price: c=cc
+fund-pacing: RC=RC R=RC D=RD RD=RD G=g C=RC
+fwd-payoff: K=strike
+fwd-value: F=FF K=strike
+fx-var: FC=FC
+gamma: K=strike
+gamma-pnl: Γ=gamma
+garch: γ=gammaw ω=om α=al β=be σ=sig V=VL L=VL u=ul
+garch-forecast: σ=sig V=VL L=VL α=al β=be
+garch-lr: ω=om α=al β=be
+gbm-path: d=d12 K=strike
+geo-sum: λ=lamq
+@gprice = Price P | What the share costs today, that is all future dividends together.
+gordon: A=tree D=divd P=gprice
+greeks-taylor: Θ=theta ν=vega Γ=gamma
+harvest-now: x=xsec y=ymig
+hedge-bonds: B=Bs p=pz
+hedge-locks: K=strike
+hhi-merger: ab=ab
+hpr: I=income P=Pr
+human-capital: p=psurv
+indep: C=C
+initial-margin: h=h
+intensity: λ=lamh t=t R=rec
+intercept: X=X Y=Y b=b
+ito: f=deriv
+jensen-alpha: p=port
+justified-multiple: b=bret g=g r=rreq
+knockout-floor: PC=PC
+kupiec: N=NV
+lerner: ε=elast
+lever-beta: E=Eq D=De
+lever-carry: L=L a=retx k=kk
+lever-log: L=L
+leverage-return: I=Ix B=Bx r=rx
+log-models: Y=Y b=b
+long-call: c=callc K=strike T=T
+long-put: K=strike
+lvar: k=kconf
+m2: M=M
+mahalanobis: Σ=Sigma
+manager-errors: n=n
+margin-call: MM=MM
+margin-duration: y=ych
+market-impact: d=vd
+marshall-lerner: ε=elast X=Xexp M=Mimp
+merton: V=V D=DF
+merton-d: V=V σ=sig D=DF
+merton-share: P=port f=free R=ret σ=sig A=A
+min-var-hedge: S=SS F=Fut σ=sig ρ=corr
+min-var-weight: B=Bb A=Aa
+mm-re: d=dd D=De E=Eq
+mortgage-payment: A=pay
+multiplier: c=cmpc
+mv-matrix: λ=lamrisk
+one-factor: m=mdraw Z=Zv M=Mm
+optimal-active-risk: λ=lamrisk
+option-bounds: K=strike
+option-breakeven: X=Xs p=putp
+option-spread: X=Xs L=Llow H=Hhigh
+pca-axes: x=px y=py
+percentile-pos: y=perc
+poisson: λ=freq k=k
+port-var: σ=sig A=Aa B=Bb w=w
+prob-union: A=evA B=evB
+regression-line: b=b
+relu: w=w1 x=inp b=bias
+replication: h=hs
+residual-balance: e=res x=X
+residual-income: B=Bk
+rho: K=strike
+risk-premia-sum: r=rp
+rn-density: δ=dK
+root-n: N=N
+ruin: y=ych
+safety-first: L=RL R=ret σ=sig
+sample-size: E=Es z=zc s=s
+se-quantile: f=fdens q=qq
+semidev: B=Btarget
+sharpe: f=free R=ret
+singer-terhaar: w=w
+single-index: β=betai σ=sig M=M
+smoothing: ρ=smooth
+spearman: i=i d=drank
+spending-need: s=spend c=fees
+spending-rule: w=wsm
+spread-cost: λ=lams
+srisk: L=LR RMES=LR LRMES=LR
+sst-split: Y=Y X=X
+stable-tail: x=xfar C=C2 L=Lslow
+sust-growth: b=bret
+tangency: f=free
+taylor: r=rstar
+terp: S=Sterp
+theta: T=T
+time-average: T=T
+tranche-loss: a=att d=det
+unit-root: γ=gdf
+utility: R=ret A=A
+var-aggregation: ρ=corr
+var-normal: α=za
+variance: X=X n=n
+variance-swap: V=VK L=LV
+vasicek: d=tiny w=w0 θ=tht k=kpull
+vasicek-mean: θ=tht k=kpull T=T
+vasicek-vol: k=kpull
+vif: R=Rj
+vol-shape: γ=gexp
+wacc: e=ee d=dd
+wcdr: N=Nn ρ=corr
+stable-sim: U=ustab W=wstab α=astab A=scalest
+noise-opt: q=q0
+dilution: N=Nold M=Mnew
+shrink-optimal: a=ashr b=bshr
+surplus: L=Lliab A=Aass
+greek-family: φ=phid
+adj-r2: q=qnew U=unr
+ar-acf: ϕ=phi
+r2-oos: R=Rj
+cem: a=aeq L=Lob
+@afirst = First payment A | What the fountain gives in the first year. The later payments grow from here.
+@qout = Number q | How many variables are left out at the same time (how many players leave the field).
+@uu = Unrestricted U | The model with all variables, before any of them is taken out.
+@kapv = Speed κ | How strongly volatility is pulled back to its usual level.
+@delv = Restlessness δ | How much volatility itself fluctuates.
+@phij = Jump size weight ϕ | How strongly a sudden event moves the price.
+@Jj = Jump J | The sudden step when something unexpected happens.
+@bmat = Slope b | How strongly the capital grows with each extra year of maturity. Largest for good borrowers.
+@fprice = Price P | What you pay today for the whole fountain, that is for all future payments together.
+growing-perp: A=afirst P=fprice
+f-joint: q=qout U=uu
+heston: κ=kapv δ=delv ϕ=phij J=Jj
+maturity-adj: b=bmat
+@cdfF = Distribution function F | You give a height and get the share of all values that lie below it.
+@quaQ = Quantile function Q | The way back: you give a share and get the height that belongs to it.
+@delkey = Effect δ | How large the thing you are looking for really is, measured in units of the noise.
+@critC = Critical value C_α | The bar that a result must clear before you believe it.
+@gfun = Payoff function g | What a single draw is worth: you put the random number in and get an amount.
+@zbl = Blocks behind z | How many blocks the attacker has to catch up.
+@phon = Honest share p | The probability that the next block comes from the honest computers.
+@qatt = Attacker's share q | The probability that the next block comes from the attacker. Together with p it gives 1.
+@ded = Deductible or amount d | The quantity that grows. Each further unit adds less than the one before.
+@taug = Time without collateral τ | The gap between the last exchange of collateral and the moment when the position is closed.
+quantile: F=cdfF Q=quaQ
+power: δ=delkey C=critC
+mc-mean: g=gfun
+double-spend: z=zbl p=phon q=qatt
+diminishing-loss: d=ded
+margin-exposure: τ=taug
+@amr = Speed of return a | What share of the distance to the average is made up in one step.
+corr-meanrev: a=amr
+@lreal = Real rate l | The surcharge for waiting: what a safe investment pays above inflation.
+@rhop = Risk premium ρ | The surcharge for uncertainty: what is demanded on top because the payment may fail or come at a bad time.
+macro-dcf: l=lreal ρ=rhop
+@divD = Divisor D | The number by which the total is divided. It is changed when shares are split or exchanged, so that the index does not jump.
+price-index: D=divD
+@prS = Private saving S | What households and firms put aside: income after tax minus what they spend on consumption.
+@prI = Investment I | What firms and households spend on new machines, buildings and stocks at home.
+@taxT = Taxes T | What the state takes in.
+@govG = Government spending G | What the state spends on goods and services.
+twin-deficits: S=prS I=prI T=taxT G=govG
+@nhold = Holding period n | The number of years for which you keep the building before you sell it.
+dcf-property: n=nhold
+@eqidx = Index E | Stands for equity: the beta of the money that belongs to the owners.
+araroc: E=eqidx
+@depbal = Deposit balance D_t | How much of these loyal savings is still with the bank in year t.
+deposit-value: D=depbal
+@tmult = Multiplier t | How many standard errors you go to each side. For 95% and many observations it is about 1.96, for few observations a little more.
+@ssd = Standard deviation s | How strongly the single observations scatter, estimated from the sample.
+conf-interval: t=tmult s=ssd
+@pdff = Density f | The height of the curve at one place.
+@cdfF = Distribution function F | The probability of everything up to this value.
+@intva = Lower limit a | The value at which the interval begins.
+@intvb = Upper limit b | The value at which the interval ends.
+pdf-cdf: f=pdff F=cdfF a=intva b=intvb
+@cprice = Call price c | The price of the call: with "market" what is really paid, with a volatility in brackets what the formula gives.
+implied-vol: c=cprice
+@nzero = Years to maturity n | How many years pass until the bond pays its single amount.
+zero: n=nzero
+implied-r: D=divd P=gprice

@@ -478,8 +478,8 @@ $$f = f_{nd} - \text{CVA} + \text{DVA}$$
       f.out.innerHTML = `<span>A csődös tag viseli: <b>${n0(used[0] + used[1])}</b></span><span>A CCP viseli: <b>${n0(used[2] + used[4])}</b></span><span>A túlélő tagok viselik: <b>${n0(used[3] + used[5])}</b></span>${rest > 0 ? `<span>Fedezetlen: <b>${n0(rest)}</b> (szanálás)</span>` : ''}`;
       explain(f.calc, null, [
         ['<b>Először a csődbe ment tag forrásai</b> fogynak: az alapletétje (amely a pozícióinak 5 napos, 99,5%-os elmozdulására méretezett), majd a garanciaalap-befizetése.', String.raw`\min(${F(L, 0)};\ ${F(sI.value, 0)}) = ${F(used[0], 0)}, \qquad \min(${F(L - used[0], 0)};\ 20) = ${F(used[1], 0)}`],
-        ['<b>A CCP saját forrása</b> (skin in the game) az EMIR szerint a túlélő tagok pénze előtt jön: így a CCP-nek is fáj, ha rosszul méretezi a letéteket.', String.raw`${F(used[2], 0)} \text{ a } 10\text{-ből}`],
-        ['<b>A kölcsönösség</b>: ezután a túlélő tagok garanciaalapja viseli a veszteséget. Ezért figyeli minden tag, kit vesz fel a CCP, és ezért kell a garanciaalapot legalább a két legnagyobb tag egyidejű csődjére méretezni (Cover 2, EMIR).', String.raw`${F(used[3], 0)} \text{ a } 150\text{-ből}`],
+        ['<b>A CCP saját forrása</b> (skin in the game) az EMIR szerint a túlélő tagok pénze előtt jön: így a CCP-nek is fáj, ha rosszul méretezi a letéteket.', String.raw`${F(used[2], 0)} \,/\, 10`],
+        ['<b>A kölcsönösség</b>: ezután a túlélő tagok garanciaalapja viseli a veszteséget. Ezért figyeli minden tag, kit vesz fel a CCP, és ezért kell a garanciaalapot legalább a két legnagyobb tag egyidejű csődjére méretezni (Cover 2, EMIR).', String.raw`${F(used[3], 0)} \,/\, 150`],
         [`<b>Eredmény</b>: a ${n0(L)} milliós veszteségből ${last < 0 ? 'semmit nem kell fedezni.' : `az utolsó érintett réteg: „${layers[last][0].slice(3)}”.`} Ha a veszteség a csődös tag forrásain belül marad (itt ${n0(sI.value + 20)} millióig), a többiek semmit nem veszítenek: ez a jól méretezett alapletét célja.`, null],
       ]);
     }

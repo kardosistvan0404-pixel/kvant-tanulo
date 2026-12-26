@@ -140,7 +140,7 @@ $$P(S_T > K) = P\Big(Z > \frac{\ln(K/S) - (\mu - \sigma^2/2)T}{\sigma\sqrt T}\Bi
 <p><b>2. A delta alapú módszernél az árváltozás kicsi.</b> A Taylor-sor első tagja csak kis $\Delta S$-re közelít jól. Hosszabb horizonton (10 nap), lejárathoz közeli, pénzen lévő opciónál a gamma hatása már nem hanyagolható el.</p>
 <p><b>3. A kockázati tényezők (közelítőleg) normálisak.</b> A delta-normál és a delta–gamma módszer ezt használja. A Monte Carlo módszerben ez feloldható (például t-eloszlással, kopulával), ezért rugalmasabb.</p>
 <p><b>4. A volatilitás és a kamat a horizonton állandó (vagy külön tényezőként kezeljük).</b> Egy opciós könyvnek gyakran a vega a legnagyobb kockázata: ha a volatilitás válságban megugrik, a short opciók értéke az alaptermék mozgásától függetlenül is nő. Ezért a vega-kockázatot külön forgatókönyvvel (Hull 15.5 táblázata) vagy külön kockázati tényezőként kell mérni.</p>
-<p><b>5. A pozíció a horizonton nem változik.</b> A delta-fedezett könyvet a valóságban naponta igazítják, a VaR viszont egy befagyasztott portfólióra vonatkozik. Ezért 10 napos horizonton a fedezett pozíció VaR-ja túlbecsülheti, a fedezetlené alábecsülheti a tényleges kockázatot.</p>
+<p><b>5. A pozíció a horizonton nem változik.</b> A delta-fedezett könyvet a valóságban naponta igazítják, a VaR viszont egy befagyasztott portfólióra vonatkozik. Ezért 10 napos horizonton a fedezett pozíció VaR-ja túlbecsülheti, a fedezetlené pedig eltérhet a tényleges kockázattól.</p>
 </div>
 </section>
 

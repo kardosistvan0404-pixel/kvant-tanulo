@@ -197,7 +197,7 @@ $$W_H(y) = P(y)\,(1+y)^{H} \quad\Rightarrow\quad \frac{d\ln W_H}{dy} = \frac{1}{
 
 <section class="sec" id="kv-konv">
 <h2><span class="num">7</span>Konvexitás: a görbület</h2>
-<p>Az ár–hozam görbe nem egyenes, hanem <b>konvex</b>. Az átlagidő csak az érintőt adja, ami nagy hozamváltozásnál hibázik: emelkedésnél túlbecsli, csökkenésnél alulbecsli az árat. A másodrendű tag ezt javítja:</p>
+<p>Az ár–hozam görbe nem egyenes, hanem <b>konvex</b>. Az átlagidő csak az érintőt adja, ami nagy hozamváltozásnál hibázik: az érintő a görbe alatt fut, ezért emelkedésnél és csökkenésnél is alulbecsli az árat (az esést túlbecsli, a növekedést alulbecsli). A másodrendű tag ezt javítja:</p>
 <div class="fgrid">
   <div class="fcard"><span class="flabel">Konvexitás</span>$$C = \frac{1}{P}\,\frac{d^2P}{dy^2} = \frac{1}{P(1+y)^2}\sum_k t_k(t_k+1)\,\frac{CF_{t_k}}{(1+y)^{t_k}}$$</div>
   <div class="fcard"><span class="flabel">Másodrendű közelítés</span>$$\frac{\Delta P}{P} \approx -D^{*}\Delta y + \tfrac12\,C\,(\Delta y)^2$$</div>
@@ -347,7 +347,7 @@ $$W_H(y) = P(y)\,(1+y)^{H} \quad\Rightarrow\quad \frac{d\ln W_H}{dy} = \frac{1}{
         ['Félévvel a kuponfizetés után a bruttó ár a kifizetések jelenértéke. Mivel a kötvény par (kupon = hozam), a kuponfizetés napján az ára pontosan 100, és onnan fél évig a hozammal kamatozik:', String.raw`P_{\text{bruttó}}(0{,}5) = 100\cdot 1{,}08^{0{,}5} = 103{,}92`],
         ['A felhalmozott kamat a következő kupon időarányos része. Fél év eltelt az egyéves kuponperiódusból:', String.raw`\text{felhalmozott kamat} = 8\cdot\frac{0{,}5}{1} = 4{,}00`],
         ['A nettó árat úgy kapjuk, hogy a bruttóból levonjuk a felhalmozott kamatot:', String.raw`P_{\text{nettó}} = 103{,}92 - 4{,}00 = 99{,}92`],
-        ['A kupon napján a bruttó ár 108-ról 100-ra esik, mert a 8-as kupont kifizették, és a vevő már nem kapja meg. A nettó ár ekkor nem ugrik, ezért ezt jegyzik a piacon. A kis „púp” a nettó árban abból jön, hogy a bruttó ár kamatos kamattal nő, a felhalmozott kamat viszont lineárisan.', null],
+        ['A kupon napján a bruttó ár 108-ról 100-ra esik, mert a 8-as kupont kifizették, és a vevő már nem kapja meg. A nettó ár ekkor nem ugrik, ezért ezt jegyzik a piacon. A kis bemélyedés a nettó árban abból jön, hogy a bruttó ár kamatos kamattal nő, a felhalmozott kamat viszont lineárisan.', null],
       ]);
     }
     upd();

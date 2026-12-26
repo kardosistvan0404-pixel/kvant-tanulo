@@ -243,7 +243,7 @@ $$B_€ = \frac{38}{1{,}02} + \frac{988}{1{,}02^2} = 37{,}25 + 949{,}64 = 986{,}
 $$B_\$ = \frac{51}{1{,}03} + \frac{901}{1{,}03^2} = 49{,}51 + 849{,}28 = 898{,}79\ \text{ezer \$}$$
 <p><b>4. A pozíció értéke euróban:</b> a dollár lábat átváltjuk a mai árfolyamon.</p>
 $$V = 986{,}89 - \frac{898{,}79}{0{,}9295} = 986{,}89 - 966{,}98 = 19{,}90\ \text{ezer €}$$
-<p>A pozíció nyereséges, mert az euró kamatok kétszer annyival estek (4%-ról 2%-ra), mint amennyivel a dollár kamatok (6%-ról 3%-ra) arányosan, így a kapott euró láb értéke jobban nőtt.</p>
+<p>A pozíció nyereséges. Saját devizájában a fizetett dollár láb értéke nőtt jobban (5,7%-kal, a kapott euró lábé 3,9%-kal), de közben a dollár 3,9%-kal gyengült az euróval szemben (0,8947-ről 0,9295 dollár/euróra), így euróban a tartozás kevésbé nőtt, mint a követelés.</p>
 </details>
 </section>
 

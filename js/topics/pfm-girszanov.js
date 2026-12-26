@@ -104,7 +104,7 @@
 <p><b>1. A sűrűség.</b> Legyen $Z = \frac{dQ}{dP} = e^{-\theta w(T) - \frac{1}{2}\theta^2T}$. Mivel $w(T) \sim \mathcal{N}(0, T)$ és $\mathbb{E}e^{aX} = e^{a^2T/2}$ ilyen X-re, $\mathbb{E}^P Z = e^{\theta^2T/2 - \theta^2T/2} = 1$: Q valószínűségi mérték. Z pozitív, ezért Q ekvivalens P-vel.</p>
 <p><b>2. A momentumgeneráló függvény Q szerint.</b> Tetszőleges u-ra</p>
 $$\mathbb{E}^Q e^{u\,w(T)} = \mathbb{E}^P\big[Z\,e^{u\,w(T)}\big] = \mathbb{E}^P e^{(u - \theta)w(T)}\,e^{-\frac{1}{2}\theta^2T} = e^{\frac{1}{2}(u - \theta)^2T - \frac{1}{2}\theta^2T} = e^{\frac{1}{2}u^2T - u\theta T}$$
-<p>Ez a $\mathcal{N}(-\theta T, T)$ eloszlás momentumgeneráló függvénye. Q szerint tehát $w(T)$ várható értéke $-\theta T$, szórásnégyzete változatlanul T: $\tilde{w}(T) = w(T) + \theta T$ standard normális.</p>
+<p>Ez a $\mathcal{N}(-\theta T, T)$ eloszlás momentumgeneráló függvénye. Q szerint tehát $w(T)$ várható értéke $-\theta T$, szórásnégyzete változatlanul T, vagyis olyan, mint egy Wiener-folyamat T-ben: $\tilde{w}(T) = w(T) + \theta T$ standard normális.</p>
 <p><b>3. A teljes folyamat.</b> Ugyanezt a növekményekre, a feltételes momentumgeneráló függvénnyel végigszámolva kapjuk, hogy $\tilde{w}(t) = w(t) + \theta t$ növekményei Q szerint függetlenek és $\mathcal{N}(0, t - s)$ eloszlásúak: $\tilde{w}$ Q-Wiener-folyamat. Másképp: $\tilde{w}$ folytonos Q-martingál, kvadratikus variációja t (ez mértékfüggetlen), és Lévy tétele miatt Wiener-folyamat.</p>
 <p><b>4. Előjel.</b> A jegyzet első megfogalmazásában $Z = e^{\int a\,dw - \frac{1}{2}\int a^2}$ mellett $w + \int a\,ds$ szerepel; a fenti számolás szerint ehhez a sűrűséghez $w - \int a\,ds$ a Q-Wiener-folyamat (ezt adja a jegyzet általános Girszanov-tételének következménye is: $L = \mathcal{E}(\int Y\,dw)$ mellett $w - \int Y\,ds$). A Black–Scholes-alkalmazásban ezért $\frac{dQ}{dP} = e^{-\theta w(T) - \frac{1}{2}\theta^2T}$ a helyes sűrűség, amellyel $w^\mu(t) = w(t) + \theta t$ a Q-Wiener-folyamat.</p>
 </details>
@@ -339,7 +339,7 @@ $$dB = B\,r(t)\,dt, \qquad dS_i = S_i\Big[\mu_i(t)\,dt + \sum_{j=1}^d\sigma_{ij}
     const f = frame(root, 'Delta-fedezés: a replikáló portfólió követi az opció értékét, μ-től függetlenül', 'Eladott call (S₀ = K = 100, T = 1, r = 5%, árazási σ = 20%). Bal oldalon egy árpályán az opció BS-értéke (kék) és a replikáló portfólió értéke (rózsaszín, szaggatott), amelyet n-szer súlyozunk át. Jobb oldalon 1000 árpálya lejáratkori fedezési hibájának (portfólió − kifizetés) hisztogramja. Változtasd μ-t: az eloszlás nem változik. Változtasd a tényleges volatilitást: a hiba átlaga elmozdul.');
     const sK = slider(f.ctr, { label: 'Átsúlyozások száma: n = 2^k, k', min: 1, max: 9, step: 1, value: 5, format: n0 }, upd);
     const sM = slider(f.ctr, { label: 'Valóságos várható hozam μ', min: -0.2, max: 0.4, step: 0.02, value: 0.1, format: p0 }, upd);
-    const sV = slider(f.ctr, { label: 'Tényleges (becsült) volatilitás', min: 0.05, max: 0.4, step: 0.01, value: 0.2, format: p0 }, upd);
+    const sV = slider(f.ctr, { label: 'Tényleges (realizált) volatilitás', min: 0.05, max: 0.4, step: 0.01, value: 0.2, format: p0 }, upd);
     let seed = 1; actionButton(f, 'Új árpálya', () => { seed++; upd(); });
     const [L, R] = twin(f);
     const S0 = 100, K = 100, T = 1, r = 0.05, sig = 0.2, P = 1000, MAXN = 512;

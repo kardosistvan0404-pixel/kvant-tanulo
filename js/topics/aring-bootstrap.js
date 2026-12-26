@@ -140,7 +140,7 @@
 <p>A legegyszerűbb ötlet a bootstrap-replikátumok empirikus kvantiliseinek használata. Ez akkor jó, ha a becslés eloszlása közel szimmetrikus és torzítatlan. Ha nem (például egy 1-hez közeli korrelációnál, amely nem lehet 1-nél nagyobb), az intervallumot korrigálni kell: erre szolgál a BCa (bias-corrected and accelerated) módszer.</p>
 <div class="fgrid">
   <div class="fcard"><span class="flabel">Percentilis intervallum</span>$$\big[\hat F^{-1}(\alpha/2),\ \hat F^{-1}(1 - \alpha/2)\big]$$<p>$\hat F^{-1}$ a B replikátum empirikus kvantilisfüggvénye. Transzformációinvariáns, de torzítást nem korrigál.</p></div>
-  <div class="fcard"><span class="flabel">BCa-határ</span>$$\hat F^{-1}\Big(\Phi\Big(z_0 + \frac{z_\alpha + z_0}{1 - a(z_\alpha + z_0)}\Big)\Big)$$<p>$z_\alpha$ a standard normális α-kvantilise, $z_0$ a torzításkorrekció, a a „gyorsítás” (a variancia változási sebessége). Ha $z_0 = a = 0$, a percentilis határt kapjuk.</p></div>
+  <div class="fcard"><span class="flabel">BCa-határ</span>$$\hat F^{-1}\Big(\Phi\Big(z_0 + \frac{z_\alpha + z_0}{1 - a(z_\alpha + z_0)}\Big)\Big)$$<p>$z_\alpha$ a standard normális α-kvantilise, $z_0$ a torzításkorrekció, a a „gyorsítás” (a standard hiba változási sebessége). Ha $z_0 = a = 0$, a percentilis határt kapjuk.</p></div>
   <div class="fcard"><span class="flabel">A két korrekció becslése</span>$$z_0 = \Phi^{-1}\Big(\frac{\#\{\hat\vartheta^{*}_b \lt \hat\vartheta\}}{B}\Big), \quad a = \frac{\sum_i(\bar\vartheta_{(\cdot)} - \hat\vartheta_{(i)})^3}{6\big(\sum_i(\bar\vartheta_{(\cdot)} - \hat\vartheta_{(i)})^2\big)^{3/2}}$$<p>$\hat\vartheta_{(i)}$ az i. megfigyelés kihagyásával kapott (jackknife) becslés.</p></div>
 </div>
 <details class="derive"><summary>Honnan jön a BCa-képlet?</summary>
@@ -148,7 +148,7 @@
 <p><b>2. A torzítás.</b> A monotonitás miatt $P(\hat\vartheta \lt \vartheta) = \Phi(z_0)$. A bootstrap-világban $\vartheta$ szerepét $\hat\vartheta$ játssza, így $z_0$ a $\hat\vartheta$ alatti replikátumok arányából becsülhető. Ha a becslés mediánra torzítatlan, ez az arány 1/2, és $z_0 = 0$.</p>
 <p><b>3. A gyorsítás.</b> A elméletileg a log-likelihood deriváltjának (a score-nak) ferdeségével arányos; a gyakorlatban a jackknife-becslések ferdeségéből számoljuk (a fenti képlet). Kettős bootstrappel (a bootstrap-mintákból további kisebb mintákat véve) is stabilizálható a variancia.</p>
 <p><b>4. Az eredmény.</b> A normális modellben kiszámolva a $\vartheta$-ra vonatkozó intervallumot, majd visszatranszformálva kapjuk, hogy a percentilis módszer α szintje helyett a korrigált $\alpha_1 = \Phi\big(z_0 + (z_0 + z_\alpha)/(1 - a(z_0 + z_\alpha))\big)$ szintű bootstrap-kvantilist kell venni. Az m transzformációt nem kell ismerni.</p>
-<p><b>5. Pontosság.</b> A percentilis intervallum lefedési hibája általában $O(n^{-1/2})$, a BCa-é $O(n^{-1})$ („másodrendben pontos”).</p>
+<p><b>5. Pontosság.</b> Az egyoldali percentilis határ lefedési hibája általában $O(n^{-1/2})$, a BCa-é $O(n^{-1})$ („másodrendben pontos”).</p>
 </details>
 <div class="viz" id="viz-ci"></div>
 </section>
@@ -260,7 +260,7 @@
 <details><summary>Mi Singh ellenpéldája?</summary>
 <div class="ans">Stacionárius, m-függő sorozatra, ha $\sum_{i=1}^{m-1}\mathrm{Cov}(X_1, X_{1+i}) \ne 0$, a $\sqrt{n}(\bar X_n - \mu)$ bootstrap-eloszlása nem tart a valódihoz: a bootstrap a $\mathrm{Var}(X_1)$-et becsli a $\sigma_m^2 = \mathrm{Var}(X_1) + 2\sum\mathrm{Cov}$ helyett.</div></details>
 <details><summary>Írd fel a BCa-intervallum határát, és magyarázd meg a tagokat!</summary>
-<div class="ans">$\hat F^{-1}\big(\Phi(z_0 + (z_\alpha + z_0)/(1 - a(z_\alpha + z_0)))\big)$: $\hat F^{-1}$ a bootstrap-statisztika empirikus kvantilisfüggvénye, $z_\alpha$ a standard normális kvantilis, $z_0$ a torzításkorrekció ($\Phi(z_0) = P(\hat\vartheta \lt \vartheta)$), a a gyorsítás (a variancia paraméterfüggése, jackknife-fal becsülve). $z_0 = a = 0$ esetén a percentilis határ.</div></details>
+<div class="ans">$\hat F^{-1}\big(\Phi(z_0 + (z_\alpha + z_0)/(1 - a(z_\alpha + z_0)))\big)$: $\hat F^{-1}$ a bootstrap-statisztika empirikus kvantilisfüggvénye, $z_\alpha$ a standard normális kvantilis, $z_0$ a torzításkorrekció ($\Phi(z_0) = P(\hat\vartheta \lt \vartheta)$), a a gyorsítás (a standard hiba paraméterfüggése, jackknife-fal becsülve). $z_0 = a = 0$ esetén a percentilis határ.</div></details>
 <details><summary>Miért nem működik a bootstrap a maximumra, és mit tesz az m-out-of-n?</summary>
 <div class="ans">A bootstrap-maximum $1 - (1 - 1/n)^n \to 0{,}632$ valószínűséggel egyenlő a mintamaximummal (atom), a valódi eloszlás folytonos. m &lt; n elemű mintákkal az atom súlya kb. m/n, ami $m/n \to 0$ esetén eltűnik. m-et a Bickel–Sakov-algoritmus választja: $m_j = q^jn$, és az a $m_j$, amelyre az egymást követő bootstrap-eloszlások KS-távolsága minimális.</div></details>
 <details><summary>Milyen bootstrap-eljárást javasolnál, ha egy idősorra ARMA-modellt illesztettünk? (mintavizsga)</summary>

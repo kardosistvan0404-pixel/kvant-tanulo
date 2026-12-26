@@ -265,7 +265,7 @@ $$v \ \ge\ v(\gamma) = \max\Big\{\gamma S_0 + \frac{f_u - \gamma(1+b)S_0}{1+r},\
       const ser = [{ type: 'line', data: ref, color: MUTED, width: 1.5, dash: '5 4', hover: false }, { type: 'hline', value: 0, color: MUTED, dash: '2 4' }, { type: 'points', data: rows.map(r => [r.P[4], r.f]), color: kind >= 3 ? C2 : C1, r: 6 }];
       draw(f.plot, { width: 760, height: 320, autoFit: false, x: { domain: [xLo, xHi], label: 'Lejáratkori ár S(4)', format: n0 }, y: { domain: [yLo, yHi], label: 'Kifizetés f₄', format: n0 },
         legend: [{ label: KINDS[kind] + ' (pályánként)', color: kind >= 3 ? C2 : C1, point: true }, { label: 'vanilla call K-val (viszonyítás)', color: MUTED }],
-        series: ser, tooltip: p => { const r = rows.find(q => Math.abs(q.P[4] - p[0]) < 1e-9 && Math.abs(q.f - p[1]) < 1e-9); return r ? `pálya ${r.ups.map(u => (u ? 'F' : 'L')).join('')}: S = ${r.P.map(n0).join('→')}, f = ${n2(r.f)}` : ''; } });
+        series: ser, tooltip: p => { const r = rows.find(q => Math.abs(q.P[4] - p[0]) < 1e-9 && Math.abs(q.f - p[1]) < 1e-9); return r ? `pálya ${r.ups.map(u => (u ? '↑' : '↓')).join('')}: S = ${r.P.map(n0).join('→')}, f = ${n2(r.f)}` : ''; } });
       const distinctS = new Set(xs.map(x => x.toFixed(6))).size, distinctF = new Set(ys.map(y => y.toFixed(6))).size;
       f.out.innerHTML = `<span>Különböző S(4) értékek: <b>${distinctS}</b></span><span>Különböző kifizetések: <b>${distinctF}</b></span><span>${kind >= 3 ? '<b>Útfüggő</b>: a pálya is számít' : '<b>Európai típusú</b>: csak S(4) számít'}</span>`;
       const ex = rows[10], P = ex.P, avg = P.reduce((s, x) => s + x, 0) / 5, mn = Math.min(...P);
@@ -274,8 +274,8 @@ $$v \ \ge\ v(\gamma) = \max\Big\{\gamma S_0 + \frac{f_u - \gamma(1+b)S_0}{1+r},\
         String.raw`K_T = \frac{${P.map(x => F(x)).join(' + ')}}{5} = ${F(avg)}, \quad (S(4) - K_T)^{+} = ${F(Math.max(P[4] - avg, 0))}`];
       explain(f.calc, null, [
         ['A 16 pálya: minden lépésben fel (1 + b) vagy le (1 + a). Az S(4) csak a felfelé lépések számától függ (0–4), ezért csak 5 különböző végső ár van; a sorrend viszont a pálya többi pontját változtatja.', String.raw`S(4) = 100\,(1 + ${F(b, 2)})^{k}(1 ${a < 0 ? '-' : '+'} ${F(Math.abs(a), 2)})^{4-k}, \quad k = 0, \dots, 4`],
-        [`Egy példa: a ${ex.ups.map(u => (u ? 'F' : 'L')).join('')} pálya árai ${P.map(n2).join(', ')}. A kiválasztott követelés kifizetése ezen a pályán:`, tex[kind]],
-        ['Próbáld ki a lookback és az ázsiai opciót: ugyanazon S(4) fölött több pont is van (például FFLL és LLFF ugyanoda ér, de más a minimumuk és az átlaguk). A gallérnál a kifizetés K₁ és K₂ közé szorul; a Boston opció K₂ − K₁ költséggel eltolt vételi opció, és negatív is lehet.', null],
+        [`Egy példa: a ${ex.ups.map(u => (u ? '↑' : '↓')).join('')} pálya árai ${P.map(n2).join(', ')}. A kiválasztott követelés kifizetése ezen a pályán:`, tex[kind]],
+        ['Próbáld ki a lookback és az ázsiai opciót: ugyanazon S(4) fölött több pont is van (például ↑↑↓↓ és ↓↓↑↑ ugyanoda ér, de más a minimumuk és az átlaguk). A gallérnál a kifizetés K₁ és K₂ közé szorul; a Boston opció K₂ − K₁ költséggel eltolt vételi opció, és negatív is lehet.', null],
       ]);
     }
     upd();

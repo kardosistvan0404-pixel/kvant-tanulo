@@ -17,12 +17,20 @@
     const raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
     return [1, 2, 2.5, 5, 10].map(m => m * mag).find(st => span / st <= n) || 10 * mag;
   }
-  function niceTicks(min, max, n) {
+  // 2,5-ös lépésnél a kerekítő számformátum egyenetlen feliratokat adna (3, 5, 8, 10): ilyenkor 5-ös lépés kell
+  function unevenLabels(ticks, fmt) {
+    const v = ticks.map(t => parseFloat(String(fmt(t)).replace(/\s/g, '').replace('−', '-').replace(/,(?=\d{3}(\D|$))/g, '').replace(',', '.')));
+    if (v.length < 3 || v.some(isNaN)) return false;
+    const d = v.slice(1).map((x, i) => x - v[i]), lo = Math.min(...d), hi = Math.max(...d);
+    return hi - lo > 0.05 * Math.abs(hi);
+  }
+  function niceTicks(min, max, n, fmt) {
     const span = max - min; if (span <= 0) return [min];
     const raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
     const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => span / s <= n) || 10 * mag;
-    const out = []; for (let v = Math.ceil(min / step - 1e-9) * step; v <= max + 1e-9; v += step) out.push(+v.toFixed(10));
-    return out;
+    const run = st => { const out = []; for (let v = Math.ceil(min / st - 1e-9) * st; v <= max + 1e-9; v += st) out.push(+v.toFixed(10)); return out; };
+    const out = run(step);
+    return fmt && Math.abs(step / mag - 2.5) < 1e-9 && unevenLabels(out, fmt) ? run(5 * mag) : out;
   }
   const pct = (d = 0) => v => (v * 100).toFixed(d).replace('.', ',') + '%';
   const num = (d = 2) => v => v.toFixed(d).replace('.', ',');
@@ -53,6 +61,11 @@
       };
       [x0, x1] = grow(x0, x1, xs); [y0, y1] = grow(y0, y1, ys);
     }
+    // hosszú tengelyszámoknál (pl. 150,000) szélesebb bal margó, hogy ne érjenek a tengelyfelirathoz
+    if (!(o.margin && o.margin.left !== undefined)) {
+      const f = o.y.format || num(1), len = Math.max(...(Array.isArray(o.y.ticks) ? o.y.ticks : niceTicks(y0, y1, o.y.ticks || 6, f)).map(v => String(f(v)).length));
+      m.left = Math.max(m.left, Math.round((o.y.label ? 28 : 12) + len * 7));
+    }
     const X = v => m.left + (v - x0) / (x1 - x0) * (W - m.left - m.right);
     const Y = v => H - m.bottom - (v - y0) / (y1 - y0) * (H - m.top - m.bottom);
     const xf = o.x.format || num(1), yf = o.y.format || num(1);
@@ -68,11 +81,11 @@
     el('rect', { x: m.left, y: m.top, width: W - m.left - m.right, height: H - m.top - m.bottom },
       el('clipPath', { id: clipId }, el('defs', {}, svg)));
     const g = el('g', { class: 'grid' }, svg);
-    niceTicks(y0, y1, o.y.ticks || 6).forEach(v => {
+    (Array.isArray(o.y.ticks) ? o.y.ticks : niceTicks(y0, y1, o.y.ticks || 6, yf)).forEach(v => {
       el('line', { x1: m.left, x2: W - m.right, y1: Y(v), y2: Y(v) }, g);
       el('text', { x: m.left - 8, y: Y(v) + 4, 'text-anchor': 'end' }, svg).textContent = yf(v);
     });
-    niceTicks(x0, x1, Math.min(o.x.ticks || 8, Math.max(3, Math.floor(W / 80)))).forEach(v => {
+    (Array.isArray(o.x.ticks) ? o.x.ticks : niceTicks(x0, x1, Math.min(o.x.ticks || 8, Math.max(3, Math.floor(W / 80))), xf)).forEach(v => {
       el('line', { x1: X(v), x2: X(v), y1: m.top, y2: H - m.bottom, 'stroke-opacity': .6 }, g);
       el('text', { x: X(v), y: H - m.bottom + 18, 'text-anchor': 'middle' }, svg).textContent = xf(v);
     });
@@ -232,6 +245,8 @@
   }
   // Ha az ábra egy keskeny .split oszlopban van, a magyarázat a split alá kerül, teljes szélességben,
   // hogy a képletek ne lógjanak ki. Az eredeti calcbox elem marad a hívó azonosítója.
+  // a beépített feliratok nyelve a legközelebbi lang jelölésből
+  const inEn = el => { const l = el.closest('[lang]'); return !!l && l.lang === 'en'; };
   function explainTarget(el) {
     if (el._kt) return el._kt;
     const split = el.closest('.split');
@@ -248,10 +263,14 @@
   function explain(el, title, steps) {
     if (!el) return;
     const host = el; el = explainTarget(host);
-    if (el !== host && !title) title = 'Hogyan jön ki? Lépésről lépésre' + (el.dataset.title ? ` <span class="calc-of">(${el.dataset.title})</span>` : '');
-    el.innerHTML = `<details class="calc" ${el.dataset.open === '0' ? '' : 'open'}><summary>${title || 'Hogyan jön ki? Lépésről lépésre'}</summary><ol>${steps.map(([txt, f]) =>
+    const base = inEn(el) ? 'Where do the numbers come from? Step by step' : 'Hogyan jön ki? Lépésről lépésre';
+    if (el !== host && !title) title = base + (el.dataset.title ? ` <span class="calc-of">(${el.dataset.title})</span>` : '');
+    // az újraszámolás után a nyitva lévő hasonlatok nyitva maradnak
+    const open = [...el.querySelectorAll('.calc li')].map(x => !!x.querySelector('.pic.on'));
+    el.innerHTML = `<details class="calc" ${el.dataset.open === '0' ? '' : 'open'}><summary>${title || base}</summary><ol>${steps.map(([txt, f]) =>
       `<li><div class="calc-t">${inl(txt)}</div>${f ? `<div class="calc-f">${tex(f, true)}</div>` : ''}</li>`).join('')}</ol></details>`;
     const d = el.querySelector('details'); d.addEventListener('toggle', () => { el.dataset.open = d.open ? '1' : '0'; });
+    if (KT.wirePictures) { KT.wirePictures(el); el.querySelectorAll('.calc li').forEach((x, i) => { const c = open[i] && x.querySelector('.calc-f .pic:not(.on) .pic-c'); if (c) c.click(); }); }
   }
   // százalék LaTeX-ben: 0.0512 -> 5{,}12\%
   const pTex = (v, d = 2) => fmtTex(v * 100, d) + '\\%';
@@ -265,7 +284,7 @@
     const W = o.w || 720, H = o.h || 240, NS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('class', 'dealsvg'); svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', o.aria || 'Ügyletábra'); svg.style.minWidth = Math.round(W * (o.minScale || 0.72)) + 'px'; svg.style.maxWidth = Math.round(W * 1.12) + 'px';
+    svg.setAttribute('aria-label', o.aria || (inEn(el) ? 'Deal diagram' : 'Ügyletábra')); svg.style.minWidth = Math.round(W * (o.minScale || 0.72)) + 'px'; svg.style.maxWidth = Math.round(W * 1.12) + 'px';
     const defs = el2('defs', {}, svg);
     const used = new Set((o.edges || []).map(e => e.color || 'c1'));
     used.forEach(c => { const m = el2('marker', { id: 'dm-' + c + o._id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
@@ -343,5 +362,34 @@
     return { ctr: root.querySelector('.controls'), plot: root.querySelector('.plot'), out: root.querySelector('.readout'), calc: root.querySelector('.calcbox') };
   }
 
-  window.KTPlot = { draw, slider, pct, num, niceTicks, rng, normal, normPdf, normCdf, normInv, wireJumps, frame, explain, tex, fmtTex, pTex, deal, cfline, deals };
+  // Angol nyelvű fejezetek formázói: tizedespont, valódi mínuszjel, angol címsor a számolásoknál
+  const minus = t => t.replace('-', '−');
+  const enTex = (v, d = 2) => { const t = (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d); return /^-[0.]+$/.test(t) ? t.slice(1) : t; };
+  const en = {
+    num: (d = 2) => v => minus(enTex(v, d)),
+    pct: (d = 0) => v => minus(enTex(v * 100, d)) + '%',
+    fmtTex: enTex,
+    pTex: (v, d = 2) => enTex(v * 100, d) + '\\%',
+    explain: (el, steps) => explain(el, 'Where do the numbers come from? Step by step', steps),
+  };
+
+  // Feleletválasztós teszt: .mcq (data-ok = a jó válasz sorszáma), az eredmény a .mcq-score elembe kerül
+  function wireMcq(c) {
+    const qs = [...c.querySelectorAll('.mcq')], score = c.querySelector('.mcq-score'); let done = 0, good = 0;
+    const show = () => { if (score) score.textContent = c.lang === 'en' ? `Answered: ${done} / ${qs.length}, correct: ${good}` : `Megválaszolva: ${done} / ${qs.length}, ebből helyes: ${good}`; };
+    qs.forEach(q => { const bs = [...q.querySelectorAll('button')], ok = +q.dataset.ok;
+      bs.forEach((b, i) => b.addEventListener('click', () => {
+        done++; if (i === ok) good++;
+        bs.forEach((x, j) => { x.disabled = true; if (j === ok) { x.classList.add('right'); x.insertAdjacentText('afterbegin', '✓ '); } });
+        if (i !== ok) { b.classList.add('wrong'); b.insertAdjacentText('afterbegin', '✗ '); }
+        q.classList.add('done'); show();
+      })); });
+    show();
+  }
+
+  // az egyetemi fejezetek angol változatainak: a magyar segédek ugyanazzal a hívási formával, angol számformátummal
+  const enc = { draw, slider, niceTicks, rng, normal, normPdf, normCdf, normInv, wireJumps, frame, explain, tex, deal, cfline, deals,
+    num: en.num, pct: en.pct, fmtTex: en.fmtTex, pTex: en.pTex };
+
+  window.KTPlot = { en, enc, wireMcq, draw, slider, pct, num, niceTicks, rng, normal, normPdf, normCdf, normInv, wireJumps, frame, explain, tex, fmtTex, pTex, deal, cfline, deals };
 })();

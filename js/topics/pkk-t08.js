@@ -139,7 +139,7 @@ $$\text{WCDR} = N\!\left(\frac{N^{-1}(\text{PD}) + \sqrt{w}\,N^{-1}(0{,}999)}{\s
 <p><b>3. Az eszközhozamok normális eloszlásúak (Gauss-kopula).</b> A normális eloszlásnak vékony a farka, és a közös nemteljesítéseket (farokfüggést) alábecsülheti. A 99,9%-os szint és a konzervatív korrelációk részben ezt ellensúlyozzák.</p>
 <p><b>4. A korreláció a szabályozó által adott, és a PD-vel csökken.</b> A jó minőségű, nagy vállalatok sorsa jobban függ a gazdaság egészétől, a rosszabbaké inkább egyedi. A bankok saját korrelációt nem becsülhetnek, mert azt nehéz megbízhatóan mérni, és túl nagy lenne a mozgástér.</p>
 <p><b>5. Az LGD rögzített, független a közös tényezőtől.</b> Valójában rossz években a fedezetek értéke is csökken (az LGD és a PD együtt nő). Ezért kell a fejlett módszerben „recessziós” (downturn) LGD-t becsülni.</p>
-<p><b>6. A várható veszteséget az árazás és az értékvesztés fedezi, a tőke csak a nem várt részt.</b> Ha az értékvesztés kevesebb a várható veszteségnél, a hiány a tőkéből vonódik le (7. szakasz). Ez biztosítja, hogy a teljes veszteség (EL + UL) fedezett legyen.</p>
+<p><b>6. A várható veszteséget az árazás és az értékvesztés fedezi, a tőke csak a nem várt részt.</b> Ha az értékvesztés kevesebb a várható veszteségnél, a hiány a tőkéből vonódik le (8. szakasz). Ez biztosítja, hogy a teljes veszteség (EL + UL) fedezett legyen.</p>
 </div>
 </section>
 

@@ -1,0 +1,202 @@
+@@ rate-parts | A rucksack of worries
+You lend a friend your car. For going by bus yourself you ask 1 (the **real rate**). Prices rise meanwhile, so you ask for **inflation**. He may crash it: **default**. You may need it suddenly and not get it back: **liquidity**. He keeps it for five years instead of a week: **maturity**. Each worry puts one more stone into the rucksack, and the interest rate is the weight of the rucksack.
+
+@@ hpr | One harvest per tree
+You buy an apple tree for $P_0$. A year later you have picked apples worth $I_1$, and the tree itself is now worth $P_1$. What have you gained? The growth of the tree **plus** the apples. Divided by what you paid, this is the return. Whoever looks only at the price of the tree forgets that he has been eating apples all year.
+
+@@ geo-arith | A tax on trembling
+Walk 10 km straight ahead, or walk the same number of steps in a zigzag. The number of steps is equal, but with the zigzag you get less far. $\sigma^2$ measures how wide the zigzag is, and **half of it** is the distance lost. That is why money which gains 50% and loses 50% has not gone "nowhere" but backwards.
+
+@@ log-return | Counting floors instead of heights
+Percentages are multiplied, and that is awkward. The logarithm translates them into **floors of a building**: up 0.10, up 0.05, down 0.15, and you are back on the floor where you started. With log returns +0.1 and −0.1 really cancel. With ordinary percentages, 10% up and 10% down leave you slightly below the ground.
+
+@@ variance | How far do the bees fly?
+The hive stands at $\bar X$. For each bee you measure the distance from the hive and square it, so that left and right do not cancel and a bee far away counts very much. Then you take the average. You divide by $n-1$ because you did not know where the hive was: you had to guess it from the bees themselves, and that has cost you one of them.
+
+@@ stdev | Back into ordinary metres
+The variance is measured in *square metres*, and nobody can walk a square metre. The root turns the area back into a length. So the standard deviation is the ordinary answer to an ordinary question: **how far from the hive is a typical bee?**
+
+@@ covariance | Two swings in the park
+Two children are swinging. Each moment you ask: is the first in front of or behind the middle? And the second? If both are on the same side, the product is positive. If they are on opposite sides, it is negative. Average of these products: positive means that they swing **together**, negative **against each other**, near zero that each has their own rhythm.
+
+@@ correlation | The same dance, without the size of the steps
+A giant and a child dance the same dance. The giant's steps are three times as long, so the covariance is large just because of his size. Divide by the **length of the steps of both** ($s_X s_Y$), and only the question remains: *do they keep time together?* The answer lies between −1 (mirror image) and +1 (perfectly together).
+
+@@ cond-direction | Dogs and four legs
+Nearly every dog has four legs: $P(\text{four legs}\mid\text{dog})$ is close to 1. But if you only see four legs, it can be a cat, a cow or a table: $P(\text{dog}\mid\text{four legs})$ is small. The bar means "**among those who**". Before you read such a number, ask: among whom has somebody counted here?
+
+@@ prob-union | Two guest lists
+You invite everybody who is on list $A$ or list $B$. If you simply add the two lists, those who are on **both** get two chairs. So you take one chair away again: $P(A\cap B)$. With events that exclude each other nobody is on both lists, and plain adding is right.
+
+@@ cond-prob | The camera zooms in
+At first the picture shows the whole town. Then you learn that $B$ has happened, and the camera zooms in: everything outside $B$ is no longer in the picture. What share of the **new, smaller picture** does $A$ cover? Exactly the part that lies in both, divided by the size of the picture.
+
+@@ bayes | The smoke alarm
+It is ringing. Fire or toast? Count the rooms in which it rings: *real fires that ring* divided by *everything that rings*. The numerator is "how often does a fire ring" times "how rare are fires". If fires are very rare, even a good alarm is mostly toast. Bayes' formula is nothing but this counting of ringing rooms.
+
+@@ expect-prob | The balance point of a seesaw
+Put a weight on a plank at each possible result: heavy where the probability is large. The expected value is the place where you must support the plank so that it **balances**. A light weight very far out can move this point as much as a heavy one close by. It may also be a place where no weight lies at all: nobody ever rolls 3.5 with a die.
+
+@@ var-shortcut | Average of the squares minus square of the average
+Two friends eat 2 pizzas each, or one eats 4 and the other none. On average it is 2 both times. But squared: $4$ and $4$ against $16$ and $0$. The average of the squares is 4 in the first case and 8 in the second. The more **unequal** the sharing, the further the average of the squares runs away from the square of the average, and this gap is the variance.
+
+@@ port-var | Two people in a rowing boat
+Each of them sways a little ($\sigma_A$, $\sigma_B$), and each more, the more weight they have in the boat ($w$). How strongly does the **boat** rock? That depends most of all on the last term: do they sway to the same side *at the same time*? Then the boat rocks more. In opposite directions they hold it still. The factor 2 is there because A influences B and B influences A.
+
+@@ port-mean | A bowl of punch
+Pour together one third of strong rum and two thirds of juice. The strength of the punch is simply the **mixture of the strengths**. Expected returns mix like this, without any surprise. With risk it is different: there mixing can make the whole weaker than each of its parts.
+
+@@ port-double-sum | Everybody shakes hands with everybody
+At a party with $n$ people each one shakes hands with each other person, and also with themselves in the mirror. $n$ handshakes in the mirror are the variances, all the others, $n^2-n$ of them, are the covariances. With 100 people that is 100 against 9,900. So in a large portfolio it hardly matters any more how nervous **each one** is. What counts is how they get on with each other.
+
+@@ diversify-limit | The choir and the piano
+In a choir every singer is a little out of tune, one too high, the other too low. With more singers this disappears: $\bar\sigma^2/n$ becomes tiny. But if the **piano** is out of tune, all follow it and sing wrong together. No number of additional singers helps against that. The average covariance is the piano.
+
+@@ min-var-weight | Who gets the steering wheel?
+Two drivers share the steering wheel, and you want as calm a journey as possible. A gets more of the wheel, the **more nervous B is** ($\sigma_B^2$ in the numerator). What both do wrong in the same way ($\rho\sigma_A\sigma_B$) does not help you to choose, so it is subtracted. If one of them always corrects the other ($\rho=-1$), there is a division of the wheel at which the car runs perfectly straight.
+
+@@ std-error | Tasting the soup
+You want to know how salty the pot is, and you take one spoon. $\sigma$ says how lumpy the soup is, $n$ how large the spoon is. In a larger spoon salty and bland bits cancel out, but only with the **root**: for half the error you need four times the spoon. The size of the pot does not appear in the formula at all.
+
+@@ conf-interval | A net for one fish
+The fish (the true mean) stands still somewhere in the dark water. You throw a net around the place where you suspect it. $s/\sqrt n$ is how badly you aim, and $t$ is how large a net you choose. "95%" describes **your method of throwing**: of 100 nets, 95 have the fish inside. This one either has it or not.
+
+@@ sample-size | How sharp must the photo be?
+You want to read a number plate from far away. $E$ is how blurred the picture may be. If it should be **twice as sharp**, you do not need twice but four times as much light, because $n$ grows with the square. A restless subject ($s$) and a cautious judge ($z$) want more light as well.
+
+@@ t-test | A voice in a noisy room
+Somebody seems to be calling. How loud is the voice compared with the noise in the room? The numerator is the **voice** (how far the result is from "nothing"), the denominator the **noise** (how much pure chance would move it). If the voice is only as loud as the noise, you may have imagined it. If it is more than twice as loud, you turn round.
+
+@@ chi2-var | Is the machine still filling evenly?
+A machine fills bottles, and the manufacturer promises a certain fluctuation $\sigma_0^2$. You measure $n$ bottles. The formula compares **what you see with what was promised**, multiplied by the number of free observations. If the machine is in order, the result is about $n-1$. Much more means that it shakes, much less that somebody has polished the figures.
+
+@@ f-test-var | Which of two drivers is more restless?
+You sit once with each driver and note how much the car swerves. $F$ is simply **the restlessness of one divided by that of the other**. Around 1: no difference. The two numbers at the bottom say how long you sat with each of them. After a short trip even a large ratio can be chance.
+
+@@ corr-test | A melody or just noise?
+You believe that you hear two instruments playing together ($r$). After three notes that may be chance, after three hundred it can hardly be. So the formula lets the evidence grow with $\sqrt{n-2}$. And the closer $r$ comes to 1, the less is left in the denominator that could be chance.
+
+@@ chi2-table | The menu and the plates
+A cook expects ($E$): 50 fish, 50 meat. What comes back from the hall ($O$) is 60 and 40. The formula collects **surprises**: the difference squared and measured against what was expected, because 10 plates too many is a lot if you expected 20 and nothing if you expected 2,000. If the sum of the surprises is large, table and dish do have something to do with each other.
+
+@@ spearman | Only the places on the podium
+Two judges in a figure-skating contest give quite different numbers of points. But do they put the skaters in the **same order**? Spearman throws the points away and keeps only the places. $d_i$ is by how many places the judges differ for skater $i$. No differences: 1. Exactly reversed: −1. A single skater with an absurd score cannot spoil anything.
+
+@@ binomial | How many ways through the park?
+You cross a park and at each of $n$ forks turn left with probability $p$. At the end, how often have you turned left? One particular route with $k$ left turns has the probability $p^k(1-p)^{n-k}$. But there are many different routes with the same number of left turns. The bracket $\binom nk$ **counts these routes**. That is why the middle is so likely: most paths lead there.
+
+@@ poisson | Raindrops on a paving stone
+You look at one stone for a minute. On average $\lambda$ drops fall on it. Nobody can say how many *could* have fallen, only how many usually do. $e^{-\lambda}$ is the chance that it stays dry, $\lambda^k$ brings the drops, and $k!$ takes back the order, for it does not matter which drop came first.
+
+@@ gbm-solution | A river with waves
+A boat drifts down a river. The current $\mu$ carries it along evenly, the waves $\sigma$ throw it to and fro. The waves grow only with the **root** of time, because they partly cancel out. And everything stands in the exponent because a price does not grow by steps of equal length but by equal *percentages*: a large boat makes larger jumps than a small one.
+
+@@ gbm-mean | The lottery winner in the village
+In a village ten people earn little and one wins millions. The **average** income is high, although nobody "in the middle" has noticed. It is the same with prices: they can fall at most to zero but rise without limit. The few very lucky paths pull the average up by $\sigma^2/2$, and the typical path does not see any of it.
+
+@@ regression-line | A rod on springs
+Hammer a nail into the wall for each data point and hang a straight rod on all nails with springs. The rod comes to rest where all the pulling is as small as possible. $b_0$ is **where** it hangs, $b_1$ **how steeply**, and $\varepsilon_i$ is the spring that is still stretched: what the line cannot explain about this one point.
+
+@@ residual-balance | A rod that has come to rest
+When the rod on the springs no longer moves, two things must be true. The springs pull up as strongly as they pull down, otherwise it would **move**: $\sum e_i=0$. And they pull as strongly on the left as on the right, otherwise it would **turn**: $\sum x_ie_i=0$. These two sentences are the whole calculation of a regression.
+
+@@ slope-cov | How much does the shadow move?
+You walk up and down, and your shadow moves with you. How far does the shadow go for each of your steps? Divide the **common movement** (covariance) by **your own** movement (variance). If you hardly move, the denominator is tiny and the answer becomes uncertain: nobody can tell from someone standing still how their shadow moves.
+
+@@ intercept | The line goes through the centre of gravity
+A regression line may tilt as it likes, but it always hangs on one nail: the point of the averages $(\bar X,\bar Y)$. If you know this nail and the slope, you only need to walk back along the line to $X=0$ and read off the height. This is $\hat b_0$. Often nobody has ever been there, so do not read too much into the number.
+
+@@ sst-split | Who has eaten the cake?
+The whole cake is the fluctuation of $Y$. A part of it can be **explained** with $X$ (SSR), the crumbs remain **unexplained** (SSE). Nothing gets lost: together they are the cake again. And $R^2$ is simply the answer to "how much of the cake has $X$ eaten?".
+
+@@ forecast-interval | The torch in the fog
+You shine a torch along the line. Where you have been many times (near $\bar X$), you see well. The further away you point it, the **wider and paler** the cone of light becomes: this is the last term under the root. And the 1 stands for something that no torch removes: the single next case has its own whims.
+
+@@ log-models | A stretched ruler
+Some things grow in steps, others by percentages. Taking the logarithm means measuring with a **ruler on which every doubling has the same length**, as on a piano, where every octave looks equally long. If $Y$ is on such a ruler, $b_1$ says "per cent more for each step". If both are, it says "per cent for each per cent": an elasticity.
+
+@@ tf-idf | What does the letter tell you?
+"Dear" stands in every letter and tells you nothing: $\ln 1=0$. "Subpoena" stands in hardly any, so if it appears, you sit up. The first factor asks **how often does the word shout in this letter?**, the second **how rarely is it heard elsewhere?** A word matters if it is loud here and silent in all other places.
+
+@@ bias-variance | Three darts players
+The first always hits the same spot, but too far to the left: **bias**. The second scatters all over the board, on average around the centre: **variance**. And then there is the draught in the room, which nobody can do anything about: **noise**. A simple model is like the first, a very flexible one like the second. The art is to be a little of both.
+
+@@ annuity | A fountain that you give back
+A fountain that gives $A$ every year for ever costs $A/r$. You only need it for $n$ years. So you buy the eternal fountain and at the same time **sell everything that flows after year $n$**. For this you get the price of a second eternal fountain, but only then, so it is worth less today. The difference between the two is the annuity.
+
+@@ growing-perp | Buying a fountain
+A fountain gives $A$ of water next year, say 10 litres, and its flow grows by $g$ = 2% every year. Elsewhere your money would earn $r$ = 8% a year.
+
+How much is it worth? You buy it only if it earns as much in total as the investment at 8%. It earns in two ways:
+
+**1. The water** you take out each year. Measured against the price this is $A/P$.
+
+**2. The fountain itself becomes more valuable**, because it gives more water every year. This is $g$, so 2% a year.
+
+So 8% = water + 2% growth, and the water has to bring **6%**. If 10 litres are 6% of the price, the price is $10/0.06\approx167$ (also counted in litres). As a formula: $r=A/P+g$, and rearranged $P=A/(r-g)$.
+
+**Why subtract?** Growth already pays a part of the 8% you ask for. The water only has to earn the rest, $r-g$, and the smaller this rest is, the *dearer* the fountain. If $g$ comes close to $r$, growth pays almost everything, the water needs to earn almost nothing, and the price rises towards infinity. If $g\ge r$, the formula cannot be used.
+
+@@ fv-pv | A lift between the years
+Money in different years stands on different floors. Going up one year means multiplying by $(1+r)$, going down means dividing. Amounts can only be compared or added **when they stand on the same floor**. Present value takes everything down to today, future value takes everything up to the end. The order does not change, only the floor.
+
+@@ two-stage-tv | A lift down from the terminus
+In year $n$ you stand before a tree that will bear for ever. There its price is $D_{n+1}/(r-g)$. But this is the price **on that floor**. You still have to take the lift down $n$ floors. Whoever forgets this pays today for a tree that will only be there in ten years.
+
+@@ adj-r2 | An entrance fee for guests
+Every new variable makes $R^2$ a little larger, even if it only stands in the corner. So the doorman takes an **entrance fee**: $\frac{n-1}{n-k-1}$ grows with every guest $k$. Whoever brings more than the fee makes the party better. Whoever brings less makes $\bar R^2$ fall and should have stayed at home.
+
+@@ f-joint | Does the team need these players?
+You send $q$ players off the field and see how much worse the team plays: $SSE_R-SSE_U$. Divided by $q$ it is the **loss per player**. You compare this with the ordinary luck in a match (denominator). If the team without them loses much more than chance explains, they were useful, even if none of them stood out alone.
+
+@@ logit | A dimmer for lamps
+You can turn the knob as far as you like in both directions, but the lamp is never darker than off and never brighter than full. That is what the S-curve does with the sum of all influences: it translates **any number into a probability between 0 and 1**. Around the middle a small turn changes a lot, near the ends almost nothing.
+
+@@ penalty | Luggage at a budget airline
+The model is packing for a journey. Without a fee it would take everything, "just in case". Now each kilo costs $\lambda$. **LASSO** charges for every item from the first gram, so half-useful things stay at home altogether: coefficients become exactly zero. **Ridge** charges with the square: heavy items become very dear, small ones cost almost nothing. So everything comes along, but smaller.
+
+@@ gini-entropy | How mixed is the bag of sweets?
+You reach into a bag twice without looking. How likely is it that you get **two different** kinds? That is the Gini measure. If there is only one kind, it is 0: no surprise. Entropy asks: how many yes-or-no questions do I need to find out what I am holding? A tree always asks the question after which the bags are as pure as possible.
+
+@@ pca-axes | Tilting your head
+You look at a long cloud of points that lies at an angle. Tilt your head by 45 degrees, and it lies flat in front of you. "Both together" ($x+y$) is now the long direction, "one against the other" ($y-x$) the short one. No number has changed. The $\sqrt2$ only makes sure that your new ruler is **as long as the old one**.
+
+@@ ar1 | Coffee in a room
+The coffee is warmer than the room. Every hour the **same part** $\phi$ of the difference is left. That is why the forecast approaches the room temperature $\mu$, quickly at first and then ever more slowly. $\varepsilon_t$ is somebody opening the window or lighting a candle.
+
+@@ ar1-mean | The level of a bath with a leak
+Every minute $\delta$ litres flow in, and a share $1-\phi$ of the water runs out. If the level is low, more comes in than goes out, and it rises. If it is high, more runs out. At $\delta/(1-\phi)$ both are equal and **the level stands still**. With $\phi=1$ the leak is closed, and there is no level at which it would stop.
+
+@@ ar1-var | Why a swing does not fly away
+Every push $\sigma_\varepsilon^2$ makes the swing go higher, and friction takes a share of it away. With strong friction (small $\phi$) only the last push counts. With hardly any, the pushes **add up over a long time** and it goes high: the denominator becomes small. Without friction the swing would have no limit.
+
+@@ ar-acf | An echo that fades
+You call into a long corridor. After each second the same share $\phi$ of the loudness is left: 0.8, then 0.64, then 0.51. The correlation with the past fades **like sound, by the same proportion each time**, never abruptly.
+
+@@ ma1 | One echo and then silence
+In a small valley you hear your call once more after a second, with the strength $\theta$, and **then nothing**. An MA model remembers only the last surprise. If in the data the correlation stops suddenly after one step instead of fading, you are standing in such a valley.
+
+@@ random-walk | A drunk person on the way home
+Each step goes somewhere, by chance, starting **from where they are standing now**. Where will they be in an hour? The best guess is: here, where they are now. Not because they do not move, but because no direction is more likely than any other. The longer you wait, the larger the circle in which you must look for them.
+
+@@ unit-root | Is there an elastic band?
+Is the person who has strayed walking freely, or is there an elastic band that pulls them back to a post? $\gamma$ is the **strength of the band**. $\gamma=0$: no band, a random walk. Clearly negative: the further away, the stronger the pull back. The test needs a stricter limit than usual (about −2.86), because even somebody walking freely returns sometimes by pure chance.
+
+@@ ecm | The drunk and the dog
+Both wander about without a plan, but the dog is on a lead. The distance $d-w$ stays small. If the dog has run too far ahead, it comes back by **one fifth of the distance** at each step. Neither of the two paths can be predicted. The *distance* can.
+
+@@ garch | Waves in a pond
+Waves today = the small ripple that is always there ($\omega$) + the stone that fell in yesterday ($\alpha u^2$) + what is left of yesterday's waves ($\beta\sigma^2$). A large stone makes high waves, and they fade slowly. $\gamma$ is how strongly the pond **wants to become calm again**, and $V_L$ how it looks on an ordinary day.
+
+@@ ewma | A fading memory
+You ask someone how lively the last weeks were. The answer is mostly about yesterday, a little about the day before, and hardly about last month. $\lambda$ is **how much of the old impression survives the night**, $1-\lambda$ how much room the new day gets. There is no "ordinary day" to which the memory returns, and this is the difference from GARCH.
+
+@@ garch-lr | How calm is the pond usually?
+Every day the ripple $\omega$ is added, and a share $1-\alpha-\beta$ of the waves dies down. Where these two are equal, the pond has **its ordinary state**. If hardly anything dies down ($\alpha+\beta$ near 1), the ordinary state lies high, and it takes long to reach it.
+
+@@ garch-forecast | After the storm
+Today the waves are higher than usual by $\sigma_n^2-V_L$. Every day the same share $\alpha+\beta$ of this **excess** remains. So the forecast slides from today's weather to the usual climate. After a few weeks it no longer matters how high the waves are today.
+
+@@ relu | A valve in a pipe
+Several taps $x$ flow into a pipe, each opened to a different degree ($w$), and $b$ is a basic pressure. The valve lets water through only in **one direction**: a positive sum passes, a negative one is stopped at 0. Without such valves a hundred pipes in a row would be just one long pipe. With them you can build a machine that makes decisions.
+
