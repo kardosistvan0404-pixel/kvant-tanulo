@@ -486,3 +486,4 @@ pdf-cdf: f=pdff F=cdfF a=intva b=intvb
 implied-vol: c=cprice
 @nzero = Years to maturity n | How many years pass until the bond pays its single amount.
 zero: n=nzero
+implied-r: D=divd P=gprice
