@@ -77,7 +77,7 @@ Past top managers remain at the top :: Formerly often. In recent years less than
 5. The gap between good and poor managers is so large that the average says little.`,
       viz: { peLife: root => G(root, 'Ten years of a fund', 'Schematic, per 100 promised', { x: [0, 12, 'Year'], y: [0, 170, 'Total so far'] }, [
         ['Paid in', t => 95 * (1 - Math.exp(-((t / 3.1) ** 1.6))), 'Money goes in', 'Mainly in the first five years.'],
-        ['Paid out', t => 165 / (1 + Math.exp(-.95 * (t - 7.2))), 'Money comes back', 'From year four or five on. In year six or so everything paid in has been returned. After that comes the profit.']]) }
+        ['Paid out', t => 165 / (1 + Math.exp(-.95 * (t - 7.2))), 'Money comes back', 'From year four or five on. In year seven or so everything paid in has been returned. After that comes the profit.']]) }
     },
     venture: {
       before: R`- Kinds of private equity: [basics](@pe:basics).`,

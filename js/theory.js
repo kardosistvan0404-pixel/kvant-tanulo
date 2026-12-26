@@ -20,7 +20,7 @@
   KT.theory = (fam, o) => { FAM[fam] = o; };
   KT.theoryMap = {};
   const list = id => (KT.theoryMap[id] || '').split(/\s+/).filter(Boolean);
-  const LES = {}, GUIDED = new Set('options derivs tsm ts ml credit secur mr bonds quant port equity fsa corp econ alts hf real pe'.split(' ')), rows = (t, n) => (t || '').split('\n').filter(l => l.trim()).map(l => { const p = l.split(' | '); return [...p.slice(0, n - 1), p.slice(n - 1).join(' | ')].map(x => x.trim()); });
+  const LES = {}, GUIDED = new Set('options derivs tsm ts ml credit secur mr bonds quant port equity fsa corp econ alts hf real pe wealth'.split(' ')), rows = (t, n) => (t || '').split('\n').filter(l => l.trim()).map(l => { const p = l.split(' | '); return [...p.slice(0, n - 1), p.slice(n - 1).join(' | ')].map(x => x.trim()); });
   KT.lessons = (fam, o) => { LES[fam] = Object.assign(LES[fam] || {}, o); };
   // a modul a köré írt leckével együtt: front (a lépésekig), body (részletek), tail (ellenőrzéstől)
   const get = ref => {
