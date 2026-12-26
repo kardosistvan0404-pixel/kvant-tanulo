@@ -1,0 +1,297 @@
+@@ money-sources | Where does the money in the village come from?
+Nobody prints it for every purchase. It comes into being when the bank **writes a loan into an account**, when it lends to the state, or when somebody brings foreign money home and exchanges it. On the left what the bank has got (claims), on the right what the people have (deposits). Repay the loan, and the money has vanished again.
+
+@@ money-mult | A cake recipe in shares
+You do not need to know how many kilos the cake weighs. If you know, per unit of deposits, how much **cash** ($c$) and how much **reserve** ($r$) it takes, you know the whole recipe. Divide everything by the deposits, and the size disappears. The more people hide under their mattresses, the less money grows out of one unit of central bank money.
+
+@@ net-lending | A family that spends less than it earns
+What a country does not use at home it must have **sold outside**, and for that it holds a claim on others: foreign assets or reserves. One family's saving is another one's debt, so the sums of all countries together are zero. The equation is not a theory. It is a cash book that has to come out even.
+
+@@ saving-invest | What isn't eaten is sown
+The harvest is either **eaten** ($C$) or **used as seed** ($I$). What people do not eat, they have saved ($S$). So in a closed village saving and investing are always the same, whether anybody planned it or not. What adjusts is the size of the harvest: the income.
+
+@@ avg-marginal | Average mark and the latest mark
+The yield up to $t$ is the **average mark** so far, the forward rate is the mark in **the test just written**. If the new mark is better than the average, the average rises. That is why the forward curve lies above the yield curve as long as it is rising, and crosses it exactly at the top.
+
+@@ ride-curve | A bus ticket with a change
+You buy a ticket for the long journey and get off **on the way**. What you earned depends on what somebody pays for the rest of the ticket at this moment ($r'$). If it is exactly the price that was calculated beforehand (the forward rate), you travelled just as cheaply as with a short ticket. Only when the world turns out differently from the forwards do you win or lose.
+
+@@ simple-vs-comp | Interest on the interest
+The simple version pays only on the original money. With compounding **the children have children of their own**: the second term is interest on interest, the third the interest on that. In the first year you see no difference, after thirty years the grandchildren own the house.
+
+@@ par-premium | A coat with a voucher
+If a bond pays a bigger coupon than the market gives elsewhere, everybody wants it, and it costs **more than 100**. If it pays less, there must be a discount. Exactly 100 when both are the same. So price and coupon always lean towards the side where, in the end, nobody has an advantage.
+
+@@ immunise | Head wind and tail wind
+If interest rises, your bond loses at once, but your coupons earn more from now on. After exactly $D$ years **the two cancel**: that is the point at which the seesaw is still. If you need the money just then ($H=D$), interest can do what it likes. Earlier or later you are sitting on one of the two ends.
+
+@@ dur-compare | A short and a long plank
+With a short plank (duration 2) the end moves only a little when interest moves by one step. With a long one (duration 8) it moves **four times as far**. Both are the same step of interest. Only the position on the plank is different.
+
+@@ apt-hedge | Two boats tied together
+Both boats sway with the same wave ($F$), one more, one less. If you tie them together in the right proportion, **the swaying disappears** and only the pay is left. This may not be more than the riskless rate, otherwise there would be money for nothing. From this it follows: per unit of swaying all boats earn the same.
+
+@@ fama-macbeth | First the shoe sizes, then the prices
+In the first round you measure how strongly each share reacts (its shoe size $b_i$). In the second you ask: do large sizes **really cost more** on average? $\gamma_1$ is the price per size. In theory it should equal the market premium. In the data the line is usually flatter than the textbook would like.
+
+@@ par-reset | On the day of adjustment everything is back to zero
+A floating note pays from the next day just what the market pays. So on this day nobody would give more or less than **the face value** for it. Whatever is up in the distance does not matter: numerator and denominator grow by the same factor. That is why long floaters have a tiny duration.
+
+@@ comp-advantage | A baker and a tailor
+A is better at both things, but its lead is not the same in both. So each borrows where it is **relatively better**, and then they exchange. The gain from the whole is the difference of the differences, and it is divided between A, B and the bank. Nobody loses, unless somebody goes bankrupt on the way.
+
+@@ beta-average | The average of all is one
+Each share has its own beta, one 0.5, another 1.8. If you weigh them with their size, **exactly 1** comes out, always. That is not a law of nature but bookkeeping: the market moves exactly as much as itself. For every wild share there has to be a quiet one.
+
+@@ single-index | Two marionettes on one stick
+Two puppets hang on the same stick. They move together **only because of the stick** ($\beta_i\beta_j\sigma_M^2$), what they do besides that has nothing to do with each other. So you need not know each pair by itself, only how tightly each one hangs on the stick. With 500 shares that saves 125,000 numbers.
+
+@@ shrink-beta | A first impression is taken with a pinch of salt
+The new pupil has written a brilliant test. The experienced teacher expects something good from them but **a little nearer to the average**, because part of it was luck. This is why a third of the distance from 1 is taken away from a measured beta. The next measurement usually proves the teacher right.
+
+@@ state-prices | A vending machine with a button for each ending
+For each end of the tree there is a ticket that pays 1 only there. Its price $\pi_j$: how many roads lead there, how probable they are for the bookmaker, taken down to today. Every option is then only **a shopping list of such tickets**. If you know the prices of the tickets, you can price anything.
+
+@@ american-node | Eat it or keep it?
+At every junction the holder asks: is it worth more **in my hand** or if I go on waiting? And takes the greater. As this is done from the end backwards, each later decision is already in the number. The American option is an ordinary one plus a right to think it over at every corner.
+
+@@ greek-family | One car, several instruments
+Delta is the speed, gamma how the speed changes, theta the fuel that is used up while standing, vega how nervous the road is, rho the slope. All of them come from the **same formula**, each time you turn only one single screw. The same bell $\varphi(d_1)$ appears in three of them: near the strike everything is at its most lively.
+
+@@ hedge-neutral | Two people on a seesaw
+You put as many of the other thing on the opposite side until **it doesn't tip any more**. Delta: shares are enough. If you also want to get rid of gamma, you need an option as a second weight (a share has none). First the option for gamma, then shares for what is left of delta.
+
+@@ fd-grid | Heat that spreads from square to square
+You know the values at the end and calculate **backwards from square to square**: each new value is a mixture of its three neighbours one step later. This is how heat spreads in a metal bar. If the time steps are too large, a weight $b_i$ becomes negative, and the picture starts to tremble. So the last line: is it still positive?
+
+@@ real-vs-rn | The gambler's chance and the bookmaker's chance
+With $\mu$ inside the formula it is the **real** probability that the price lands above $K$. With $r$ instead of $\mu$ it is the bookmaker's number, with which prices are calculated. The two are different, and that is no mistake: one says how often, the other says what it costs.
+
+@@ neg-rate-prob | How often does the ball roll below the fence?
+The rate swings around its home $m$ with scatter $\sqrt v$. Zero is a fence. How many **standard deviations** is it away? That is all. A bell curve knows no fences, so there is always a small chance that it is crossed. For decades this was considered a defect, until 2015 reality did it.
+
+@@ long-yield | The view from very far away
+From far enough away nobody can see where the rate is **today**. Only the home level is left, minus a small convexity that pulls everything down. So all curves of this model end at the same height. In reality the long end does move, and that is one of the reasons why one factor is not enough.
+
+@@ matching-coeffs | A pair of scales for each letter
+The equation has to be right **for every $r$**. That works only if everything that stands before $r$ cancels by itself, and everything without $r$ as well. So one difficult equation falls apart into two simple ones, one for $B$ and one for $A$. As if you sorted a mixed drawer into two boxes.
+
+@@ hedge-bonds | How many small weights balance a large one?
+Two bonds react to the same rate with different strength: $B\cdot p$. You take the ratio of the two strengths, and **the reactions cancel**. In a model with one factor it works perfectly, because there is only one wind. In real life there is a second and a third one.
+
+@@ curve-fit-shift | Putting shims under a table
+The model alone never fits the market curve exactly. So under each maturity you put a **thin strip** ($\varphi(t)$) until the table stands level: market minus model. It costs nothing and is always exact. But if the strips become thick, the table itself is the wrong one.
+
+@@ ou-integral | A drum on which old beats fade away
+Each shock $dW$ is a beat. The later it came, the louder it still sounds, **the old ones are fading** by $e^{-\theta(t-u)}$. What you hear now is the sum of all echoes. Without the fading ($\theta=0$) every beat would last for ever, and that would be a random walk.
+
+@@ bond-expectation | Discounting along every possible road
+You do not know how high interest will be on the way. So you go along **every road**, multiply the discounts there and take the average at the end. The average of the discounts is larger than the discount at the average interest. This gift is called convexity, and that is why the price is a little higher.
+
+@@ pde-meaning | Nobody earns anything extra
+Whatever happens to the price through time, through the drift of the rate and through its trembling: **all of it together** must give exactly the interest $rF$. The equation writes this down for every moment and every rate. At the end stands what is certain: 1. From there you calculate backwards.
+
+@@ swaption-pay | A right to a mortgage at a fixed rate
+You have the right, but not the duty, to pay the fixed rate $K$ from the day $T_0$. If the market then demands more, you **take it up**, and the gain comes every year, hence the annuity $A$. If you may decide on every payment day, you compare each time: now, or the value of waiting?
+
+@@ cir | A dog on a lead that gets calmer near the wall
+Like Vasicek, a dog that is pulled home. But its restlessness depends on $\sqrt r$: **near zero it hardly trembles any more**, while the pull towards home goes on. So it never goes through the wall. If the pull is strong enough, it does not even touch it.
+
+@@ cir-var | Where does the wobble come from?
+Two sources: what comes from **today's level** (first part, it dies out), and what comes from the home level (second part, it grows up to a ceiling). As the trembling is large when the rate is high, the starting point matters here, unlike in Vasicek.
+
+@@ feller | Is the wind stronger than the lead?
+Pull towards home ($2\alpha$) against restlessness ($\sigma^2$). If the pull wins, the dog **never reaches the wall**. If not, it touches it now and then and is pushed off again at once. One number is enough to know which kind of dog you have.
+
+@@ cir-dist | The sum of squares can't be negative
+The CIR rate behaves like a **sum of squared bell curves**, with $\delta$ pieces. Squares are never below zero, hence the lack of negative rates. And if you wait for a long time, the rate settles down in a Gamma distribution: a hill with a steep left side and a long tail on the right.
+
+@@ sqrt-transform | A map on which all steps are the same length
+On the original map the steps are larger at the top than at the bottom, and a tree would be crooked. If you draw $x=\sqrt r$ instead, **all steps become equally long**, and the grid is even. Then you calculate, and at the end you translate back. The rest of the formula is what this distortion costs.
+
+@@ two-factor | Two dogs on one lead
+One dog is quick and runs around near by, the other is slow and pulls in one direction for a long time. The rate is **the sum of the two**. So the short and the long end can finally move differently. If the two dogs do not know each other, the bond price simply becomes a product of two known ones.
+
+@@ factor-loading | How far does a push get?
+A push at the front end: how much of it arrives at maturity $T$? A quick factor ($\theta$ large) **peters out early**, a slow one lifts the entire curve. The covariance of two maturities is then the sum of what they receive from each factor together, plus the cross term if the factors know each other.
+
+@@ indep-product | Two separate rooms
+If the two rooms have nothing to do with each other, you may work out each one by itself and then **multiply**. What you know from the first helps with the first only. The long line shows just this, set by set. The practical gain: two easy sums instead of one difficult one.
+
+@@ riccati | A hard equation taken apart into two easy ones
+The unknown stands there squared, which is unpleasant. The trick: write it as a **fraction of two others**, and for these the equation is straight again. Like someone who cannot lift a heavy cupboard, takes it apart, carries the pieces upstairs and puts it together again. The $B^2$ stands for convexity: the price of trembling.
+
+@@ spread-option | A bet on the distance between two hikers
+It does not matter how high the two are, only **how far apart** the 10-year and the 2-year hiker are. If the distance is larger than $K$, you are paid. At the money the price is about 0.4 times the usual scatter of the distance. What counts most is how well the two go together: if they hold hands, the option is worth next to nothing.
+
+@@ trinomial | Three doors with the right average
+From each room three doors lead: up, middle, down. The probabilities are chosen so that **average and scatter** come out as in the true model. If home lies further down, the lower door becomes more probable. The distance of the rooms, $\sqrt3V$, is the one at which everything fits particularly neatly.
+
+@@ arrow-debreu | Water flowing through a net of pipes
+$Q_{i,j}$ is how much of one euro **arrives at this junction**, discounted. From each junction it flows on through three pipes. All together must give the market price of the zero-coupon bond. If it does not fit, you turn the tap $\varphi_i$ for the whole row until it does. Row by row from left to right.
+
+@@ calibrate | Tuning a piano
+You turn the screws ($\theta,\sigma$) until the notes of the model lie **as close as possible to those of the market**. Every string is an option, and the squares add up the discords. With two screws you can never tune 88 strings perfectly. And a piano that is tuned to today is out of tune tomorrow.
+
+@@ ols-vasicek | How much of yesterday is still there today?
+If you plot today's rate against yesterday's, a line comes out. Its slope $b$ says **how much of a deviation survives** one step. From that follows the strength of the pull $\theta$, from the intercept the home level, from the scatter the volatility. A simple regression gives you the whole model.
+
+@@ theta-uncertain | Has the dog a home at all?
+The pull home is so weak that you see it only **after many years**. In ten years of data the dog came home perhaps twice. So the estimate of $\theta$ is terribly uncertain, more than 200%! Daily instead of monthly data hardly help: what counts is how long you watched, not how often you looked.
+
+@@ jamshidian | One basket or many small ones
+An option on a basket is usually not the sum of the options on the fruits. But here **all fruits move in the same direction**, because only one rate moves them. So there is one rate $r^*$ at which all are exactly on the edge at the same time, and you may open the basket and price each fruit by itself.
+
+@@ zb-option | The bell curve on bond prices
+It is the same idea as Black-Scholes: how much do I get, times its probability, minus how much I pay, times its probability. Only the thing that trembles is different: a bond price, or **the swap rate directly in points** (Bachelier). In the second form the rate may also become negative without the formula breaking down.
+
+@@ three-extremes | Three kinds of record
+**Fréchet**: records in earthquakes or crashes: every so often one that puts all before it in the shade. **Gumbel**: the hottest day of the year, a little higher now and then. **Weibull**: the oldest person, the 100-metre race: there is a wall. Whatever you measure, in the long run the record belongs to one of the three.
+
+@@ evt-speed | How soon does the picture become sharp?
+The limit is a photo that slowly comes into focus. The number is the **largest remaining blur** at a given $n$. With exponential data it goes quickly, with the normal distribution terribly slowly. That a limit exists does not mean that your sample has arrived there.
+
+@@ tail-moments | From when does the average break down?
+With tail index $\alpha=5$ the average, scatter and skewness exist, but not the fifth moment. With $\alpha<2$ there is no variance, with $\alpha\le1$ **not even an average**: every new giant tears it away again. Before you calculate a variance, ask whether there is one.
+
+@@ likelihood | Which suspect fits best?
+You have found traces (data). For every suspect (parameter) you ask: **how probable are just these traces if it was this one?** The one with the highest value is taken. The logarithm turns the product of many small numbers into a sum. The formula only looks long, it says the same thing for each data point.
+
+@@ profile-lik | How far from the peak are you still nearly at the top?
+Around the best value stands a hill. All places at which the height is **at most 1.92 below the summit** belong to the confidence interval. With extremes the hill is lopsided: upwards it falls slowly. So the interval is not symmetrical, and that is honest: a return level could be much higher, hardly much lower.
+
+@@ mixing | How long does somebody stay in the memory?
+If you wait long enough between two looks, the second knows **nothing more about the first**. $\alpha$ measures how much it could still know at most. If it goes to zero, you may treat blocks far apart like independent ones, and almost all theorems about chance work again.
+
+@@ extremal-index | Storms come in packs
+A single storm often brings three bad days in a row. So 300 windy days are only 100 **independent storms**. $\theta$ is the share: one over the average size of the pack. With $\theta=0.5$ the maximum behaves as if there had been only half as many days. For VaR: the exceedances will come in bundles.
+
+@@ mv-extremes | Do two rivers flood in the same week?
+$A$ at the middle point says how strongly the extremes **stick together**: 1 means each floods for itself, 0.5 means always at the same time. $\alpha$ in the logistic model turns this screw. Correlation in normal weather says nothing about it: two rivers may have little in common in summer and still come over the banks together.
+
+@@ stable-sum | A soup that tastes the same in every pot
+Two spoonfuls of the same soup give the same soup again, only more of it. For **stable** distributions this holds for sums: the shape stays, only position and width change. The bell curve is one of them, but not the only one. With fat tails the width grows with $n^{1/\alpha}$, faster than the root.
+
+@@ char-function | A fingerprint of chance
+Many of these distributions have no formula for the density. But each has a unique **fingerprint** $\varphi(t)$. The good thing: when you add independent quantities, the fingerprints are simply multiplied. So one works with fingerprints as long as possible and only turns back at the end. $\alpha$ says how thick the tails are, $\beta$ to which side it leans.
+
+@@ param-shift | Two maps with a different zero point
+Both maps show the same country, only the origin of the grid lies elsewhere. If you use the coordinates of one on the other, you land **in the wrong place**. With stable distributions several such conventions are in use, and this is the most frequent mistake with software.
+
+@@ inversion | From the fingerprint back to the person
+The integral adds up waves of all frequencies until the original shape comes out. This is how a **sound is put together again from its notes**. Nobody works it out by hand, a computer does it in a thousandth of a second. What you should remember: the fingerprint contains everything.
+
+@@ stable-tail | How much sand lies far out?
+With stable distributions the tail falls only like a power. $C_+$ and $C_-$ say **how much lies on the right and on the left**, and their difference is the skewness $\beta$. The slowly varying $L(x)$ is only a little noise that does not change the direction.
+
+@@ three-stable | Three family members with names
+Of the whole family only three have a formula of their own: the **normal** ($\alpha=2$), the **Cauchy** ($\alpha=1$), whose average does not exist, and the **Lévy** ($\alpha=\frac12$): the time a drunk needs to reach a certain lamp post. Sometimes he gets there at once, sometimes it takes years.
+
+@@ max-share | One giant in the lift
+In an ordinary lift no single person decides the total weight. With very fat tails one single one is a **considerable part of the whole**, however many get in. Then diversification is no use: you do not have a hundred risks but one large one plus ninety-nine spectators.
+
+@@ stable-sim | A recipe that turns two ordinary dice into a rare one
+An angle $U$ and a waiting time $W$, both easy to roll, are put together by the formula into a stable number. You do not have to understand each cosine. What matters: **from two simple dice** any member of the family can be made. For several dimensions, a common random scale $\sqrt A$ makes all of them wild at the same moment.
+
+@@ pp-stable | Two rows, but fair at the edges too
+In the ordinary plot the points in the middle dance more than at the edge. With the arcsine **they all dance equally strongly**, so that you can judge a deviation in the same way everywhere. The largest distance from the diagonal is then a fair measure. 0.014 is very little: the model fits.
+
+@@ rss-bowl | A bowl on the kitchen table
+The errors form a bowl. At the bottom stands the ordinary estimate. Every step away from there costs something, and **in some directions the bowl is steep, in others flat**. In the flat ones you can shift the coefficients almost for nothing. That is exactly where lasso and ridge take hold.
+
+@@ soft-threshold | A toll that everyone must pay
+Every coefficient pays the toll $\lambda$. The large ones arrive **a little smaller**, those that have less than the toll stay at home: zero. Ridge takes a percentage instead, and therefore nobody ever becomes quite zero. That is the whole difference between choosing and shrinking.
+
+@@ lambda-max | From which toll on does nobody come any more?
+If the toll is as high as what the **richest** has, everybody stays at home, and the model is empty. That is the natural starting point: from there you lower the toll slowly and see who comes first. Every sensible $\lambda$ lies between zero and this value.
+
+@@ shrink-optimal | How far should you trust the weather forecast?
+If you shrink the estimate by $\gamma$, you make a **deliberate mistake** ($a$) but reduce the trembling ($b$). Both costs are quadratic, so the best lies in between, at $\frac b{a+b}$. The more it trembles, the more you should shrink. Never to do so ($\gamma=0$) is hardly ever the best.
+
+@@ cross-val | Practising with old exam papers
+You hide one tenth of the questions, learn from the rest and then **test yourself on what was hidden**. Ten times, each time another tenth. The $\lambda$ with the smallest error wins. And as the result itself trembles, you take the simplest model that is not noticeably worse: the rule of one standard error.
+
+@@ index-tracking | Copying a soup with fewer ingredients
+The index has 500 ingredients. With thirty you want to get **as near as possible to the taste**. Lasso chooses which, and afterwards the quantities are measured once more without the toll (refit). The tracking error in the kitchen is always smaller than at the guests' table: 4.09 against 4.58.
+
+@@ bootstrap | The village that asks itself
+You would like to repeat the survey a thousand times but have only one village. So you draw from it again and again, **putting back each time**, and see how much the result trembles. The village plays the whole country. Whatever the original sample has not seen, the thousand copies do not know either.
+
+@@ boot-consistency | Is the model railway like the real one?
+The bootstrap builds a small model of reality. The question is whether the model **behaves like the original** when it gets larger. For averages: yes, and even faster than the bell curve. For maxima or without variance: no. Then the little trains run beautifully, but on a different line.
+
+@@ boot-ci | Cutting off both ends of the queue
+Sort the thousand results and cut off 2.5% at each end. What is left is the interval. The corrected version (BCa) asks in addition: does the middle lie **off centre** ($z_0$), and does the scatter change with the value ($a$)? Then it cuts at slightly different places.
+
+@@ m-out-of-n | A smaller net for a difficult lake
+If drawing $n$ from $n$ fails, you draw **fewer**: $m$, which grows but much more slowly. How many? Try several sizes and take the one at which the result hardly changes any more from step to step. Like focusing a pair of binoculars: turn until the picture stays still.
+
+@@ block-boot | Drawing whole sentences instead of single words
+If you mix the words of a book, the meaning is lost. So with a time series you draw **blocks of neighbouring days**. If the blocks are too short, the connections are torn (bias). If they are too long, you have too few of them (scatter). The best length grows only with the cube root of $n$.
+
+@@ ar-sieve | Learning the melody and then humming new ones
+You learn from the series how each note depends on the last ones and take the **surprises** that remain. Then you draw surprises at random and play them through the learned melody. New songs come out in the same style. It works as long as the style has been recognised correctly.
+
+@@ perm-pvalue | How many of the copies are as strange as mine?
+You produce a thousand worlds in which **the null hypothesis is true**, and count how often something as extreme as in your data comes out there. That share is the p-value. No table, no formula, only counting. If it is 3 in 1,000, your world probably is not one of these.
+
+@@ wild-boot | Turning only the sign
+Each point keeps **its own** surprise, only a coin decides whether it goes up or down. So the restless points stay restless and the calm ones calm. If you mixed them up, the storm would be spread evenly over the whole year, and the result would be too friendly.
+
+@@ e632 | Your own homework, marked by yourself
+The error on the training data is **too friendly** (you mark your own work). The one on those left out is too strict, because only 63% were available for learning. So you mix the two. If the model has learned everything by heart, the weight moves towards the strict one.
+
+@@ frechet-bounds | Best friends and worst enemies
+However two people go together, they lie **between two extremes**: always in step (upper bound) and always exactly opposite (lower bound). Every copula has its place somewhere in between. The bounds help when you know nothing about the dependence: then you know at least how bad it can get.
+
+@@ corr-distorts | The same friendship on two photos
+Pearson's correlation measures how close to a line the points lie. If you stretch one axis (for example with a logarithm), the photo looks different and the number changes, although **the friendship is the same**. Rank correlation does not notice anything of the stretching. That is why copulas are judged by ranks.
+
+@@ archimedean | Several streams in one basin
+A function $\varphi$ turns each probability into a quantity of water, all of it is poured **into one basin** and translated back. With a single screw $\vartheta$ you say how strongly it is mixed. Clayton sticks together at the bottom (crashes), Gumbel at the top. The price: all pairs are treated alike.
+
+@@ rank-corr | Do the two rankings agree?
+Only who comes before whom counts, not by how much. From such a number you can **find the screw of the copula**, for each family by its own small formula. In this way families with completely different parameters can be compared fairly: first give them all the same $\tau$, then see who behaves how in a crash.
+
+@@ kernel-copula | A sandcastle instead of a bar chart
+Over each data point you put a small heap of sand and add up all of them: a smooth surface comes out. $h_n$ is the **width of the heap**: too narrow and you see every grain, too wide and everything becomes a dune. No family of formulas has to be assumed, the data speak themselves.
+
+@@ kendall-gof | Does the glove fit?
+You compare how the data are distributed with how they **ought to be** in each family. The area between the two curves is $S_n$. Gauss 0.032, Clayton 0.882: the first is a glove, the second a sock. A small value does not prove that it is the right one, only that nothing contradicts.
+
+@@ rosenblatt | One after the other through a turnstile
+You take the first as it is. The second is measured **given the first**, the third given both. If the model is right, only independent uniform numbers are left at the end. And the other way round, that is how you simulate: draw independent numbers and send them backwards through the turnstile.
+
+@@ l-estimator | Asking the neighbours too
+Instead of believing one single observation (the 240th of 250), you ask the **neighbours in the row** as well, the nearest one with the greatest weight. So a single odd value does not throw the estimate off course. The largest weight here is only 12%.
+
+@@ rockafellar | How large should the emergency box be?
+You put $C$ into the box. If the damage is larger, you have to pay the excess dearly, by $\frac1{1-\alpha}$. Which box is the cheapest? The best size turns out to be **the VaR, and the lowest cost the CVaR**. With this trick the whole becomes a linear program, which a computer solves for thousands of scenarios. The VaR itself is full of bumps, and there you get stuck in every hollow.
+
+@@ marchenko | Even pure noise has a pattern
+If you throw 100 dice 200 times, correlations appear that are not there. How large can they become? The eigenvalues of pure noise fill **a hill with sharp edges** $\lambda_\pm$. What lies inside may be chance. Only what sticks out (the market) is worth talking about. In practice, only 5% usually stick out.
+
+@@ wigner | A choir of random voices
+Fill a large table with random numbers. Its eigenvalues always form **the same semicircle**, whatever dice you used. As the sum of many dice always becomes a bell curve, a large random table always becomes a semicircle. Order out of pure noise.
+
+@@ wishart | The estimated matrix trembles around the truth
+On the average the estimate is right: ones on the diagonal, zeros beside it. But every single entry **trembles by $1/\sqrt T$**. One of them is harmless. With 100 shares there are 5,000 trembling numbers at the same time, and the optimiser looks for just those that tremble in the most tempting direction.
+
+@@ perron | The loudest voice is the common one
+If all shares go up and down together (positive), there is one main direction in which **all have the same sign**: the market. Its eigenvalue grows with the number of shares, $1+(N-1)\rho$, and swallows most of the variance. The rest share what is left over.
+
+@@ noise-opt | A treasure hunter with a wrong map
+The optimiser believes every small error in the map and digs just there. In its own calculation the risk is **smaller than the truth**, in reality greater. $q_0$ is the ratio: with half as many shares as days, 41% too much. The longer the data compared with the number of shares, the better the map.
+
+@@ eigen-clean | Cleaning an old recording
+The loud notes (above $\lambda_+$) are music, you keep them. The rushing is not thrown away but **replaced by an even one**, so that the total volume stays the same. After that no eigenvalue is close to zero any more, and the optimiser no longer finds any fairy-tale treasures. The error falls from 17 to 3.
+
+@@ hedge-r2 | How much of the noise do the headphones remove?
+Headphones play the opposite noise. If it fits to $\rho$, a share $\rho^2$ of the **energy** (variance) disappears. With 0.9 that is 81% of the variance, but the loudness (volatility) only falls to 44%. So always say which of the two you mean.
+
+@@ hedge-parabola | A valley with a single lowest point
+Without a hedge you stand on the left slope. With each further contract you go down, **until the lowest point**, and beyond that up again: too much hedging is a new bet. The bottom is flat, so it does not matter whether you hit it exactly. To be on the wrong side of the mountain does matter.
+
+@@ multi-ols | The shadow of a stick on the floor
+The data $y$ are a stick in the air, the explanatory variables the floor. The best estimate is the point **vertically below the tip**: no other point on the floor is nearer. The matrix formula only says where this shadow is. If two of the directions on the floor are almost the same, it becomes blurred which one is to be thanked, hence $(X^\top X)^{-1}$ in the variance.
+
