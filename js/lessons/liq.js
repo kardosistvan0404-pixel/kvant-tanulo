@@ -186,7 +186,7 @@ Contracts say when money flows out :: Customers say it. A current account may be
 3. The tightest day need not be the one with the greatest need.
 4. Uncertain flows are planned with a bad case, and in a crisis bad cases come together.
 5. No bond may be counted twice, and currency and place must fit.`,
-      viz: { liTerm: root => { const st = (d, a) => a.reduce((s, [t, v]) => d >= t ? v : s, 0); const cap = d => st(d, [[0, 10], [2, 28], [14, 35]]), need = d => d < 1 ? 6 * d : d < 7 ? 6 + 14 * (d - 1) / 6 : d < 30 ? 20 - 6 * (d - 7) / 23 : 14; G(root, 'Two calendars', 'What is needed, what is available, what remains', { x: [0, 30, 'Day'], y: [0, 40, 'Amount'], vline: 1 }, [
+      viz: { liTerm: root => { const st = (d, a) => a.reduce((s, [t, v]) => d >= t ? v : s, 0); const cap = d => st(d, [[0, 10], [1.05, 28], [13.05, 35]]), need = d => d < 1 ? 6 * d : d < 7 ? 6 + 14 * (d - 1) / 6 : d < 30 ? 20 - 6 * (d - 7) / 23 : 14; G(root, 'Two calendars', 'What is needed, what is available, what remains', { x: [0, 30, 'Days that have passed'], y: [0, 40, 'Amount'], vline: 1 }, [
         ['Need', need, 'Need', 'Greatest on day 7: 20.'],
         ['Capacity', cap, 'Capacity', 'In steps: cash at once, bonds from day 2, loans from day 14.'],
         ['What remains', d => cap(d) - need(d), 'The difference', 'Close to 4 at the end of day 1. This one place is the true reserve.']]); } }
