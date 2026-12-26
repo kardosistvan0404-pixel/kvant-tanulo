@@ -20,6 +20,9 @@ KT.theory('bonds', {
     ['z_3', 'Spot rate', 'Annual yield today for a single payment at one future date.'],
     ['z_A', 'Spot rate', 'Annual yield today for a single payment at one future date.'],
     ['z_{A+B}', 'Spot rate', 'Annual yield today for a single payment at one future date.'],
+    ['AOR', 'Add-on rate', 'Yearly interest on the amount invested, as banks quote it for deposits and repos.'],
+    ['DR', 'Discount rate', 'Yearly discount, quoted on the face value and not on the amount invested. Used for bills.'],
+    ['V', 'Value', 'Value of the paper or right named in the index.'],
     ['y', 'Yield', 'Annual yield to maturity used for discounting.'],
     ['r', 'Discount rate', 'Annual rate per period used for discounting.'],
     ['C', 'Coupon', 'Interest payment per period, in units of money.'],
@@ -557,7 +560,7 @@ Face value 1,000, coupon 2%, five years, 20 shares per bond, share price 45, bon
 4. The premium over the straight value is $1{,}040/831.51-1=25.1\%$: this measures the possible loss if the share collapses.
 !!
 
-$$V_{convertible}=V_{plain}+V_{call\ on\ share},\qquad V_{callable\ convertible}=V_{plain}+V_{call\ on\ share}-V_{issuer\ call}$$
+$$V_{\text{convertible}}=V_{\text{plain}}+V_{\text{call on share}},\qquad V_{\text{callable convertible}}=V_{\text{plain}}+V_{\text{call on share}}-V_{\text{issuer call}}$$
 With a low share price the convertible behaves like a bond (**busted convertible**), with a high one like a share, in between like both (hybrid). Issuers like it because the coupon is low. Many are small growth companies with volatile shares: it is precisely this volatility that makes the option valuable. Issuers call the bond to force conversion when the share has risen far enough.
 
 ## Valued in a tree
