@@ -1627,7 +1627,7 @@ Costs are small, one can forget them :: A strategy that turns over its portfolio
         ['One attempt', n(1), 'An honest single test', 'Centred at zero. A value of 1.0 (dashed) would be a sensation.'],
         ['Best of 10', n(10), 'Ten attempts', 'Half a point has been won by selection alone.'],
         ['Best of 100', n(100), 'A hundred attempts', 'Values around 0.8.'],
-        ['Best of 1,000', n(1000), 'A thousand attempts', 'Now 1.0 is what one *must expect* from pure chance.']]); } }
+        ['Best of 1,000', n(1000), 'A thousand attempts', 'Now 1.0 is what one must expect from pure chance.']]); } }
     },
     institutions: {
       before: R`- Portfolio and obligations: [principles of asset allocation](@port:alloc).`,
