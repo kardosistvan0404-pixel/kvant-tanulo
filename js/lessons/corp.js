@@ -1,10 +1,16 @@
 /* Vezetett leckék a vállalati pénzügyek moduljai köré (mezők leírása: js/theory.js eleje). */
 (() => {
   const R = String.raw, W = (...a) => KT.tools.walk(...a), G = (...a) => KT.tools.curves(...a);
+  const Z = KT.scenes, C = Z.C, f = Z.f, sg = Z.sg; // mozgatható hasonlatok (js/scenes.js)
   KT.lessons('corp', {
     forms: {
       before: R`- Nothing. This is a starting point.`,
       ask: R`Three friends open a restaurant, each with **50,000**. In the second year a guest falls seriously ill and wins **500,000** in court. The restaurant has 80,000. **What does each of them lose?** The answer depends on a form they filled in on the first day: either **50,000 or their house**.`,
+      like: R`**The ship with or without a bulkhead.** A ship has two compartments: in front lies the business, behind sleep the owners with everything they possess. In a **partnership** there is no wall in between. If the front springs a leak, the water runs into the bedrooms. In a **corporation** a steel wall stands there: in front everything may drown, behind the wall nobody gets wet feet. What you had carried to the front (50,000) is lost. Nothing else.
+
+Set how large the damage is and look behind the wall:
+
+<viz coWall>`,
       steps: R`### Step 1. Whose debts are they?
 %% The same accident, two forms
 \frac{500{,}000-80{,}000}{3}=140{,}000 || **Partnership**: the restaurant *is* the three friends. After its 80,000 have gone, they pay the rest themselves. If one of them has nothing, the other two pay for that friend as well.
@@ -49,6 +55,16 @@ The form says who owns the firm. The **business model** says why it gets money. 
 
 ### Step 6. Does a single sale pay?
 12 − 8 = 4 per meal. Rent and wages 1,600 a day. So one needs 400 meals a day. The restaurant has 60 seats and two hours at lunch. **It does not work.** Whoever does this calculation before renting saves 50,000.`,
+      map: R`| On the ship | Legal form | Our number |
+|---|---|---|
+| No wall | partnership, unlimited liability | 140,000 each |
+| Steel wall | corporation, limited liability | 50,000 each |
+| Whoever swims outside | creditors, the injured guest | get 80,000 of 500,000 |
+| Customs at the wall | double taxation | 100 → 75 → 56.25 |
+
+**Customs at the door.** The wall has a door, and an official stands beside it. In front of it he takes a quarter of the profit, and when the money goes through the door to you, he takes a quarter of the rest again.
+
+> Where the picture stops being true: banks look behind the wall. From a small company they demand that the owner sign personally, and then the wall has a hole.`,
       check: R`?? A sole trader's business fails with debts of 200,000. Who pays?
 - Nobody
 + The trader, with all private belongings
@@ -80,13 +96,20 @@ A good product is a business model :: Only if the price is higher than all the c
 3. With many owners, ownership and control separate.
 4. Shareholders like risk more than lenders, because their loss is limited and their gain is not.
 5. A business model explains why customers pay more than it costs, compared with what they would do otherwise.`,
-      viz: { coLoss: root => G(root, 'Who gets what?', 'A company with debts of 100', { x: [0, 250, 'Value of the company at the end'], y: [0, 160, 'Amount'], vline: 100 }, [
+      viz: { coWall: root => Z.bars(root, { title: 'What does each friend lose?', note: 'Three friends, 50,000 each. The restaurant has 80,000.', sliders: [['d', 'Damage awarded by the court, thousands', 0, 1000, 10, 500, f(0)], ['n', 'Friends who can really pay', 1, 3, 1, 3, f(0)]],
+        rows: v => { const s = Math.max(0, v.d - 80) / v.n; return [['Partnership: from the bedroom', s, f(0)(s) + ' thousand', C.bad], ['Corporation: only what lay in front', v.d > 80 ? 50 : v.d / 3, f(0)(v.d > 80 ? 50 : v.d / 3) + ' thousand', C.ok]]; },
+        out: v => `<span>Not paid with the wall: <b>${f(0)(Math.max(0, v.d - 80))} thousand</b>. The guest bears it. ${v.n < 3 ? 'Without the wall those who have something pay for those who have nothing.' : ''}</span>` }), coLoss: root => G(root, 'Who gets what?', 'A company with debts of 100', { x: [0, 250, 'Value of the company at the end'], y: [0, 160, 'Amount'], vline: 100 }, [
         ['Lenders', x => Math.min(x, 100), 'The lenders', 'They receive at most 100. Anything above does not interest them, anything below hurts.'],
         ['Shareholders', x => Math.max(0, x - 100), 'The shareholders', 'Below 100 it makes no difference to them how bad things are. Above 100 everything belongs to them. So they prefer large fluctuations.']]) }
     },
     governance: {
       before: R`- Why ownership and control separate: [legal forms](@corp:forms).`,
       ask: R`A chief executive owns **0.1%** of the company. For the office a new aeroplane is bought, costing **30 million**. **How much of it does the boss pay? And how can one arrange things so that the boss thinks like an owner, without checking every invoice?**`,
+      like: R`**The rental car.** With a rental car one takes the kerb faster than with one's own. One is not a bad person because of it. One simply does not pay for the tyres. The boss of a large company drives a rental car worth billions, and owns *0.1%* of it.
+
+You can sit next to the driver (**monitoring**), have him pay a deposit (**bonding**), or sell him part of the car. All three cost something, and a few scratches remain. Set how much of the car is his:
+
+<viz coRental>`,
       steps: R`### Step 1. The arithmetic of temptation
 %% Who bears the cost?
 0.1\%\cdot30{,}000{,}000=30{,}000 || As a shareholder the boss pays this.
@@ -133,6 +156,17 @@ If one line is thin, the others must be thicker. In countries with weak courts c
 
 ### Step 7. What to look at
 Is the chair of the board also the boss? How long have the "independent" members been there? Which transactions with related parties are listed in the notes? Do votes and money match? Four questions, half an hour, and often more useful than the profit forecast.`,
+      map: R`| Rental car | Governance | Our number |
+|---|---|---|
+| Your own share of the tyres | the boss's share of the company | 0.1%, so 30,000 |
+| The rental company pays the rest | other shareholders | 29,970,000 |
+| Sitting next to the driver | monitoring | supervisory board, audit |
+| Deposit | bonding | guarantees, clawback |
+| Scratches that remain | residual loss | never zero |
+
+**The bet with somebody else's money.** With options the boss wins if it goes up and loses nothing if it goes down. Whoever plays like this likes wild horses. With real shares held for years they also fall off the horse themselves.
+
+> Where the picture stops being true: you return the rental car after a week. A boss stays for years and may have a reputation to lose, and this is worth more than some contracts.`,
       check: R`?? A boss with many options just below the current share price. Which project will he like?
 - A safe one with +5%
 + A risky one with +60% or −50%
@@ -163,7 +197,9 @@ Independent directors are independent :: After fifteen years, a good salary and 
 3. Every form of pay sets an incentive and has a side effect.
 4. There are also conflicts between large and small shareholders and between owners and lenders.
 5. Board, market and law are three lines of protection that must complement one another.`,
-      viz: { coPay: root => G(root, 'Three ways of paying the boss', 'Pay in millions, share price 100 today', { x: [40, 180, 'Share price in three years'], y: [0, 9, 'Pay, millions'], vline: 100 }, [
+      viz: { coRental: root => Z.bars(root, { title: 'Who pays for the aeroplane?', note: 'Price 30 million. For the boss it is worth 2 million in comfort.', max: 30, sliders: [['s', 'Share owned by the boss', 0, 30, .1, .1, v => f(1)(v) + '%']],
+        rows: v => { const p = .3 * v.s; return [['Paid by the boss', p, f(2)(p) + ' million', C.hot], ['Paid by all the others', 30 - p, f(2)(30 - p) + ' million', C.bad], ['Worth to the boss', 2, '2.00 million', C.ok]]; },
+        out: v => `<span>${.3 * v.s < 2 ? 'The boss buys it: the comfort is worth more than their own share of the bill.' : '<b>The boss flies economy.</b> From about 6.7% the bill hurts them too.'}</span>` }), coPay: root => G(root, 'Three ways of paying the boss', 'Pay in millions, share price 100 today', { x: [40, 180, 'Share price in three years'], y: [0, 9, 'Pay, millions'], vline: 100 }, [
         ['Fixed salary', () => 2, 'Fixed', 'Whatever happens: 2. The share price does not matter.'],
         ['Salary and shares', p => 1 + p / 50, 'Shares', 'A sloping line in both directions. The boss gains and loses with the owners.'],
         ['Salary and options', p => 1 + Math.max(0, p - 100) / 10, 'Options', 'Flat on the left, steep on the right. A fall to 90 or to 40 is all the same. This invites risk.']]) }
@@ -171,6 +207,11 @@ Independent directors are independent :: After fifteen years, a good salary and 
     working: {
       before: R`- Why profit and cash differ: [the cash flow statement](@fsa:cashflow).`,
       ask: R`A manufacturer of garden furniture pays its suppliers after **30 days**. The furniture stands in the warehouse for **45 days**. Customers pay after **40 days**. Costs amount to **100,000 a day**. The business is profitable. **How much money must the owner put in just so that everything keeps running, and what happens if sales double?**`,
+      like: R`**The bakery that lends out its bread baskets.** Each loaf leaves in a basket. The basket stands for 45 days in the warehouse, then for 40 days at the customer's, and only then does it come back. For the first 30 days you use a basket borrowed from the supplier. So for **55 days your own basket is on the way**, and you need 55 baskets if you bake one loaf a day. If you bake two, you need 110. *Before* you have earned anything more.
+
+> Growth does not need good ideas first. It needs baskets.
+
+<viz coBask>`,
       steps: R`### Step 1. The round trip of a coin
 %% Cash conversion cycle
 45 || Days in the warehouse.
@@ -216,6 +257,17 @@ Too little endangers existence, too much earns nothing. Think in three layers:
 
 ### Step 7. Where long money belongs
 The 5.5 million are *permanently* needed. So finance them with long-term money. If you do it with a loan that must be renewed every three months, everything is fine until one day it is not renewed.`,
+      map: R`| With the baskets | Working capital | Our number |
+|---|---|---|
+| Baskets on the shelf | days of inventory | 45 |
+| Baskets at the customer's | days until payment | 40 |
+| Baskets borrowed from the supplier | days payable | 30 |
+| Own baskets on the way | cash conversion cycle | 55 days, 5.5 million |
+| Twice as much bread | overtrading | 11 million |
+
+**The 2% that cost 27%.** "Two per cent discount if you pay 30 days earlier." This sounds like little. But you pay 2 for *thirty days* of credit, and a year has twelve of these. It is like a taxi whose meter says "only 2", but per kilometre.
+
+> Where the picture stops being true: baskets come back. Some customers do not pay at all, and this only becomes visible after 90 days.`,
       check: R`?? A company extends its payment period to suppliers from 30 to 60 days. What happens to its cycle?
 + Shorter by 30 days, money becomes free once
 - Longer by 30 days
@@ -246,7 +298,9 @@ Trade credit is free :: With a discount on offer it is often the most expensive 
 3. Growth ties up more money before the profit arrives, and this can ruin healthy firms.
 4. Not taking a discount is usually a very expensive loan.
 5. Permanent needs require long-term money, exceptional ones an agreed credit line.`,
-      viz: { coCycle: root => W(root, 'The journey of the money', 'Days since the goods arrived', [
+      viz: { coBask: root => Z.bars(root, { title: 'How many days is your money on the way?', note: 'Costs 100,000 a day.', signed: true, max: 110, sliders: [['w', 'In the warehouse', 0, 90, 1, 45, v => f(0)(v) + ' days'], ['c', 'Customers pay after', 0, 90, 1, 40, v => f(0)(v) + ' days'], ['s', 'Suppliers wait', 0, 90, 1, 30, v => f(0)(v) + ' days'], ['g', 'Sales', 50, 250, 10, 100, v => f(0)(v) + '%']],
+        rows: v => [['Warehouse and customers', v.w + v.c, f(0)(v.w + v.c) + ' days', C.hot], ['Borrowed from suppliers', -v.s, '−' + f(0)(v.s) + ' days', C.ok], ['Your own money', v.w + v.c - v.s, sg(0)(v.w + v.c - v.s) + ' days', C.water]],
+        out: v => { const m = (v.w + v.c - v.s) * v.g / 1000; return `<span>${m >= 0 ? `Tied up: <b>${f(1)(m)} million</b>.` : `Your suppliers lend you <b>${f(1)(-m)} million</b>, without interest. This is how a supermarket lives.`} ${v.g > 150 && m > 5 ? 'Who gives you this money <i>before</i> the first additional profit?' : ''}</span>`; } }), coCycle: root => W(root, 'The journey of the money', 'Days since the goods arrived', [
         ['Day 0', 'Wood and screws arrive. Nothing has been paid yet.', 'Goods arrive', 'day 0', 0],
         ['Day 30', 'The supplier wants money. From now on the owner’s own money is on the way.', 'Supplier is paid', 'day 30', 35],
         ['Day 45', 'The furniture is sold, on credit.', 'Sold', 'day 45', 53],
@@ -255,6 +309,11 @@ Trade credit is free :: With a discount on offer it is often the most expensive 
     capex: {
       before: R`- Present value: [the time value of money](@quant:tvm).`,
       ask: R`A machine costs **100** and brings **30, 35, 40 and 30** in the next four years. Your money could earn **9%** elsewhere. **Buy?** Then a colleague offers something else: "Give me **10** and you get **15** back in a year. **50% return!** Your machine only has 13%." You can do only one of the two. **Which?**`,
+      like: R`**The free lunch in ten years.** Somebody offers you 109 pieces of cake for your 100. But the pieces do not come today: they come in one, two, three and four years. A piece in four years is dry. So first you *shrink* each one to what it is worth to you today. Then you count. If the shrunken pieces still make more than you give, take the offer.
+
+And if somebody shouts "50% return!", ask: **50% of what?** One can get fifty per cent more of a crumb.
+
+<viz coCake>`,
       steps: R`### Step 1. Do not simply add up
 $30+35+40+30=135$, so 35 of profit? No: 30 in four years are not 30 today.
 %% Net present value
@@ -301,6 +360,17 @@ The right to wait, to expand, to give up is a **real option**. An NPV just above
 
 ### Step 6. Where does a positive NPV come from?
 In a competitive world every obvious opportunity has been taken. If a calculation shows an NPV of twice the investment, first look for the error, then for the reason: *what can we do that others cannot?*`,
+      map: R`| With the cake | Investment decision | Our number |
+|---|---|---|
+| Fresh pieces in the future | cash flows | 30, 35, 40, 30 |
+| Shrunk to today | present values | 27.5, 29.5, 30.9, 21.3 |
+| What is left over | NPV | +9.1 |
+| At what dryness is it no longer worth it? | IRR | 13.0% |
+| Half as much again of a crumb | 50% on 10 | NPV only 3.8 |
+
+**The cinema ticket in your pocket.** You have already paid 12, and the film is bad. The 12 are gone whether you stay or leave (*sunk cost*). But the evening is not gone: what else could you do with it (*opportunity cost*)? The first one does not count, the second one does, although only the first one has a receipt.
+
+> Where the picture stops being true: the baker tells you the size of the pieces. With a project you estimate them yourself, and usually those who want the project do the estimating.`,
       check: R`?? A project pays −100, +230, −132. What strikes you about the IRR?
 + There are two: 10% and 20%.
 - It is 15%.
@@ -332,7 +402,9 @@ We must continue because we have already invested so much :: That is precisely t
 3. When one has to choose, the net present value decides, not the percentage.
 4. Only amounts that change because of the decision count.
 5. The right to wait or to stop is valuable, and every large net present value needs a reason.`,
-      viz: { coNpv: root => G(root, 'Two projects', 'Net present value for different required returns', { x: [0, 55, 'Required return, %'], y: [-12, 36, 'Net present value'], vline: 9 }, [
+      viz: { coCake: root => (() => { const P = r => [30, 35, 40, 30].map((x, i) => x / (1 + r / 100) ** (i + 1)); Z.bars(root, { title: 'Machine against crumb', note: 'The machine costs 100 and brings 30, 35, 40, 30. The colleague wants 10 and gives back 15.', signed: true, max: 60, sliders: [['r', 'What your money earns elsewhere', 0, 60, .5, 9, v => f(1)(v) + '%']], buttons: [['IRR of the machine', (s, show, go) => go({ r: 13 })], ['IRR of the colleague', (s, show, go) => go({ r: 50 })]],
+        rows: v => { const a = P(v.r).reduce((x, y) => x + y, 0) - 100, b = 15 / (1 + v.r / 100) - 10; return [['Machine: richer today by', a, sg(1)(a), a < 0 ? C.bad : C.ok], ['Colleague: richer today by', b, sg(1)(b), b < 0 ? C.bad : C.water]]; },
+        out: v => `<span>The pieces today: ${P(v.r).map(x => f(1)(x)).join(' + ')} = <b>${f(1)(P(v.r).reduce((x, y) => x + y, 0))}</b>. ${Math.abs(v.r - 13) < .4 ? 'Here the machine brings exactly nothing: this rate is its IRR.' : ''}</span>` }); })(), coNpv: root => G(root, 'Two projects', 'Net present value for different required returns', { x: [0, 55, 'Required return, %'], y: [-12, 36, 'Net present value'], vline: 9 }, [
         ['Machine', r => { const q = 1 + r / 100; return -100 + 30 / q + 35 / q ** 2 + 40 / q ** 3 + 30 / q ** 4; }, 'The machine', 'At 9% it is worth 9.1. The curve crosses zero at 13%.'],
         ['Colleague', r => -10 + 15 / (1 + r / 100), 'The small one', 'It crosses zero only at 50%. But at 9% it lies below the machine. The curves cross at about 11%: whoever demands more than that takes the small one.']]) }
     },
@@ -340,6 +412,11 @@ We must continue because we have already invested so much :: That is precisely t
       before: R`- What lenders and shareholders receive: [legal forms](@corp:forms).
 - Perpetuity: 90 a year for ever at 9% are worth 1,000. See [the time value of money](@quant:tvm).`,
       ask: R`A company without debt earns **90 a year** and is worth **1,000**. Owners demand 9%. A consultant says: "Loans cost only **5%**. Replace half of your equity with debt, and your cost of capital falls to 7%!" **Why is this wrong? And why is it partly right after all?**`,
+      like: R`**A pizza and an espresso.** *First*: a pizza does not get larger by being cut into eight slices instead of four. The machines earn 90, no matter who has lent the money. That is the whole theorem by Modigliani and Miller.
+
+*Second*: why does the owner's return nevertheless climb from 9 to 13%? Imagine coffee. If you boil away the water, the same coffee is in a smaller cup: **stronger, not more**. Lenders take the calm water out, and what is left in the owner's cup is concentrated risk. Of course they demand more for it.
+
+<viz coEsp>`,
       steps: R`### Step 1. The machines notice nothing
 They earn 90, whoever financed them. Now 500 of debt at 5%.
 %% What is left for the owners
@@ -387,6 +464,17 @@ Managers know more than investors. If they issue *new shares*, investors think: 
 
 ### Step 6. Fourth: discipline
 Interest *must* be paid. It leaves no room for prestige projects. But too much debt tempts to gamble: whoever is almost bankrupt has nothing left to lose.`,
+      map: R`| In the pizzeria | Capital structure | Our number |
+|---|---|---|
+| Size of the pizza | value of the machines | 1,000 |
+| Number of slices | debt and equity | does not matter |
+| Espresso instead of coffee | owner's return with debt | 13% instead of 9% |
+| The tax office eats a slice too | tax shield | $25\%\cdot500=125$ |
+| Hot cup in a trembling hand | cost of distress | why not 100% debt |
+
+**Where is the best place?** Tax pulls towards more debt, the trembling hand towards less. In between lies a wide, flat valley. Whoever has regular guests (electricity supplier) may drink strong coffee, whoever has wild days (biotech) should drink water.
+
+> Where the picture stops being true: the pizza stays the same only if the cook works equally hard in either case. With a lot of debt he sometimes works better, and sometimes he already looks for another job.`,
       check: R`?? In a world without taxes and friction a company borrows to buy back shares. The required return on equity …
 + rises
 - falls
@@ -417,7 +505,9 @@ The best debt ratio can be calculated :: There is a range. Outside it things get
 3. Because interest is deductible, debt has a tax advantage of about tax rate times debt.
 4. The costs of distress limit it, and stable companies with assets can bear more debt.
 5. Financing also sends messages and creates discipline or temptation.`,
-      viz: { coTrade: root => { const ch = d => 60 * Math.max(0, d - .3) ** 2 * 6.5; G(root, 'How much debt?', 'Schematic: value of the company, 750 without debt', { x: [0, 1, 'Debt as a share of value'], y: [600, 1000, 'Value'], zero: false }, [
+      viz: { coEsp: root => (() => { const E = (v, e) => 100 * (e - .05 * v.d) / (1000 - v.d); Z.bars(root, { title: 'The same coffee, a smaller cup', note: 'Machines worth 1,000 earn 90 in a normal year. Debt costs 5%. No tax.', signed: true, max: 38, sliders: [['d', 'Debt', 0, 800, 50, 0, f(0)]],
+        rows: v => [['Good year (140)', E(v, 140), f(0)(E(v, 140)) + '%', C.ok], ['Normal year (90)', E(v, 90), f(0)(E(v, 90)) + '%', C.water], ['Bad year (40)', E(v, 40), f(0)(E(v, 40)) + '%', E(v, 40) < 0 ? C.bad : C.hot]],
+        out: v => { const w = v.d / 1000; return `<span>Average cost: ${f(2)(1 - w)} · ${f(0)(E(v, 90))}% + ${f(2)(w)} · 5% = <b>9%</b>, whatever you set.</span>`; } }); })(), coTrade: root => { const ch = d => 60 * Math.max(0, d - .3) ** 2 * 6.5; G(root, 'How much debt?', 'Schematic: value of the company, 750 without debt', { x: [0, 1, 'Debt as a share of value'], y: [600, 1000, 'Value'], zero: false }, [
         ['Without friction', () => 750, 'Modigliani and Miller', 'A horizontal line. It does not matter.'],
         ['With tax', d => 750 / (1 - .25 * d), 'Only tax', 'The more debt, the better. According to this, everyone would have 100% debt.'],
         ['And with costs of distress', d => 750 / (1 - .25 * d) - ch(d) * 1.4, 'Reality', 'The curve reaches its highest point somewhere in the middle and then falls. Near the top it is flat: 35 or 50% hardly matters.']]); } }
@@ -426,6 +516,11 @@ The best debt ratio can be calculated :: There is a range. Outside it things get
       before: R`- Beta and required return: [CAPM](@port:capm).
 - Why debt raises the risk of owners: [capital structure](@corp:structure).`,
       ask: R`A **private** company wants to build a new factory and needs a discount rate. It has no share price and so no beta. A listed competitor has a **beta of 1.3** and debt of **0.5** per unit of equity. Our company has **1.0** of debt per unit of equity. Interest 6%, tax 25%, riskless rate 3%, equity premium 5%. **What does its capital cost?**`,
+      like: R`**What does the parking space in your own courtyard cost?** "Nothing, it is mine." But the neighbour would pay you 50 a month for it. So your own car costs you 50 each month, only that nobody sends a bill. Equity is this parking space. Its price is not on an invoice, but **in what you turn down**.
+
+And how do you find out the price if nobody has ever asked? You look at what a *similar* parking space costs and convert: theirs has a roof (little debt), yours has none.
+
+<viz coPark>`,
       steps: R`### Step 1. An invisible cost
 If you put 100,000 into a friend's café, no bill arrives. And yet it costs something: elsewhere you could have earned 8%. **The cost of capital is the return on the best alternative with the same risk.** It is never paid, only forgone. That is why it is so often forgotten.
 
@@ -466,6 +561,17 @@ The company has supermarkets (calm) and an online laboratory (wild). It calculat
 
 ### Step 7. How precise is that?
 ±1 to 2 points. The equity premium alone is estimated at 3 to 7%. So never decide with 7.89%. Calculate with 7 and with 9. If the answer changes, it is not a clear case.`,
+      map: R`| In the courtyard | Cost of capital | Our number |
+|---|---|---|
+| What the neighbour would pay you | return on the best alternative | 11.3% |
+| A similar parking space | pure-play company | beta 1.3 |
+| Take off their roof | unlevered beta | 0.945 |
+| Put on yours | relevered beta | 1.65 |
+| Average of the whole courtyard | WACC | 7.9% |
+
+**One pair of shoes for the whole family.** Whoever uses the average rate for every project gives the same shoe size to father and daughter. For the calm project it is too large (good things are rejected), for the wild one too small (bad things are accepted).
+
+> Where the picture stops being true: for parking spaces there is a price list. For equity there are three estimates that differ by two points, and one has to live with it.`,
       check: R`?? The old bond of a company has a coupon of 3% and now yields 6.5%. Cost of debt before tax?
 - 3%
 - 4.75%
@@ -496,13 +602,20 @@ More decimals make the rate more credible :: 7.89% with an uncertainty of ±1.5 
 3. The beta of a company without a share price is borrowed from similar companies and adjusted for debt.
 4. The WACC weights both at market values and applies only to projects of average risk.
 5. The result is accurate to one or two points, so test decisions with several rates.`,
-      viz: { coWacc: root => G(root, 'One rate for all?', 'What the market demands for projects of different risk', { x: [0, 2, 'Beta of the project'], y: [0, 16, 'Required return, %'], vline: .945 }, [
+      viz: { coPark: root => (() => { const B = v => { const a = v.b / (1 + .75 * v.n), e = a * (1 + .75 * v.o), re = 3 + 5 * e, w = v.o / (1 + v.o); return [a, e, re, (1 - w) * re + w * 4.5]; }; Z.bars(root, { title: 'A beta borrowed from the neighbour', note: 'Riskless rate 3%, equity premium 5%, debt 6% before and 4.5% after tax (25%).', max: 2.6, sliders: [['b', 'Neighbour’s beta', .5, 2, .05, 1.3, f(2)], ['n', 'Neighbour’s debt per unit of equity', 0, 2, .1, .5, f(1)], ['o', 'Our debt per unit of equity', 0, 2, .1, 1, f(1)]],
+        rows: v => { const r = B(v); return [['Neighbour, as observed', v.b, f(2)(v.b), C.soft], ['Business alone, debts removed', r[0], f(2)(r[0]), C.water], ['With our debts', r[1], f(2)(r[1]), C.hot]]; },
+        out: v => { const r = B(v); return `<span>Equity costs <b>${f(1)(r[2])}%</b>, on average the capital costs <b>${f(1)(r[3])}%</b>.</span>`; } }); })(), coWacc: root => G(root, 'One rate for all?', 'What the market demands for projects of different risk', { x: [0, 2, 'Beta of the project'], y: [0, 16, 'Required return, %'], vline: .945 }, [
         ['Right rate', b => 3 + 5 * b, 'What should be demanded', 'The more risk, the more return.'],
         ['One rate for all: 7.9%', () => 7.9, 'What the company does', 'To the left of the crossing it rejects good calm projects. To the right it accepts bad risky ones. So it drifts to the right without noticing.']]) }
     },
     payout: {
       before: R`- Value of a share and ex-dividend day: [how shares are issued and returned](@equity:issuance).`,
       ask: R`A company with **100 shares at 10** has **100 in cash** that it does not need. It earns **80 a year**. Three proposals: **a dividend of 1 per share**, **buying back 10 shares**, or **keeping the money**. An analyst: "The buyback is best: earnings per share rise from 0.80 to 0.89!" **Is the analyst right?**`,
+      like: R`**From the left pocket into the right.** In your left pocket (the company) there are 10. If it pays you 1, you have 9 on the left and 1 on the right. You are not richer by this. If you *do not want* the money, you put it back. If the company pays nothing and you need some, take a tenth out yourself.
+
+It only becomes interesting if the company buys *its own shares* at the wrong price. Then somebody really wins, and somebody else pays for it:
+
+<viz coPocket>`,
       steps: R`### Step 1. Follow one shareholder with one share
 %% Three ways to the same place
 \text{dividend}:\; 1+\frac{1{,}000-100}{100}=1+9=10 || 1 in cash, and a share worth 9.
@@ -540,6 +653,16 @@ In an old industry with few ideas 100 in the bank tempt one to buy a competitor.
 \frac{\text{dividend}}{\text{profit}}=\frac{60}{80}=75\% || **Payout ratio**.
 \frac{\text{free cash flow}}{\text{dividend + buyback}}=\frac{70}{100}=0.7 || Below 1: the rest is borrowed or comes from the reserve. This cannot last.
 %%`,
+      map: R`| Pockets | Payout | Our number |
+|---|---|---|
+| Left pocket | share | 10, afterwards 9 |
+| Right pocket | dividend | 1 |
+| Taking it out yourself | homemade dividend | selling a tenth |
+| Larger slice of a smaller cake | earnings per share after a buyback | 0.80 → 0.89 |
+
+**The ring.** Anybody can say "I love you". Whoever buys an expensive ring shows it, because the ring hurts if it is not true. A higher dividend is such a ring: whoever cannot keep it up is embarrassed two years later. That is why the market believes the ring more than the letter.
+
+> Where the picture stops being true: at the door between the pockets stands the tax office. A dividend goes past it at once, a price gain only when you sell.`,
       check: R`?? A share yields 9% in dividends, similar ones 3%. What do you suspect?
 - A generous company
 + The price has fallen because the market expects a cut
@@ -569,13 +692,20 @@ A company that pays nothing is stingy :: It may simply have better ideas for the
 3. Buying back creates value for those who stay only if the shares are too cheap.
 4. A higher dividend is a credible message, because it must be repeated each year.
 5. In mature companies a high payout prevents waste, in good growing ones it would be a pity.`,
-      viz: { coBuy: root => G(root, 'Who wins from a buyback?', 'The company spends 100; true value of a share 10', { x: [6, 16, 'Price at which the company buys'], y: [9, 11.2, 'True value per share afterwards'], zero: false, vline: 10 }, [
+      viz: { coPocket: root => (() => { const V = v => 900 / (100 - 100 / v.p); Z.bars(root, { title: 'Buying back at the right and at the wrong price', note: '100 shares, truly worth 10 each. 100 of cash are used.', max: 14, sliders: [['p', 'Price paid per share', 6, 16, .25, 10, f(2)]],
+        rows: v => [['Those who sell get', v.p, f(2)(v.p), C.hot], ['Those who stay then have', V(v), f(2)(V(v)), C.water], ['True value before', 10, '10.00', C.soft]],
+        out: v => `<span>Shares bought: ${f(1)(100 / v.p)}. Earnings per share: 0.80 → <b>${f(2)(80 / (100 - 100 / v.p))}</b>, in every case more. ${Math.abs(v.p - 10) < .13 ? 'And yet nobody has gained.' : v.p < 10 ? 'Those who stay have gained at the expense of the sellers.' : 'Those who stay have paid too much.'}</span>` }); })(), coBuy: root => G(root, 'Who wins from a buyback?', 'The company spends 100; true value of a share 10', { x: [6, 16, 'Price at which the company buys'], y: [9, 11.2, 'True value per share afterwards'], zero: false, vline: 10 }, [
         ['Without buyback', () => 10, 'The yardstick', 'The true value per share is 10.'],
         ['After the buyback', p => 900 / (100 - 100 / p), 'Those who stay', 'To the left of 10 they win, to the right they lose. Exactly this amount is lost or gained by those who sell.']]) }
     },
     esg: {
       before: R`- Free cash flow and its discount rate: [free cash flow valuation](@equity:fcf).`,
       ask: R`A cement works earns **40 a year** and is valued at **500**, that is 40 divided by 8%. It emits **0.5 million tonnes** of CO₂ a year. A tonne costs it **20**, and this is contained in the 40. In five years the price could be **80**. **What is the works worth then? And is this a moral or a financial question?**`,
+      like: R`**The house on the cliff.** It is beautiful, it is well built, and the rent comes in on time. In the papers there is nothing unusual. Only the sea takes away one metre a year, and there are five left. Is it immoral to talk about it? Is it "political"? It is above all *a question of the price*.
+
+> Material is whatever will one day be in the figures and is not yet there.
+
+<viz coCliff>`,
       steps: R`### Step 1. Turn it into numbers
 %% A higher price for CO₂
 0.5\cdot(80-20)=30 || Additional costs a year, in millions, if nothing can be passed on.
@@ -623,6 +753,16 @@ Into sales, costs, investment, lifetime of assets, or into the discount rate? Be
 
 ### Step 7. Does it bring higher returns?
 Studies contradict one another, partly because everyone measures something different. Ratings from different agencies agree much less with each other than credit ratings do. In theory: if many people avoid something, it becomes cheaper and brings *more* afterwards. Whoever excludes should do so because they do not want to own it, not because of a promise of returns.`,
+      map: R`| On the cliff | ESG analysis | Our number |
+|---|---|---|
+| The rent is still coming in | profit today | 40 |
+| Metres until the edge | years until the rule | 5 |
+| What the house is worth if you know | value in the scenario | 245 |
+| Perhaps a sea wall will be built | costs are passed on | 398 |
+
+**Three people in front of the house.** The *buyer* asks: "How long will it stand?" (material). The *neighbour* asks: "Does your terrace damage the cliff?" (impact). The *third* says: "I would not live there, even as a gift" (preference). They argue for hours, because each believes that they are talking about the same thing.
+
+> Where the picture stops being true: one can measure the sea. How high a CO₂ price will be is decided by governments that change.`,
       check: R`?? A food company uses a lot of water in a region with falling groundwater. For a financial analyst this is …
 - a purely ethical question
 + a possible interruption of production, thus part of the valuation
@@ -652,7 +792,9 @@ A high score is protection :: Companies with excellent ratings have caused scand
 3. Separate financial materiality, impact on the world, and personal preference.
 4. For each industry only a few questions are really decisive.
 5. Physical and transition risks are connected, and assets can lose their use before they stop working.`,
-      viz: { coEsg: root => G(root, 'What is the cement works worth?', 'Value for different CO₂ prices from year six on', { x: [20, 120, 'Price per tonne of CO₂'], y: [0, 550, 'Value'], vline: 80 }, [
+      viz: { coCliff: root => (() => { const V = v => 159.7 + (40 - .5 * (v.p - 20) * (1 - v.s / 100)) / .08 / 1.08 ** 5; Z.bars(root, { title: 'What is the cement works worth?', note: 'Today it earns 40 and is valued at 500. The new CO₂ price applies from year six.', max: 520, sliders: [['p', 'Price of a tonne in five years', 0, 120, 5, 80, f(0)], ['s', 'Passed on to customers', 0, 100, 5, 0, v => f(0)(v) + '%']],
+        rows: v => [['Valued at today', 500, '500', C.soft], ['Worth in this future', Math.max(0, V(v)), f(0)(Math.max(0, V(v))), C.hot]],
+        out: v => `<span>Earnings from year six: <b>${f(0)(40 - .5 * (v.p - 20) * (1 - v.s / 100))}</b> instead of 40. ${v.s > 50 ? 'Much depends on whether the competitors have to pay as well.' : ''}</span>` }); })(), coEsg: root => G(root, 'What is the cement works worth?', 'Value for different CO₂ prices from year six on', { x: [20, 120, 'Price per tonne of CO₂'], y: [0, 550, 'Value'], vline: 80 }, [
         ['Nothing passed on', c => 159.7 + Math.max(0, 40 - .5 * (c - 20)) / .08 * .68058, 'Hard competition', 'From a price of 100 the works earns nothing any more. What remains are the first five years.'],
         ['60% passed on', c => 159.7 + Math.max(0, 40 - .2 * (c - 20)) / .08 * .68058, 'If all have to pay', 'Customers bear more than half. The value falls much more slowly.'],
         ['100% passed on', () => 500, 'Full pricing power', 'Only the customers pay. Pricing power is thus the most important climate question for this company.']]) }
@@ -660,6 +802,11 @@ A high score is protection :: Companies with excellent ratings have caused scand
     restructuring: {
       before: R`- Net present value: [investment decisions](@corp:capex).`,
       ask: R`**A** is worth **500**, **B** **200**. Together, says the board of A, they would save so much that there would be **60** more. A offers **260 in cash** for B. On the television: "A great day for both!" **How great is the day for A?** Exactly: **zero**.`,
+      like: R`**Two neighbours take down their fence.** Each has a lawnmower, a ladder, a garden house. Together they need one of each: this saves 60. "Then sell me your garden," says A, "I will pay you 260 for what is worth 200." B is happy at once. And A? He has **already paid the entire 60** before he has sold the first lawnmower. All the work is his, and the saving belongs to B.
+
+Set how much is really saved and how much is paid above the value:
+
+<viz coFence>`,
       steps: R`### Step 1. Where do the 60 come from?
 Ask for department, amount and year. *Costs*: one head office instead of two, larger purchases. Credible. *Sales*: "we sell our products to their customers." Achieved in fewer than half of all cases. If nobody can say who saves what and when, there are no synergies, only hopes.
 
@@ -702,6 +849,17 @@ Growth, repayment and leverage. If the profits fall instead, the same leverage w
 
 ### Step 7. Dividing can create value too
 A group consists of a calm division and a wild one. Investors do not understand it, the calm one subsidises the wild one, and the boss pays attention to neither. Separate them (**spin-off**), and both get their own management and their own price. Often the parts are worth more than the whole.`,
+      map: R`| At the fence | Takeover | Our number |
+|---|---|---|
+| One lawnmower instead of two | synergies | 60 |
+| Paid more than the garden is worth | premium | 60 |
+| B's joy, today | gain of the sellers | certain |
+| A's joy, later perhaps | gain of the buyers | 760 − 260 − 500 = 0 |
+| "We share garden and risk" | payment in shares | 260 or 239 |
+
+**The auction of the jar.** A jar full of coins is auctioned. Everybody estimates how much is in it. On average they estimate correctly. But who wins? *The one who has overestimated most.* Whoever wins an auction should be frightened first.
+
+> Where the picture stops being true: lawnmowers do not have a corporate culture. People who used to be competitors do.`,
       check: R`?? Synergies 80 (present value), premium 100, both in cash. Value for the buyer?
 - +80
 + −20
@@ -733,7 +891,9 @@ The work ends with the signature :: It begins there. Most synergies are lost dur
 3. Payment in shares divides the risk between buyer and seller.
 4. Higher earnings per share after a deal are no proof of value.
 5. Leverage multiplies the result of a buyout in both directions, and separating parts can create value too.`,
-      viz: { coDeal: root => W(root, 'Who gets the 60?', 'For different prices of B', [
+      viz: { coFence: root => Z.bars(root, { title: 'Who gets the savings?', note: 'A is worth 500, B 200.', signed: true, max: 130, sliders: [['s', 'Savings that really come', 0, 120, 5, 60, f(0)], ['p', 'Premium above the value of B', 0, 120, 5, 60, f(0)]],
+        rows: v => [['Together', v.s, sg(0)(v.s), C.soft], ['Owners of B, for certain', v.p, sg(0)(v.p), C.ok], ['Owners of A, perhaps', v.s - v.p, sg(0)(v.s - v.p), v.s < v.p ? C.bad : C.water]],
+        out: v => `<span>${v.s === v.p ? 'A has worked for a year for nothing.' : v.s < v.p ? 'A has paid for savings that do not exist.' : 'A keeps something. This happens if one can also say no.'}</span>` }), coDeal: root => W(root, 'Who gets the 60?', 'For different prices of B', [
         ['Price 200', 'Nobody sells at this price.', 'Price 200: gain of A / of B', '60 / 0', 0],
         ['Price 230', 'A fair division.', 'Price 230: gain of A / of B', '30 / 30', 50],
         ['Price 260', 'The offer. The usual premium of 30%.', 'Price 260: gain of A / of B', '0 / 60', 100],

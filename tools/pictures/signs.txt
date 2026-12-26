@@ -461,3 +461,8 @@ corr-meanrev: a=amr
 macro-dcf: l=lreal ρ=rhop
 @divD = Divisor D | The number by which the total is divided. It is changed when shares are split or exchanged, so that the index does not jump.
 price-index: D=divD
+@prS = Private saving S | What households and firms put aside: income after tax minus what they spend on consumption.
+@prI = Investment I | What firms and households spend on new machines, buildings and stocks at home.
+@taxT = Taxes T | What the state takes in.
+@govG = Government spending G | What the state spends on goods and services.
+twin-deficits: S=prS I=prI T=taxT G=govG
