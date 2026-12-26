@@ -2,11 +2,17 @@
 (() => {
   const R = String.raw, E = Math.exp, sq = Math.sqrt, W = (...a) => KT.tools.walk(...a), G = (...a) => KT.tools.curves(...a);
   const N = (x, m, s) => E(-(((x - m) / s) ** 2) / 2) / s / sq(2 * Math.PI);
+  const Z = KT.scenes, C = Z.C, f = Z.f, sg = Z.sg; // mozgatható hasonlatok (js/scenes.js)
   KT.lessons('port', {
     mpt: {
       before: R`- What correlation is and why mixing reduces risk: [several random variables](@quant:multi).
 - **Volatility**: standard deviation of the yearly return.`,
       ask: R`Two funds: **A** with an expected return of **10%** and a volatility of **20%**, **B** with **6%** and **12%**. Their correlation is **0.2**. A savings account brings **3%** without risk. **What is the best mixture for a cautious person, and what for a bold one?** The surprise: for the risky part the answer is the same.`,
+      like: R`**Ice cream and umbrellas.** On the beach promenade there are two shops. One sells ice cream: splendid in the sun, dead in the rain. The other sells umbrellas. Each of them has wild years. If you own *half of both*, your income is surprisingly calm: when one shop is empty, the other is full. You have not invented anything and have not earned less on average. You have only put together two things that **are not moody at the same time**.
+
+And the second half of the idea: once the best mixture of shops has been found, a cautious person buys little of it and a bold one buys a lot. Nobody needs a *different* mixture. Try it: mix the two funds, then look at the slope from the savings account.
+
+<viz poShops>`,
       steps: R`### Step 1. Try all mixtures
 The return of a mixture is the simple average. Its risk is not.
 %% Half and half
@@ -51,6 +57,17 @@ Ask yourself: which safe return would be just as good for you as the risky one? 
 
 ### Step 5. The catch
 For 100 shares one needs 100 returns, 100 volatilities and 4,950 correlations. Nobody knows them. If the expected return of A were 8 instead of 10, the best mixture would contain 38% instead of 50% of A. The *idea* is robust (mix things that move differently), the *exact weights* are not. More on this in [optimisation in practice](@port:optim).`,
+      map: R`| On the promenade | Portfolio theory | Our number |
+|---|---|---|
+| Income of both shops together | expected return, a plain average | 8.0% |
+| Moods that do not coincide | correlation | 0.2 |
+| How much calmer it gets | volatility 12.6 instead of 16 | 3.4 points |
+| Path up the hill from your door | line from the account, its steepness | 0.395 |
+| How far you walk along it | your aversion $A$ | cautious 50%, bold 158% |
+
+**Whisky and water.** The best mixture is a good whisky. A cautious person drinks it with a lot of water (savings account), a bold one neat, a very bold one orders a second glass on credit. Nobody is served a *different, stronger whisky*.
+
+> Where the picture stops being true: the shops know from experience when it rains. The correlation of two funds you only know from the past, and in a crisis it suddenly sells ice cream in both shops.`,
       check: R`?? A new fund has a low return (5%), a high volatility (25%) and a correlation of −0.3 with your portfolio. Interesting?
 - No, it is worse in every respect.
 + Possibly, since it lowers total risk.
@@ -86,7 +103,9 @@ Diversification always protects :: It removes what is peculiar to a single compa
 U | Utility U | The safe return that this person considers just as good.
 \sigma | Volatility σ | As a decimal number: 0.126 for 12.6%.
 E(R) | Expected return | As a decimal number: 0.08 for 8%.`,
-      viz: { poFront: root => { const r = s => { let lo = .2143, hi = 1.4; for (let i = 0; i < 40; i++) { const w = (lo + hi) / 2, v = sq(400 * w * w + 144 * (1 - w) ** 2 + 96 * w * (1 - w)); v < s ? lo = w : hi = w; } return 6 + 4 * lo; }; G(root, 'The two funds and the account', 'Each point is a possible portfolio', { x: [0, 24, 'Volatility, %'], y: [2, 12, 'Expected return, %'], zero: false, vline: 12.65 }, [
+      viz: { poShops: root => (() => { const R = v => { const w = v.w / 100, m = 10 * w + 6 * (1 - w), s = Math.sqrt(400 * w * w + 144 * (1 - w) ** 2 + 480 * v.r * w * (1 - w)); return [m, s, 20 * w + 12 * (1 - w)]; }; Z.bars(root, { title: 'The two shops, mixed', note: 'Fund A: 10% with a volatility of 20%. Fund B: 6% with 12%. Savings account 3%.', max: 20, sliders: [['w', 'Share of fund A', 0, 100, 1, 0, v => f(0)(v) + '%'], ['r', 'Correlation', -1, 1, .1, .2, f(1)]], buttons: [['Calmest mixture', (s, show, go) => { const r = s.r.value, w = (144 - 240 * r) / (544 - 480 * r); go({ w: 100 * Math.min(1, Math.max(0, w)) }); }]],
+        rows: v => { const r = R(v); return [['Average of the two volatilities', r[2], f(1)(r[2]) + '%', C.soft], ['Real volatility of the mixture', r[1], f(1)(r[1]) + '%', C.bad], ['Expected return', r[0], f(1)(r[0]) + '%', C.ok]]; },
+        out: v => { const r = R(v); return `<span>Disappeared by mixing: <b>${f(1)(r[2] - r[1])}</b> points of risk. Steepness from the account: <b>${r[1] < .05 ? 'without risk' : f(3)((r[0] - 3) / r[1])}</b>.</span>`; } }); })(), poFront: root => { const r = s => { let lo = .2143, hi = 1.4; for (let i = 0; i < 40; i++) { const w = (lo + hi) / 2, v = sq(400 * w * w + 144 * (1 - w) ** 2 + 96 * w * (1 - w)); v < s ? lo = w : hi = w; } return 6 + 4 * lo; }; G(root, 'The two funds and the account', 'Each point is a possible portfolio', { x: [0, 24, 'Volatility, %'], y: [2, 12, 'Expected return, %'], zero: false, vline: 12.65 }, [
         ['Mixtures of A and B', s => s < 11.115 ? NaN : r(s), 'Only the two funds', 'The curve starts at the calmest mixture (11.1; 6.9) and ends beyond A. Below it one gets less return for the same risk.'],
         ['Account + B', s => 3 + .25 * s, 'Account and fund B', 'A straight line, but a flat one.'],
         ['Account + A', s => 3 + .35 * s, 'Account and fund A', 'Steeper.'],
@@ -98,6 +117,11 @@ E(R) | Expected return | As a decimal number: 0.08 for 8%.`,
       ask: R`A **gold mine** has a volatility of **40%** and a correlation of **0.1** with the stock market. An **airline** has a volatility of **35%** and a correlation of **0.8**. The market fluctuates by 18%, brings **5% more** than the account, and the account pays 3%. **Which of the two must promise its shareholders a higher return?**
 
 Most people say: the gold mine, for it fluctuates more. The answer is the airline, and by a wide margin.`,
+      like: R`**Who is a good musician?** Anybody who plays loudly alone in a room is only loud. In an orchestra something else counts: *does he play with the others or against them?* The gold mine is a loud soloist with a tune of its own. In an orchestra of 2,000 you hardly hear it. The airline always plays exactly when all the others get loud, and makes every loud passage louder.
+
+The conductor pays for what each one does **to the sound of the whole**. Whoever makes loud passages even louder must be good value, otherwise nobody hires them.
+
+<viz poOrch>`,
       steps: R`### Step 1. If everyone does what is sensible
 Everybody holds the same risky mixture. All existing shares are held by somebody. So this mixture must be the **market** itself. From now on we do not ask how a share fluctuates on its own but what it does to a portfolio that already contains everything.
 
@@ -135,6 +159,17 @@ It often rises when everything else falls. That makes every portfolio calmer. In
 
 ### Step 6. Is it true?
 Partly. Tests show that the line is flatter in reality: shares with a low beta earned more than they should have, those with a high beta less. Small and cheap companies did better than their beta permits. And the true "market" would include houses, education and all private firms, which nobody can measure (**Roll's critique**). One uses the CAPM like a map: it leaves out a lot, but it points in the right direction.`,
+      map: R`| In the concert hall | CAPM | Our number |
+|---|---|---|
+| Volume alone in a room | volatility | 40% and 35% |
+| Volume that reaches the audience | correlation times volatility | 4% and 28% |
+| Compared with the whole orchestra | $\beta_i$ | 0.22 and 1.56 |
+| Basic fee just for coming | $R_f$ | 3% |
+| Extra pay per unit of beta | $E(R_m)-R_f$ | 5 points |
+
+**Why is nobody paid for the rest?** You go to work through a dangerous park although a safe street leads there too. Your employer will not pay you a danger bonus, because you *could have avoided* the danger without any cost. Specific risk is the park.
+
+> Where the picture stops being true: in an orchestra one can hear who plays. The true market contains houses, education and private firms, and nobody has ever heard this orchestra as a whole.`,
       check: R`?? A biotech company with one drug in the test phase: volatility 80%, no connection with the economy. What beta?
 - About 4
 + About 0
@@ -170,7 +205,9 @@ Beta is a fixed property :: It is estimated from the past and changes when a com
       sym: R`\beta | Beta | How strongly a share moves when the market moves by 1%.
 E(R_i) | Expected return of the share | What investors demand on average for holding it.
 E(R_m) | Expected return of the market | Average yearly return of all shares together.`,
-      viz: { poSml: root => G(root, 'The security market line', 'What each beta demands', { x: [-0.3, 2, 'Beta'], y: [0, 16, 'Expected return, %'], fx: v => v.toFixed(1), vline: 1.56 }, [
+      viz: { poOrch: root => (() => { const b = v => v.r * v.s / 18; Z.bars(root, { title: 'How loud alone, how loud in the orchestra?', note: 'The market fluctuates by 18% and earns 5 points more than the account (3%).', signed: true, max: 60, sliders: [['s', 'Volatility of the share', 5, 60, 1, 40, v => f(0)(v) + '%'], ['r', 'Correlation with the market', -.5, 1, .05, .1, f(2)]], buttons: [['Gold mine', (s, show, go) => go({ s: 40, r: .1 })], ['Airline', (s, show, go) => go({ s: 35, r: .8 })]],
+        rows: v => [['Alone in the room: volatility', v.s, f(0)(v.s) + '%', C.water], ['Heard in the orchestra', v.r * v.s, f(1)(v.r * v.s) + '%', C.hot], ['Of no interest to anyone', v.s * Math.sqrt(1 - v.r * v.r), f(1)(v.s * Math.sqrt(1 - v.r * v.r)) + '%', C.soft]],
+        out: v => `<span>Beta = ${f(1)(v.r * v.s)} / 18 = <b>${f(2)(b(v))}</b>. Required return: 3 + ${f(2)(b(v))} · 5 = <b>${f(1)(3 + 5 * b(v))}%</b>.${b(v) < 0 ? ' Whoever plays against the noise is hired even below the rate of the account.' : ''}</span>` }); })(), poSml: root => G(root, 'The security market line', 'What each beta demands', { x: [-0.3, 2, 'Beta'], y: [0, 16, 'Expected return, %'], fx: v => v.toFixed(1), vline: 1.56 }, [
         ['Theory: 3 + 5 · beta', b => 3 + 5 * b, 'The line', 'At 0: the account. At 1: the market with 8%. The gold mine lies at 0.22 and 4.1%, the airline at the dashed line and 10.8%.'],
         ['What was measured', b => 5 + 3 * b, 'Reality (schematic)', 'In long data the line is flatter. Low-beta shares earned more than demanded, high-beta shares less.']]) }
     },
@@ -178,6 +215,11 @@ E(R_m) | Expected return of the market | Average yearly return of all shares tog
       before: R`- Beta and alpha: [CAPM](@port:capm).
 - Several influences at once: [multiple regression](@quant:multireg).`,
       ask: R`A fund earned **12%** while the market earned **8%** and the account **3%**. The manager says: "4 points more than the market, that is my talent." **How much of this could you have had with cheap index funds?**`,
+      like: R`**What is in the soup?** A cook claims a secret recipe. You taste: a lot of salt, some onion, some carrot. You put the same amounts into hot water, and it tastes *the same*. Then there was no secret. If something remains that you cannot reproduce, that is the art of the cook.
+
+The market, small companies, cheap companies are salt, onion and carrot: everybody can buy them for little money. The regression is the tongue. Season the fund and see what is left:
+
+<viz poSoup>`,
       steps: R`### Step 1. What does the fund contain?
 A regression of its monthly returns on three common movements gives the following.
 | Common movement | Its return this year | Sensitivity of the fund |
@@ -218,6 +260,16 @@ With 1,000 shares there are 499,500 correlations. With five factors one needs 5,
 
 ### Step 6. Why do factors pay?
 *Because of risk*: cheap companies are often fragile and collapse in recessions. Then the premium will remain. *Because of behaviour*: people overpay for exciting stories. Then it can disappear once everyone knows. Whoever invests in a factor should know which explanation they believe. From 2010 to 2020 "cheap" lagged behind for ten years, and only those who had a reason stayed.`,
+      map: R`| In the kitchen | Factor model | Our number |
+|---|---|---|
+| Salt, onion, carrot | factors | market, SMB, HML |
+| How much of each | sensitivities | 1.1, 0.6, 0.5 |
+| What the ingredients cost this year | factor returns | 5%, 3%, 4% |
+| The secret of the cook | alpha | −0.3% |
+
+**Two shops, one soup.** If two shops sell a soup with *exactly the same ingredients*, one for 10 and one for 9, somebody buys in the one and sells in the other until the prices are the same. Therefore the price of a soup can depend only on its ingredients. This is all that arbitrage pricing theory says.
+
+> Where the picture stops being true: one can count carrots. Sensitivities are estimated from old returns, and a fund can change its recipe without telling you.`,
       check: R`?? A fund has an alpha of +3% against the market alone, and 0% against five factors. What is it?
 - A talented manager
 + A mixture of known factors
@@ -250,7 +302,9 @@ Statistical factors are the best because they fit best :: They fit the past. Nob
 5. Whether a factor premium will last depends on whether it is a reward for risk or for the errors of others.`,
       sym: R`P | First portfolio P | Bought in the arbitrage.
 Q | Second portfolio Q | Sold in the arbitrage.`,
-      viz: { poFac: root => W(root, 'Where did the 12% come from?', 'The fund of the example, in percentage points', [
+      viz: { poSoup: root => (() => { const e = v => 3 + 5 * v.m + 3 * v.s + 4 * v.h; Z.bars(root, { title: 'What does the fund taste of?', note: 'The fund earned 12%. This year: market 5% above the account, SMB 3%, HML 4%.', signed: true, max: 14, sliders: [['m', 'Market', 0, 2, .05, 1.1, f(2)], ['s', 'Small companies', -1, 1.5, .05, .6, f(2)], ['h', 'Cheap companies', -1, 1.5, .05, .5, f(2)]],
+        rows: v => [['Hot water: the account', 3, '3.0%', C.soft], ['Salt: market', 5 * v.m, f(1)(5 * v.m) + '%', C.water], ['Onion: small companies', 3 * v.s, f(1)(3 * v.s) + '%', C.water], ['Carrot: cheap companies', 4 * v.h, f(1)(4 * v.h) + '%', C.water], ['The cook: alpha', 12 - e(v), sg(1)(12 - e(v)) + '%', 12 - e(v) < 0 ? C.bad : C.ok]],
+        out: v => `<span>From known ingredients: <b>${f(1)(e(v))}%</b> of 12%. ${12 - e(v) > .05 ? 'Something remains that you cannot buy off the shelf.' : 'You could have cooked this soup yourself.'}</span>` }); })(), poFac: root => W(root, 'Where did the 12% come from?', 'The fund of the example, in percentage points', [
         ['The account', 'Everybody gets this.', 'Account', '3.0', 24],
         ['The market', 'Sensitivity 1.1 times 5%.', '+ market', '8.5', 69],
         ['Small companies', '0.6 times 3%.', '+ small', '10.3', 84],
@@ -260,6 +314,11 @@ Q | Second portfolio Q | Sold in the arbitrage.`,
     process: {
       before: R`- What risk and return of a portfolio are: [portfolio theory](@port:mpt).`,
       ask: R`Eva, 52, has **800,000** and will stop working today. She needs **30,000 a year** after tax, rising with inflation of 2.5%. She pays 20% tax on her returns. She tells you: "I can take a lot of risk." In 2022, however, she sold everything after a loss of 12%. **What do you write into her investment plan?**`,
+      like: R`**A mountain tour with Eva.** Before the guide looks at the map, he asks three things. *Where must you be tonight?* (need) *What can your knees do?* (ability) *What do you dare to do?* (willingness) Eva says, "I am not afraid of anything." But last year she turned back on the ridge at the first gust of wind. A good guide believes the ridge, not the sentence.
+
+If the hut that she must reach lies higher than her knees and her courage allow, there are only honest ways out: a lower hut, a longer day, or lighter luggage. *Not* possible: hoping. Find a plan that holds:
+
+<viz poHike>`,
       steps: R`### Step 1. What does she need? The return objective
 %% From need to required return
 \frac{30{,}000}{800{,}000}=3.75\% || Real return after tax that would leave the capital untouched.
@@ -305,6 +364,17 @@ All of this goes into the **investment policy statement**: goals, limits, long-t
 
 ### Step 7. The cycle
 **Planning** (this document), **execution** (choose funds, buy cheaply), **feedback** (once a year: has her life changed? have weights drifted?). A new inheritance changes the plan. A bad quarter does not.`,
+      map: R`| On the mountain | Investment plan | For Eva |
+|---|---|---|
+| Height of the hut | required return | 7.8% before tax |
+| Knees | ability to bear risk | medium |
+| Behaviour on the ridge last year | willingness, shown by actions | below average |
+| Weather, daylight, closed paths | time, taxes, liquidity, legal, unique | the five constraints |
+| Tour plan, signed in the valley | investment policy statement | "below 35% we buy back" |
+
+**Ulysses and the mast.** He knew that he would do something foolish on hearing the sirens. So he had himself tied to the mast *beforehand*, in calm water, and told the crew not to obey him later. The most important sentence of the plan is the rope.
+
+> Where the picture stops being true: a mountain does not get higher while you climb. Inflation raises the hut every year.`,
       check: R`?? A 28-year-old with a secure job sleeps badly at −10%. How much risk?
 - High, since ability is high.
 + Little for now, and explain.
@@ -337,7 +407,9 @@ The choice of securities is the most important part :: Studies attribute by far 
 3. The required return follows from needs, inflation, costs and taxes, and it has to be compatible with the risk.
 4. The investment policy statement is written on calm days for bad ones.
 5. Planning, execution and feedback form a cycle, which changes with the client's life, not with the news.`,
-      viz: { poIps: root => W(root, 'From wish to plan', 'Which return remains possible for Eva?', [
+      viz: { poHike: root => (() => { const need = v => (v.s / 800 + .025) / .8 * 100; Z.bars(root, { title: 'Does the plan hold?', note: '800,000 of capital, inflation 2.5%, tax 20%. A mixture with 70% shares brings about 7.8%, one with 40% about 5.5%.', max: 12, sliders: [['s', 'Spending a year, in thousands', 8, 40, 1, 30, f(0)], ['w', 'Share of equities she can live with', 0, 100, 5, 40, v => f(0)(v) + '%']],
+        rows: v => { const n = need(v), g = 2.43 + v.w * .0767; return [['Height of the hut: return she needs', n, f(1)(n) + '%', C.hot], ['What her courage brings', g, f(1)(g) + '%', C.water]]; },
+        out: v => { const d = 2.43 + v.w * .0767 - need(v); return `<span>${d >= 0 ? `<b style="color:${C.ok}">The plan holds.</b> The capital keeps its purchasing power.` : `Missing: <b>${f(1)(-d)}</b> points a year. Spend less, work longer, or consciously use up capital.`}</span>`; } }); })(), poIps: root => W(root, 'From wish to plan', 'Which return remains possible for Eva?', [
         ['The wish', '30,000 a year, capital untouched, after inflation and tax.', 'Required', '7.8%', 100],
         ['Ability', 'Living from the money without other income permits about half in shares.', 'Permitted by ability', '6.2%', 79],
         ['Willingness', 'She sold at −12%. More than about 40% in shares she would not endure.', 'Permitted by willingness', '5.5%', 71],
@@ -346,6 +418,11 @@ The choice of securities is the most important part :: Studies attribute by far 
     behav: {
       before: R`- Expected value: [probability](@quant:probability).`,
       ask: R`A coin is tossed. Heads: you **win 150**. Tails: you **lose 100**. **Do you play?** Most people refuse. Then: two shares in your portfolio, one stands at **+20%**, one at **−20%**, and you need money. **Which do you sell?** Most sell the winner. Both answers have the same cause.`,
+      like: R`**The rucksack with 2.25-kilo stones.** Imagine that every euro won is an apple in your rucksack, and every euro lost a stone. An apple weighs 100 grams, a stone 225. The arithmetic counts *pieces*, your back counts *weight*. That is why a tired back says no to a bargain.
+
+Now add that the first apple tastes wonderful and the tenth hardly at all, and that the tenth stone is also hardly noticed any more on a back that already hurts. This gives the whole curve of Kahneman and Tversky. Set the coin and your back:
+
+<viz poBack>`,
       steps: R`### Step 1. What arithmetic says
 $0.5\cdot150-0.5\cdot100=+25$. A good offer. Refusing it cannot be explained by the amount, for nobody becomes poor from 100. It feels wrong because the loss *weighs more*.
 
@@ -378,6 +455,17 @@ Two questions decide: *is the client rich in relation to their needs*, and *is t
 
 ### Step 7. Does it cancel out in the market?
 Only if everyone errs differently. In a bubble everyone errs in the *same direction*. But to know this is not enough to earn from it: in 1999 many recognised the bubble, bet against it and were bankrupt before it burst.`,
+      map: R`| In the rucksack | Prospect theory | Our number |
+|---|---|---|
+| Counting pieces | expected value | +25 |
+| Weighing stones | loss aversion | factor 2.25 |
+| Sum on the back | felt value | −37.5 |
+| The tenth apple | curve becomes flatter for gains | sell the winner early |
+| The tenth stone | flatter for losses | keep the loser |
+
+**The number on the ticket.** You sit in a bad film. You paid 12 for the ticket. Do you stay? The 12 are gone in either case. The only question is whether the next hour is better inside or outside. The purchase price of a share is the ticket.
+
+> Where the picture stops being true: weight does not depend on how one asks. The feeling does: "90% survive" and "10% die" weigh differently, although they are the same.`,
       check: R`?? "I'll wait until the share is back at my purchase price." Which error?
 + Anchoring and loss aversion
 - Overconfidence
@@ -409,7 +497,9 @@ Because investors err, the market is easy to beat :: Errors of others are visibl
 3. Thinking errors can be corrected by explanation, emotional ones can only be contained by rules.
 4. The poorer the client in relation to the need, the more one must correct instead of adapting.
 5. Errors move prices when many make the same one at the same time.`,
-      viz: { poPros: root => G(root, 'How gains and losses feel', 'The value function of Kahneman and Tversky', { x: [-200, 200, 'Gain or loss'], y: [-250, 120, 'How it feels'] , vline: 0 }, [
+      viz: { poBack: root => (() => { const u = (x, l) => x >= 0 ? x : l * x; Z.scale(root, { title: 'Arithmetic against the back', note: 'A coin: heads you win, tails you lose 100. The pans show how it feels.', names: ['Pain of the loss', 'Joy of the gain'], max: 420, sens: 200, eps: 3, sliders: [['g', 'Gain on heads', 50, 400, 5, 150, f(0)], ['l', 'A loss weighs as much as … gains', 1, 3, .05, 2.25, f(2)]],
+        left: v => [['stones', -u(-100, v.l), C.bad]], right: v => [['apples', u(v.g, v.l), C.ok]],
+        out: v => { const e = .5 * v.g - 50, need = 100 * v.l; return `<span>Average in money: <b>${sg(0)(e)}</b>. ${u(v.g, v.l) + u(-100, v.l) >= 0 ? 'The back agrees: you play.' : 'The back refuses.'} It would agree from a gain of about <b>${f(0)(need)}</b>.</span>`; } }); })(), poPros: root => G(root, 'How gains and losses feel', 'The value function of Kahneman and Tversky', { x: [-200, 200, 'Gain or loss'], y: [-250, 120, 'How it feels'] , vline: 0 }, [
         ['Arithmetic', x => x, 'The calculator', 'A gain of 100 and a loss of 100 are equally far from zero.'],
         ['Feeling', x => x >= 0 ? x ** .88 : -2.25 * (-x) ** .88, 'The human being', 'To the left the curve falls more than twice as steeply. And on both sides it becomes flatter the further one goes.']]) }
     },
@@ -417,6 +507,11 @@ Because investors err, the market is easy to beat :: Errors of others are visibl
       before: R`- Real and nominal returns: [returns](@quant:returns).
 - The yield of a bond: [yield and spread measures](@bonds:yields).`,
       ask: R`Over the past 15 years shares have brought **13% a year** and government bonds **5%**. Today shares pay a dividend of **2%**, and the ten-year bond yields **3%**. A client wants a plan for the next ten years. **Which returns do you write down?** Whoever writes 13 and 5 will have an angry client.`,
+      like: R`**How far will the swing go?** A child swings from bottom to top, and you photograph it during the upward movement. If you extend the movement, the child is on the moon in ten minutes. Whoever writes 13% for the next ten years because it was 13% for the past fifteen does exactly this.
+
+It is better to ask **what the swing is pushed by**. For shares there are only three hands: what is paid out, what the profits grow by, and how much people *pay* for the profits. The third hand is the swing itself: it goes up, and it comes back.
+
+<viz poSwing>`,
       steps: R`### Step 1. Bonds: the answer is almost printed on them
 You buy at a yield of 3% and hold for ten years. You receive the coupons and 100 at the end. What else could come out than about 3%? The 5% of the past arose because yields *fell* and prices rose. From 3% they cannot fall by the same amount once more.
 %% Building blocks of a corporate bond
@@ -455,6 +550,17 @@ Each block can be examined. If somebody tells you "10% for shares", ask: which b
 
 ### Step 6. For other countries: two extreme cases and something between
 How high should the return of an Asian market be? If capital could flow freely everywhere (**integrated**), only its contribution to world risk would count. If the market were closed (**segmented**), its own volatility. Reality lies between: **Singer and Terhaar** weight both, for example 80% to 20% for a developed country. Expected currency movements come on top.`,
+      map: R`| On the playground | Expected return of shares | Our number |
+|---|---|---|
+| First hand: money in the pocket | dividends and buybacks | 2.0 + 0.5 |
+| Second hand: the child grows | inflation and real growth | 2.0 + 1.5 |
+| The swing | change in valuation | −0.5 |
+| Extending the photo to the moon | past average | 13% |
+| Calm look at the hands | sum of the building blocks | 5.5% |
+
+**The bond is a train ticket.** On the ticket it says when it arrives. Whoever buys at 3% and stays seated for ten years arrives at about 3%. On the way it may shake, but the destination was printed on it from the start.
+
+> Where the picture stops being true: a swing comes back after two seconds. A valuation can stay at the top for ten years, and until then the calm person looks foolish.`,
       check: R`?? A bond yields 1%. In the past 20 years this type of bond has earned 6%. Your estimate for ten years?
 - 6%
 - 3.5%, the middle
@@ -485,7 +591,9 @@ Exact forecasts are better than ranges :: A figure with a decimal pretends to kn
 3. Shares have three sources of return: income, growth of profits and change in valuation.
 4. Assumptions about inflation and growth must be the same for all asset classes.
 5. For one to three years the cycle matters, for ten years valuation.`,
-      viz: { poCme: root => W(root, 'What was in the 13%, and what is in the 5.5%?', 'Building blocks of the return on shares, per cent a year', [
+      viz: { poSwing: root => (() => { const val = v => 100 * ((v.e / 22) ** .1 - 1); Z.bars(root, { title: 'What moves the next ten years?', note: 'Shares cost 22 times profits today. The last bar is the swing: what is paid for each unit of profit.', signed: true, max: 9, sliders: [['d', 'Paid out: dividends and buybacks', 0, 6, .1, 2.5, v => f(1)(v) + '%'], ['g', 'Growth of profits', 0, 7, .1, 3.5, v => f(1)(v) + '%'], ['e', 'Price in ten years, times profits', 10, 35, .5, 21, f(1)]],
+        rows: v => [['Income', v.d, f(1)(v.d) + '%', C.ok], ['Growth', v.g, f(1)(v.g) + '%', C.water], ['The swing: valuation', val(v), sg(1)(val(v)) + '%', val(v) < 0 ? C.bad : C.hot]],
+        out: v => `<span>Expected return: <b>${f(1)(v.d + v.g + val(v))}%</b> a year. ${v.e > 26 ? 'You are counting on people paying even more than today.' : v.e < 16 ? 'With normal old valuations the swing eats up a large part.' : ''}</span>` }); })(), poCme: root => W(root, 'What was in the 13%, and what is in the 5.5%?', 'Building blocks of the return on shares, per cent a year', [
         ['The past', 'Dividends 2.5, growth of profits 6.9 (partly from rising margins), and 3.6 from ever higher valuations.', 'Past 15 years', '13.0%', 100],
         ['Without valuation', 'The spring cannot be stretched a second time.', 'without rising valuation', '9.4%', 72],
         ['Without rising margins', 'Profits can grow faster than the economy for a while, but not for ever.', 'and with profits growing like the economy', '6.0%', 46],
@@ -495,6 +603,11 @@ Exact forecasts are better than ranges :: A figure with a decimal pretends to kn
       before: R`- Ability and willingness to bear risk: [the investment policy](@port:process).
 - Present value of a series of payments: [the time value of money](@quant:tvm).`,
       ask: R`Two people each have **500,000**. **Tina**, 35, is a tenured teacher and saves from a secure salary. **Rob**, 58, is an estate agent whose income depends on the property boom. An adviser recommends the same mixture to both, "60% shares". **Why is this wrong for both?**`,
+      like: R`**Two boats, one captain's question.** Tina's boat has a heavy keel: a safe salary for 30 years. She can carry a large sail (shares), and the boat still does not capsize. Rob's boat has already set a sail that nobody sees: his income lives off the property boom. If he hoists the same sail as Tina, he has *two*, and both are filled by the same wind.
+
+An adviser who only looks at the bank statement sees two equal boats. So first draw the part under water:
+
+<viz poKeel>`,
       steps: R`### Step 1. The part of wealth that no statement shows
 Future income is wealth too. One discounts it, with a rate that fits its safety.
 %% Human capital
@@ -542,6 +655,17 @@ One goes back when a class leaves its range. How wide should the range be?
 
 ### Step 6. Strategic, tactical, and who decides
 The **strategic** mixture answers "what suits us for ten years?". **Tactical** deviations answer "is something unusual now?" and are optional. In an institution: the board decides on goals and the strategic mixture, the investment staff on the implementation. Many poor results do not come from poor ideas, but from the wrong body having decided at the wrong moment.`,
+      map: R`| On the water | Asset allocation | Tina and Rob |
+|---|---|---|
+| Keel, invisible | human capital like a bond | 882,000 |
+| Sail that nobody sees | income like shares and property | 302,000 |
+| The whole boat | total wealth | 1,382,000 and 802,000 |
+| Sail that may still be added | shares in the bank account | 100% and 4% |
+| Keel gets lighter each year | glide path | fewer shares with age |
+
+**The hedge that grows.** If you do not cut it, a garden hedge grows most where the sun shines. After a rise in share prices, shares are too large in the portfolio exactly because they have done well. Rebalancing is a pair of shears with a rule: *cut what sticks out*, not what you dislike.
+
+> Where the picture stops being true: a keel stays where it is. A job can be lost, and usually it is lost when shares fall.`,
       check: R`?? An employee of a car manufacturer holds 40% of their savings in shares of their own employer. What do you say?
 - Good, they know the company.
 + Income and savings depend on the same company.
@@ -573,7 +697,9 @@ Ten funds are ten asset classes :: If all contain large American companies, it i
 3. One can optimise assets alone, assets against liabilities, or goal by goal.
 4. As working life passes, secure income is converted into savings, and the share of bonds should rise.
 5. Rebalancing keeps the risk that was decided on, even when that is uncomfortable.`,
-      viz: { poGlide: root => { const hc = t => 45 * (1 - 1.03 ** -(30 - t)) / .03, fin = t => 500 * 1.05 ** t; G(root, 'Tina’s life', 'In thousands; total share quota always 40%', { x: [0, 30, 'Years from now'], y: [0, 2300, 'Thousands'] }, [
+      viz: { poKeel: root => (() => { const pv = (a, n, r) => r < .0005 ? a * n : a * (1 - (1 + r) ** -n) / r; Z.bars(root, { title: 'The boat including the part under water', note: 'In thousands. 500 in the bank. Goal: a certain share of the total wealth in shares.', sliders: [['a', 'Yearly income', 0, 100, 5, 45, f(0)], ['n', 'Working years left', 0, 35, 1, 30, f(0)], ['q', 'How much the income behaves like shares', 0, 100, 5, 0, v => f(0)(v) + '%'], ['t', 'Wanted in shares, of the total', 10, 80, 5, 40, v => f(0)(v) + '%']], buttons: [['Tina', (s, show, go) => go({ a: 45, n: 30, q: 0 })], ['Rob', (s, show, go) => go({ a: 60, n: 7, q: 100 })]],
+        rows: v => { const h = pv(v.a, v.n, .03 + .06 * v.q / 100), need = Math.min(500, Math.max(0, v.t / 100 * (500 + h) - v.q / 100 * h)); return [['In the bank', 500, '500', C.soft], ['Under water: future income', h, f(0)(h), C.water], ['Of the 500 into shares', need, f(0)(need), C.hot]]; },
+        out: v => { const h = pv(v.a, v.n, .03 + .06 * v.q / 100), w = v.t / 100 * (500 + h) - v.q / 100 * h; return `<span>${w >= 500 ? 'The keel is heavy enough: <b>everything</b> in the bank may go into shares.' : w <= 0 ? '<b>No sail at all:</b> the income already carries more than enough of this risk.' : `<b>${f(0)(w / 5)}%</b> of the bank account in shares.`}</span>`; } }); })(), poGlide: root => { const hc = t => 45 * (1 - 1.03 ** -(30 - t)) / .03, fin = t => 500 * 1.05 ** t; G(root, 'Tina’s life', 'In thousands; total share quota always 40%', { x: [0, 30, 'Years from now'], y: [0, 2300, 'Thousands'] }, [
         ['Future salary', hc, 'The invisible bond', 'It shrinks with every year that she has worked.'],
         ['Savings', fin, 'The bank account', 'It grows (here at 5% a year, without new savings).'],
         ['Shares she should hold', t => Math.min(fin(t), .4 * (fin(t) + hc(t))), 'The shares', 'At first shares are all of her savings. After about two years only a part, and at retirement 40%. The falling percentage follows from the shrinking salary, not from her age.']]); } }
@@ -581,6 +707,11 @@ Ten funds are ten asset classes :: If all contain large American companies, it i
     optim: {
       before: R`- The best mixture of two funds: [portfolio theory](@port:mpt).`,
       ask: R`Shares and property: both with a volatility of **15%**, correlation **0.9**, account 3%. You estimate the same return for both, **7%**, and the computer recommends **50 to 50**. A colleague corrects shares to **7.2%**. **What does the computer say now?** 73 to 27. And at 7.5%? **106% to −6%.** Why does such an intelligent machine behave so absurdly?`,
+      like: R`**The literal genie.** You rub a lamp, and a genie fulfils every wish *exactly as spoken*. "I want the best mixture." You mention in passing that shares might bring 7.2 instead of 7.0. A human being would shrug. The genie says: "So shares are better!" and puts three quarters into them. The genie is not stupid. He just does not know that you **were not sure**.
+
+Two things that are almost alike make him especially wild, because for him there is no reason to hold the slightly worse one. Say your sentence to the genie, and pay attention to how much he reacts:
+
+<viz poGenie>`,
       steps: R`### Step 1. The machine takes you literally
 Two very similar investments. If one is even a little better, *for the machine* there is no reason to hold the other: it brings less and hardly reduces risk. For you, 7.0 and 7.2 are the same. The machine does not know that.
 | Your estimate for shares | Weight of shares |
@@ -620,6 +751,19 @@ Risks can be estimated much better than returns. Where does the risk of the well
 
 ### Step 6. The good news
 Near the best mixture the curve is flat. In the example of [portfolio theory](@port:mpt) the Sharpe ratio is 0.395 with 50% of A, 0.390 with 40% and 0.392 with 60%. **You do not have to be exact, only not completely wrong.** Therefore use an optimiser as a conversation partner: "what would have to be true for 20% in commodities to be right?"`,
+      map: R`| With the genie | Optimisation | Our number |
+|---|---|---|
+| Your careless sentence | estimated return | 7.0 or 7.2 |
+| He takes it literally | weight of shares | 50% or 73% |
+| What you really know | standard error of the estimate | ± 3 points |
+| "What would you have to believe to be happy as you are?" | reverse optimisation | 6.1 and 0.8 |
+| Whispering, with an indication of how sure you are | Black–Litterman | 1.4 instead of 2 |
+
+**The camping table on four legs.** 60% shares and 40% bonds looks balanced. But if you put a scale under each leg, 92% of the weight stands on one: shares wobble three times as much. Risk parity moves the top until all legs carry the same.
+
+**Why one need not be exact.** Near the summit a mountain is almost flat. Ten steps to the left or right hardly change the height. But the *map* shows you the summit at a different place each time. So climb up roughly, and then stay there.
+
+> Where the picture stops being true: the genie at least errs without intention. With limits everywhere, it is no longer he who decides but whoever invented the limits.`,
       check: R`?? When does the machine react most violently to small changes in returns?
 + When two investments are very similar (high correlation).
 - When they are very different.
@@ -650,7 +794,9 @@ More decimal places in the inputs help :: The error lies in the first digit.`,
 3. Black–Litterman starts from these and mixes in opinions according to conviction.
 4. In a 60/40 portfolio more than nine tenths of the risk come from shares, and risk parity distributes risk equally instead.
 5. Near the optimum results are almost the same, so robust and simple beats exact.`,
-      viz: { poSens: root => { const w = c => m => { const d = 225 * (1 - c * c), a = (m - 3 - c * 4) / d, b = (4 - c * (m - 3)) / d; return 100 * a / (a + b); }; G(root, 'How nervous is the machine?', 'Property is estimated at 7%. The weight of shares depends on their estimate.', { x: [6, 8, 'Estimated return on shares, %'], y: [-50, 150, 'Weight of shares, %'], fx: v => v.toFixed(1), vline: 7 }, [
+      viz: { poGenie: root => (() => { const w = v => { const a = v.a - 3, b = 4, r = v.r, x = (a - r * b) / ((a + b) * (1 - r)); return 100 * x; }; Z.bars(root, { title: 'What the genie makes of your sentence', note: 'Shares and property, both with a volatility of 15%. Property is estimated at 7%, the account brings 3%.', signed: true, max: 160, sliders: [['a', 'You mutter: shares bring', 6, 8, .05, 7, v => f(2)(v) + '%'], ['r', 'How alike the two are (correlation)', 0, .95, .05, .9, f(2)]],
+        rows: v => [['Shares', w(v), f(0)(w(v)) + '%', C.hot], ['Property', 100 - w(v), f(0)(100 - w(v)) + '%', C.water]],
+        out: v => `<span>${Math.abs(w(v) - 50) < 2 ? 'Equal sentences, equal amounts.' : `Your sentence moved by ${f(2)(Math.abs(v.a - 7))} points, the answer by <b>${f(0)(Math.abs(w(v) - 50))}</b>.`} Now make the two less alike and mutter the same.</span>` }); })(), poSens: root => { const w = c => m => { const d = 225 * (1 - c * c), a = (m - 3 - c * 4) / d, b = (4 - c * (m - 3)) / d; return 100 * a / (a + b); }; G(root, 'How nervous is the machine?', 'Property is estimated at 7%. The weight of shares depends on their estimate.', { x: [6, 8, 'Estimated return on shares, %'], y: [-50, 150, 'Weight of shares, %'], fx: v => v.toFixed(1), vline: 7 }, [
         ['Correlation 0.2', w(.2), 'Two different investments', 'A gentle slope: an estimate that is half a point higher adds some percentage points.'],
         ['Correlation 0.7', w(.7), 'Rather similar', 'The line becomes steeper.'],
         ['Correlation 0.9', w(.9), 'Almost the same', 'Within one percentage point the recommendation jumps from "sell short" to "borrow money for it". No estimate is so precise.']]); } }
@@ -659,6 +805,11 @@ More decimal places in the inputs help :: The error lies in the first digit.`,
       before: R`- The strategic mixture: [principles of asset allocation](@port:alloc).
 - Interest on interest: [the time value of money](@quant:tvm).`,
       ask: R`You have **100,000 in a pension account** (tax-free) and **100,000 in an ordinary account**. You want half in bonds (**4%**, taxed at **40% every year**) and half in shares (**7%**, taxed at **20% only on sale**). **Which goes where?** And how much does tax really change?`,
+      like: R`**The gardener and the neighbour who picks apples.** The tax office is a neighbour who is entitled to a quarter of your apples. There are two kinds. The impatient one comes *every autumn* and takes a quarter, including the seeds for next year. The patient one waits for twenty years and then takes a quarter of everything. Both take the same share. But with the patient one, *his* apples have been growing on your trees for twenty years, and you have harvested from them too.
+
+Move the years and see how the distance opens up:
+
+<viz poApple>`,
       steps: R`### Step 1. Tax every year or at the end?
 100 grow at 6% for 20 years. Tax 25%.
 %% The same rate, two moments
@@ -704,6 +855,16 @@ Half true. Over 20 years the *average yearly* return scatters less: volatility 1
 
 ### Step 7. Leaving the plan on purpose
 **Tactical** deviations: costs are certain, gains uncertain. Rules help: maximum deviation (for example ±5 points), reasons in writing beforehand, an end date. Without an end date every wrong decision becomes a "long-term investment".`,
+      map: R`| In the garden | Taxes and limits | Our number |
+|---|---|---|
+| Neighbour who comes at the end | tax only on sale | 2.66 |
+| Neighbour who comes every autumn | yearly tax | 2.41 |
+| Garden with a high fence | pension account | tax-free |
+| He also carries a quarter of the damage | tax deduction for losses | 60 feel like 45 |
+
+**How much water may be frozen?** An ice block in the cellar is water, but not when you are thirsty. How many blocks may you have? Think of the hottest week of the year (4 + 3 + 20) and keep this much liquid. The rest may be ice, and for ice you are paid better.
+
+> Where the picture stops being true: neighbours can move away. Tax laws change too, and a plan over 30 years that depends on a single rule is not a plan.`,
       check: R`?? An investment grows at 7% without distributions and is taxed only on sale. What happens to the effective yearly tax burden the longer you wait?
 + It falls.
 - It stays the same.
@@ -736,7 +897,9 @@ Selling losers for tax reasons is always right :: Saving tax is a benefit, but o
 3. Taxes reduce risk as well as return, so a taxed share counts for less.
 4. Liquidity is a relationship between an investment and what one may have to pay.
 5. A longer horizon makes the average more certain and the final amount less certain.`,
-      viz: { poHor: root => { const m = .055, s = .16; G(root, 'Does time make shares safe?', 'Range of two thirds of all cases, starting with 1', { x: [0, 25, 'Years'], y: [0, 10, 'Final amount'] }, [
+      viz: { poApple: root => (() => { const A = v => { const r = v.r / 100, t = v.t / 100, n = v.n; return [(1 + r) ** n, 1 + ((1 + r) ** n - 1) * (1 - t), (1 + r * (1 - t)) ** n]; }; Z.bars(root, { title: 'What has become of 100?', note: 'The same tax rate, taken at two different moments.', sliders: [['n', 'Years', 1, 40, 1, 20, f(0)], ['r', 'Return', 1, 10, .5, 6, v => f(1)(v) + '%'], ['t', 'Tax rate', 0, 50, 5, 25, v => f(0)(v) + '%']],
+        rows: v => { const a = A(v); return [['No neighbour', 100 * a[0], f(0)(100 * a[0]), C.soft], ['The patient neighbour: tax at the end', 100 * a[1], f(0)(100 * a[1]), C.ok], ['The impatient one: tax every year', 100 * a[2], f(0)(100 * a[2]), C.bad]]; },
+        out: v => { const a = A(v); return `<span>Waiting alone is worth <b>${f(0)(100 * (a[1] - a[2]))}</b> per 100 invested.</span>`; } }); })(), poHor: root => { const m = .055, s = .16; G(root, 'Does time make shares safe?', 'Range of two thirds of all cases, starting with 1', { x: [0, 25, 'Years'], y: [0, 10, 'Final amount'] }, [
         ['Typical result', t => E(m * t), 'The middle', 'Growth of about 5.5% a year.'],
         ['Good luck', t => E(m * t + s * sq(t)), 'The upper edge', 'After 25 years almost 9 times the amount.'],
         ['Bad luck', t => E(m * t - s * sq(t)), 'The lower edge', 'After 25 years 1.8. The probability of a loss falls, but the distance between good and bad luck grows with each year.']]); } }
@@ -745,6 +908,11 @@ Selling losers for tax reasons is always right :: Saving tax is a benefit, but o
       before: R`- Alpha and factors: [factor models](@port:factors).
 - The standard error: [from the sample to the population](@quant:sampling).`,
       ask: R`Manager **One** makes **4 large decisions** a year and is astonishingly good: the correlation between forecasts and results is **0.20**. Manager **Two** makes **400 small ones** and is barely better than chance: **0.05**. **To whom do you give your money?**`,
+      like: R`**The casino.** At the roulette table the casino has an advantage of just 2.7%. On a single evening with a single guest anything can happen. With a million games the casino owner sleeps peacefully. Nobody envies him his *talent*. He lives from **small and often**.
+
+Now an incredibly gifted player: he is right far more often, but there are only four games a year. He will be famous or broke, and you will never find out whether it was talent. Compare them:
+
+<viz poCasino>`,
       steps: R`### Step 1. Subtract the index first
 Every active fund is an index fund plus a list of bets: "2% more of this, 3% less of that". The bets add up to zero. Only they cost fees, so only they are judged.
 %% Two numbers for the bets
@@ -781,6 +949,16 @@ Since every client can mix the fund with an index fund, *how much* risk the fund
 
 ### Step 6. And the arithmetic of all of them
 Before costs all active investors together earn the market return, because together they *are* the market. For everyone who wins, somebody loses. After costs the average loses. So with every active fund ask: *why this one, and at whose expense?* A fund with an **active share** of 25% (only a quarter differs from the index) and full fees has already answered: at yours.`,
+      map: R`| In the casino | Fundamental law | Our number |
+|---|---|---|
+| Advantage per game | $IC$ | 0.20 and 0.05 |
+| Number of games that have nothing to do with each other | $BR$ | 4 and 400 |
+| How reliable the evening is | $IR$ | 0.40 and 1.00 |
+| Bets that the house does not accept | transfer coefficient | 0.6 leaves 0.60 |
+
+**Forty tables, one wheel.** A player puts chips on forty tables and calls this forty games. But all tables are connected to *the same wheel*. Forty bank shares are such tables: when interest rates change, the wheel turns for all.
+
+> Where the picture stops being true: the casino knows its advantage to three decimal places. A manager does not know whether his is 0.05 or zero.`,
       check: R`?? A manager doubles the number of independent decisions, skill stays the same. The information ratio …
 - doubles
 + rises by about 41%
@@ -815,7 +993,9 @@ The best fund of last year has the highest information ratio :: Over one year ch
       sym: R`R_p | Return of the fund | The portfolio as it really is.
 R_b | Return of the index | The benchmark, the passive alternative.
 \lambda | Aversion to active risk λ | How much somebody dislikes deviating from the index.`,
-      viz: { poLaw: root => G(root, 'Skill or frequency?', 'Information ratio for different skill', { x: [0, 400, 'Independent decisions per year'], y: [0, 2, 'Information ratio'], fy: v => v.toFixed(1) }, [
+      viz: { poCasino: root => (() => { const I = (a, b) => a * Math.sqrt(b); Z.bars(root, { title: 'Brilliant and rare against slightly good and often', note: 'Information ratio = skill × √independent decisions.', max: 2, sliders: [['a', 'One: skill', 0, .4, .01, .2, f(2)], ['m', 'One: decisions a year', 1, 50, 1, 4, f(0)], ['b', 'Two: skill', 0, .4, .01, .05, f(2)], ['n', 'Two: decisions a year', 1, 1000, 1, 400, f(0)]],
+        rows: v => [['Manager One', I(v.a, v.m), f(2)(I(v.a, v.m)), C.hot], ['Manager Two', I(v.b, v.n), f(2)(I(v.b, v.n)), C.water]],
+        out: v => { const a = I(v.a, v.m), b = I(v.b, v.n); return `<span>To catch up with Two, One would need <b>${v.a ? f(0)((b / v.a) ** 2) : '∞'}</b> independent decisions a year.</span>`; } }); })(), poLaw: root => G(root, 'Skill or frequency?', 'Information ratio for different skill', { x: [0, 400, 'Independent decisions per year'], y: [0, 2, 'Information ratio'], fy: v => v.toFixed(1) }, [
         ['IC 0.20', n => .2 * sq(n), 'The genius', 'With four decisions it is only 0.4. With 100 the genius would be unbeatable, but nobody has 100 brilliant ideas a year.'],
         ['IC 0.05', n => .05 * sq(n), 'The diligent one', 'At 400 it reaches 1.0.'],
         ['IC 0.05, short sales forbidden', n => .03 * sq(n), 'With restrictions', 'A transfer coefficient of 0.6 lowers the whole curve.']]) }
@@ -823,6 +1003,11 @@ R_b | Return of the index | The benchmark, the passive alternative.
     passive: {
       before: R`- Before costs all active investors together earn the market return: [active management in theory](@port:active).`,
       ask: R`You invest **10,000 for 30 years**. The market brings **7%**. The index fund charges **0.05%**, the active fund **1.0%**. The active manager is neither better nor worse than others. **What does the difference of 0.95 points cost you?** And: how can a fund that everyone trades all day long have the right price at any time without anyone calculating it?`,
+      like: R`**A bathtub with a very small hole.** Ten thousand litres, and a hole through which 1% flows out each year. You hardly hear it. But every year the tub fills up by 7% *of what is still in it*, so what has trickled away is missing again each time at refilling. After thirty years almost a quarter is missing. The other tub has a hole the size of a needle.
+
+Nobody complains about the fee, because nobody ever sees the tub without the hole. Here it is:
+
+<viz poTub>`,
       steps: R`### Step 1. The price of 0.95 points
 %% After 30 years
 10{,}000\cdot1.0695^{30}=75{,}063 || Index fund.
@@ -862,6 +1047,17 @@ When the content itself cannot be traded: at night, during a crisis in bonds. In
 
 ### Step 6. What if everyone does it?
 Then nobody would look for right prices any more. We are far from that; a few hundred well-informed investors are sufficient. But effects are visible: shares rise when they are added to an index, and a handful of providers vote at almost every general meeting.`,
+      map: R`| In the bathroom | Index investing | Our number |
+|---|---|---|
+| Needle hole | fee of the index fund | 0.05% |
+| Small hole | fee of the active fund | 1.0% |
+| Missing after 30 years | difference | 17,628 |
+
+**The ETF and the fruit basket.** In the shop there is a basket with apples and pears. If the basket costs 100.40 and the loose fruit 100.00, a clever boy buys fruit, fills baskets and sells them. He does so *until it is no longer worthwhile*. If the basket is too cheap, he unpacks it. Nobody has to check the price of the basket. The boy sees to it, and only because he wants to earn.
+
+When the fruit market is closed the boy can do nothing. Then the price of the basket is only a rumour, but often the best that is available.
+
+> Where the picture stops being true: baskets are filled within a minute. For 8,000 bonds the boy only gets a sample, and one has to trust that it tastes the same.`,
       check: R`?? An ETF trades at 49.70, its content is worth 50.00. What does an authorised participant do?
 - Buy shares, create units, sell units
 + Buy units, exchange them for shares, sell the shares
@@ -892,7 +1088,9 @@ An ETF is always cheap :: There are ETFs with 0.03 and with 0.95% costs, and for
 3. Indexes are copied fully, by a sample or by a swap, and small deviations remain.
 4. An ETF's price stays close to its content, because traders can exchange units for shares and back.
 5. In a crisis the ETF price may be more honest than the calculated value of its content.`,
-      viz: { poFee: root => G(root, 'What small percentages do', '10,000 invested at 7% before costs', { x: [0, 30, 'Years'], y: [0, 80, 'Thousands'] }, [
+      viz: { poTub: root => (() => { const A = v => [10000 * (1 + (7 - .05) / 100) ** v.n, 10000 * (1 + (7 - v.c) / 100) ** v.n]; Z.bars(root, { title: 'Two bathtubs, one hole larger', note: '10,000 invested, market return 7%.', sliders: [['n', 'Years', 1, 45, 1, 30, f(0)], ['c', 'Fee of the active fund', .05, 2.5, .05, 1, v => f(2)(v) + '%']],
+        rows: v => { const a = A(v); return [['Index fund, fee 0.05%', a[0], Math.round(a[0]).toLocaleString('en-US'), C.ok], ['Active fund, average skill', a[1], Math.round(a[1]).toLocaleString('en-US'), C.water], ['Trickled away', a[0] - a[1], Math.round(a[0] - a[1]).toLocaleString('en-US'), C.bad]]; },
+        out: v => { const a = A(v); return `<span>That is <b>${f(0)(100 * (1 - a[1] / a[0]))}%</b> of the final amount and ${f(1)((a[0] - a[1]) / 10000)} times what you paid in.</span>`; } }); })(), poFee: root => G(root, 'What small percentages do', '10,000 invested at 7% before costs', { x: [0, 30, 'Years'], y: [0, 80, 'Thousands'] }, [
         ['0.05% costs', t => 10 * 1.0695 ** t, 'Index fund', 'After 30 years 75,000.'],
         ['1% costs', t => 10 * 1.06 ** t, 'Average active fund', '57,000. In the first ten years one hardly notices the difference.'],
         ['2% costs', t => 10 * 1.05 ** t, 'With an adviser’s fee on top', '43,000. More than two fifths of the possible final amount are gone.']]) }
@@ -902,10 +1100,16 @@ An ETF is always cheap :: There are ETFs with 0.03 and with 0.95% costs, and for
 (() => {
   const R = String.raw, E = Math.exp, sq = Math.sqrt, W = (...a) => KT.tools.walk(...a), G = (...a) => KT.tools.curves(...a);
   const N = (x, m, s) => E(-(((x - m) / s) ** 2) / 2) / s / sq(2 * Math.PI);
+  const Z = KT.scenes, C = Z.C, f = Z.f, sg = Z.sg; // mozgatható hasonlatok (js/scenes.js)
   KT.lessons('port', {
     activeeq: {
       before: R`- What active return and active risk are: [active management in theory](@port:active).`,
       ask: R`Company T costs **38**. This morning a competitor offers **50** for each share. The price jumps, but only to **47**. **Why not to 50? And what does the market know that is not in the news?** With this one example you will understand what active equity managers actually do: they hold an opinion against a price.`,
+      like: R`**The weather bet at the kiosk.** Somebody sells a voucher: it is worth 50 if it is sunny on Sunday, 38 if it rains. The voucher costs 47. The seller says nothing about the weather, and yet **the price has already told you his forecast**: 75% sun. You do not have to know the price. You have to know whether *you* know the weather better.
+
+This is the whole business of active managers. Set the price and your own opinion:
+
+<viz poVoucher>`,
       steps: R`### Step 1. A price is an opinion
 The takeover can fail: the authorities object, or the money is missing. Then the share falls back to about 38.
 %% Which probability is in the price?
@@ -953,6 +1157,16 @@ It is important because one must not confuse a style with talent. In a year in w
 
 ### Step 6. Bottom-up or top-down
 *Bottom-up*: first the company, countries and industries result from it. *Top-down*: first the big picture ("rates will rise, so banks"), then the shares. The second has fewer independent decisions, so by the fundamental law one has to be much better.`,
+      map: R`| At the kiosk | Active investing | Our number |
+|---|---|---|
+| Value with sun and with rain | takeover succeeds or fails | 50 and 38 |
+| Price of the voucher | share price | 47 |
+| Weather forecast in the price | implied probability $p$ | 75% |
+| Your own thermometer | information advantage | 90%, so 48.8 |
+
+**Two ways to find mushrooms.** One walks slowly through a small wood that he has known since childhood and looks under every leaf (*fundamental*, 30 shares). The other flies over a hundred woods with a drone that recognises brown spots (*quantitative*, 300 shares). The first one finds what no drone sees. The second finds more, and sometimes brings home a brown stone.
+
+> Where the picture stops being true: your opinion does not change the weather. If you buy a lot, you change the price.`,
       check: R`?? A takeover offer of 80 in cash, before that the price was 60. Now it is 82. What does the market think?
 - The deal will fail.
 + That a higher offer will come.
@@ -984,7 +1198,9 @@ Someone who has beaten the market for three years has the right style for the ne
 4. A rule that combines different characteristics fluctuates less than each one alone.
 5. The true style is shown by holdings and returns, not by the brochure.`,
       sym: R`p | Probability p | That the takeover succeeds, as contained in the price.`,
-      viz: { poStyle: root => G(root, 'Two styles and their mixture', 'Schematic cumulative additional return against the market', { x: [0, 20, 'Years'], y: [-20, 60, 'Lead over the market, %'] }, [
+      viz: { poVoucher: root => Z.bars(root, { title: 'What does the price believe, what do you believe?', note: '50 if the takeover succeeds, 38 if it fails.', max: 100, sliders: [['p', 'Price of the share', 38, 50, .1, 47, f(1)], ['q', 'Your own probability', 0, 100, 1, 90, v => f(0)(v) + '%']],
+        rows: v => [['Probability in the price', 100 * (v.p - 38) / 12, f(0)(100 * (v.p - 38) / 12) + '%', C.hot], ['Your probability', v.q, f(0)(v.q) + '%', C.water]],
+        out: v => { const w = 38 + 12 * v.q / 100; return `<span>For you the share is worth <b>${f(1)(w)}</b>, it costs ${f(1)(v.p)}. ${Math.abs(w - v.p) < .15 ? 'You agree with the market: nothing to do.' : w > v.p ? `<b style="color:${C.ok}">Buy.</b> Average gain ${f(1)(w - v.p)}.` : `<b style="color:${C.bad}">Stay away or sell.</b> It is ${f(1)(v.p - w)} too dear.`}</span>`; } }), poStyle: root => G(root, 'Two styles and their mixture', 'Schematic cumulative additional return against the market', { x: [0, 20, 'Years'], y: [-20, 60, 'Lead over the market, %'] }, [
         ['Value', t => 1.8 * t + 12 * Math.sin(t / 3.1), 'Value', 'Long phases of splendour, then ten years of torment.'],
         ['Momentum', t => 1.8 * t - 12 * Math.sin(t / 3.1), 'Momentum', 'Just as good on average, but it shines when value suffers.'],
         ['Half and half', t => 1.8 * t, 'Both together', 'The same lead with much less torment. In reality the balance is of course not so perfect.']]) }
@@ -993,6 +1209,11 @@ Someone who has beaten the market for three years has the right style for the ne
       before: R`- How risk and correlation work together: [several random variables](@quant:multi).
 - Information ratio and transfer coefficient: [active management in theory](@port:active).`,
       ask: R`You have three ideas. **X**: 2% additional return, volatility 20%. **Y**: 3%, but volatility 40%. **Z**: 2%, volatility 20%. **Do you put most into Y because it promises most? And does it matter that X and Z are both oil companies?**`,
+      like: R`**Three children and one cake with sugar.** Three ideas want to have money from you. Child Y shouts loudest: "I bring 3!" But Y also runs around the most. How much room do you give to somebody who runs around? If you give *half as much*, you get half the pleasure, but only **a quarter of the chaos**. So the calm children get the larger piece, although they promise less.
+
+Then you notice that X and Z are twins and always do the same thing. Two twins are not two opinions.
+
+<viz poKids>`,
       steps: R`### Step 1. First without relatives
 Suppose that the three have nothing to do with each other. Then the best rule is: *position proportional to promise divided by variance*.
 %% How large should each be?
@@ -1032,6 +1253,16 @@ A share bought at 100 that falls becomes *smaller* in the portfolio: it hurts le
 
 ### Step 7. Capacity
 With 100 million you buy a small company without anyone noticing. With 10 billion you move the price yourself, and your 2% disappears in your own footsteps. Many excellent track records come from the time when the fund was small.`,
+      map: R`| With the children | Portfolio construction | Our number |
+|---|---|---|
+| What each one promises | additional return | 2, 3, 2 |
+| How much they run around, squared | variance | $20^2$, $40^2$, $20^2$ |
+| Size of the piece | promise divided by variance | 42, 16, 42% |
+| Twins | correlation 0.8 of X and Z | 37, 25, 37% |
+
+**The balloon and the stone.** A share you have bought and that falls is a stone that *shrinks* in your hand: it hurts less and less. A share sold short that rises is a balloon that is being pumped up while you hold it: the longer you wait, the larger the share of the room it takes up. Therefore stones may be large, balloons must be small.
+
+> Where the picture stops being true: children can be asked what they promise. The promise of a share is your own guess, and those that promise most are usually guessed worst.`,
       check: R`?? Two ideas promise the same, one has double the volatility. How do the positions relate (independent)?
 - 1 to 2
 + 1 to 4
@@ -1063,7 +1294,9 @@ A short sale can lose 100% at most :: This applies to a purchase. With a short s
 3. Related ideas count as one and must share their weight.
 4. Without short sales half of the knowledge remains unused, with short sales come unlimited losses and fees.
 5. Costs and one's own size limit what can be earned with an idea.`,
-      viz: { poShort: root => G(root, 'A purchase and a short sale, both going wrong or right', '100 each at the start', { x: [0, 300, 'Share price later (100 at the start)'], y: [-200, 200, 'Gain or loss'], vline: 100 }, [
+      viz: { poKids: root => (() => { const w = v => { const m = [2, v.y, 2], s = [20, v.s, 20], r = v.r, d = 400 * (1 - r * r), a = (2 * 400 - r * 400 * 2) / (400 * d), x = Math.max(0, a), y = m[1] / s[1] ** 2, t = 2 * x + y; return [x / t, y / t, x / t]; }; Z.bars(root, { title: 'How large is each piece?', note: 'X and Z promise 2% with a volatility of 20%.', max: 60, sliders: [['y', 'Y promises', 1, 8, .5, 3, v => f(1)(v) + '%'], ['s', 'Volatility of Y', 10, 60, 1, 40, v => f(0)(v) + '%'], ['r', 'How alike X and Z are', 0, .95, .05, 0, f(2)]],
+        rows: v => { const q = w(v).map(x => 100 * x); return [['X', q[0], f(0)(q[0]) + '%', C.water], ['Y', q[1], f(0)(q[1]) + '%', C.hot], ['Z', q[2], f(0)(q[2]) + '%', C.water]]; },
+        out: v => `<span>Promise divided by variance: X ${f(4)(2 / 400)}, Y ${f(4)(v.y / v.s ** 2)}. ${v.r > .5 ? 'The twins share a piece, so Y gets more.' : ''}</span>` }); })(), poShort: root => G(root, 'A purchase and a short sale, both going wrong or right', '100 each at the start', { x: [0, 300, 'Share price later (100 at the start)'], y: [-200, 200, 'Gain or loss'], vline: 100 }, [
         ['Bought', x => x - 100, 'The purchase', 'The worst case is −100, at a price of zero. Upwards there is no limit.'],
         ['Sold short', x => 100 - x, 'The short sale', 'The mirror image: the best case is +100, and at a price of 300 it is −200. The loss has no floor.']]) }
     },
@@ -1071,6 +1304,11 @@ A short sale can lose 100% at most :: This applies to a purchase. With a short s
       before: R`- Duration, convexity and immunisation: [interest rate risk](@bonds:duration).
 - Spot and forward rates: [the term structure](@bonds:curve).`,
       ask: R`An insurer must pay **100 million in exactly seven years**. The rate is **4%** for all maturities. There is no bond that matures in seven years, only zero-coupon bonds with **3** and **10** years. **How can the insurer be sure of having the 100 million, whatever rates do?**`,
+      like: R`**Two friends who arrive too early and too late.** You must be at the station in exactly seven hours, but there are only trains with three and with ten hours. If you take one of each, your *average* arrival is right. But why does it help? Because their mistakes are opposite. When rates fall, the early money earns less when reinvested, and the late bond can be sold at a higher price. When rates rise, it is the other way round. **One friend always has exactly the money that the other lacks.**
+
+It works only if the mixture has its centre of gravity at seven. Change it and let rates jump:
+
+<viz poTrain>`,
       steps: R`### Step 1. How much money is needed today?
 $100/1.04^7=75.99$ million. If all of it could be invested for seven years at 4%, the matter would be settled.
 
@@ -1118,6 +1356,17 @@ Here there is no due date but a yardstick. There are only five levers.
 | **Rolling down** the curve | with a steep and quiet curve |
 
 And an often forgotten one: *not having to sell*. Of 50,000 bonds most do not trade at all on a given day.`,
+      map: R`| On the railway | Immunisation | Our number |
+|---|---|---|
+| Must be there in seven hours | due date | 7 years |
+| Early and late train | 3-year and 10-year bond | 42.9% and 57.1% |
+| Average arrival | duration | 7 |
+| Mistakes that cancel | reinvestment against price | never a shortfall |
+| A small gift with every jump | convexity | +0.20 |
+
+**A tailor's order instead.** Whoever wants no mathematics buys for each due date a bond that pays on exactly that day. This is *cash-flow matching*: made to measure, dearer, and it never needs adjusting.
+
+> Where the picture stops being true: both trains run on the same line. If only short rates move (*twist*), one friend loses without the other gaining.`,
       check: R`?? The insurer holds only 10-year bonds. Which change of rates is dangerous?
 + Rising
 - Falling
@@ -1149,7 +1398,9 @@ The index of bonds is a natural portfolio :: It is weighted by debt: whoever owe
 4. Cash-flow matching is safer, but more expensive and rigid.
 5. Whoever wants to beat an index has five levers: duration, curve, credit, selection and rolling down.`,
       sym: R`w | Share w of the 3-year bond | How much of the money goes into the short bond.`,
-      viz: { poImm: root => { const PV = 75.9918; G(root, 'Surplus or shortfall?', 'Value of the bonds minus value of the obligation, in millions', { x: [1, 7, 'New level of rates, %'], y: [-12, 12, 'Difference, m'], vline: 4 }, [
+      viz: { poTrain: root => (() => { const V = (w, y) => { const a = 75.99 * w, b = 75.99 * (1 - w), z = 1 + y / 100; return [a * (1.04 / z) ** 3, b * (1.04 / z) ** 10, 100 / z ** 7]; }; Z.scale(root, { title: 'Bonds against obligation', note: '100 million are due in seven years. Rate at the start: 4%.', names: ['3 and 10 years', 'Obligation'], max: 100, sens: 14, eps: .22, sliders: [['w', 'Share of the three-year bond', 0, 100, .1, 80, v => f(1)(v) + '%'], ['y', 'Rates jump to', 1, 8, .1, 4, v => f(1)(v) + '%']], buttons: [['Centre of gravity at 7 years', (s, show, go) => go({ w: 42.9 })]],
+        left: v => { const r = V(v.w / 100, v.y); return [['3 years', r[0], C.water], ['10 years', r[1], C.hot]]; }, right: v => [['due', V(.4, v.y)[2], C.soft]],
+        out: v => { const r = V(v.w / 100, v.y), d = r[0] + r[1] - r[2]; return `<span>Duration of the bonds: <b>${f(1)(3 * v.w / 100 + 10 * (1 - v.w / 100))}</b> years. Difference: <b style="color:${d < -.05 ? C.bad : C.ok}">${sg(2)(d)} million</b>.</span>`; } }); })(), poImm: root => { const PV = 75.9918; G(root, 'Surplus or shortfall?', 'Value of the bonds minus value of the obligation, in millions', { x: [1, 7, 'New level of rates, %'], y: [-12, 12, 'Difference, m'], vline: 4 }, [
         ['Only 3-year bond', y => PV * (1.04 / (1 + y / 100)) ** 3 - 100 / (1 + y / 100) ** 7, 'Too short', 'Falling rates lead to a shortfall, since the obligation becomes dearer faster than the bond.'],
         ['Only 10-year bond', y => PV * (1.04 / (1 + y / 100)) ** 10 - 100 / (1 + y / 100) ** 7, 'Too long', 'Just the other way round: rising rates are dangerous.'],
         ['3/7 and 4/7', y => 3 / 7 * PV * (1.04 / (1 + y / 100)) ** 3 + 4 / 7 * PV * (1.04 / (1 + y / 100)) ** 10 - 100 / (1 + y / 100) ** 7, 'The mixture', 'It touches zero at 4% and lies slightly above it everywhere else.']]); } }
@@ -1157,6 +1408,11 @@ The index of bonds is a natural portfolio :: It is weighted by debt: whoever owe
     trade: {
       before: R`- Bid and ask prices, order book: [markets and how trading works](@equity:markets).`,
       ask: R`At 9 o'clock a fund manager decides to buy **100,000 shares**. The price is **50.00**. The trader starts at 10, when it is 50.10. He gets **60,000 at 50.20** and **20,000 at 50.45**. The remaining 20,000 were not bought. In the evening the price is **50.80**. The commission was 0.01 per share. **What did trading cost?** The bill shows 800. The truth is 37,800.`,
+      like: R`**The person who empties the fruit stall.** You want to buy 60,000 apples. The first 5,000 cost 50.12, for the next the trader opens a new crate for 50.15. Other traders notice that somebody is hungry and change their price tags. So buy slowly? Then it may be that at noon everybody hears the harvest is bad, and the price runs away from you.
+
+**Fast costs footprints, slow costs time.** Between them is a pace at which the sum is smallest, and it depends on how quickly your news gets old:
+
+<viz poPace>`,
       steps: R`### Step 1. The perfect world as a yardstick
 Imagine a portfolio on paper that bought all 100,000 at the moment of the decision at 50.00, without costs.
 %% Paper against reality
@@ -1204,6 +1460,17 @@ In the order book there are perhaps 5,000 shares on offer at 50.12, 8,000 at 50.
 - *Closing price*: can be influenced by trading at the end.
 - *Average of the day (VWAP)*: if you are 40% of the day's trading, the average is your own price. You compare yourself with yourself.
 - *Price at the decision*: cannot be embellished. Therefore the shortfall is the standard.`,
+      map: R`| At the market | Trading costs | Our number |
+|---|---|---|
+| Going to the market an hour late | delay | 8,000 |
+| Emptying one crate after the other | market impact | 13,000 |
+| Apples that you did not get | opportunity cost | 16,000 |
+| The bag | commission | 800 |
+| Compared with the shopping list | implementation shortfall | 37,800 |
+
+**Marking your own homework.** "I bought cheaper than the average of the day!" If you were 40% of the day's trading, the average *is* you. An honest yardstick is the price at the moment when you wrote the shopping list, because nobody can move it afterwards.
+
+> Where the picture stops being true: at the market you can see the crates. In the stock market most of the supply is hidden, and it hides from precisely those who buy a lot.`,
       check: R`?? A trader always beats the VWAP. Orders take three days on average, and prices usually run away. What is wrong?
 + The reference hides the costs of waiting.
 - Nothing, a good trader.
@@ -1235,7 +1502,9 @@ More speed is always better :: Without an urgent reason speed only means paying 
 3. It consists of delay, market impact, missed trades and commissions.
 4. Haste costs impact, patience costs risk, and the reason for trading decides which is worse.
 5. Algorithms divide orders, but none of them removes the dilemma.`,
-      viz: { poTrade: root => G(root, 'Fast or slow?', 'Schematic costs of an order in basis points', { x: [.3, 8, 'Hours until the order is complete'], y: [0, 120, 'Costs, basis points'] }, [
+      viz: { poPace: root => (() => { const I = v => 60 / Math.sqrt(v.h), D = v => v.u * v.h / 2; Z.bars(root, { title: 'How many hours for the purchase?', note: 'Costs in basis points for a large order, a simplified model.', max: 130, sliders: [['h', 'You take … hours', .5, 16, .5, 1, f(1)], ['u', 'The price runs away per hour', 0, 30, 1, 4, v => f(0)(v) + ' bp']], buttons: [['Best pace', (s, show, go) => go({ h: Math.min(16, Math.max(.5, (60 / Math.max(.01, s.u.value)) ** (2 / 3))) })]],
+        rows: v => [['Footprints: market impact', I(v), f(0)(I(v)) + ' bp', C.bad], ['Running away: delay', D(v), f(0)(D(v)) + ' bp', C.hot], ['Together', I(v) + D(v), f(0)(I(v) + D(v)) + ' bp', C.ink]],
+        out: v => `<span>${v.u < 2 ? 'Nobody knows your news: take your time.' : v.u > 15 ? 'Everybody will know it soon: hurry.' : 'In between: neither rush nor dawdle.'}</span>` }); })(), poTrade: root => G(root, 'Fast or slow?', 'Schematic costs of an order in basis points', { x: [.3, 8, 'Hours until the order is complete'], y: [0, 120, 'Costs, basis points'] }, [
         ['Impact', h => 45 / sq(h), 'The cost of haste', 'The more time, the less one moves the price.'],
         ['Risk of waiting', h => 11 * sq(h) + 2 * h, 'The cost of patience', 'The longer one waits, the further the price can run away.'],
         ['Both together', h => 45 / sq(h) + 11 * sq(h) + 2 * h, 'The sum', 'It is lowest after about three hours. With urgent news the second curve is steeper, and the best point moves to the left.']]) }
@@ -1244,6 +1513,9 @@ More speed is always better :: Without an urgent reason speed only means paying 
       before: R`- Time- and money-weighted returns: [returns](@quant:returns).
 - The standard error of an average: [from the sample to the population](@quant:sampling).`,
       ask: R`A fund started with **10 million** and earned **+40%**. Attracted by this, **986 million** flowed in. The next year brought **−10%**. The fund advertises **+12.2% a year**. **Is this correct? How much did the investors really earn? And was the manager good?** Three questions, three tools.`,
+      like: R`**The restaurant and its guests.** The cook was brilliant for a year while ten guests came. Then the newspaper wrote about it, and a thousand came, and that evening the food was burnt. *How good is the cook?* You average the evenings: +40, −10. *How did the guests fare?* You ask all the guests: almost all of them had the burnt food. Both answers are correct. They answer different questions.
+
+<viz poRest>`,
       steps: R`### Step 1. How much? Two correct answers
 %% The fund and its investors
 \sqrt{1.40\cdot0.90}-1=+12.2\% || **Time-weighted**: what one unit invested at the start earned per year. This is how one judges the manager, who does not decide when money comes in.
@@ -1285,6 +1557,17 @@ A manager has an **information ratio** of 0.5: that is excellent. How long does 
 | **Maximum drawdown** | not a ratio: largest fall from a peak | you want to know what one has to endure |
 
 **Capture ratios** are easy to understand: in rising months the fund takes 90% of the market, in falling ones 70%. Good: it loses less than it leaves out.`,
+      map: R`| In the restaurant | Performance | Our number |
+|---|---|---|
+| Average of the evenings | time-weighted return | +12.2% |
+| What the guests ate | money-weighted return | −9.6% |
+| Choosing the menu | allocation | +0.60 |
+| Cooking the dishes | selection | −0.20 |
+| More of precisely the burnt dish | interaction | −0.20 |
+
+**The archer.** Three hits out of three may be luck. How many shots do you need to be sure? The certainty grows with the *root* of the number. To be twice as sure, you have to watch four times as long. With an information ratio of 0.5, watching takes 15 years, and by then the archer has retired.
+
+> Where the picture stops being true: guests do not spoil the soup by coming. A fund that grows a hundredfold can no longer cook the same dish.`,
       check: R`?? A pension fund withdraws half of its money just before a crash. Which figure is right for judging the manager?
 + Time-weighted
 - Money-weighted
@@ -1316,7 +1599,9 @@ A small deviation from the benchmark means quality :: It can also mean that you 
 4. Even excellent skill takes decades to be proven statistically.
 5. Every ratio only sees risks that have already shown themselves.`,
       sym: R`T | Number of years T | How long the record must be until chance can be excluded with 95%.`,
-      viz: { poAttr: root => W(root, 'From the benchmark to the fund', 'In percentage points', [
+      viz: { poRest: root => (() => { const irr = v => { const e = (10 * 1.4 + v.m) * (1 + v.b / 100); let lo = -.99, hi = 3; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; 10 * (1 + m) ** 2 + v.m * (1 + m) > e ? hi = m : lo = m; } return 100 * lo; }; Z.bars(root, { title: 'The cook and the guests', note: 'First year +40% with 10 million. Then new money comes in.', signed: true, max: 45, sliders: [['m', 'New money after the first year, millions', 0, 1000, 2, 986, f(0)], ['b', 'Second year', -40, 40, 1, -10, v => sg(0)(v) + '%']],
+        rows: v => { const t = 100 * (Math.sqrt(1.4 * (1 + v.b / 100)) - 1), i = irr(v); return [['The cook: time-weighted', t, sg(1)(t) + '%', C.ok], ['The guests: money-weighted', i, sg(1)(i) + '%', i < 0 ? C.bad : C.water]]; },
+        out: v => { const g = (14 + v.m) * (1 + v.b / 100) - 10 - v.m; return `<span>All guests together: <b>${sg(0)(g)} million</b>. ${v.m < 3 ? 'Without new guests both numbers are the same.' : ''}</span>`; } }); })(), poAttr: root => W(root, 'From the benchmark to the fund', 'In percentage points', [
         ['The benchmark', '60% of 10 plus 40% of 4.', 'Benchmark', '7.6', 93],
         ['Allocation', 'More in the winner, less in the loser.', '+ allocation 0.6', '8.2', 100],
         ['Selection', 'The shares he picked lagged behind by a full point.', '− selection 0.2', '8.0', 97],
@@ -1326,6 +1611,11 @@ A small deviation from the benchmark means quality :: It can also mean that you 
       before: R`- What an information ratio is and how long proof takes: [measuring performance](@port:perf).
 - Bayes' formula: [probability](@quant:probability).`,
       ask: R`You are to choose a manager. From experience **20 of 100** really have skill. You only consider those who have beaten the index over the **past three years**. **How many of these have skill?** Then: a manager charges **2% plus 20% of gains**. **What is the second part worth, even if the manager can do nothing?**`,
+      like: R`**Twenty real dowsers.** In a village a hundred people claim that they can find water with a rod. Twenty of them really can. You let all of them dig three times and invite those who found water. Of the good ones most are there. But of the eighty others so many had *luck* that they are in the majority at your table!
+
+It is not the test that is bad. There are simply **so many more** who cannot do it. Change the village and the length of the test:
+
+<viz poRod>`,
       steps: R`### Step 1. What three good years say
 A skilled manager (information ratio 0.5) is ahead after three years with a probability of 81%. One without skill, burdened by fees, with 36%.
 %% Count 1,000 managers
@@ -1367,6 +1657,16 @@ Results come last, as a check: do they look as the process would lead one to exp
 
 ### Step 6. When should you part?
 Not because of a bad year. But when the *reason for hiring* no longer applies: people leave, the style drifts, assets have grown too much. Write these reasons down on the day of hiring.`,
+      map: R`| In the village | Choosing a manager | Our number |
+|---|---|---|
+| Those who really can | share with skill | 20% |
+| Found water and can do it | skilled and ahead | 162 of 1,000 |
+| Found water by luck | without skill and ahead | 288 of 1,000 |
+| Share of real dowsers at the table | after three good years | 36% |
+
+**The friend with whom you go to the horse races.** You give him 100 and say: "Of the winnings you get a fifth." If he loses, he pays nothing. Which horse does he bet on? The *wildest*. For him, losing costs nothing and winning a lot. A performance fee is exactly this offer, and it is worth more, the more the horse kicks. With his own 100 on the same horse he suddenly chooses differently.
+
+> Where the picture stops being true: water is there or it is not. Even a skilled manager has bad years, and even afterwards you do not know which kind you had.`,
       check: R`?? A manager with a high-water mark has fallen from 100 to 60. What can happen?
 + The manager closes the fund and opens a new one, since no fee is in sight.
 - The manager works for free with full energy.
@@ -1399,7 +1699,9 @@ A performance fee makes manager and client partners :: Only in gains. In losses 
 3. Hiring a poor manager is visible, dismissing a good one is not, so committees make the second mistake more often.
 4. A performance fee is an option on the client's money and rewards risk.
 5. High-water mark, hurdle and own money limit this incentive.`,
-      viz: { poFeeOpt: root => G(root, 'Who gets how much?', 'Fund of 100 million, fee 2% and 20% of gains above it', { x: [-30, 40, 'Return before fees, %'], y: [-35, 40, 'Millions'], vline: 0 }, [
+      viz: { poRod: root => (() => { const P = (ir, t) => KTPlot.normCdf(ir * Math.sqrt(t)); Z.crowd(root, { title: 'Who sits at your table?', note: '100 managers. The skilled have an information ratio of 0.5, the others lose about 0.2 through fees.', sliders: [['g', 'Really skilled, of 100', 1, 80, 1, 20, f(0)], ['t', 'Years of track record', 1, 20, 1, 3, f(0)]],
+        groups: v => { const a = v.g * P(.5, v.t), b = (100 - v.g) * P(-.207, v.t); return [['Skilled and ahead', a, C.ok], ['Only lucky and ahead', b, C.bad], ['Skilled, but behind', v.g - a, C.hot], ['Neither', 100 - v.g - b, C.line]]; },
+        out: v => { const a = v.g * P(.5, v.t), b = (100 - v.g) * P(-.207, v.t); return `<span>Of those with a good record <b>${f(0)(100 * a / (a + b))}%</b> are really skilled.</span>`; } }); })(), poFeeOpt: root => G(root, 'Who gets how much?', 'Fund of 100 million, fee 2% and 20% of gains above it', { x: [-30, 40, 'Return before fees, %'], y: [-35, 40, 'Millions'], vline: 0 }, [
         ['Before fees', x => x, 'The result', 'Without fees everything belongs to the client.'],
         ['The client', x => { const g = x - 2; return g > 0 ? g * .8 : g; }, 'What is left', 'On the right the line becomes flatter, on the left it does not.'],
         ['The manager', x => 2 + Math.max(0, x - 2) * .2, 'The manager', 'Never below 2, and rising with gains. This is the picture of a call option plus a fixed salary.']]) }
@@ -1407,6 +1709,11 @@ A performance fee makes manager and client partners :: Only in gains. In losses 
     gips: {
       before: R`- Time-weighted returns: [measuring performance](@port:perf).`,
       ask: R`A firm manages three accounts with the same strategy: **50 million (+8%)**, **30 million (+11%)**, **20 million (+2%)**. A brochure says: "Our strategy earned **11%**." **Which number should be there, and what else must stand beside it so that you are not deceived?**`,
+      like: R`**School marks.** A school advertises: "Our pupils had an average of 1.0!" You ask, and it was *one* pupil. A decent school report needs rules that were written down **before** the exam: all pupils of the year count. Also those who left in the middle. Large classes count more than small ones. And next to the average it says how far apart the pupils were.
+
+GIPS is nothing more than this set of rules. Choose what goes into the brochure and watch the average climb without anyone having become better:
+
+<viz poSchool>`,
       steps: R`### Step 1. All in one pot
 The third client had a bad year. The temptation is great to forget this account. The first rule therefore: all accounts with the same strategy that pay fees and are freely managed go into the same **composite**. Beforehand, by written criteria, not afterwards by result.
 %% The honest average
@@ -1440,6 +1747,15 @@ At least five years (or since inception), growing to ten. Accounts that have lef
 
 ### Step 6. What GIPS does not say
 It does not say that the manager is good. It only says that the figures are produced according to the same rules as those of others. **Verification** by an outsider confirms the *procedures* of the firm, not each figure. It is voluntary, and yet a large investor will hardly invite anybody without it.`,
+      map: R`| At school | GIPS | Our number |
+|---|---|---|
+| All pupils of the year | composite | three accounts |
+| Large classes count more | weighted by size | 7.7% |
+| How far apart the marks are | dispersion | 3.1% |
+| Those who left stay in the old reports | history of closed accounts | at least five years |
+| The school inspector | verification | procedures, not each mark |
+
+> Where the picture stops being true: a pupil's mark says something about the pupil. A return says as much about the weather on the exam day as about the manager, so the benchmark must stand beside it.`,
       check: R`?? A client forbids tobacco shares, which make up 15% of the strategy. Does the account belong in the composite?
 - Yes, always
 + It depends on whether the manager can still implement the strategy freely. The firm fixes such criteria in advance.
@@ -1470,7 +1786,9 @@ A model portfolio may be put into the composite :: Only real, managed money. Hyp
 3. Only a whole firm can comply, and only completely.
 4. Closed accounts remain in the history, and the history must be long enough.
 5. The standards make figures comparable, but they say nothing about whether a manager is good.`,
-      viz: { poGips: root => W(root, 'How a brochure becomes more beautiful', 'The same firm, more and more left out', [
+      viz: { poSchool: root => (() => { Z.bars(root, { title: 'Which accounts are in the brochure?', note: 'Three accounts, one strategy: 50 million (+8%), 30 million (+11%), 20 million (+2%).', max: 12, sliders: [['b', 'Account of 30 million, +11%', 0, 1, 1, 1, v => v > .5 ? 'shown' : 'left out'], ['a', 'Account of 50 million, +8%', 0, 1, 1, 1, v => v > .5 ? 'shown' : 'left out'], ['c', 'Account of 20 million, +2%', 0, 1, 1, 1, v => v > .5 ? 'shown' : 'left out']],
+        rows: v => { const A = [[50, 8, v.a], [30, 11, v.b], [20, 2, v.c]].filter(x => x[2] > .5), t = A.reduce((s, x) => s + x[0], 0), m = t ? A.reduce((s, x) => s + x[0] * x[1], 0) / t : 0, d = t ? Math.sqrt(A.reduce((s, x) => s + x[0] / t * (x[1] - m) ** 2, 0)) : 0; return [['Advertised return', m, t ? f(1)(m) + '%' : 'none', C.hot], ['Honest return', 7.7, '7.7%', C.ok], ['How far apart the clients were', d, f(1)(d) + '%', C.water]]; },
+        out: v => `<span>${v.a > .5 && v.b > .5 && v.c > .5 ? '<b>All in one pot:</b> the average is honest, and the dispersion shows that somebody fared badly.' : 'Something is missing. Look at the dispersion: it shrinks as well, so the question about the third client is never asked.'}</span>` }); })(), poGips: root => W(root, 'How a brochure becomes more beautiful', 'The same firm, more and more left out', [
         ['Honest', 'All three accounts.', 'Composite', '7.7%', 70],
         ['Forget one', '"The third had a special request." Only the first two: (400 + 330)/80.', 'Without the unhappy client', '9.1%', 83],
         ['Only the best', '"A representative account."', 'Only account 2', '11.0%', 100],
@@ -1480,6 +1798,13 @@ A model portfolio may be put into the composite :: Only real, managed money. Hyp
       before: R`- Expected value: [probability](@quant:probability).
 - Beta: [CAPM](@port:capm).`,
       ask: R`Next year will be **good or bad**, each with probability one half. Three papers: **U** pays 120 in the bad and 80 in the good year, **S** always 100, **K** pays 60 in the bad and 140 in the good. **All three pay 100 on average. Why do they not cost the same?** The answer explains interest rates, bonds, shares and crises in one go.`,
+      like: R`**A glass of water.** What is it worth? In the kitchen nothing, in the desert a fortune. The glass is the same, *the moment* is different. An investment that pays 120 in the bad year brings water into the desert. One that pays 140 in the good year brings water to the lakeside. On average both bring 100. Nobody would pay the same for them.
+
+> The premium for shares is not a reward for bravery. It is the discount for water that is always delivered to the lake.
+
+Set how dry the bad year is:
+
+<viz poDesert>`,
       steps: R`### Step 1. When is money worth most?
 In a bad year your income falls and you have to do without important things. An additional unit of money then is worth a lot. In a good year it buys a third dessert. Say that one unit in the bad year is felt as **1.2**, in the good one as **0.8**.
 
@@ -1514,6 +1839,16 @@ Even the safe paper brings interest. Two reasons. People are impatient. And they
 
 ### Step 6. What this means for the cycle
 In a recession profits fall, safe rates fall, and premiums *rise*. Shares lose through the first and the third. Government bonds win through the second. At the trough premiums are highest: *expected returns are best when nobody wants to buy*. At the peak it is the reverse. This is not an anomaly, but the same story: when everybody is poor, everybody demands a lot for bearing more risk.`,
+      map: R`| In the desert | Prices and premiums | Our number |
+|---|---|---|
+| Thirst | value of one unit in the bad year | 1.2 against 0.8 |
+| Water in the desert | U, insurance | 99.0, premium −4.0% |
+| Always one glass | S, safe bond | 95.2 |
+| Water at the lakeside | K, shares | 87.6, premium +9.1% |
+
+**Why is saving cheapest in bad times?** If a drought is announced, everybody wants to fill bottles. So the bottle (the safe bond) becomes dear, and that means: interest rates fall. Whoever has water left then and dares to buy shares is paid best.
+
+> Where the picture stops being true: thirst can be measured. How urgently people need money next year is only seen in the prices themselves.`,
       check: R`?? Gold brings almost no return after inflation in the long run, and people hold it nevertheless. Why?
 - They are irrational.
 + They hope that it pays in bad times, and accept little for this.
@@ -1545,7 +1880,9 @@ A curve sloping downwards causes recessions :: It mainly expresses that many exp
 3. Real rates come from impatience, growth and caution.
 4. Inflation, credit and equity premiums are layers, each paying for a disadvantage at the wrong time.
 5. Premiums are highest in recessions, when few are willing to bear risk.`,
-      viz: { poMacro: root => W(root, 'The ladder of returns', 'Schematic, per cent a year in ordinary times', [
+      viz: { poDesert: root => (() => { const P = (a, b, v) => (.5 * v.m * a + .5 * (2 - v.m) * b) / 1.05; Z.bars(root, { title: 'Three papers, 100 on average', note: 'Price today with 5% interest. The slider says how much a unit is worth in the bad year (in the good year correspondingly less).', max: 125, sliders: [['m', 'Thirst in the bad year', 1, 1.6, .02, 1.2, f(2)]],
+        rows: v => [['U: 120 in the desert, 80 at the lake', P(120, 80, v), f(1)(P(120, 80, v)), C.water], ['S: always 100', P(100, 100, v), f(1)(P(100, 100, v)), C.ok], ['K: 60 in the desert, 140 at the lake', P(60, 140, v), f(1)(P(60, 140, v)), C.hot]],
+        out: v => { const r = p => 100 * (100 / p - 1); return `<span>Expected returns: U <b>${f(1)(r(P(120, 80, v)))}%</b>, S <b>${f(1)(r(P(100, 100, v)))}%</b>, K <b>${f(1)(r(P(60, 140, v)))}%</b>. ${v.m < 1.02 ? 'If nobody is ever thirsty, all three cost the same.' : ''}</span>`; } }); })(), poMacro: root => W(root, 'The ladder of returns', 'Schematic, per cent a year in ordinary times', [
         ['Real rate', 'Impatience and growth.', 'Real rate', '1.0', 14],
         ['Inflation', 'Expected price increases and a little uncertainty.', 'Government bond', '3.2', 43],
         ['Credit', 'Defaults and their bad timing.', 'Corporate bond', '4.5', 60],
@@ -1556,6 +1893,11 @@ A curve sloping downwards causes recessions :: It mainly expresses that many exp
       before: R`- Hypothesis tests and the problem of many attempts: [hypothesis testing](@quant:testing).
 - Sharpe ratio: [portfolio theory](@port:mpt).`,
       ask: R`Somebody shows you a strategy with a **Sharpe ratio of 1.0** over ten years: better than almost every fund. Then you learn that **1,000 rules** were tried to find it. **How good would the best of 1,000 completely worthless rules have been?** The answer: **1.03**.`,
+      like: R`**The perfect letter.** Every week a letter comes in which a stranger correctly predicts how the stock market will move. After ten weeks you believe in him and pay. What you do not know: he had sent out 1,024 letters, half with "up", half with "down", and each time went on writing only to those who had received the right one. *Someone* had to receive ten correct letters. It was you.
+
+A computer that tries 1,000 rules is this stranger, and it does not even mean any harm. Look at how good the best **worthless** rule looks:
+
+<viz poLetter>`,
       steps: R`### Step 1. How chance looks
 A worthless rule has a true Sharpe ratio of 0. In ten years of data one *sees* something else by chance, with a standard error of $1/\sqrt{10}=0.32$.
 %% The best of many
@@ -1594,6 +1936,17 @@ Rates fell for forty years. A rule that lives from falling rates looks brilliant
 
 ### Step 6. The haircut
 A practical rule: halve the return shown, double the costs assumed, and ask whether you still want it. Studies have found that published strategies lose about a quarter of their return outside the sample, and more than half after publication.`,
+      map: R`| With the letters | Backtest | Our number |
+|---|---|---|
+| Number of letters sent | number of rules tried | 1,000 |
+| Ten correct letters | best Sharpe ratio | 1.03 |
+| The next letter, before you pay | test outside the sample | once |
+| Counting only those who are still alive | survivorship | list of today's companies |
+| Reading tomorrow's newspaper | look-ahead | annual accounts in January |
+
+**The target drawn afterwards.** Somebody shoots at a barn door and then draws the target around the hole. Bull's eye! Changing a rule after the test until it fits is drawing the target.
+
+> Where the picture stops being true: the stranger knows that he is cheating. A diligent analyst usually deceives himself first.`,
       check: R`?? A rule with 17 parameters fits the past perfectly. What do you expect?
 - An excellent future
 + Disappointment: it has learnt chance by heart.
@@ -1623,7 +1976,9 @@ Costs are small, one can forget them :: A strategy that turns over its portfolio
 3. Look-ahead, survivorship and revised data let the future slip into the past.
 4. The past is only one path, so complement it with simulations, scenarios and sensitivity.
 5. A backtest can refute an idea but not prove it, and every shown return deserves a haircut.`,
-      viz: { poBest: root => { const n = k => x => k * N(x, 0, .316) * (.5 * (1 + ((z) => { const t = 1 / (1 + .3275911 * Math.abs(z)); const e = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * E(-z * z); return z < 0 ? -e : e; })(x / .316 / sq(2)))) ** (k - 1); G(root, 'What the best worthless rule looks like', 'Distribution of the observed Sharpe ratio over ten years', { x: [-1, 1.6, 'Observed Sharpe ratio'], y: [0, 4, 'How often'], fx: v => v.toFixed(1), vline: 1 }, [
+      viz: { poLetter: root => (() => { const q = n => { const N = KTPlot.normCdf; let s = 0; for (let i = -600; i < 800; i++) { const x = i / 100, d = N(x + .01) ** n - N(x) ** n; s += (x + .005) * d; } return s; }; Z.bars(root, { title: 'The best of many worthless rules', note: 'True Sharpe ratio of every rule: 0.', max: 2.2, sliders: [['e', 'Rules tried', 0, 4, .1, 3, v => f(0)(10 ** v)], ['t', 'Years of data', 3, 50, 1, 10, f(0)], ['s', 'Sharpe ratio you are shown', 0, 2, .05, 1, f(2)]],
+        rows: v => { const b = Math.max(0, q(Math.round(10 ** v.e))) / Math.sqrt(v.t); return [['Shown to you', v.s, f(2)(v.s), C.hot], ['Best worthless rule, on average', b, f(2)(b), C.bad]]; },
+        out: v => { const b = Math.max(0, q(Math.round(10 ** v.e))) / Math.sqrt(v.t); return `<span>${v.s > b * 1.35 + .05 ? `<b style="color:${C.ok}">More than luck alone would bring.</b>` : '<b>Luck alone would bring about as much.</b>'} Ask first: how many letters did you send?</span>`; } }); })(), poBest: root => { const n = k => x => k * N(x, 0, .316) * (.5 * (1 + ((z) => { const t = 1 / (1 + .3275911 * Math.abs(z)); const e = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * E(-z * z); return z < 0 ? -e : e; })(x / .316 / sq(2)))) ** (k - 1); G(root, 'What the best worthless rule looks like', 'Distribution of the observed Sharpe ratio over ten years', { x: [-1, 1.6, 'Observed Sharpe ratio'], y: [0, 4, 'How often'], fx: v => v.toFixed(1), vline: 1 }, [
         ['One attempt', n(1), 'An honest single test', 'Centred at zero. A value of 1.0 (dashed) would be a sensation.'],
         ['Best of 10', n(10), 'Ten attempts', 'Half a point has been won by selection alone.'],
         ['Best of 100', n(100), 'A hundred attempts', 'Values around 0.8.'],
@@ -1632,6 +1987,11 @@ Costs are small, one can forget them :: A strategy that turns over its portfolio
     institutions: {
       before: R`- Portfolio and obligations: [principles of asset allocation](@port:alloc).`,
       ask: R`Four institutions each receive **1 billion** on the same day and see the same markets: a **pension fund** with many pensioners, a **university** that is to exist for ever, a **car insurer** and a **state fund** for the next generation. **Why will the four portfolios look completely different, although all four are managed by intelligent people?**`,
+      like: R`**Four ships in the same sea.** A lifeboat, a freighter with a fixed timetable, a research ship that never returns home, and a treasure ship for the grandchildren. All see the same waves. Nobody would expect them to have the same sails. And yet people constantly ask: "Why do you not invest like Yale?"
+
+The research ship (university) has a problem that one does not see at first: every year it uses up 5% of its provisions. So it *must* sail fast, otherwise it shrinks. Set its speed:
+
+<viz poShip>`,
       steps: R`### Step 1. Ask only one question: who do you owe what, and when?
 | | Owes | When | What would be worst? |
 |---|---|---|---|
@@ -1671,6 +2031,15 @@ The most common mistake is to copy Yale without its access, its staff and its pa
 
 ### Step 7. The human side
 Those who decide rarely decide about their own money. The board fears the newspaper more than low returns. Keynes: it is better for one's reputation to fail conventionally than to succeed unconventionally. Good rules (who decides, on what one is judged, over how many years) are therefore worth more than a good idea.`,
+      map: R`| At sea | Institution | What follows |
+|---|---|---|
+| Freighter with a timetable | pension fund | long bonds that fit the dates |
+| Research ship without a home port | university | needs 8%, so many shares |
+| Lifeboat | car insurer | short, safe, quickly available |
+| Treasure ship | state fund | patience, but guard the key |
+| Provisions eaten every year | spending 5% | with 5% return: 442 left |
+
+> Where the picture stops being true: a captain sinks with his ship. Those who decide on a fund often leave before the storm.`,
       check: R`?? A pension fund is closed to new members, and the average age is 71. How should its portfolio change?
 + More bonds, more liquidity
 - More private equity
@@ -1702,7 +2071,9 @@ A long horizon on paper is a long horizon :: Many discovered in 2008 that theirs
 3. Pension funds and insurers measure risk against their obligations and their sponsor or supervisor.
 4. Norway, Yale, Canada and LDI are models that each work under certain conditions.
 5. Clear responsibilities matter more than single good ideas.`,
-      viz: { poInst: root => W(root, 'Share of risky and illiquid investments', 'Typical orders of magnitude, in per cent', [
+      viz: { poShip: root => (() => { const E = v => 1000 * ((1 + v.r / 100) * (1 - v.s / 100) / 1.025) ** 30; Z.tub(root, { title: 'The university after 30 years, in today’s money', note: 'Start: 1 billion. Inflation 2.5% a year.', low: .33, sliders: [['r', 'Return a year, after costs', 2, 12, .25, 5, v => f(2)(v) + '%'], ['s', 'Spending a year', 0, 8, .25, 5, v => f(2)(v) + '%']],
+        level: v => E(v) / 2000, inflow: v => ['Return', v.r / 12], outflow: v => ['Spending', v.s / 8], marks: [[.5, 'today: 1,000']],
+        out: v => `<span>After 30 years: <b>${f(0)(E(v))} million</b> in today’s money. ${E(v) < 950 ? 'The university is slowly eating itself up.' : E(v) > 1100 ? 'It is growing.' : 'It stays the same size.'}</span>` }); })(), poInst: root => W(root, 'Share of risky and illiquid investments', 'Typical orders of magnitude, in per cent', [
         ['Car insurer', 'Short, good bonds. Only the surplus in shares.', 'Car insurer', '15%', 15],
         ['Mature pension fund', 'Long bonds against pensions, a remainder in shares.', 'Pension fund with many pensioners', '35%', 35],
         ['State fund', 'For the grandchildren: largely shares, but listed and passive.', 'State fund (Norway type)', '70%', 70],
@@ -1711,6 +2082,11 @@ A long horizon on paper is a long horizon :: Many discovered in 2008 that theirs
     swf: {
       before: R`- The internal rate of return (IRR): the rate at which all payments together are worth zero. See [the time value of money](@quant:tvm).`,
       ask: R`A pension fund buys a **toll road** in another country: **100 million** today, **9 million** next year, growing by 2% a year, for **25 years**. The plan promises **9.5%** a year. There is no price on any screen and no volatility. **So how risky is it?**`,
+      like: R`**A house that nobody looks at.** You own a house on an island without a telephone. For years nobody tells you what it is worth. Is it *safe* because the price never moves? No: you simply do not have a thermometer. A patient whose temperature is not taken does not have a fever, on paper.
+
+So do not ask "how much does it fluctuate?" but **"what could happen to it?"** Tick the events yourself:
+
+<viz poIsland>`,
       steps: R`### Step 1. Do not ask about fluctuation, but about events
 A share fluctuates daily. The road does not fluctuate at all, because nobody quotes a price. This does not mean that it is safe. It only means that the thermometer is missing. So one asks: *what could happen, and what would it do to the 9.5%?*
 
@@ -1748,6 +2124,17 @@ Because patience is rare. Whoever really does not need the money for 30 years is
 
 ### Step 6. After the purchase
 A seat on the board, monthly figures, contact with the authorities. In the portfolio: no country, no industry, no customer too large. Climate has two faces: *physical* (flood) and *transition* (fewer cars). And always the question before going in: **how do we get out?**`,
+      map: R`| On the island | Private investment | Our number |
+|---|---|---|
+| No telephone, no price | no volatility on paper | the thermometer is missing |
+| Storm, new mayor, fewer guests | scenarios | 6.4%, 6.8%, 7.3% |
+| Average over all the stories | honest expectation | 7.8% instead of 9.5% |
+| Who repairs the roof? | sharing out the risks | builder, state, insurer |
+| When does the next ferry leave? | exit | ask before buying |
+
+**The brochure of the holiday flat.** It shows the sea in sunshine. Nobody lies: the sun does shine there. But the plan is the photo of the *best normal day*, not of the average.
+
+> Where the picture stops being true: you can sell a house on an island to somebody. For half a motorway in a country in crisis there may be no buyer at all.`,
       check: R`?? An infrastructure fund reports a volatility of 4%, listed infrastructure companies 16%. Same type of assets. Which is closer to the truth?
 - 4%
 + 16%
@@ -1777,7 +2164,9 @@ Political risk only exists in poor countries :: Spain cut the promised tariffs f
 3. The planned return is the best normal case, not the expectation.
 4. Risks should be given to those who can bear them best, before the contract is signed.
 5. The reward is for real patience, so one must be sure of having it.`,
-      viz: { poSwf: root => W(root, 'What is left of the 9.5%?', 'Yearly return in each story', [
+      viz: { poIsland: root => (() => { const irr = v => { const cf = t => 9 * 1.02 ** (t - 1) * (1 - v.q / 100) * (t > 8 ? 1 - v.p / 100 : 1) * (1 - v.c / 100) ** t, pv = r => { let s = 0; for (let t = 1; t <= 25; t++) s += cf(t) / (1 + r) ** t; return s; }; let lo = -.2, hi = .5; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; pv(m) > 100 ? lo = m : hi = m; } return 100 * lo; }; Z.bars(root, { title: 'What becomes of the promised 9.5%?', note: '100 million for a toll road, 9 million a year growing by 2%, 25 years.', signed: false, max: 10, sliders: [['q', 'Less traffic than planned', 0, 50, 5, 0, v => f(0)(v) + '%'], ['p', 'Toll cut after eight years', 0, 60, 5, 0, v => f(0)(v) + '%'], ['c', 'Currency loses a year', 0, 5, .5, 0, v => f(1)(v) + '%']],
+        rows: v => { const r = irr(v); return [['The plan', 9.5, '9.5%', C.soft], ['After your events', Math.max(0, r), f(1)(r) + '%', r < 5 ? C.bad : C.hot]]; },
+        out: v => `<span>${irr(v) < 5 ? 'By now a government bond would have been better.' : 'Each event alone is bearable. Try two at the same time.'}</span>` }); })(), poSwf: root => W(root, 'What is left of the 9.5%?', 'Yearly return in each story', [
         ['The plan', 'Everything goes right.', 'Plan', '9.5%', 100],
         ['The currency', 'The peso loses 2% a year.', 'Weak currency', '7.3%', 77],
         ['The election', 'After eight years the toll falls by 40%.', 'New government', '6.8%', 72],

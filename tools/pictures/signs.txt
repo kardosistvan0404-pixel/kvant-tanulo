@@ -456,3 +456,6 @@ diminishing-loss: d=ded
 margin-exposure: τ=taug
 @amr = Speed of return a | What share of the distance to the average is made up in one step.
 corr-meanrev: a=amr
+@lreal = Real rate l | The surcharge for waiting: what a safe investment pays above inflation.
+@rhop = Risk premium ρ | The surcharge for uncertainty: what is demanded on top because the payment may fail or come at a bad time.
+macro-dcf: l=lreal ρ=rhop
