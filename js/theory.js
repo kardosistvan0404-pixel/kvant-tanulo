@@ -86,7 +86,9 @@
   // egy modul saját jelölései, képlettagjai és fogalmai
   KT.theoryGloss = (ref, sym) => {
     const m = get(ref), pre = `th${m.f}${m.k}`.replace(/\W/g, ''), defs = {}, symbols = [], seen = new Set();
-    (m.sym || []).concat(m.F.sym || []).forEach(([t, name, text], i) => { if (seen.has(String(t))) return; seen.add(String(t)); defs[pre + i] = [name, text]; symbols.push((m.lesson ? KT.symLoose : sym)([t, pre + i])); });
+    // a modul és a család saját jelei után a js/syms/th.js közös táblái, a szűkebb azonosító előbb
+    const T = KT.symTable || {}, id = `th:${m.f}:${m.k}`, common = Object.keys(T).filter(k => k === id || (k.endsWith('*') && k.startsWith('th:') && id.startsWith(k.slice(0, -1)))).sort((a, b) => b.length - a.length).flatMap(k => T[k]);
+    (m.sym || []).concat(m.F.sym || [], common).forEach(([t, name, text], i) => { if (seen.has(String(t))) return; seen.add(String(t)); defs[pre + i] = [name, text]; symbols.push((m.lesson ? KT.symLoose : sym)([t, pre + i])); });
     Object.entries(m.parts || {}).forEach(([k, d]) => { defs[pre + k] = d; });
     const terms = (m.terms || []).map(t => t.length === 2 ? [t[0], t[0][0].toUpperCase() + t[0].slice(1), t[1]] : t).sort((a, b) => b[0].length - a[0].length);
     return { lang: 'en', defs, symbols, terms, pre, strict: true };

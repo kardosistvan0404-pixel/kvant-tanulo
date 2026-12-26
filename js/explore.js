@@ -114,8 +114,8 @@
 
   // ---- egy blokk megjelenítése: fejezetszakasz vagy elméleti rész
   // az egyetemi fejezetekből itt mindig az angol változat jelenik meg
-  const implOf = id => (hung(id) && KT.topicsEn[id]) || KT.topics[id];
-  const chapter = id => { const [s, t] = id.split('/'); return KT.loadTopic(id, s, t); };
+  const implOf = id => { const m = (hung(id) && KT.topicsEn[id]) || KT.topics[id]; KT.glossary.extend(id, m); return m; };
+  const chapter = id => { const [s, t] = id.split('/'); return Promise.all([KT.loadTopic(id, s, t), KT.loadSyms(s)]); };
   function chapterSection(el, id, i) {
     const impl = implOf(id), o = impl.data; el.dataset.gscope = KT.glossary.scope(id, impl.glossary); KT.glossary.setLocal(impl.glossary);
     if (!o) { // kézzel írt oldal: a teljes oldalból csak a kért szakasz marad látható

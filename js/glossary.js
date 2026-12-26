@@ -101,12 +101,18 @@
   // Témánkénti kiegészítés: egy téma saját jelöléseit (pl. G, P, y) és fogalmait itt adja meg.
   // KT.glossary.setLocal({ defs: { kulcs: [cím, magyarázat] }, symbols: [[regex-szöveg, kulcs]], terms: [[szótő, cím, magyarázat]] })
   // lang: 'en' esetén csak a téma saját (angol) meghatározásai élnek, a közös lista csak common: true mellett (EN).
-  let LOCAL = { defs: {}, rules: [], terms: [] };
+  let LOCAL = { defs: {}, rules: [], terms: [], kc: {}, pre: '' };
   function setLocal(o) {
     o = o || {};
     const en = !!o.lang && o.lang !== 'hu';
-    LOCAL = { en, own: en && !o.common, defs: o.defs || {}, terms: o.terms || [], strict: !!o.strict, pre: o.pre || '',
+    LOCAL = { en, own: en && !o.common, defs: o.defs || {}, terms: o.terms || [], strict: !!o.strict, pre: o.pre || '', kc: {},
       rules: (o.symbols || []).map(([re, key]) => [new RegExp(re, 'g'), () => key]) };
+  }
+  // a fejezet további jelei a js/syms táblázataiból; a fejezet saját meghatározásai elsőbbséget élveznek.
+  // a *-gal végződő azonosító (pl. frm1*) minden így kezdődő fejezetre érvényes, a legáltalánosabb utolsóként
+  function extend(id, impl) {
+    const g = impl && impl.glossary, T = KT.symTable || {}, L = (T[id] || []).concat(...Object.keys(T).filter(k => k.endsWith('*') && id.startsWith(k.slice(0, -1))).sort((a, b) => b.length - a.length).map(k => T[k])); if (!L.length || !g || g.more) return; g.more = true; g.defs = g.defs || {}; const S = g.symbols = (g.symbols || []).slice();
+    L.forEach(([t, name, text], i) => { const k = 'm~' + i; g.defs[k] = [name, text]; S.push(KT.symRule([t[0] === '/' ? new RegExp(t.slice(1, -1)) : t, k])); });
   }
   // Hatókörök: ha egy oldalon több fejezet szakaszai állnak (js/explore.js), minden blokk a saját magyarázatait mutatja.
   // scope(név, készlet) eltárolja a készletet; a [data-gscope=név] elemben az érvényes, a vezérlők mozgatásakor is.
@@ -114,8 +120,19 @@
   const scope = (name, o) => { if (!SCOPES[name]) { const prev = LOCAL; setLocal(o); SCOPES[name] = LOCAL; LOCAL = prev; } return name; };
   function useScope(el) { const s = el && el.closest && el.closest('[data-gscope]'); if (s && SCOPES[s.dataset.gscope]) LOCAL = SCOPES[s.dataset.gscope]; }
   ['pointerdown', 'mouseover', 'focusin', 'input', 'click', 'keydown'].forEach(e => document.addEventListener(e, ev => useScope(ev.target), true));
+  // összetett kulcsok a közös szótárhoz: n~név, u~műveleti jel, x~általános jel, i~index, l~felső határ, d~/h~/b~/w~ + egy saját jel kulcsa
+  function common(key) {
+    const c = key[0], r = key.slice(2), D = KT.dict;
+    if (c === 'n') return D.names[r]; if (c === 'u') return D.syms[r].slice(1); if (c === 'x') return D.soft[r];
+    if (c === 'i') return r === 't' || r === 's' ? [`Index ${r}: time`, `The small ${r} shows the date or the period to which the value belongs.`] : [`Index ${r}`, `The small ${r} is a running number: it shows which element of the list is meant.`];
+    if (c === 'c') return [`Case ${r}`, `One of the alternatives which the text compares, called ${r}.`]; if (c === 's') return [`Label: ${D.labels[r] || r}`, 'This is not a quantity but a word: it shows which value is meant.'];
+    if (c === 'l') return [`Upper limit ${r}`, `The last value of the running number: the adding (or multiplying) ends at ${r}.`];
+    const d = define(r); if (!d) return null; const T = d[0];
+    return c === 'd' ? [`Tiny change of: ${T}`, 'The letter d in front means a very small change. ' + d[1]] : c === 'h' ? [`Estimate of: ${T}`, 'The hat means that the value is estimated from data, so it has an error. ' + d[1]] : c === 'b' ? [`Average of: ${T}`, 'The bar means an average. ' + d[1]] : [`Modified: ${T}`, 'The wave marks a modified version, see the text next to the formula. ' + d[1]];
+  }
   function define(key) {
     if (LOCAL.defs[key]) return LOCAL.defs[key];
+    if (key[1] === '~') return KT.dict ? common(key) : null;
     if (LOCAL.own) return null;
     const D = LOCAL.en ? EN : { SPECIAL, BASE, SUB };
     if (D.SPECIAL[key]) return D.SPECIAL[key];
@@ -142,34 +159,104 @@
   // Kézzel jelölt képlettag: @{kulcs|tex}; a magyarázata a defs-ben LOCAL.pre + kulcs alatt van. Egymásba ágyazható.
   function preprocess(tex) {
     const at = tex.indexOf('@{'); if (at < 0) return auto(tex);
-    const bar = tex.indexOf('|', at); let k = bar + 1;
-    for (let d = 1; k < tex.length; k++) { if (tex[k] === '\\') k++; else if (tex[k] === '{') d++; else if (tex[k] === '}' && !--d) break; }
+    const bar = tex.indexOf('|', at), k = close(tex, at + 1);
     const key = LOCAL.pre + tex.slice(at + 2, bar), body = preprocess(tex.slice(bar + 1, k));
     return auto(tex.slice(0, at)) + (define(key) ? `{\\htmlData{g=${key}}{${body}}}` : body) + preprocess(tex.slice(k + 1));
   }
-  // a függvénynevek (ln, max) operátorok maradnak, hogy a térközük megmaradjon
-  const wrap = (k, tok) => /^\\(ln|max|min|exp|Pr)$/.test(tok) ? `\\mathop{\\htmlData{g=${k}}{${tok}}}\\nolimits ` : `{\\htmlData{g=${k}}{${tok}}}`;
+  // a tex[i] nyitó kapcsos zárójel párja
+  function close(tex, i) { let d = 0, k = i; for (; k < tex.length; k++) { if (tex[k] === '\\') k++; else if (tex[k] === '{') d++; else if (tex[k] === '}' && !--d) break; } return k; }
+  // a függvénynevek és összegjelek operátorok maradnak, hogy a térközük és a határaik a helyükön legyenek
+  const OP1 = /^\\(ln|log|exp|Pr|sin|cos|tan|arcsin|arctan|sinh|cosh|tanh|arg|int)$/, OP2 = /^\\(max|min|sup|inf|lim|det|sum|prod)$/;
+  const wrap = (k, tok) => OP1.test(tok) ? `\\mathop{\\htmlData{g=${k}}{${tok}}}\\nolimits ` : OP2.test(tok) ? `\\operatorname*{\\htmlData{g=${k}}{${tok}}}` : `{\\htmlData{g=${k}}{${tok}}}`;
   // szövegként vagy névként álló részek, amelyekben nem keresünk jelet
-  const KEEP = /\\(?:text\w*|operatorname\*?|mathrm|htmlClass|htmlData|begin|end|class)\s*\{[^{}]*\}/g;
-  function auto(tex) {
-    const keep = [...tex.matchAll(KEEP)].map(m => [m.index, m.index + m[0].length]), inKeep = i => keep.some(([a, b]) => i >= a && i < b);
+  const KEEP = /\\\\\s*\[[^\]]*\]|\\begin\s*\{(?:array|alignedat|subarray)\}\s*\{[^{}]*\}|\\(?:text\w*|operatorname\*?|mathrm|mathcal|mathbb|htmlClass|htmlData|begin|end|class|color)\s*\{[^{}]*\}|\\(?:hspace|vspace|kern)\s*\{?[-\d.a-z]+\}?/g;
+  // --- közös szótár (js/terms.js) az angol oldalakon
+  const DICT = () => (LOCAL.en && KT.dict) || null;
+  let SYMS = null;
+  const syms = () => SYMS || (SYMS = KT.dict.syms.map(([t], i) => [new RegExp(t.replace(/\\/g, '\\\\') + '(?![A-Za-z])', 'g'), () => 'u~' + i]));
+  // egy betű vagy \parancs helyi meghatározásának kulcsa
+  function keyOf(t) {
+    if (LOCAL.kc[t] !== undefined) return LOCAL.kc[t]; let k = null;
+    for (const [re, key] of LOCAL.own ? LOCAL.rules : LOCAL.rules.concat(RULES)) { re.lastIndex = 0; const m = re.exec(t); if (m && m.index === 0 && m[0] === t) { const q = key(...m); if (define(q)) { k = q; break; } } }
+    return (LOCAL.kc[t] = k);
+  }
+  // Összeírt betűk (rT, NPV): saját név, szótári név, vagy külön jelek, ha mindegyiknek van jelentése
+  function word(w, nx) {
+    const D = DICT(), k = keyOf(w); if (k) return `{\\htmlData{g=${k}}{${w}}}`;
+    if (D && Object.prototype.hasOwnProperty.call(D.names, w)) return `{\\htmlData{g=n~${w}}{${w}}}`;
+    if (w.length === 2 && w[0] === 'd' && keyOf(w[1]) && !keyOf('d')) return `{\\htmlData{g=d~${keyOf(w[1])}}{${w}}}`;
+    // leghosszabb ismert kezdőszelet, majd a maradék
+    const cut = (r, n) => { if (!r) return []; for (let l = r.length; l; l--) { const q = keyOf(r.slice(0, l)) || (r === 'e' && nx === '^' && 'x~e'); if (q) { const t = cut(r.slice(l), 0); if (t) return [[r.slice(0, l), q], ...t]; } } return null; };
+    const c = /^[A-Z]{3,}$/.test(w) ? null : cut(w, 0);
+    return c ? c.map(([t, q]) => `{\\htmlData{g=${q}}{${t}}}`).join('') : w;
+  }
+  const IDX = { t: 1, s: 1, i: 1, j: 1, k: 1, l: 1, m: 1, n: 1, h: 1 };
+  // ctx: 'sub' = alsó index, 'lim' = összegjel felső határa
+  function auto(tex, ctx) {
+    tex = tex.replace(/\\([dt]?frac)\s+([A-Za-z])\s*([A-Za-z\d])/g, '\\$1{$2}{$3}').replace(/([_^][A-Za-z])(?=[A-Za-z])/g, '$1 ');  // w_iw_j: az index egyetlen betű, utána új jel kezdődik
+    const keep = [...tex.matchAll(KEEP)].map(m => [m.index, m.index + m[0].length]), inKeep = i => keep.some(([a, b]) => i > a && i < b), en = !!DICT();
+    // egymás mellé írt betűk, amelyek nem parancsnevek
+    const words = en ? [...tex.matchAll(/(?<!\\[A-Za-z]*)[A-Za-z]{2,}/g)].filter(m => !inKeep(m.index)).map(m => [m.index, m.index + m[0].length, m[0]]) : [];
+    const rules = (LOCAL.own ? LOCAL.rules : LOCAL.rules.concat(RULES)).concat(en ? syms() : []);
     // egyetlen menetben: minden pozíción a legkorábbi találatot csomagoljuk
-    let out = '', i = 0;
+    let out = '', i = 0, big = false;
     while (i < tex.length) {
       let best = null;
-      for (const [re, key] of (LOCAL.own ? LOCAL.rules : LOCAL.rules.concat(RULES))) {
-        re.lastIndex = i; let m = re.exec(tex); while (m && m[0] && inKeep(m.index)) m = re.exec(tex);
+      for (const [re, key] of rules) {
+        re.lastIndex = i; let m = re.exec(tex);
+        // szó belsejében kezdődő vagy a szót félbevágó találat nem számít (NPV-ben az N), kivéve az összetett jelet (KN(d_1))
+        while (m && m[0] && (inKeep(m.index) || (en && words.some(([a, b]) => m.index >= a && m.index < b && !(m.index === a && m.index + m[0].length >= b) && !/[^A-Za-z]/.test(m[0]))))) m = re.exec(tex);
         if (m && (!best || m.index < best.m.index || (m.index === best.m.index && m[0].length > best.m[0].length))) best = { m, key };
+      }
+      const at = best ? best.m.index : tex.length;
+      if (en) {
+        // alsó index és ékezetes jel saját magyarázattal
+        const plain = plainStep(tex, i, at, keep, words, ctx, big);
+        if (plain) { out += plain.out; i = plain.i; big = false; continue; }
       }
       if (!best) { out += tex.slice(i); break; }
       const k = best.key(...best.m);
       let tok = best.m[0];
       const pw = tex.slice(best.m.index + tok.length).match(/^\^(?:\{[\d*']*\}|[0-9*])/);  // a négyzetet is a szimbólumhoz vesszük; a betűs kitevő külön kap magyarázatot
-      if (pw) tok += pw[0];
+      if (pw && !OP2.test(tok)) tok += pw[0];
       out += tex.slice(i, best.m.index) + (define(k) ? wrap(k, tok) : tok);
-      i = best.m.index + tok.length;
+      i = best.m.index + tok.length; big = /^\\(sum|prod|int)$/.test(tok);
     }
     return out;
+  }
+  // A következő saját szabály (at) előtti első olyan rész, amelyet az általános szótár old fel
+  function plainStep(tex, i, at, keep, words, ctx, big) {
+    const re = /\\(hat|widehat|bar|overline|tilde|widetilde)\s*(?:\{(\\?[A-Za-z]+)\}|(\\[A-Za-z]+|[A-Za-z]))|\\(?:text|mathrm|mathbb|mathcal|operatorname)\s*\{([A-Za-z]+)\}|\\[A-Za-z]+|[_^](\{)?|[A-Za-z]+/g;
+    re.lastIndex = i; let m;
+    while ((m = re.exec(tex)) && m.index <= at) {
+      const a = m.index, t = m[0], pre = tex.slice(i, a), kp = keep.find(([x, y]) => a >= x && a < y);
+      if (kp && !m[4]) { re.lastIndex = kp[1]; continue; }
+      if (m[1]) {
+        const b = m[2] || m[3], k = a < at ? keyOf(b) : null; if (!k) { if (a >= at) return null; re.lastIndex = a + 1 + m[1].length; continue; }
+        return { out: `${pre}{\\htmlData{g=${/hat/.test(m[1]) ? 'h' : /tilde/.test(m[1]) ? 'w' : 'b'}~${k}}{${t}}}`, i: a + t.length };
+      }
+      if (m[4]) { const q = a < at && keyOf(m[4]); if (q) return { out: `${pre}{\\htmlData{g=${q}}{${t}}}`, i: a + t.length }; if (a < at && Object.prototype.hasOwnProperty.call(KT.dict.names, m[4])) return { out: `${pre}{\\htmlData{g=n~${m[4]}}{${t}}}`, i: a + t.length }; if (a >= at) return null; continue; }
+      if (t[0] === '_' || t[0] === '^') {
+        if (a >= at) return null;
+        if (m[5] && close(tex, a + 1) >= tex.length) { re.lastIndex = a + 2; continue; }  // a zárójel a kézzel jelölt tag (@{…}) után zárul
+        const e = m[5] ? close(tex, a + 1) + 1 : tex[a + 1] === '\\' ? a + 1 + tex.slice(a + 1).match(/^\\(?:[A-Za-z]+|.)/)[0].length : a + 2, g = tex.slice(m[5] ? a + 2 : a + 1, m[5] ? e - 1 : e);
+        if (/^\\(text|mathrm|operatorname|frac|sqrt)/.test(g) && !m[5]) return null;
+        // az összegjel mindkét határa ugyanahhoz a jelhez tartozik
+        const inner = auto(g, t[0] === '_' ? 'sub' : big ? 'lim' : ctx === 'sub' ? 'sub' : /[)\d]\s*$/.test(tex.slice(0, a)) ? 'pow' : undefined), rest = big && /^\s*[_^]/.test(tex.slice(e));
+        if (rest) { const n = plainStep(tex, e, tex.length, keep, words, ctx, true); if (n) return { out: `${pre}${t[0]}{${inner}}${n.out}`, i: n.i }; }
+        return { out: `${pre}${t[0]}{${inner}}`, i: e };
+      }
+      if (a >= at) return null;
+      if (t[0] === '\\') { if (t === '\\Delta' && KT.dict.soft.Delta) return { out: `${pre}{\\htmlData{g=x~Delta}{\\Delta}}`, i: a + 6 }; if (t === '\\pi') return { out: `${pre}{\\htmlData{g=x~pi}{\\pi}}`, i: a + 3 }; continue; }
+      if (t.length > 1) { if (ctx === 'sub' && /^[a-z]{3,}$/.test(t) && !keyOf(t)) return { out: `${pre}{\\htmlData{g=s~${t}}{${t}}}`, i: a + t.length }; const w = word(t, tex[a + t.length]); if (w !== t) return { out: pre + w, i: a + t.length }; if (Object.prototype.hasOwnProperty.call(KT.dict.labels, t)) return { out: `${pre}{\\htmlData{g=s~${t}}{${t}}}`, i: a + t.length }; if (ctx !== 'sub' || ![...t].every(c => IDX[c])) continue; return { out: pre + [...t].map(c => `{\\htmlData{g=i~${c}}{${c}}}`).join(''), i: a + t.length }; }
+      // szokásos helyzetek, amelyekben a betű jelentése egyértelmű
+      const nx = tex.slice(a + 1, a + 12), pv = tex.slice(Math.max(0, a - 8), a), P = !ctx || ctx === 'pow', soft = !P ? '' : /^\s*(\\ )?:/.test(nx) && /^[A-Z]$/.test(t) ? 'c~' + t
+        : t === 'N' && /^\s*(\\!)?\s*(\\[bB]igg?l?)?\s*\(\s*(\{\\color|-?[\d.]|-?\{?d_)/.test(nx) ? 'x~N' : t === 'E' && /^\s*(\\[bB]igg?l?|\\left)?\s*[([]/.test(nx) ? 'x~E' : /^[ri]$/.test(t) && /1\s*\+\s*$/.test(pv) ? 'x~r' : t === 'n' && /\\sqrt\s*\{?$/.test(pv) ? 'x~n' : ctx === 'pow' && /^[tnTN]$/.test(t) ? 'x~per' : '';
+      if (soft) return { out: `${pre}{\\htmlData{g=${soft}}{${t}}}`, i: a + 1 };
+      if (t === 'e' && tex[a + 1] === '^') return { out: `${pre}{\\htmlData{g=x~e}{e}}`, i: a + 1 };
+      if (ctx === 'sub' && IDX[t] || ctx === 'lim') return { out: `${pre}{\\htmlData{g=${ctx === 'lim' ? 'l' : 'i'}~${t}}{${t}}}`, i: a + 1 };
+    }
+    return null;
   }
 
   // Fogalmak a szövegben. A minta a szótőre illeszkedik, a toldalékot is a jelölésbe vesszük.
@@ -199,9 +286,14 @@
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   function decorateTerms(root) {
     const ALL = LOCAL.own ? LOCAL.terms : LOCAL.terms.concat(LOCAL.en ? EN.TERMS : TERMS);
+    decorate(root, ALL, LOCAL.strict);
+    // a közös szótár szavai, ahol a fejezet maga nem ad jelentést
+    if (LOCAL.en && KT.dict) { const own = new Set(ALL.map(t => t[0].toLowerCase())); decorate(root, KT.dict.terms.filter(t => !own.has(t[0].toLowerCase())), true); }
+  }
+  function decorate(root, ALL, strict) {
     if (!ALL.length) return;
     // angolul csak szó elején kezdődhet a találat (autocorrelation ≠ correlation)
-    const termRe = new RegExp((LOCAL.en ? '(?<![A-Za-z])(' : '(') + ALL.map(t => esc(t[0])).join('|') + ')' + (LOCAL.strict ? '(?:s|es|’s)?(?![A-Za-z])' : '[a-záéíóöőúüű]*'), 'gi');
+    const termRe = new RegExp((LOCAL.en ? '(?<![A-Za-z])(' : '(') + ALL.map(t => esc(t[0])).join('|') + ')' + (strict ? '(?:s|es|’s)?(?![A-Za-z])' : '[a-záéíóöőúüű]*'), 'gi');
     root.querySelectorAll('p, li, td, dd, .tile, .fcard p, .ls-what').forEach(el => {
       if (el.closest('.viz, .quiz summary, h1, h2, h3, .chips, .glossary')) return;
       const seen = new Set();
@@ -257,5 +349,5 @@
   document.addEventListener('click', e => { const t = findT(e); if (t) show(t); else hide(); });
   window.addEventListener('scroll', hide, { passive: true });
 
-  KT.glossary = { preprocess, decorateTerms, define, setLocal, scope };
+  KT.glossary = { preprocess, decorateTerms, define, setLocal, scope, extend };
 })();

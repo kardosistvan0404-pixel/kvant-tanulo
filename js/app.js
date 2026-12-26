@@ -103,6 +103,7 @@
 
   function topic(c, s, t) {
     const key = s.id + '/' + t.id, impl = (c.lang === 'en' && KT.topicsEn[key]) || KT.topics[key];
+    if (KT.glossary && c.lang === 'en') KT.glossary.extend(key, impl);
     if (KT.glossary) KT.glossary.setLocal(impl ? impl.glossary : { lang: s.lang });
     if (impl) { impl.render(c); if (isCourse(s)) langSwitch(c); return; }
     c.innerHTML = `<p class="meta">${s.title}</p><h1>${t.title}</h1>
@@ -133,7 +134,7 @@
     c.lang = lang;
     if (t && t.file && !loaded[lk]) {
       c.innerHTML = `<p class="meta">${lang === 'en' ? 'Loading…' : 'Betöltés…'}</p>`;
-      loadTopic(s, t, isCourse(s) && lang === 'en').then(() => KT.loadTheory && KT.loadTheory(s.id + '/' + t.id)).then(() => { loaded[lk] = 1; route(); }, () => { c.innerHTML = `<p>${lang === 'en' ? 'The chapter could not be loaded. Please reload the page.' : 'A téma betöltése nem sikerült. Frissítsd az oldalt.'}</p>`; });
+      loadTopic(s, t, isCourse(s) && lang === 'en').then(() => Promise.all([KT.loadTheory && KT.loadTheory(s.id + '/' + t.id), KT.loadSyms && lang === 'en' && KT.loadSyms(s.id)])).then(() => { loaded[lk] = 1; route(); }, () => { c.innerHTML = `<p>${lang === 'en' ? 'The chapter could not be loaded. Please reload the page.' : 'A téma betöltése nem sikerült. Frissítsd az oldalt.'}</p>`; });
       return;
     }
     if (t) topic(c, s, t); else if (s) subject(c, s); else home(c);
