@@ -1,10 +1,14 @@
 /* Vezetett leckék a bankok, biztosítók és a likviditás alapjai köré (mezők leírása: js/theory.js eleje). */
 (() => {
   const R = String.raw, W = (...a) => KT.tools.walk(...a), G = (...a) => KT.tools.curves(...a);
+  const Z = KT.scenes, C = Z.C, f = Z.f, sg = Z.sg; // mozgatható hasonlatok (js/scenes.js)
   KT.lessons('lq', {
     banks: {
       before: R`- Nothing. This is a starting point.`,
       ask: R`A bank is completely healthy. Someone spreads the **false** rumour that it is in difficulties. You *know* that it is false. **Should you withdraw your money all the same? Astonishingly: perhaps yes. Why? And how can the state prevent it, without spending a cent?**`,
+      like: R`**The cinema and the shout.** You are in the cinema, everyone is comfortable. Someone shouts "fire!" You *know* that there is no fire, you have just looked. So do you stay seated? The question is not whether there is a fire. It is: **will the others run?** If two hundred people push through one door, then it is better to be at the front, even if there is no fire at all.
+
+<viz bkCin>`,
       steps: R`### Step 1. The trick
 You deposit 1,000 and may withdraw it tomorrow. Someone else borrows 1,000 for 20 years. The bank makes both possible *with the same money*, because not everybody comes at once. This is **maturity transformation**: savers remain flexible, borrowers can plan.
 
@@ -45,6 +49,17 @@ Four risks can be seen at once: loans are not repaid ([credit](@credit:basics)),
 
 ### Step 7. The other kind of bank
 An **investment bank** does not lend savings, it *organises*: brings companies to the stock exchange, places bonds, advises on takeovers, trades. If both are under one roof: practical, and full of conflicts. Does it recommend the share because it is good, or because it has to sell it? The USA therefore separated the two from 1933 to 1999.`,
+      map: R`| In the cinema | Bank | Our number |
+|---|---|---|
+| Seats for everyone, one narrow door | maturity transformation | 10,000 cash, 90,000 lent |
+| Pushing through the door | sale in a hurry | 60% |
+| So many get out | first in the queue | $10{,}000+60\%\cdot90{,}000=64{,}000$ |
+| Staying seated while others run | the worst seat | 0 |
+| "There is a door behind every seat" | deposit insurance | nobody runs |
+
+**The library with ten copies.** A thousand readers have a card for the same book. There are ten copies. For fifty years nobody notices, because never more than six want to read it on the same day. The bank lives from exactly this: *not everybody comes at once*. Until it is in the newspaper that somebody could come away empty-handed.
+
+> Where the picture stops being true: in the cinema you can see whether there is smoke. In a bank not even the bank itself always knows.`,
       check: R`?? What must be true for a bank run to be rational for you?
 - The bank is bad
 + You expect the others to run
@@ -73,7 +88,9 @@ Deposit insurance costs a lot :: If it is credible, almost nothing. If it is not
 3. So it is rational to run if one expects others to run, even from a healthy bank.
 4. Credible deposit insurance removes the reason for running and is therefore hardly ever used.
 5. It puts the savers' vigilance to sleep, so supervision and capital rules have to replace it.`,
-      viz: { lqRun: root => W(root, 'Who still gets something?', '100 savers, emergency sale at 60%', [
+      viz: { bkCin: root => Z.crowd(root, { title: 'One hundred savers', note: 'Cash 10,000, loans 90,000. In a hurry the loans bring only a part. Everyone wants 1,000.', sliders: [['r', 'Run to the door', 0, 100, 1, 100, f(0)], ['q', 'Loans sold in a hurry bring', 30, 100, 5, 60, v => f(0)(v) + '%'], ['g', 'The state guarantees', 0, 1, 1, 0, v => v > .5 ? 'yes' : 'no']],
+        groups: v => { const r = v.g > .5 ? 0 : v.r, can = Math.floor((10000 + 90000 * v.q / 100) / 1000), paid = Math.min(r, can), sold = Math.max(0, r * 1000 - 10000) / (v.q / 100), left = 90000 - sold, stay = 100 - r; return r > can ? [['Out in time: 1,000', paid, C.ok], ['Get nothing', 100 - paid, C.bad]] : [['Out: 1,000', r, C.ok], ['Remained seated', stay, C.water]]; },
+        out: v => { if (v.g > .5) return '<span><b>Nobody runs.</b> If the money is safe in any case, it does not matter what the others do. And because nobody runs, the guarantee costs nothing.</span>'; const can = Math.floor(10 + 90 * v.q / 100), sold = Math.max(0, v.r - 10) / (v.q / 100); return `<span>There is enough for the first <b>${can}</b>. ${v.r > can ? 'Whoever remained seated calmly gets nothing.' : v.r <= 10 ? 'Enough cash: an ordinary Tuesday.' : `For those who stay ${f(0)(Math.max(0, 90 - sold))} of loans remain, for ${f(0)(100 - v.r)} people.`}</span>`; } }), lqRun: root => W(root, 'Who still gets something?', '100 savers, emergency sale at 60%', [
         ['An ordinary day', 'Five come, five deposit. Nobody notices anything.', 'Withdrawals', '5', 5],
         ['Cash used up', 'After ten customers the cash is gone. Now loans are sold, at 60%.', 'After customer', '10', 10],
         ['The money is all gone', 'Customer number 64 is still paid.', 'After customer', '64', 64],
@@ -83,6 +100,9 @@ Deposit insurance costs a lot :: If it is credible, almost nothing. If it is not
     insurance: {
       before: R`- Expected value and standard deviation: [moments](@quant:moments).`,
       ask: R`In a village of **1,000** houses one burns down each year. Damage 300,000. If everybody pays **300**, that covers it exactly. Would you found this insurance company? **You would be bankrupt in one year out of four. And even if you have a million customers, two sorts of people can still ruin you. Which?**`,
+      like: R`**A thousand people under one large umbrella.** Alone you need 300,000 in savings, in case your house burns down. Together each puts 300 in the hat. Wonderful, as long as *one* house burns. But chance does not keep to averages: in one year out of four there are two or more. **It is not the average that ruins small hats, but the fluctuation.** A million people under the umbrella do not have less fire. They have a *calmer* number of fires.
+
+<viz lqHat>`,
       steps: R`### Step 1. The magic
 %% A catastrophe becomes a small bill
 \frac{1}{1{,}000}\cdot300{,}000=300 || Expected damage per house. The **fair premium**.
@@ -130,6 +150,17 @@ And the insurers have an insurer: "We bear the first 50 million, you the next 20
 A pension fund is afraid that people will live *longer*. A life insurer, that they will die *sooner*. Whoever offers both is partly protected. Pensions: who bears the risk?
 - **Defined benefit**: the company promises 2,000 a month. *Its* risk.
 - **Defined contribution**: it pays in 200 a month. What becomes of it is *yours*. More in [pensions](@fsa:pensions).`,
+      map: R`| Under the umbrella | Insurance | Our number |
+|---|---|---|
+| Coin in the hat | fair premium | $\frac{1}{1{,}000}\cdot300{,}000=300$ |
+| Two houses in one year | fluctuation | 26% of all years |
+| Larger hat | law of large numbers | ±100%, ±10%, ±3% |
+| A little more in the hat | safety loading | 330 instead of 300 |
+| All live in the same street | earthquake: not independent | size no longer helps |
+
+**The buffet for one price.** "Eat as much as you like: 20." The first week everybody comes. The second week only those with a large appetite. The landlord raises the price to 30, and now only the *very* hungry come. In the end there is one wrestler sitting there. This is how insurers go under who cannot tell the healthy from the ill (*adverse selection*).
+
+> Where the picture stops being true: the umbrella does not make the rain worse. Whoever is insured, however, sometimes leaves the candle burning.`,
       check: R`?? Why is a pandemic hardly insurable?
 - It is too rare
 + It hits everyone at the same time
@@ -159,7 +190,12 @@ The insured are cheating :: Most of them do not. A small change of behaviour is 
 3. Adverse selection drives good customers away if the price is calculated for the average.
 4. Moral hazard changes behaviour, and deductibles work against it.
 5. Life insurers suffer mainly from interest rates, property insurers from fluctuating claims, pension funds from long lives.`,
-      viz: { lqLaw: root => { const f = (m, s) => x => Math.exp(-((x - m) ** 2) / 2 / s / s); G(root, 'Damage compared with the average', 'How the result concentrates (peak = 1)', { x: [0, 200, 'Damage in % of the expected damage'], y: [0, 1.05, 'Relative frequency'], vline: 110 }, [
+      viz: { lqHat: root => (() => Z.base(root, { title: 'The hat over thirty years', note: 'Each bar is one year: houses that burn compared with what was expected.', sliders: [['n', 'Houses, thousand', 0, 3, 1, 0, v => ['1', '10', '100', '1,000'][Math.round(v)]], ['s', 'Everyone pays on top', 0, 100, 5, 0, v => f(0)(v) + '%'], ['q', 'Earthquake street', 0, 1, 1, 0, v => v > .5 ? 'yes' : 'no']],
+        draw(v, W) { const m = 10 ** Math.round(v.n), r = KTPlot.rng(21), h = 214, n = 30, bw = (W - 24) / n, y = z => 186 - 160 * Math.min(z, 3.4) / 3.4, lim = 1 + v.s / 100; let q = '', bad = 0;
+          const pois = l => { if (l > 40) return Math.max(0, Math.round(l + Math.sqrt(l) * KTPlot.normal(r))); let k = 0, p = Math.exp(-l), s = p; const u = r(); while (u > s && k < 200) { k++; p *= l / k; s += p; } return k; };
+          for (let i = 0; i < n; i++) { let z = pois(m) / m; if (v.q > .5) z = [7, 19].includes(i) ? 3.4 : z * .77; const b = z > lim + 1e-9; if (b) bad++; q += Z.B(12 + i * bw + 1.5, y(z), bw - 3, 186 - y(z), b ? C.bad : C.water, .85, 2); }
+          q += Z.L(12, 186, W - 12, 186, C.soft, 1.5) + Z.L(12, y(lim), W - 12, y(lim), C.hot, 2, '6 5') + Z.T(W - 12, y(lim) - 7, 'in the hat', { a: 'end', c: C.hot, s: 12 }) + Z.T(12, 206, 'thirty years', { a: 'start', c: C.soft });
+          return { svg: q, h, out: `<span>Not enough in the hat in <b>${bad}</b> of 30 years. ${v.q > .5 ? 'If all houses stand on the same fault line, their number does not help at all.' : m >= 1000 ? 'So calm that a small surcharge is sufficient.' : m === 1 ? 'Chance rules here.' : 'Already calmer.'}</span>` }; } }))(), lqLaw: root => { const f = (m, s) => x => Math.exp(-((x - m) ** 2) / 2 / s / s); G(root, 'Damage compared with the average', 'How the result concentrates (peak = 1)', { x: [0, 200, 'Damage in % of the expected damage'], y: [0, 1.05, 'Relative frequency'], vline: 110 }, [
         ['1,000 houses', f(100, 100), 'The village', 'Anything between nothing and double is quite normal. A premium 10% above the average (dashed) helps hardly at all.'],
         ['100,000 houses', f(100, 10), 'The town', 'Now 10% on top is enough in five years out of six.'],
         ['1,000,000 houses', f(100, 3.2), 'The country', 'With 10% on top practically nothing can happen.']]); } }
@@ -170,6 +206,11 @@ The insured are cheating :: Most of them do not. A small change of behaviour is 
       sym: R`Q | Quantity | What you want to sell.
 V | Daily volume | What is traded on an ordinary day.
 \sigma | Daily volatility | Fluctuation in one day.`,
+      like: R`**The last bus.** At half past eleven at night it does not matter how beautiful your car is that is standing in the garage at home. You need *two euros in coins*. The house for 300,000 is the beautiful car. Your neighbour's shares are the coins. **Wealth answers "how much?", liquidity answers "by when?"**
+
+And whoever tries to push a large thing through a small door in a hurry leaves paint on the frame:
+
+<viz lrDoor>`,
       steps: R`### Step 1. Two meanings of one word
 | | Affects | Question |
 |---|---|---|
@@ -210,6 +251,17 @@ Markets need people who *buy* when others sell. If all have the same rules ("sel
 
 ### Step 7. Protect yourself
 Match the term of the money to that of the things. Do not be more than a small part of any market. Look for assets which *others* do not own on borrowed money. And keep some cash, even if it earns nothing: *it is an option to buy when everybody else has to sell.*`,
+      map: R`| At the bus stop | Liquidity | Our number |
+|---|---|---|
+| "What will I get for the car tonight?" | market liquidity | 200,000 of 300,000 |
+| "Do I have two euros?" | funding liquidity | tonight |
+| Money changer's fee | spread | 50,000 |
+| Paint on the door frame | $\sigma\sqrt{\frac{Q}{V}}$ | 700,000 |
+| Carrying it out in parts | five days | 316,000, plus the fear |
+
+**Everyone wants to sell their umbrella.** While it is raining, an umbrella is worth 20 and everybody would like to have one. When does everyone want to sell? When the sun is shining, and then nobody buys. In a crisis both kinds of liquidity disappear at once: you need money *because* everyone needs money, and precisely for that reason nobody buys your things.
+
+> Where the picture stops being true: a door is always the same width. In markets the door becomes narrower as soon as many people walk towards it.`,
       check: R`?? A share is worth 100, spread 2. What do you lose if you buy and sell at once?
 - 1
 + 2
@@ -239,7 +291,9 @@ Whoever is solvent is liquid :: The house is worth 300,000, and tonight you cann
 3. Quick selling is certainly expensive, slow selling uncertain, and the best way lies in between.
 4. The two kinds of liquidity destroy each other in a spiral.
 5. If all follow the same rules, nobody is left to buy.`,
-      viz: { lqSell: root => { const f = T => Math.sqrt((1 + T) * (1 + 2 * T) / 6 / T); G(root, 'Sell in how many days?', '50 million, 1 million shares; thousand', { x: [1, 15, 'Days'], y: [0, 2500, 'Thousand'], vline: 3 }, [
+      viz: { lrDoor: root => (() => Z.bars(root, { title: 'What does selling cost?', note: 'One million shares at 50. On an ordinary day two million are traded, the price fluctuates by 2% a day. Thousands.', max: 1650, sliders: [['d', 'Spread over … days', 1, 20, 1, 1, f(0)], ['v', 'Trading volume compared with usual', 10, 150, 5, 100, v => f(0)(v) + '%'], ['s', 'Spread', .02, 2, .02, .1, v => f(2)(v)]],
+        rows: v => { const V = 2 * v.v / 100, q = 1 / v.d, sp = v.s / 2 * 1000, im = .02 * Math.sqrt(q / V) * 50000, D = Math.round(v.d), k = Math.sqrt(D === 1 ? 0 : (D - 1) * (2 * D - 1) / (6 * D)), wait = .02 * k * 50000; return [['Half the spread', sp, f(0)(sp), C.soft], ['Your own push on the price', im, f(0)(im), C.hot], ['Fear of waiting (one standard deviation)', wait, f(0)(wait), C.bad]]; },
+        out: v => { const V = 2 * v.v / 100; return `<span>${v.d === 1 ? 'Fast: you push hard.' : 'Slow: less push, but the price can run away in the meantime.'} You are ${f(0)(100 / v.d / V)}% of all trading. ${v.v < 40 ? 'And where nobody is there any more, the formula ends.' : ''}</span>`; } }))(), lqSell: root => { const f = T => Math.sqrt((1 + T) * (1 + 2 * T) / 6 / T); G(root, 'Sell in how many days?', '50 million, 1 million shares; thousand', { x: [1, 15, 'Days'], y: [0, 2500, 'Thousand'], vline: 3 }, [
         ['Impact (certain)', T => 50000 * .02 * Math.sqrt(.5 / T), 'Your own footprint', '707,000 in one day, 316,000 over five.'],
         ['Price risk (uncertain)', T => 50000 * .02 * f(T), 'What may happen meanwhile', '1 million in one day, 1.5 over five. Up or down!'],
         ['Impact + 0.3 × risk', T => 50000 * .02 * Math.sqrt(.5 / T) + .3 * 50000 * .02 * f(T), 'Somebody moderately cautious', 'A flat bottom around four to six days. A nervous person (weight 1) would have sold everything within two.']]); } }
@@ -248,6 +302,11 @@ Whoever is solvent is liquid :: The house is worth 300,000, and tonight you cann
       before: R`- What a bank does: [banks](@lq:banks).`,
       ask: R`A restaurant owner buys fresh fish every morning. Too little: angry guests. Too much: it is thrown away. A bank's money manager has the same task with cash. On average **50** are needed. **Why does she keep not 50 in store, but 67, and during a crisis almost 100? And how do you calculate that?**`,
       sym: R`z | Safety factor | Number of standard deviations above the average.`,
+      like: R`**The baker's last loaf.** Every evening some loaves are left over or some customers go away empty-handed. A loaf that is left over costs him 2. A customer who leaves disappointed costs him 10. So he does not bake the average but *more*, namely until only every fifth evening somebody goes away empty-handed. **Two against ten: that is the entire formula.**
+
+If every disappointed customer burns down the bakery (200), he bakes almost twice as much:
+
+<viz mgLoaf>`,
       steps: R`### Step 1. How much will be needed?
 **Arithmetic**: new deposits + repayments − withdrawals − new loans, for every day. **Experience**: more on Fridays, a lot before Christmas. **Mistrust**: what if the largest customer leaves? Result: on average 50, give or take 20 (standard deviation).
 
@@ -291,6 +350,18 @@ A good customer who wants a loan is not refused because of a lack of cash. The m
 - They act early, when it is still boring.
 - They look at the lowest point, not at the average.
 - They distinguish "expensive" from "impossible". The first is a price, the second the end.`,
+      map: R`| In the bakery | Cash management | Our number |
+|---|---|---|
+| Loaf left over | cost of too much | 2% |
+| Disappointed customer | cost of too little | 10% |
+| May happen on so many evenings | $P(\text{not enough})$ | $\frac{2}{10}=20\%$ |
+| Average, and how much it varies | need | 50 ± 20 |
+| Baked | reserve | $50+0.84\cdot20=67$ |
+| "Then the bakery burns" | shortage costs 200% | 1%, so 97 |
+
+**The petrol in the reserve canister.** Whoever only ever drives in the city keeps none. Whoever crosses the desert keeps so much that the boot is full. Same car, same consumption. The difference is only *what running dry would mean*.
+
+> Where the picture stops being true: bread sales follow a bell curve. Withdrawals do too, on ordinary days. On the day that counts they do not.`,
       check: R`?? Too much costs 3, too little 12. In what share of cases should it be enough?
 - 25%
 + 75%
@@ -320,7 +391,9 @@ More data make mistrust superfluous :: The largest customer appears in no statis
 3. The worse a shortage would be, the more is stored, far above average need.
 4. Own assets work in a storm, borrowed money only in fine weather.
 5. Better information replaces reserves, and good customers are never refused.`,
-      viz: { lqFish: root => { const N = z => { const t = 1 / (1 + .2316419 * Math.abs(z)), d = .3989423 * Math.exp(-z * z / 2), p = d * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; }, c = u => q => { const z = (q - 50) / 20, L = 20 * (.3989423 * Math.exp(-z * z / 2) - z * (1 - N(z))); return .02 * q + u * L; }; G(root, 'Cost of the store', 'Need 50 ± 20', { x: [20, 130, 'Cash in store'], y: [0, 8, 'Cost'], vline: 67 }, [
+      viz: { mgLoaf: root => (() => Z.cloud(root, { title: 'How much bread for tomorrow?', note: 'Each dot is one possible day. To the right of the line it was not enough.', x: [-10, 130, 'cash needed on one day', [0, 25, 50, 75, 100, 125]], sliders: [['u', 'Too little costs, per cent', 3, 200, 1, 10, v => f(0)(v) + '%'], ['o', 'Too much costs, per cent', .5, 6, .1, 2, v => f(1)(v) + '%'], ['s', 'Fluctuation', 5, 30, 1, 20, f(0)]],
+        dist: v => { const p = Math.min(.97, v.o / v.u); return { m: 50, s: v.s, k: 50 + v.s * KTPlot.normInv(1 - p) }; },
+        out: v => { const p = Math.min(.97, v.o / v.u); return `<span>Keep in store: <b>${f(0)(50 + v.s * KTPlot.normInv(1 - p))}</b>. It will not be enough on ${f(p < .1 ? 1 : 0)(100 * p)}% of days, and that is <i>intended</i>.</span>`; } }))(), lqFish: root => { const N = z => { const t = 1 / (1 + .2316419 * Math.abs(z)), d = .3989423 * Math.exp(-z * z / 2), p = d * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; }, c = u => q => { const z = (q - 50) / 20, L = 20 * (.3989423 * Math.exp(-z * z / 2) - z * (1 - N(z))); return .02 * q + u * L; }; G(root, 'Cost of the store', 'Need 50 ± 20', { x: [20, 130, 'Cash in store'], y: [0, 8, 'Cost'], vline: 67 }, [
         ['Too much', q => .02 * q, 'The surplus', 'Every additional euro costs 2 cents.'],
         ['All, shortage 10%', c(.1), 'A shortage is unpleasant', 'Lowest at 67.'],
         ['All, shortage 200%', q => Math.min(8, c(2)(q)), 'A shortage is the end', 'Lowest at 97. And look how steeply it rises to the left: here a mistake downwards is far worse than one upwards.']]); } }
@@ -328,6 +401,9 @@ More data make mistrust superfluous :: The largest customer appears in no statis
     stress: {
       before: R`- How much is needed: [managing liquidity](@lq:manage).`,
       ask: R`A bank run: **20** leave on the first day, then a little less each day. The reserve is **80**. The bank survives **7 days**. With 10 more in reserve it would be **10 days**. With a *different kind of customers* it would be **for ever**. **How come?**`,
+      like: R`**The snowball fight in front of your house.** On the first day twenty windows are broken, on the second sixteen, on the third thirteen. Every day 80% as many as the day before: the children lose interest. You have eighty spare panes. How long will they last? Seven days. And now the more important question: *would you rather buy ten more panes, or talk to the children on the first day?*
+
+<viz ssSnow>`,
       steps: R`### Step 1. A bridge
 A bridge is not built for everyday traffic but for a storm with a full load. The liquidity storm: customers withdraw, lenders do not renew, partners want collateral, *and* assets can be sold only at a discount. The result of the test is not "passed" but a **number of days**.
 
@@ -369,6 +445,17 @@ A credit line that has never been tested does not exist.
 Payments go out in the morning, come in in the afternoon. A bank balanced in the evening may be insolvent at noon. [Intraday](@liq:intraday).
 
 And one trap in the calculation: the run *itself* changes the other side. Those who see the queue join it. The 80% becomes 90% or 110%, and then no reserve is enough. **So the first day matters more than all the others.**`,
+      map: R`| In front of the house | Liquidity stress | Our number |
+|---|---|---|
+| Broken on the first day | first outflow | 20 |
+| Interest wanes | each day 80% | $100\cdot(1-0.8^{n})$ |
+| Spare panes | reserve | 80, lasts 7.2 days |
+| Ten more panes | larger reserve | 10.3 days |
+| Talking to the children | stable customers: 12 instead of 20 | for ever |
+
+**The dyke and the tide.** Each additional sandbag gives you an hour. That is worth a lot: after an hour the tide turns, or help arrives. But only a different coast gives you peace of mind. *Reserves buy time, funding buys sleep.*
+
+> Where the picture stops being true: children lose interest. With depositors it can also be the other way round: whoever sees broken windows throws as well, and 0.8 becomes 1.5.`,
       check: R`?? First day 10, then 90% of the previous day each time. How much leaves in total?
 - 90
 + 100
@@ -398,7 +485,11 @@ In the past only 5% left :: In the past there was no app.`,
 3. Customers are classified by insurance, alertness and relationship, not by product.
 4. Own crisis and market crisis together are the test that counts.
 5. The result must lead to decisions and to a contingency plan that has been practised.`,
-      viz: { lqSurv: root => G(root, 'How long does the reserve last?', 'What is left', { x: [0, 20, 'Day'], y: [-25, 95, 'Reserve'], vline: 7.2 }, [
+      viz: { ssSnow: root => (() => { const q = .8, S = (o, n) => o * (1 - q ** n) / (1 - q); Z.base(root, { title: 'Will the reserve outlast the run?', note: 'Every day 80% as much leaves as on the day before.', sliders: [['o', 'Leave on the first day', 5, 30, 1, 20, f(0)], ['r', 'Reserve', 40, 130, 1, 80, f(0)]],
+        draw(v, W) { const n = 20, h = 230, mx = 155, X = i => 14 + (W - 28) * i / n, y = z => 194 - 172 * Math.min(z, mx) / mx, end = v.o / (1 - q), t = end > v.r ? Math.log(1 - v.r * (1 - q) / v.o) / Math.log(q) : Infinity; let d = ''; for (let i = 0; i <= 100; i++) { const u = i / 5; d += `${i ? 'L' : 'M'}${X(u).toFixed(1)} ${y(S(v.o, u)).toFixed(1)}`; }
+          let s = Z.L(X(0), y(0), X(n), y(0), C.soft, 1.5) + Z.L(X(0), y(v.r), X(n), y(v.r), C.ok, 2.5) + Z.T(X(0) + 4, y(v.r) - 7, 'reserve', { a: 'start', c: C.ok, s: 12 }) + `<path d="${d}" fill="none" stroke="${C.bad}" stroke-width="3"/>` + Z.T(X(n), y(S(v.o, n)) + (S(v.o, n) > v.r ? -8 : 18), 'left so far', { a: 'end', c: C.bad, s: 12 });
+          if (t < n) s += Z.L(X(t), y(0), X(t), y(v.r), C.hot, 1.5, '5 5') + `<circle cx="${X(t)}" cy="${y(v.r)}" r="7" fill="${C.hot}"/>`;
+          return { svg: s + Z.T(X(0), 216, 'first day', { a: 'start', c: C.soft }) + Z.T(X(n), 216, 'day 20', { a: 'end', c: C.soft }), h, out: `<span>In the end <b>${f(0)(end)}</b> will have left. ${t === Infinity ? '<b>Survives for ever:</b> the run ends before the reserve does.' : `Empty after <b>${f(1)(t)} days</b>.`}</span>` }; } }); })(), lqSurv: root => G(root, 'How long does the reserve last?', 'What is left', { x: [0, 20, 'Day'], y: [-25, 95, 'Reserve'], vline: 7.2 }, [
         ['Reserve 80', d => 80 - 100 * (1 - .8 ** d), 'As it is', 'Empty after 7 days.'],
         ['Reserve 90', d => 90 - 100 * (1 - .8 ** d), 'More reserve', 'Empty after 10 days. Three days more to find a buyer.'],
         ['Loyal customers', d => 80 - 60 * (1 - .8 ** d), 'Other customers', 'Never falls below 20. The run dies out by itself.']]) }
@@ -406,6 +497,9 @@ In the past only 5% left :: In the past there was no app.`,
     funding: {
       before: R`- What a bank does: [banks](@lq:banks).`,
       ask: R`A bank can offer savers 2.0%, 2.5%, 3.0% or 3.5%. The higher the rate, the more money comes. It lends at **5%**. **Which rate brings the greatest profit? "3.5% is still far below 5%" is the most expensive sentence of the lesson.**`,
+      like: R`**The market gardener who looks for pickers.** For 2.00 a hundred come. For 2.50 a hundred and forty. But then he must pay *all* of them 2.50, including those who would have come for 2.00. The forty new ones therefore cost him more than the poster says. At some point the next picker costs more than the strawberries they pick, **although every single one is still paid less than strawberries bring**.
+
+<viz fdPick>`,
       steps: R`### Step 1. A shop that buys money
 A bank buys money in order to rent it out. The cheapest raw material is what people simply *leave* in their accounts. The most expensive is what has to be obtained by outbidding others.
 
@@ -444,6 +538,18 @@ The cheap money was dearer. *And you will notice only in the last of the ten yea
 ### Step 7. What is a customer worth?
 Mortgage, card, salary account, children's accounts: whoever has four products hardly ever leaves. So banks do not calculate the profit per account but **per relationship**. That is why a good mortgage customer gets a better rate, if they ask.
 More: [value of loyal deposits](@liq:deposit), [internal prices](@lq:ltp).`,
+      map: R`| In the strawberry field | Deposits | Our number |
+|---|---|---|
+| Wage on the poster | deposit rate | 2.0% to 3.5% |
+| Pickers who come | deposits | 100, 140, 170, 190 |
+| Wage bill | interest paid | 2.00, 3.50, 5.10 |
+| Additional bill per additional picker | marginal cost | 3.75%, then 5.33% |
+| What the strawberries bring | lending rate | 5% |
+| Best day | greatest profit | at 2.5%: 3.50 |
+
+**The queue at the ice cream van.** Why do people queue for *this* van although there is a cheaper one? Because their friends are standing there, because they know the ice cream man, because it is on the way. Banks live from such reasons, and lose their most expensive customers to those who have none.
+
+> Where the picture stops being true: pickers go home in the evening. Money that came for 3.5% leaves again for 3.6%, and it will be the first to do so.`,
       check: R`?? Going from 3.0 to 3.5% brings 20 more and costs 1.55 more. Marginal cost?
 - 3.5%
 + 7.75%
@@ -473,13 +579,18 @@ Overnight money is as good as any other, it is just cheaper :: It must be found 
 3. The best rate is where the marginal cost reaches the return on lending.
 4. Customers accept low rates out of habit, and this habit is becoming weaker.
 5. The apparently cheapest money is often the most expensive, because it is missing in a crisis.`,
-      viz: { lqRate: root => { const D = r => 100 + 190 * (r - 2) * (1 - (r - 2) / 1.5 * .5) * .9; const d = r => { const p = [[2, 100], [2.5, 140], [3, 170], [3.5, 190]]; for (let i = 1; i < 4; i++) if (r <= p[i][0]) return p[i - 1][1] + (p[i][1] - p[i - 1][1]) * (r - p[i - 1][0]) / .5; return 190; }; G(root, 'Profit for each deposit rate', 'Lending at 5% or 6%', { x: [2, 3.5, 'Rate paid to savers, %'], y: [2.5, 5.5, 'Profit'], zero: false, vline: 2.5 }, [
+      viz: { fdPick: root => (() => { const N = r => { const T = [[2, 100], [2.5, 140], [3, 170], [3.5, 190]]; for (let i = 1; i < 4; i++) if (r <= T[i][0] + 1e-9) return T[i - 1][1] + (T[i][1] - T[i - 1][1]) * (r - T[i - 1][0]) / .5; return 190; }; Z.bars(root, { title: 'What does the next picker cost?', note: 'Money collected at this rate, lent on at the chosen rate.', max: 10, sliders: [['r', 'Rate offered to savers', 2.05, 3.5, .05, 2.5, v => f(2)(v) + '%'], ['l', 'Lent at', 3, 8, .25, 5, v => f(2)(v) + '%']],
+        rows: v => { const n = N(v.r), m = N(v.r - .05), mc = (n * v.r - m * (v.r - .05)) / (n - m), P = n * (v.l - v.r) / 100; return [['On the poster', v.r, f(2)(v.r) + '%', C.water], ['The next euro really costs', mc, f(1)(mc) + '%', mc > v.l ? C.bad : C.ok], ['Profit', P, f(2)(P), C.hot]]; },
+        out: v => { const n = N(v.r), m = N(v.r - .05), mc = (n * v.r - m * (v.r - .05)) / (n - m); return `<span>Money collected: ${f(0)(n)}. ${mc > v.l ? '<b>Too far:</b> each further euro reduces the profit.' : v.l - mc < .9 ? 'Practically the best point: the next steps bring almost nothing any more.' : 'Going further still pays.'}</span>`; } }); })(), lqRate: root => { const D = r => 100 + 190 * (r - 2) * (1 - (r - 2) / 1.5 * .5) * .9; const d = r => { const p = [[2, 100], [2.5, 140], [3, 170], [3.5, 190]]; for (let i = 1; i < 4; i++) if (r <= p[i][0]) return p[i - 1][1] + (p[i][1] - p[i - 1][1]) * (r - p[i - 1][0]) / .5; return 190; }; G(root, 'Profit for each deposit rate', 'Lending at 5% or 6%', { x: [2, 3.5, 'Rate paid to savers, %'], y: [2.5, 5.5, 'Profit'], zero: false, vline: 2.5 }, [
         ['Lending at 5%', r => d(r) * (5 - r) / 100, 'Our bank', 'Best at 2.5%. Afterwards more money and less profit.'],
         ['Lending at 6%', r => d(r) * (6 - r) / 100, 'When lending earns more', 'Now 3.0% is best. So banks raise savings rates when loans become dearer, though only partly.']]); } }
     },
     ltp: {
       before: R`- What money costs: [funding](@lq:funding).`,
       ask: R`Branch A collects **100** at 1% interest. Department B lends the **100** at 5%. The bank earns **4**. Both departments claim: "**The 4 are ours!**" **Who earned how much? And why did the wrong answer to this question help to cause the crisis of 2008?**`,
+      like: R`**The apple in the middle.** Aunt A picks apples cheaply, Uncle B bakes an expensive cake from them. In the evening there are 4 euros in the tin. "Mine!" say both. Grandmother asks: "**What do apples cost at the market?**" Three. So A has earned 2, because she got them for 1. And B has earned 2, because he sold for 5 something that cost 3. No quarrel. *Without a market price the louder one wins.*
+
+<viz ltApple>`,
       steps: R`### Step 1. An internal bank
 Put the treasury in the middle. It *buys* the money from A and *sells* it to B, at a price that could also be obtained outside: **3%**.
 %% Now it can be divided
@@ -522,6 +633,18 @@ Undrawn credit lines need no money today. But the bank must hold a reserve in ca
 
 ### Step 7. And who sets the price?
 Not those who pay or receive it. One curve for all, independent, current. Subsidies are allowed if they are visible. The details, with buffers and trading desks: [transfer pricing in depth](@liq:price).`,
+      map: R`| In the kitchen | Transfer pricing | Our number |
+|---|---|---|
+| Market price of apples | internal price | 3% |
+| Aunt A | $3\%-1\%$ | 2 |
+| Uncle B | $5\%-3\%$ | 2 |
+| Apples that keep for five years | price per term | 4.1% |
+| Uncle B, honestly | five-year loan | $5\%-4.1\%=0.9$ |
+| Grandmother | treasury | carries the difference in time |
+
+**The holiday flat for one night.** Somebody books a flat night by night, cheaply, and promises guests a stay of seven years. "I earn 1% on it!" No, they are being paid for *not having booked*. Before 2008 there were bonuses for this.
+
+> Where the picture stops being true: there is a market for apples every Saturday. For seven-year money in the middle of a crisis there is none, and grandmother has to estimate.`,
       check: R`?? A collects at 0.5%, B lends for one year at 4.5%, internal price 3.3%. A? B?
 + 2.8 and 1.2
 - 4 and 0
@@ -550,7 +673,9 @@ A deal with a profit is a good deal :: After the *right* price for money.`,
 3. If long assets are charged the overnight price, a profit appears that does not exist.
 4. The right price is today's for the same term, not the average of the past.
 5. Reserves for possible drawings must be paid for by those who grant the lines.`,
-      viz: { lqLtp: root => W(root, 'Who earned the 4%?', 'Per 100 of business', [
+      viz: { ltApple: root => (() => { const P = t => t <= 1 ? 3 + .3 * t : 3.3 + .2 * (t - 1); Z.bars(root, { title: 'To whom do the 4 belong?', note: 'Collected at 1%, lent at 5%. Grandmother sets the price in the middle, for each term.', signed: true, max: 4.5, sliders: [['a', 'A: her money stays for … years', 0, 5, .25, 0, f(2)], ['b', 'B: lends for … years', 0, 5, .25, 0, f(2)]],
+        rows: v => { const A = P(v.a) - 1, B = 5 - P(v.b), T = P(v.b) - P(v.a); return [['A: collected cheaply', A, sg(1)(A), C.water], ['B: lent dearly', B, sg(1)(B), C.hot], ['The middle: bears the difference in time', T, sg(1)(T), Math.abs(T) > .05 ? C.bad : C.soft]]; },
+        out: v => `<span>Always 4 altogether. ${v.b - v.a > .3 ? 'Now part of it belongs to the one who bears the risk that A\'s money leaves before B\'s returns. Before 2008 it was given to B as a bonus.' : 'Both need the money for equally long.'}</span>` }); })(), lqLtp: root => W(root, 'Who earned the 4%?', 'Per 100 of business', [
         ['Paid to savers', 'What the branch pays.', 'Savers', '1.0', 20],
         ['The branch', 'Loyal deposits, worth 4.1%.', 'Branch A', '3.1', 62],
         ['The lending department', '5% minus the price of five-year money.', 'Department B', '0.9', 18],
@@ -564,6 +689,9 @@ A deal with a profit is a good deal :: After the *right* price for money.`,
 D_L | Duration of debts | The same for what the bank owes.
 A | Assets | Market value.
 L | Debts | Market value.`,
+      like: R`**The man with a one-day ticket.** He has let his house for thirty years at a fixed rent, and lives himself in a hotel that sets its price *anew every day*. As long as the hotel is cheap, he is laughing. Then it doubles its price. His tenant pays punctually. His house is standing. **Nobody has cheated him. He has been killed by the calendar.**
+
+<viz amHotel>`,
       steps: R`### Step 1. The bank
 | Assets | 100 | Debts | 90 |
 |---|---|---|---|
@@ -605,6 +733,18 @@ Both. The first says: *this year hurts, but we shall survive.* The second: *all 
 
 ### Step 7. What is a current account?
 It may be withdrawn tomorrow: duration 0? Customers stay for eight years: duration 5? If you choose 5, your bank suddenly looks perfectly hedged. *It is a single assumption, and it is worth more than all other lines of the report.* In 2022 it was wrong at several banks.`,
+      map: R`| Hotel guest | Bank | Our number |
+|---|---|---|
+| Rent, fixed for thirty years | long loans | 6% |
+| Price anew every day | short deposits | suddenly 12% |
+| How much is renegotiated this year | repricing gap | $20-70=-50$ |
+| Bill for the coming year | income | $-50\cdot2\%=-1.0$ |
+| Hotel raises the price only a little for regulars | deposit beta | 40%: −0.52 |
+| House and hotel booked for differently long | duration gap | $5-0.9\cdot1=4.1$ |
+
+**Two doctors.** One measures your temperature today, the other X-rays your bones. "No fever" does not mean "nothing broken". The first pair of glasses sees next year, the second all the years. The savings banks of 1980 had a normal temperature for a long time.
+
+> Where the picture stops being true: the man can move out of the hotel. A bank that wants to sell its thirty-year loans on that day gets only what somebody pays who can read the calendar.`,
       check: R`?? Assets repricing 60, debts 40. Rates fall by 1%. Income?
 + −0.2
 - +0.2
@@ -634,7 +774,9 @@ Interest rate risk is to be eliminated :: It is one of the ways in which banks e
 3. The two can contradict each other, and one needs both.
 4. Customers' behaviour matters more than contracts and rests on assumptions.
 5. The risk can be reduced through the balance sheet or swaps, or carried deliberately within a limit.`,
-      viz: { lqAlm: root => G(root, 'The same bank, two pairs of glasses', 'Own capital 10', { x: [-3, 3, 'Change of rates, percentage points'], y: [-14, 14, 'Change'], vline: 2 }, [
+      viz: { amHotel: root => (() => Z.bars(root, { title: 'Two pairs of glasses for the same bank', note: 'Assets 100, debts 90, capital 10. In a year 20 of assets and 70 of debts receive a new rate, 40 of the 70 are savings.', signed: true, max: 14, sliders: [['d', 'Rates change by', -3, 3, .1, 2, v => sg(1)(v) + ' points'], ['b', 'Of this savers receive', 0, 100, 5, 100, v => f(0)(v) + '%'], ['a', 'Duration of the assets', 1, 8, .1, 5, v => f(1)(v) + ' years']],
+        rows: v => { const n = (20 - 30 - 40 * v.b / 100) * v.d / 100, w = -(v.a - .9) * v.d / 100 * 100 / 1.0, q = x => x < 0 ? C.bad : C.ok; return [['First glasses: income next year', n, sg(2)(n), q(n)], ['Second glasses: value of the capital', w, sg(1)(w), q(w)], ['Capital afterwards', 10 + w, f(1)(10 + w), 10 + w < 0 ? C.bad : C.water]]; },
+        out: v => { const g = v.a - .9; return `<span>Duration gap: <b>${f(1)(g)} years</b>. ${Math.abs(g) < .15 ? 'House and hotel are booked for equally long: no change of rates can hurt the capital.' : v.b < 60 ? 'Loyal savers soften the first number, but not the second.' : ''}</span>`; } }))(), lqAlm: root => G(root, 'The same bank, two pairs of glasses', 'Own capital 10', { x: [-3, 3, 'Change of rates, percentage points'], y: [-14, 14, 'Change'], vline: 2 }, [
         ['Income next year', x => -.5 * x, 'First pair', '−1.0 at +2%. It looks harmless.'],
         ['Income, realistically', x => .2 * x - .3 * x - .16 * x, 'With savers who react slowly', '−0.5.'],
         ['Value', x => -4.1 * x, 'Second pair', '−8.2 at +2%. From +2.4% onwards the capital is gone.'],
@@ -643,6 +785,9 @@ Interest rate risk is to be eliminated :: It is one of the ways in which banks e
     funds: {
       before: R`- Bank run: [banks](@lq:banks).`,
       ask: R`A fund promises: "You can get out **any day**." 60% of its bonds can be sold quickly only at a **10%** discount. **70 out of 100** investors leave. Nothing bad has happened, no bond has defaulted. **The 30 who stayed have lost 11%. Why did nobody say that loyalty costs money?**`,
+      like: R`**The last to pay for the round.** Ten friends in a restaurant. The bill will be shared at the end. The first leave early and put down "their share", *as of now*. Then the dessert comes, and the bill for the broken glass. **Whoever is still sitting at the table pays.** After the second evening of this kind everybody leaves early, though nobody has anything against the restaurant.
+
+<viz fnBill>`,
       steps: R`### Step 1. The fund
 100 investors with one share each at 100. Assets: 4,000 easy to sell, 6,000 awkward.
 
@@ -686,6 +831,17 @@ Then the remaining share is still worth 100. *Now it is no longer advantageous t
 ### Step 7. The conflict of interest
 Suspending protects the investors who stay, and ruins the manager's reputation. So the manager waits too long and sells the *best* pieces first. This is what happened to the British **Woodford** fund in 2019: with every withdrawal the share of unsaleable companies rose. Then it was closed. Investors waited for years.
 So tools must be chosen *beforehand* and used according to fixed criteria. In a crisis nobody decides against their own reputation.`,
+      map: R`| In the restaurant | Open-ended fund | Our number |
+|---|---|---|
+| "My share, as of now" | redemption at today's price | 100 |
+| Cash in the kitty | easy assets | 4,000 |
+| Broken glass | discount on awkward assets | 10% |
+| Paid by those who stay | dilution | 88.9, that is −11% |
+| Everyone pays for what they ordered | swing pricing | no more reason to run |
+
+**The fruit bowl.** Everybody takes the strawberries first. The report says: "The bowl is still 70% full!" True. With turnips. *What counts is not how full it is but what is still in it.*
+
+> Where the picture stops being true: friends at the table can see each other leaving. In a fund you only learn at the end of the day how many have left, and at what price.`,
       check: R`?? What is unchanged after the first 30 have left?
 + The price
 - The liquidity of the fund
@@ -715,7 +871,9 @@ Suspending is a scandal :: Often it is the fairest solution. The scandal is havi
 3. That is why runs can arise without bad news.
 4. With swing pricing those who leave bear the costs, and the advantage of being first disappears.
 5. Because the manager has a conflict of interest, tools and criteria must be laid down beforehand.`,
-      viz: { lqFund: root => W(root, 'What is a share worth?', 'And how much of the fund is easy to sell?', [
+      viz: { fnBill: root => (() => Z.bars(root, { title: 'What remains for those who stay?', note: '100 investors, 100 each. 40% of the assets are easy to sell, the rest only at a discount.', max: 110, sliders: [['n', 'Leave', 0, 95, 1, 70, f(0)], ['d', 'Discount on awkward assets', 0, 25, 1, 10, v => f(0)(v) + '%'], ['w', 'Leavers bear their own costs', 0, 1, 1, 0, v => v > .5 ? 'yes' : 'no']],
+        rows: v => { const need = v.n * 100, hard = Math.max(0, need - 4000), c = hard / (1 - v.d / 100) - hard, own = v.w > .5, st = own ? 100 : (10000 - need - c) / (100 - v.n), lv = own && v.n ? 100 - hard * v.d / 100 / v.n : 100; return [['Those who left received', lv, f(1)(lv), C.water], ['Those who stayed have', st, f(1)(st), st < 99.5 ? C.bad : C.ok]]; },
+        out: v => { const easy = Math.max(0, 4000 - v.n * 100), rest = (100 - v.n) * 100; return `<span>Easy to sell among what is left: <b>${f(0)(100 * easy / rest)}%</b>. ${v.w > .5 ? 'Now nobody has a reason to be the first (<b>swing pricing</b>).' : v.n <= 40 ? 'Nobody has lost anything yet. But look at this percentage.' : 'Loyalty costs money. So whoever understands this leaves first.'}</span>`; } }))(), lqFund: root => W(root, 'What is a share worth?', 'And how much of the fund is easy to sell?', [
         ['At the start', '40% easy to sell.', '100 investors', '100', 100],
         ['30 have left', 'Price unchanged. But only 14% is still easy to sell. Nobody writes this in the report.', '70 investors', '100', 100],
         ['Another 40 have left', 'They received 100 each. The bill for the emergency sale has remained here.', '30 investors', '88.9', 89],
