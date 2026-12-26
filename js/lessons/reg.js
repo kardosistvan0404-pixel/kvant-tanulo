@@ -192,7 +192,7 @@ Risk-sensitive is always better :: The more sensitive, the more room for favoura
       viz: { rgIrb: root => G(root, 'Capital for a loan of 100', 'LGD 40%, one year', { x: [.05, 10, 'Probability of default, %'], y: [0, 14, 'Capital'] }, [
         ['Basel I', () => 8, 'Basel I', 'Always 8, whoever it is.'],
         ['Basel II formula', p => 40 * (wcdr(p / 100, corr(p / 100)) - p / 100), 'The formula', 'Very little for the best, 8 at about 3%, more for the weak ones.'],
-        ['Expected loss', p => .4 * p, 'The expected part', 'It comes on top, but is paid for by the interest margin. For very weak borrowers it becomes the larger part.']]) }
+        ['Expected loss', p => .4 * p, 'The expected part', 'It comes on top, but is paid for by the interest margin. It grows in a straight line, while the surprise grows quickly at first and then more slowly.']]) }
     },
     basel3: {
       before: R`- Risk-weighted assets: [Basel I](@reg:basel1).`,
