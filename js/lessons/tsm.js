@@ -328,6 +328,17 @@ Convexity is a detail :: At two years yes. At thirty years it bends the end of t
       ask: R`You own **10 million** of a ten-year bond. It loses 8,200 for each basis point by which the ten-year yield rises. You want to be protected, but you can only sell a **five-year** bond, which loses 450 per million and basis point.
 
 **How many millions of the five-year bond do you sell?** Three honest answers are possible, and they are all different.`,
+      like: R`**A glass of wine on a tray.** You carry a long tray up a staircase. The wine stands in the middle. Your left hand holds the one end, a colleague holds the other. The wine must not spill.
+
+- You both climb one step: the whole tray rises. This is the **level**.
+- You go up, your colleague goes down: the tray **tilts**. The middle stays where it is.
+- Somebody presses on the middle: the tray **bends**. No hand at the ends feels it.
+
+The tray is the yield curve. Your left hand is the five-year yield, the right hand the 30-year yield, and the wine is your ten-year bond. Whoever hedges with the five-year bond alone looks only at the *left hand* and concludes from it where the wine is. That works as long as the tray stays level. When it tilts, he moves in the wrong direction.
+
+Move the two ends and look at who spills. Then press on the middle.
+
+<viz tsmTray>`,
       steps: R`### Step 1. First answer: both yields move by the same amount
 %% DV01-neutral
 8{,}200 || What you lose per basis point.
@@ -366,6 +377,20 @@ Now parallel moves *and* turns around the ten-year point are covered. What remai
 
 ### Step 5. What have you really achieved?
 You are not without risk. You have *chosen* your risk. If all other movements are covered, only one bet remains: that the ten-year bond is too cheap compared with its neighbours. If this was your idea, the hedge is perfect.`,
+      map: R`| Tray | Interest rate hedge | Our number |
+|---|---|---|
+| Glass in the middle | ten-year bond | loses 8,200 per point |
+| Left hand | five-year bond, $a$ million sold | $450\cdot9.1\approx4{,}100$ |
+| Right hand | 30-year bond, $b$ million sold | $1{,}900\cdot2.2\approx4{,}100$ |
+| Both climb | level | first equation |
+| One up, one down | slope | second equation |
+| Pressure on the middle | curvature | stays with you |
+
+**Why the two equations are simply "half and half".** The glass stands in the middle, so each hand carries half of its weight. Half of 8,200 is 4,100. The second equation says exactly this: $450a=1{,}900b$, both hands carry the same. The first one says that together they carry everything. So you need no system of equations: divide 4,100 by what one million brings, and you have 9.1 and 2.2.
+
+**And the 0.85?** It is the experience of a waiter who has watched the left hand for years: "When it rises by 10, the wine usually rises by 8.5." So he counters a little less: $0.85\cdot18.2=15.5$. He is right *on average*. On the staircase with the twist, the left hand sinks by 5 and the wine rises by 5. Then experience does not help him.
+
+> Where the picture stops being true: the middle of a real tray lies exactly halfway between the hands. For the ten-year yield this is a choice we made, because we let the ends turn by the same amount. In real data the ten-year point often follows the one end more than the other, and then the hands carry different shares. Besides, a waiter sees the tray tilting. You see it only afterwards, in the prices.`,
       check: R`?? You own a 30-year bond and hedge it DV01-neutral with a two-year bond. The curve becomes steeper. What happens?
 - Nothing, the hedge is neutral.
 + You lose.
@@ -401,7 +426,9 @@ More instruments are always better :: Every trade costs money, and too fine a he
       sym: R`a | Amount a | Millions of the five-year bond to be sold.
 b | Amount b | Millions of the 30-year bond to be sold.
 x | Amount x | Millions of the five-year bond to be sold in the simple hedge.`,
-      viz: { tsmHedge: root => KT.tools.walk(root, 'What remains of the risk?', 'Typical share of the variance that is left (illustrative numbers)', [
+      viz: { tsmTray: root => Z.bars(root, { title: 'Who spills the wine?', note: 'Gain or loss in thousands. The middle of the tray is the average of the two ends, plus the bend.', signed: true, max: 290, sliders: [['l', 'Left hand: five-year yield, points', -15, 15, 1, -5, sg(0)], ['r', 'Right hand: 30-year yield, points', -15, 15, 1, 15, sg(0)], ['m', 'Pressure on the middle, points', -5, 5, .5, 0, sg(1)]],
+        rows: v => { const d = (v.l + v.r) / 2 + v.m, b = -8.2 * d, q = x => Math.abs(x) < .05 ? 0 : x; return [['Bond without a hedge', b], ['Sold 18.2 five-year', b + 8.2 * v.l], ['Sold 15.5 five-year', b + 6.97 * v.l], ['Two hands: 9.1 and 2.2', b + 4.1 * v.l + 4.1 * v.r]].map((x, i) => [x[0], q(x[1]), q(x[1]) ? sg(1)(x[1]) : '0', i === 3 ? C.ok : q(x[1]) < 0 ? C.bad : C.water]); },
+        out: v => `<span>The ten-year yield moves by <b>${sg(1)((v.l + v.r) / 2 + v.m)}</b>. ${v.m ? 'The tray bends. Now even two hands do not hold everything: what is left is the bet on the middle.' : v.l === v.r ? 'The tray stays level. One hand is enough, if you sold 18.2.' : 'The tray tilts. Only two hands hold it.'}</span>` }), tsmHedge: root => KT.tools.walk(root, 'What remains of the risk?', 'Typical share of the variance that is left (illustrative numbers)', [
         ['Without a hedge', 'The bond carries all movements of the curve.', 'Bond alone', '100%', 100],
         ['Equal movements assumed', 'Most of the risk disappears, because the level explains most movements.', 'DV01-neutral with one bond', '10%', 10],
         ['The past asked', 'A little better, because the usual turn is included.', 'Regression with one bond', '6%', 6],
