@@ -1,10 +1,16 @@
 /* Vezetett leckék a számvitel moduljai köré (mezők leírása: js/theory.js eleje). */
 (() => {
   const R = String.raw, W = (...a) => KT.tools.walk(...a), G = (...a) => KT.tools.curves(...a);
+  const Z = KT.scenes, C = Z.C, f = Z.f, sg = Z.sg; // mozgatható hasonlatok (js/scenes.js)
   KT.lessons('fsa', {
     process: {
       before: R`- Plus and minus. This lesson is the entrance to everything about accounting.`,
       ask: R`Mira opens a flower shop. At the end of the first month she says: "My **profit is 340**." Her friend looks at the account: "But from selling flowers only **200** have come in!" **Who is right, and where are the other 140?** With this one month you will understand all three financial statements.`,
+      like: R`**A film and three photos.** A company is a film that never stops. The three statements are three different ways to describe it. The **balance sheet** is a *photo* on the evening of the 31st: what stands where? The **income statement** is the *story* of the month: who gave what, what was used up? The **cash flow statement** is the *video camera above the till*: when did a hand go in, when did one come out?
+
+If Mira sells flowers on credit, something happens in the story but nothing in front of the camera. If she buys the van, a lot happens in front of the camera and almost nothing in the story. That is the whole secret of the missing 140.
+
+<viz faFilm>`,
       steps: R`### Step 1. One sentence rules everything
 Everything a company has came from somewhere: from the owner or from somebody who lent it.
 %% The balance sheet
@@ -53,6 +59,16 @@ Why 50 of depreciation and not 30? Because Mira *estimates* that the van lasts t
 
 ### Step 7. What does the auditor say?
 Not "the company is good". Not "there is no fraud". But: "with reasonable assurance the statements give a fair picture according to the rules". The rules are called **IFRS** in most of the world and **US GAAP** in the US.`,
+      map: R`| In the cinema | Accounting | Our number |
+|---|---|---|
+| Photo on the last evening | balance sheet | 3,600 = 1,000 + 2,600 |
+| Story of the month | income statement | 340 |
+| Camera above the till | cash flow from operations | 200 |
+| Things that happened without the camera seeing them | accruals | 140 |
+
+**The seesaw with two pans.** Everything in the shop was paid for by somebody. If you put something on the left (a van), either something else disappears on the left (cash) or somebody on the right has lent it. So the scale *cannot* tip. If it does, somebody has written something down wrongly.
+
+> Where the picture stops being true: a photo shows what is there. In the balance sheet many things are estimated, and some of the most valuable ones are not in the picture at all.`,
       check: R`?? Mira repays 400 of the loan. What happens to her profit?
 - It falls by 400
 + Nothing
@@ -84,7 +100,9 @@ Equity is a pot of money :: It is only the difference between assets and debts. 
 3. Cash flow explains the difference between profit and the bank account.
 4. The three statements are linked, and a change in one shows up in the others.
 5. Accrual accounting shows performance better, at the price of estimates.`,
-      viz: { faMonth: root => W(root, 'From profit to the till', 'Mira’s first month', [
+      viz: { faFilm: root => Z.bars(root, { title: 'The story and the till camera', note: 'Mira’s month: sales 1,100, flowers used 500, depreciation 50.', signed: true, max: 700, sliders: [['c', 'Of the sales on credit', 0, 1100, 50, 300, f(0)], ['s', 'Flowers bought but not yet sold', 0, 500, 50, 100, f(0)], ['w', 'Wages and interest not yet paid', 0, 210, 10, 210, f(0)]],
+        rows: v => { const cash = 340 + 50 - v.c - v.s + v.w; return [['The story: profit', 340, '340', C.ok], ['Seen by the camera: cash', cash, f(0)(cash), cash < 0 ? C.bad : C.water]]; },
+        out: v => `<span>Between them: +50 van used up, −${f(0)(v.c)} customers owe, −${f(0)(v.s)} still in the shop, +${f(0)(v.w)} not yet paid.</span>` }), faMonth: root => W(root, 'From profit to the till', 'Mira’s first month', [
         ['Profit', 'What the month has brought.', 'Profit', '340', 87],
         ['Depreciation', 'The van has lost value, but nobody was paid for this.', '+ 50', '390', 100],
         ['Unpaid by customers', 'Sold, but the money has not arrived.', '− 300', '90', 23],
@@ -94,6 +112,11 @@ Equity is a pot of money :: It is only the difference between assets and debts. 
     income: {
       before: R`- Profit, depreciation and accruals: [how the statements fit together](@fsa:process).`,
       ask: R`Two software firms are exactly alike. Each spends **100 a year** on developing software that is used for **four years**. **A** books the 100 as a cost at once, **B** as an investment. In the first year A shows a profit of **50**, B one of **125**. **Who is better? And when does the difference disappear?**`,
+      like: R`**The winter coat.** You buy a coat for 100 and wear it for four winters. What did you spend on clothes this year? One person says "100, and nothing for the next three years". The other says "25 a year". Same coat, same money. But if somebody asks *how well you managed this year*, the two look completely different.
+
+As long as you buy a new coat every year, both end up with 100 a year. Only somebody whose wardrobe is *growing* looks permanently better with the second method. Let the spending grow:
+
+<viz faCoat>`,
       steps: R`### Step 1. Two honest books
 Both have sales of 300 and other costs of 150. Without development 150 are left.
 | Year | 1 | 2 | 3 | 4 | 5 |
@@ -139,6 +162,16 @@ But there are employees with **options** (10 shares at a price of 20, the share 
 **1.63** is the figure for cautious people: **diluted earnings per share**.
 
 <viz faEps>`,
+      map: R`| With the coat | Accounting | Our number |
+|---|---|---|
+| "I spent 100 today" | expense, company A | profit 50 |
+| "25 a winter" | capitalise, company B | profit 125 |
+| A new coat each year | steady state | both 50 from year 4 |
+| Growing wardrobe | growing company | the difference stays |
+
+**The holiday with full board.** You pay for a package: flight, hotel, diving course. When has the travel company earned its money? Not when you pay but *when it delivers*: the flight on day one, the course on day ten. The garage divides its 30,000 in the same way between car and service.
+
+> Where the picture stops being true: a coat wears out visibly. Nobody can see whether software is worn out after four years or after two, so the management may choose, within limits.`,
       check: R`?? A telephone company capitalises the costs of winning customers over three years, its competitor does not. Which shows the higher operating cash flow?
 + The first
 - The second
@@ -170,7 +203,9 @@ Revenue is what was invoiced :: It is what has been delivered. The invoice may c
 3. Revenue is recognised when a promise is fulfilled, and mixed contracts are divided.
 4. Exceptional items that come every year belong to the business.
 5. Diluted earnings per share show what would remain if all rights to new shares were used.`,
-      viz: { faEps: root => W(root, 'What belongs to one share?', 'The cautious calculation', [
+      viz: { faCoat: root => (() => { const A = v => { const s = t => 100 * (1 + v.g / 100) ** (t - 1), y = Math.round(v.y); let b = 0; for (let k = Math.max(1, y - 3); k <= y; k++) b += s(k) / 4; return [s(y), b]; }; Z.bars(root, { title: 'The same coats, two ways of writing them down', note: 'Before development the company earns 150 in the first year, growing like the development costs.', signed: true, max: 260, sliders: [['y', 'Year', 1, 10, 1, 1, f(0)], ['g', 'Growth of spending', 0, 25, 1, 0, v => f(0)(v) + '%']],
+        rows: v => { const a = A(v), p = 150 * (1 + v.g / 100) ** (Math.round(v.y) - 1); return [['A: profit, everything at once', p - a[0], f(0)(p - a[0]), C.water], ['B: profit, spread over four years', p - a[1], f(0)(p - a[1]), C.hot]]; },
+        out: v => { const a = A(v); return `<span>B looks better by <b>${f(0)(a[0] - a[1])}</b>. The till contains the same in both companies.</span>`; } }); })(), faEps: root => W(root, 'What belongs to one share?', 'The cautious calculation', [
         ['Simple', '90 divided by 50 shares.', 'Basic', '1.80', 100],
         ['With the employees', 'Two additional shares.', '+ options', '1.73', 96],
         ['With the convertible bond', 'Interest of 7.5 is saved, eight more shares share the profit.', '+ convertible bond = diluted', '1.63', 90]]) }
@@ -178,6 +213,11 @@ Revenue is what was invoiced :: It is what has been delivered. The invoice may c
     balance: {
       before: R`- Assets, liabilities, equity: [how the statements fit together](@fsa:process).`,
       ask: R`Two drinks companies both earn **20** a year, with an equally strong brand. **A** has built up its brand over decades with advertising. Its equity in the books: **100**. **B** bought its brand from somebody for 300. Its equity: **400**. A's return on equity is **20%**, B's **5%**. **Is A four times as good?**`,
+      like: R`**Two libraries.** One woman has written fifty books herself in her life. Another bought the same fifty books in a shop. An official makes a list of possessions *from the receipts*. The buyer owns 300 in books. The author owns "paper, value: zero". The official is no fool. He only has one rule: **what I have no receipt for, I do not write down.**
+
+So the return "per unit of written-down possessions" is highest for those who have made the most themselves. Set how much was bought:
+
+<viz faLib>`,
       steps: R`### Step 1. What the photo does not show
 Advertising is an expense in the year in which it is paid. So A's brand is *nowhere* in its books. B paid a price for the same thing, so it is there: at 300.
 %% Same business, two pictures
@@ -225,6 +265,16 @@ Ask for each: *who, when, how is it settled?*
 \text{cash ratio}=\frac{20}{80}=0.25 || Only what is there now.
 %%
 <viz faSieve>`,
+      map: R`| In the library | Balance sheet | Our number |
+|---|---|---|
+| Books written by oneself | brand built up by advertising | not recorded |
+| Books with a receipt | purchased brand | 300 |
+| Income per recorded possession | return on equity | 20% and 5% |
+| Paid more than the shelf price, in a good mood | goodwill | price of hope |
+
+**Three rulers taped together.** Land at the price of 1960, shares at yesterday's price, pensions at an estimated present value: it is as if one ruler were in centimetres, one in inches and one made of rubber. One may add up the numbers. One should just not call the sum "length".
+
+> Where the picture stops being true: the author can sell her manuscripts. A company cannot sell its good name without the rest of the company.`,
       check: R`?? Company A (brand built) is bought by C for 500. What happens to the brand in C's books?
 - It stays invisible
 + It appears at its present value
@@ -256,7 +306,9 @@ Goodwill is something good :: It is a remainder. The name comes from a time when
 3. How a financial paper is booked depends on the purpose, and losses can hide in the notes.
 4. Goodwill is the price paid beyond everything identifiable, and an impairment admits an overpayment.
 5. For each debt ask who is owed, when, and how it is settled.`,
-      viz: { faSieve: root => W(root, 'Three sieves', 'Can debts of 80, due within a year, be paid?', [
+      viz: { faLib: root => Z.bars(root, { title: 'The same drink, a different receipt', note: 'Both companies earn 20 a year and have the same brand.', max: 420, sliders: [['b', 'Paid for the brand (on the receipt)', 0, 400, 10, 300, f(0)], ['p', 'Profit a year', 5, 40, 1, 20, f(0)]],
+        rows: v => [['A: equity in the books', 100, '100', C.water], ['B: equity in the books', 100 + v.b, f(0)(100 + v.b), C.hot]],
+        out: v => `<span>Return on equity: A <b>${f(0)(v.p)}%</b>, B <b>${f(1)(100 * v.p / (100 + v.b))}%</b>. In the till, both have the same ${f(0)(v.p)}.</span>` }), faSieve: root => W(root, 'Three sieves', 'Can debts of 80, due within a year, be paid?', [
         ['Everything', 'Cash 20, receivables 40, stock 60.', 'Current ratio', '1.50', 100],
         ['Without stock', 'Goods must first be sold. In an emergency they bring only a fraction.', 'Quick ratio', '0.75', 50],
         ['Only cash', 'If from tomorrow nobody pays and nobody buys.', 'Cash ratio', '0.25', 17]]) }
@@ -264,6 +316,11 @@ Goodwill is something good :: It is a remainder. The name comes from a time when
     cashflow: {
       before: R`- The path from profit to cash: [how the statements fit together](@fsa:process).`,
       ask: R`A shop chain reports a profit of **80**. Depreciation was **20**. Customers owe **45** more than a year ago, there are goods for **30** more on the shelves, and suppliers are owed **10** more. New shops cost **60**, a new loan brought **40**, and **25** of dividends were paid. **How much money has come in, and is this company healthy?**`,
+      like: R`**The bathtub of the shop.** Profit is what the meter on the tap *says*. The water is what is really in the tub. Between them are hoses: customers who have not paid yet (water you have sold but which is still in the pipe), goods on the shelves (water in buckets), and bills not yet paid (borrowed buckets of the neighbour).
+
+The tub has three openings: the daily business, purchases for the future, and lenders and owners. Watch the level, not the meter:
+
+<viz faBath>`,
       steps: R`### Step 1. Start with the profit and remove what is not money
 %% Cash from operations
 80+20=100 || Depreciation: a cost without payment.
@@ -313,6 +370,18 @@ One can also simply list what came in and went out: received from customers, pai
 
 ### Step 7. A popular error
 "Depreciation is a source of cash." If it were doubled, profit would be 60, and 40 would be added back: again 100. **Nothing changes**, except tax. Adding it back only corrects a deduction made before.`,
+      map: R`| At the tub | Cash flow statement | Our number |
+|---|---|---|
+| The meter on the tap | profit | 80 |
+| Water still in the pipe | receivables | −45 |
+| Water in buckets | inventory | −30 |
+| Buckets borrowed from the neighbour | payables | +10 |
+| Water that has arrived | cash from operations | 35 |
+| Really left after the purchases | free cash flow | −25 |
+
+**The rule as a sentence.** *What I give to others or put on the shelf, I no longer have. What others leave with me, I have for now.* More of an asset costs money, more of a debt brings money.
+
+> Where the picture stops being true: one can postpone paying the neighbour until 2 January, and on 31 December the tub looks full. So look at several years.`,
       check: R`?? Suppliers are paid after 90 instead of 60 days. Cash from operations …
 + rises, but only once
 - rises every year
@@ -345,7 +414,9 @@ The change in the account is the most important figure :: A loan makes it look g
 3. Money moves through three doors, and the pattern of signs tells which phase a company is in.
 4. Free cash flow is what is left after investment.
 5. If profit is higher than operating cash flow for years, look for the reason.`,
-      viz: { faConv: root => G(root, 'When profit and cash part company', 'Schematic: two companies with the same profits', { x: [1, 8, 'Year'], y: [-20, 120, 'Amount'] }, [
+      viz: { faBath: root => Z.tub(root, { title: 'What is left in the tub?', note: 'Level at the start: 50 in the account. Profit 80, depreciation 20, new loan 40.', low: .3, sliders: [['r', 'Customers owe more', 0, 100, 5, 45, f(0)], ['s', 'More goods on the shelves', 0, 60, 5, 30, f(0)], ['i', 'New shops', 0, 100, 5, 60, f(0)], ['d', 'Dividends', 0, 60, 5, 25, f(0)]],
+        level: v => (50 + 110 - v.r - v.s - v.i + 40 - v.d) / 130, inflow: v => ['Operations ' + f(0)(110 - v.r - v.s), Math.max(0, (110 - v.r - v.s) / 110)], outflow: v => ['Shops and dividends ' + f(0)(v.i + v.d), Math.min(1, (v.i + v.d) / 120)], marks: [[50 / 130, 'at the start: 50']],
+        out: v => { const o = 110 - v.r - v.s, e = o - v.i + 40 - v.d; return `<span>Of 80 of profit <b>${f(0)(o)}</b> arrived (${f(0)(100 * o / 80)}%). Change in the account: <b>${sg(0)(e)}</b>. ${o - v.i < v.d && v.d > 0 ? 'The dividend comes from the bank, not from the business.' : ''}</span>`; } }), faConv: root => G(root, 'When profit and cash part company', 'Schematic: two companies with the same profits', { x: [1, 8, 'Year'], y: [-20, 120, 'Amount'] }, [
         ['Reported profit', t => 60 + 6 * t, 'The profit', 'Both report the same: steady growth, year after year.'],
         ['Cash of the honest one', t => 58 + 6 * t + 9 * Math.sin(2.3 * t), 'The first company', 'Cash fluctuates around the profit. This is how it should be.'],
         ['Cash of the other', t => 62 - 9.5 * (t - 1), 'The second company', 'The gap grows every year. In many of the great accounting scandals this picture could be seen years before.']]) }
@@ -353,6 +424,9 @@ The change in the account is the most important figure :: A loan makes it look g
     inventory: {
       before: R`- Profit = revenue minus what was used up for it: [how the statements fit together](@fsa:process).`,
       ask: R`A dealer buys coffee three times: **100 sacks at 10**, **100 at 12**, **100 at 14**. Then **200 sacks are sold at 20**. **What is the profit?** 1,800, 1,600 and 1,400 are all correct. And the company with the *lowest* profit has the *most* money.`,
+      like: R`**Milk cartons in the fridge.** You buy three times: the milk gets dearer each time. Now you drink two cartons. Which ones? If you take *from the front* (the oldest), you have drunk cheap milk, and expensive milk is left. If you take *from the back*, you have drunk dear milk, and an old cheap carton is left. In the end the same three cartons have been bought. **The rule only decides which receipt lands in the bin and which in the fridge.**
+
+<viz faMilk>`,
       steps: R`### Step 1. Which sacks were sold?
 Nobody knows, they all look the same. So one needs a rule.
 | Rule | Sold are … | Cost | **Profit** | Left in stock |
@@ -392,6 +466,17 @@ A factory has fixed costs of 1,000 a month and sells 100 pieces. If it produces 
 100\cdot5=500 || If 200 are produced. The other 500 are now lying in stock.
 %%
 Profit has risen by 500, without a single additional sale. In the balance sheet one sees it: stock grows faster than sales. This is one of the most reliable warning signs.`,
+      map: R`| In the fridge | Inventory | Our number |
+|---|---|---|
+| Drink the oldest first | FIFO | cost 2,200, left 1,400 |
+| Pour everything together | average cost | cost 2,400, left 1,200 |
+| Drink the newest first | LIFO | cost 2,600, left 1,000 |
+| All receipts together | cost + remaining stock | always 3,600 |
+| Difference between the two fridges | LIFO reserve | 400 |
+
+**The antique carton.** Whoever has always taken from the back has at the very back a carton from 1975 with its price from then. If one day everything is drunk, this old price appears in the profit all at once. This is called a LIFO liquidation, and it looks like a miracle.
+
+> Where the picture stops being true: you would notice if you drank sour milk. In accounting the rule need not have anything to do with which sack really left the warehouse.`,
       check: R`?? Prices *fall* steadily (electronics). Which method shows the higher profit?
 - FIFO
 + LIFO
@@ -422,7 +507,9 @@ Growing stock is a sign of strength :: Only if it grows together with orders.`,
 3. The LIFO reserve makes companies comparable.
 4. Losses in value are booked at once, gains only on sale.
 5. Producing more than is sold moves fixed costs into stock and raises profit without a sale.`,
-      viz: { faInv: root => W(root, 'Three profits from one event', 'Sales of 4,000 every time', [
+      viz: { faMilk: root => (() => { const A = v => { const p = [10, 10 + v.d, 10 + 2 * v.d]; return { fifo: 100 * (p[0] + p[1]), avg: 200 * p[1], lifo: 100 * (p[2] + p[1]) }; }; Z.bars(root, { title: 'One fridge, three rules', note: '3 × 100 sacks, the first at 10. 200 sacks are sold at 20.', max: 2600, sliders: [['d', 'Change in price per purchase', -3, 4, .5, 2, v => sg(1)(v)], ['t', 'Tax rate', 0, 40, 5, 25, v => f(0)(v) + '%']],
+        rows: v => { const a = A(v); return [['FIFO: from the front', 4000 - a.fifo, 'profit ' + f(0)(4000 - a.fifo), C.hot], ['Average: all mixed', 4000 - a.avg, 'profit ' + f(0)(4000 - a.avg), C.water], ['LIFO: from the back', 4000 - a.lifo, 'profit ' + f(0)(4000 - a.lifo), C.ok]]; },
+        out: v => { const a = A(v), d = (a.lifo - a.fifo) * v.t / 100; return `<span>${Math.abs(d) < 1 ? 'With constant prices all rules agree.' : `LIFO pays <b>${f(0)(Math.abs(d))}</b> ${d > 0 ? 'less' : 'more'} tax than FIFO. This is real money.`}</span>`; } }); })(), faInv: root => W(root, 'Three profits from one event', 'Sales of 4,000 every time', [
         ['FIFO', 'The cheapest sacks are used up first.', 'Profit with FIFO', '1,800', 100],
         ['Average', 'All sacks cost 12.', 'Profit with average cost', '1,600', 89],
         ['LIFO', 'The dearest first.', 'Profit with LIFO', '1,400', 78],
@@ -431,6 +518,9 @@ Growing stock is a sign of strength :: Only if it grows together with orders.`,
     longlived: {
       before: R`- Depreciation as a cost without payment: [how the statements fit together](@fsa:process).`,
       ask: R`An airline buys an aircraft for **100** and expects to fly it for **20 years**. After five years the management says: "It will last **30 years**." In the same year the profit rises, and the share too. Not one additional passenger has flown. **What happened, and how do you notice it?**`,
+      like: R`**A tube of toothpaste.** You buy it for 100 and it lasts for twenty weeks. Nobody pays anything in week seven, but the tube gets thinner. So you write down 5 each week. After five weeks somebody says, "If we squeeze more gently, it lasts for thirty weeks." From this moment you write down only 3. **Not a gram of toothpaste has been added.** It is only that every week suddenly looks cheaper.
+
+<viz faTube>`,
       steps: R`### Step 1. Distribute the price
 Nobody pays anything in year 7. But the aircraft is being used up. So the 100 are spread over the years.
 %% Straight line
@@ -481,6 +571,17 @@ If the age rises from year to year, the company is living off its substance. Its
 
 ### Step 7. Things one cannot touch
 Patents have an end and are written off. Brands without an end are tested annually. **Research** is always a cost, **development** may be capitalised under IFRS once it is clear that it will work. See [the income statement](@fsa:income).`,
+      map: R`| Toothpaste | Long-lived assets | Our number |
+|---|---|---|
+| Price of the tube | cost | 100 |
+| Written down each week | depreciation | 5, later 3 |
+| Still in the tube, by the notes | book value | 75 |
+| Large strips at first, small ones later | declining balance | 40, 24, 14.4 … |
+| Cap lost, the rest has dried up | impairment | −20 |
+
+**The bicycle in the cellar.** In your notes it is worth 60. You could still use it (worth 40 to you) or sell it (35). You would do *whatever is better*, so it is worth 40. The missing 20 were lost long ago. The impairment only admits it.
+
+> Where the picture stops being true: one can weigh a tube. Nobody weighs an aircraft, and those who decide on the remaining lifetime are often the same ones who are paid according to the profit.`,
       check: R`?? Machine 80, residual value 8, eight years, straight line. Depreciation per year?
 - 10
 + 9
@@ -512,7 +613,9 @@ After an impairment the company has become better :: Only its ratios have.`,
 3. Methods differ only in timing, not in the total.
 4. An impairment records a loss at once and makes later years look better.
 5. From accumulated and yearly depreciation one can read how old the equipment is.`,
-      viz: { faDep: root => G(root, 'Book value of a machine', 'Bought for 100, five years', { x: [0, 5, 'Years'], y: [0, 100, 'Book value'] }, [
+      viz: { faTube: root => (() => { Z.bars(root, { title: 'Squeeze more gently on paper', note: 'Aircraft for 100, originally planned for 20 years. 100 aircraft in the fleet.', max: 12, sliders: [['a', 'New opinion after … years', 1, 15, 1, 5, f(0)], ['n', 'New total lifetime', 16, 40, 1, 30, v => f(0)(v) + ' years']],
+        rows: v => { const n = (100 - 5 * v.a) / (v.n - v.a); return [['Written off each year before', 5, '5.00', C.soft], ['Written off each year now', n, f(2)(n), C.hot]]; },
+        out: v => { const n = (100 - 5 * v.a) / (v.n - v.a); return `<span>Profit of the fleet: <b>${sg(0)(100 * (5 - n))}</b> a year. Still in the tube: ${f(0)(100 - 5 * v.a)} per aircraft, exactly as before.</span>`; } }); })(), faDep: root => G(root, 'Book value of a machine', 'Bought for 100, five years', { x: [0, 5, 'Years'], y: [0, 100, 'Book value'] }, [
         ['Straight line', t => 100 - 20 * t, 'Evenly', 'The same amount every year.'],
         ['Double declining', t => { const k = Math.floor(t), v = [100, 60, 36, 21.6, 12.96, 0]; return k >= 5 ? 0 : v[k] + (v[k + 1] - v[k]) * (t - k); }, 'Fast at first', 'After two years only 36 are left. In the last year the rest is written off.'],
         ['A used-car dealer', t => 100 * Math.exp(-.45 * t) * .85 + (t < .02 ? 15 : 0), 'What a buyer would pay', 'The market follows neither rule. Depreciation distributes cost; it does not estimate a price.']]) }
@@ -521,6 +624,9 @@ After an impairment the company has become better :: Only its ratios have.`,
       before: R`- Present value of equal payments: [the time value of money](@quant:tvm).
 - Assets and liabilities: [the balance sheet](@fsa:balance).`,
       ask: R`A retailer rents a shop for **five years at 100 a year**, with no right to leave earlier. Until 2018 one read in its balance sheet: nothing. **How much debt does the retailer really have, and what does the contract cost in the first year?** The answers: 421, and not 100 but 109.5.`,
+      like: R`**The gym with a five-year contract.** "I have no debts," says your friend, "I only pay 100 a year for the gym." Can he stop? No, he has signed for five years. Then ask the question differently: how much would he have to put into an account *today* so that all instalments are paid from it? 421. This is his debt. That it is called "subscription" does not help him if he loses his job.
+
+<viz faGym>`,
       steps: R`### Step 1. A debt without the name
 The retailer *must* pay 100 five times. The bank, too, would demand five instalments for a loan. Where is the difference? Only in the word. How large would the loan be, at 6%?
 %% Present value
@@ -567,6 +673,16 @@ A company borrows 1,000 for three years with a coupon of 4%, but the market dema
 
 ### Step 6. Debts without a date
 Guarantees, lawsuits, dismantling a power station: **provisions**. Rule: *probable* and *can be estimated* → into the balance sheet. Only *possible* → into the notes (**contingent liability**). The most unpleasant things are often in small print.`,
+      map: R`| In the gym | Lease | Our number |
+|---|---|---|
+| "Only 100 a year" | instalments | 5 × 100 |
+| Money needed today for all of them | lease liability | 421 |
+| Your right to train | right of use, asset | 421, then 84.25 less each year |
+| The account earns interest, you do not | interest cost | 25.3 in the first year |
+
+**Why is the first year the dearest?** At the beginning the debt is large, so the interest is large. It is the same with every loan for a house: the first instalments are almost all interest, the last ones almost all repayment.
+
+> Where the picture stops being true: gyms rarely go bankrupt because you do not come. A retailer with a hundred such contracts can.`,
       check: R`?? A company signs many new leases. Which figure improves, although nothing has become better?
 + EBITDA
 - Net profit in the first year
@@ -598,7 +714,9 @@ What is not in the balance sheet is not dangerous :: A lawsuit in note 27 has ru
 3. The cost is higher than the rent at first and lower later, and in total the same.
 4. The change of rules raised EBITDA and debts without changing any business.
 5. All long-term debts follow one principle: present value, growing with interest.`,
-      viz: { faLease: root => { const b = [421.24, 346.51, 267.3, 183.34, 94.34]; G(root, 'What does the shop cost per year?', 'The same contract, three views', { x: [1, 5, 'Year'], y: [0, 120, 'Amount'] }, [
+      viz: { faGym: root => (() => { const pv = v => v.r < .01 ? v.a * v.n : v.a * (1 - (1 + v.r / 100) ** -v.n) / (v.r / 100); Z.bars(root, { title: 'What does the contract really cost?', note: 'Fixed instalments, no way out.', sliders: [['a', 'Instalment a year', 20, 200, 10, 100, f(0)], ['n', 'Years', 1, 20, 1, 5, f(0)], ['r', 'Interest rate', 0, 12, .5, 6, v => f(1)(v) + '%']],
+        rows: v => { const p = pv(v), d = p / v.n, i = p * v.r / 100, last = d + v.a - v.a / (1 + v.r / 100); return [['Debt that nobody mentions', p, f(0)(p), C.bad], ['Cost in the first year', d + i, f(1)(d + i), C.hot], ['Cost in the last year', last, f(1)(last), C.water]]; },
+        out: v => `<span>All years together: <b>${f(0)(v.a * v.n)}</b>, whichever way one records it. Only the distribution changes.</span>` }); })(), faLease: root => { const b = [421.24, 346.51, 267.3, 183.34, 94.34]; G(root, 'What does the shop cost per year?', 'The same contract, three views', { x: [1, 5, 'Year'], y: [0, 120, 'Amount'] }, [
         ['Rent paid', () => 100, 'The payment', '100 each year. This is what the retailer transfers.'],
         ['Cost in the books', t => { const k = Math.min(3, Math.floor(t) - 1), f = t - 1 - k; return 84.25 + .06 * (b[k] + (b[k + 1] - b[k]) * f); }, 'Depreciation plus interest', 'Starts at 109.5 and falls to 89.9. The average is 100.'],
         ['Interest in it', t => { const k = Math.min(3, Math.floor(t) - 1), f = t - 1 - k; return .06 * (b[k] + (b[k + 1] - b[k]) * f); }, 'The interest', 'It falls, since the debt falls. This is why the total cost falls.']]); } }
@@ -606,6 +724,11 @@ What is not in the balance sheet is not dangerous :: A lawsuit in note 27 has ru
     taxes: {
       before: R`- Depreciation spreads a price over the years: [long-lived assets](@fsa:longlived).`,
       ask: R`A machine costs **100** and lasts **five years**. In the report for shareholders the company deducts **20 a year**. The tax office permits **50 a year for two years**. Before this machine the profit is **60**, the tax rate **25%**. In the first year it pays **2.5** of tax. In the report it says **10**. **Where are the missing 7.5?**`,
+      like: R`**The friend who lets you pay later.** You go out to eat with a friend. In your own notebook you write down fairly: 10 each evening. But the friend is generous: "Give me 2.5 for now, we will settle up later." Your notebook says 10, the wallet has lost 2.5. The missing 7.5 have not been given to you. They stand in the notebook under **"I still owe him"**. In the later years you pay 15 while the notebook says 10, and the debt disappears.
+
+Set how fast the tax office allows you to write off:
+
+<viz faFriend>`,
       steps: R`### Step 1. Two books, both honest
 | Year | 1 | 2 | 3 | 4 | 5 | Sum |
 |---|---|---|---|---|---|---|
@@ -649,6 +772,17 @@ It is worth as much as future profits are certain. If the management does not be
 
 ### Step 7. If the tax rate changes
 The rate falls from 25 to 20%. A DTL of 15 becomes 12: a gain of 3. A DTA of 15 becomes 12 as well: a loss of 3. In 2017 US banks reported billions in losses *because of* a tax cut.`,
+      map: R`| Among friends | Taxes | Our number |
+|---|---|---|
+| Your fair notebook | tax expense in the report | 10 a year |
+| Money from your wallet | tax paid | 2.5, 2.5, 15, 15, 15 |
+| "I still owe him" | deferred tax liability | 7.5, then 15, then 0 |
+| "He still owes me an evening" | deferred tax asset | from losses or warranties |
+| The parking ticket of that evening | permanent difference | never settled up |
+
+**Will he ever ask for it?** If you go out every week and postpone something each time, the debt stays, although each single evening is settled. So with growing companies one treats it almost like own money. If the friendship ends, he asks for all of it.
+
+> Where the picture stops being true: a friend does not change the price of the old dinners. If the state changes the tax rate, all deferred debts are recalculated at once.`,
       check: R`?? A company has only a fine of 20 that the tax office does not accept. Profit before tax 100, rate 25%. Effective rate?
 - 25%
 + 30%
@@ -678,7 +812,9 @@ A low effective tax rate is a sign of clever management :: Perhaps only a one-of
 3. A deferred tax liability is an interest-free postponement, a deferred tax asset a claim that needs future profits.
 4. How an analyst treats a DTL depends on whether it will ever be paid.
 5. Changes in the tax rate or the valuation allowance move profit without moving cash.`,
-      viz: { faTax: root => W(root, 'The debt to the tax office', 'Deferred tax liability at the end of each year', [
+      viz: { faFriend: root => (() => { const T = v => { const n = Math.round(v.n), y = Math.round(v.y); let d = 0; for (let t = 1; t <= y; t++) d += 10 - .25 * (60 - (t <= n ? 100 / n : 0)); const paid = .25 * (60 - (y <= n ? 100 / n : 0)); return [paid, d]; }; Z.bars(root, { title: 'Notebook, wallet and debt', note: 'Machine for 100, five years. Profit before it 60 a year, tax 25%.', signed: true, max: 26, sliders: [['y', 'Year', 1, 5, 1, 1, f(0)], ['n', 'Tax office allows it within … years', 1, 5, 1, 2, f(0)]],
+        rows: v => { const t = T(v); return [['Notebook: tax in the report', 10, '10.0', C.soft], ['Wallet: tax paid this year', t[0], f(1)(t[0]), C.water], ['"I still owe him": deferred tax', t[1], f(1)(t[1]), C.hot]]; },
+        out: v => `<span>${T(v)[0] < 0 ? 'This year money even comes back.' : T(v)[1] < .01 ? 'Everything is settled.' : 'An interest-free loan from the state.'}</span>` }); })(), faTax: root => W(root, 'The debt to the tax office', 'Deferred tax liability at the end of each year', [
         ['Year 1', '10 in the report, 2.5 paid.', 'After year 1', '7.5', 50],
         ['Year 2', 'Once again. The maximum has been reached.', 'After year 2', '15', 100],
         ['Year 3', 'For tax the machine has been used up. Now 15 are paid, although the report shows 10.', 'After year 3', '10', 67],
@@ -688,6 +824,11 @@ A low effective tax rate is a sign of clever management :: Perhaps only a one-of
     quality: {
       before: R`- Why profit and cash differ: [the cash flow statement](@fsa:cashflow).`,
       ask: R`Two companies report a profit of **100**, with equal sales and assets of **500**. In the first **95** arrived as cash, in the second **20**. **Which one do you believe, and what would you look at next?** In the great accounting scandals this one comparison would have been enough to become suspicious years before.`,
+      like: R`**The fisherman's stories.** Two fishermen both say, "I caught 100 kilos." One has 95 in his boat. The other has 20 in the boat and 80 "in the net that I have not hauled in yet". It may be true. But if he tells you the same thing next month and the month after, and the net is never hauled in, you know what is going on.
+
+Accruals are the fish in the net. A few are normal. Move the boat's content:
+
+<viz faFish>`,
       steps: R`### Step 1. Split the profit
 %% Profit = cash + estimates
 100-95=5 || First company: 5 are **accruals**, that is, estimated and not yet received.
@@ -728,6 +869,16 @@ No single one proves anything. **Three at the same time** are a reason to read t
 
 ### Step 6. Let formulas help
 The **M-score** combines eight such signs into one number for the likelihood of manipulation, the **Z-score** five ratios for the danger of bankruptcy. They are like a smoke detector: often false alarms, but it would be foolish to do without one. Students at Cornell found Enron with the M-score in 1998, three years before the collapse.`,
+      map: R`| At the harbour | Earnings quality | Our number |
+|---|---|---|
+| "I caught 100" | reported profit | 100 |
+| Fish in the boat | cash from operations | 95 and 20 |
+| Fish in the net | accruals | 5 and 80 |
+| Compared with the size of the boat | relative to assets | 1% and 16% |
+
+**The first lie is a loan.** Whoever counts a few of tomorrow's fish today must catch these *and* tomorrow's quota tomorrow. So tomorrow he borrows a little more. This staircase goes in only one direction, and at the top it is no wider than at the bottom.
+
+> Where the picture stops being true: a fisherman must bring his catch ashore every evening. A company can explain for years why the net is still in the water.`,
       check: R`?? Sales +10%, receivables +40%. What do you ask?
 - Whether new shops were opened
 + Whether customers got longer payment terms or goods were pushed into the trade at the end of the year
@@ -757,7 +908,9 @@ A high cash flow proves honesty :: Cash flow can be embellished too, by selling 
 3. Pressure, opportunity and rationalisation together are dangerous.
 4. Compare receivables, stock and depreciation with sales, and margins with those of competitors.
 5. A single sign proves nothing, but three at once are a reason to dig.`,
-      viz: { faStair: root => G(root, 'Why one bad quarter is not enough', 'Schematic: sales brought forward from the next quarter', { x: [1, 8, 'Quarter'], y: [60, 200, 'Index'], zero: false }, [
+      viz: { faFish: root => Z.bars(root, { title: 'In the boat and in the net', note: 'Reported profit 100, assets 500.', signed: true, max: 110, sliders: [['c', 'Arrived as cash', -20, 110, 1, 20, f(0)]], buttons: [['First fisherman', (s, show, go) => go({ c: 95 })], ['Second fisherman', (s, show, go) => go({ c: 20 })]],
+        rows: v => [['Reported', 100, '100', C.soft], ['In the boat: cash', v.c, f(0)(v.c), C.ok], ['In the net: accruals', 100 - v.c, f(0)(100 - v.c), C.bad]],
+        out: v => { const a = (100 - v.c) / 5; return `<span>Accruals relative to assets: <b>${f(1)(a)}%</b>. ${a > 10 ? 'Ask to see the net.' : a > 4 ? 'Worth a look at the receivables and the stock.' : 'He may stay.'}</span>`; } }), faStair: root => G(root, 'Why one bad quarter is not enough', 'Schematic: sales brought forward from the next quarter', { x: [1, 8, 'Quarter'], y: [60, 200, 'Index'], zero: false }, [
         ['Real sales', () => 100, 'The truth', 'The business is stagnating at 100.'],
         ['Reported sales', t => 100 + 4.5 * (t - 1), 'What investors want to see', 'Growth of 4 to 5% per quarter.'],
         ['Borrowed from the future', t => 60 + 2.25 * (t - 1) * t, 'What must be brought forward', 'The bottom edge is zero. Each quarter the hole of the previous one is added. After two years more than a whole quarter is missing. Then it collapses.']]) }
@@ -765,6 +918,11 @@ A high cash flow proves honesty :: Cash flow can be embellished too, by selling 
     ratios: {
       before: R`- Balance sheet and profit: [how the statements fit together](@fsa:process), [the balance sheet](@fsa:balance).`,
       ask: R`Within three years a retailer has raised its **return on equity from 15% to 20%**. The manager is celebrated. You find: the margin has stayed at 5%, sales per unit of assets have *fallen* from 2.0 to 1.6. **Then where does the improvement come from, and is it one?**`,
+      like: R`**The doctor and the three pulse points.** The patient says, "I feel much better!" Pulse up, colour in his cheeks. The doctor looks more closely: heart weaker, lungs weaker, but he has drunk four cups of strong coffee. The total number looks better, the body is worse.
+
+DuPont is this examination: one number, three causes. *Margin* and *turnover* are heart and lungs. *Leverage* is the coffee.
+
+<viz faPulse>`,
       steps: R`### Step 1. Only three levers
 How does a company turn its owners' money into profit?
 %% DuPont
@@ -805,6 +963,17 @@ It earns 20% and pays out 40%, so 60% remain in the company.
 - The balance sheet shows *one day*. A toy manufacturer looks different in October from January.
 - Compare a flow (profit of the year) with the *average* balance of the year.
 - After large buybacks equity can be tiny or negative. Then ROE is meaningless. Use the return on all invested capital.`,
+      map: R`| At the doctor's | DuPont | Then and now |
+|---|---|---|
+| Heart | margin | 5% and 5% |
+| Lungs | turnover | 2.0 and 1.6 |
+| Coffee | leverage | 1.5 and 2.5 |
+| The body without coffee | return on assets | 10% and 8% |
+| How the patient feels | return on equity | 15% and 20% |
+
+**Jeweller and greengrocer.** The jeweller sells one ring a week and earns a lot on it. The greengrocer earns a cent on each apple, but he sells out *five times a week*. Both live equally well. So "a margin of 2%" is no more bad news than "the greengrocer earns only a cent on an apple".
+
+> Where the picture stops being true: a doctor knows normal values for every human being. For companies they differ from industry to industry, so always compare with neighbours.`,
       check: R`?? A supermarket has a current ratio of 0.8. Alarming?
 - Yes, below 1
 + No, customers pay immediately and suppliers after 60 days
@@ -835,7 +1004,9 @@ The industry average is the right goal :: The average includes the weak ones, an
 3. Only the first two show the strength of the business, the third shows the risk of the owners.
 4. Compare with the past, with similar companies, and with common sense.
 5. Beware of single days, of mixing flows and balances, and of tiny equity.`,
-      viz: { faDup: root => W(root, 'Three years in three levers', 'The retailer', [
+      viz: { faPulse: root => Z.bars(root, { title: 'Heart, lungs and coffee', note: 'Return on equity = margin × turnover × leverage.', max: 40, sliders: [['m', 'Margin', 1, 20, .5, 5, v => f(1)(v) + '%'], ['t', 'Turnover', .3, 5, .1, 1.6, f(1)], ['l', 'Leverage', 1, 5, .1, 2.5, f(1)]], buttons: [['Three years ago', (s, show, go) => go({ m: 5, t: 2, l: 1.5 })], ['Today', (s, show, go) => go({ m: 5, t: 1.6, l: 2.5 })]],
+        rows: v => [['The body: return on assets', v.m * v.t, f(1)(v.m * v.t) + '%', C.ok], ['With coffee: return on equity', v.m * v.t * v.l, f(1)(v.m * v.t * v.l) + '%', C.hot]],
+        out: v => `<span>Of 100 of assets <b>${f(0)(100 * (1 - 1 / v.l))}</b> are borrowed. ${v.l > 3 ? 'With so much coffee a small fright is enough.' : ''}</span>` }), faDup: root => W(root, 'Three years in three levers', 'The retailer', [
         ['Then: the business', '5% margin times 2.0.', 'Return on assets then', '10%', 50],
         ['Then: the owners', 'Times 1.5.', 'Return on equity then', '15%', 75],
         ['Today: the business', '5% times 1.6. Shelves that turn over more slowly.', 'Return on assets today', '8%', 40],
@@ -846,6 +1017,9 @@ The industry average is the right goal :: The average includes the weak ones, an
       before: R`- Free cash flow: [free cash flow valuation](@equity:fcf).
 - Margin and turnover: [ratio analysis](@fsa:ratios).`,
       ask: R`A company has sales of **1,000**, variable costs of **50%** of sales and fixed costs of **350**. You expect **10% more sales**. A beginner writes: "Then profit rises by 10% too, and free cash flow as well." **Both are wrong. In which direction?**`,
+      like: R`**A wedding with 10% more guests.** The bride asks, "Ten percent more guests, so ten percent more expensive?" No. The band and the hall cost the same whether 100 or 110 come. Only the food grows. If the guests *pay* for their meal, the surplus therefore rises by much more than 10%. But then come things one forgot: more chairs have to be bought beforehand and more food put into the fridge. **More profit, and yet less money in the till than one thought.**
+
+<viz faWed>`,
       steps: R`### Step 1. Sales first
 Everything else depends on it. Take two ways and compare.
 - *From above*: the market is 10,000 and grows by 4%; the company's share rises from 10.0 to 10.6%: $10{,}400\cdot10.6\%=1{,}102$.
@@ -890,6 +1064,17 @@ As long as you have an *idea*: usually five to ten years, until everything is no
 
 ### Step 7. Does the model hold together?
 Three checks: Does the balance sheet balance? Does the cash at the end agree with the cash flow statement? And do the implied figures make sense (market share, margin, return on capital in year 10)? A return on capital of 60% in year 10 means that you do not believe in competition.`,
+      map: R`| At the wedding | Financial model | Our number |
+|---|---|---|
+| Hall and band | fixed costs | 350 |
+| Food per guest | variable costs | 50% of sales |
+| 10% more guests | sales growth | 1,100 |
+| Surplus | operating profit | 150 → 200, +33% |
+| More chairs, fuller fridge | investment and working capital | 40 + 15 |
+
+**The weather forecaster and the calendar.** For tomorrow one looks at the clouds. For a day in ten years one looks at the *calendar*: in July it is about 25 degrees. In the same way, a model needs ideas for five years and after that only the calendar: average growth, average margin.
+
+> Where the picture stops being true: a hall can be cancelled in time. Real fixed costs often only turn out to be fixed when business is poor.`,
       check: R`?? A steelworks and a consultancy both lose 10% of sales. Whose profit falls more?
 + The steelworks'
 - The consultancy's
@@ -919,7 +1104,9 @@ The base case is the most likely one :: It is often the management's wish. Reali
 3. Fixed costs make profit move more strongly than sales.
 4. Growth needs working capital and machines, and forgetting them creates free growth.
 5. Use base rates, scenarios and plausibility checks against your own optimism.`,
-      viz: { faMod: root => W(root, 'From more sales to less money', 'Next year’s free cash flow', [
+      viz: { faWed: root => (() => { const M = v => { const s = 1000 * (1 + v.g / 100), e = s * (1 - v.v / 100) - (850 - 10 * v.v); return [e, e * .75 + 40 - 40 - .4 * (s - 1000) - .15 * (s - 1000)]; }; Z.bars(root, { title: 'Guests, surplus, till', note: 'Sales 1,000, operating profit 150. With other cost shares the fixed costs are chosen so that the 150 stay.', signed: true, max: 300, sliders: [['g', 'More sales', -20, 30, 1, 10, v => sg(0)(v) + '%'], ['v', 'Share of costs that grows with sales', 10, 85, 5, 50, v => f(0)(v) + '%']],
+        rows: v => { const m = M(v); return [['Today’s operating profit', 150, '150', C.soft], ['Next year’s operating profit', m[0], f(0)(m[0]), C.ok], ['Free cash flow', m[1], f(0)(m[1]), C.water]]; },
+        out: v => { const m = M(v); return `<span>Sales <b>${sg(0)(v.g)}%</b>, profit <b>${sg(0)(100 * (m[0] / 150 - 1))}%</b>. Growth ate <b>${f(0)(.55 * 10 * v.g)}</b> of cash for machines, stock and unpaid bills.</span>`; } }); })(), faMod: root => W(root, 'From more sales to less money', 'Next year’s free cash flow', [
         ['Operating profit', '10% more sales, 33% more profit.', 'Operating profit', '200', 100],
         ['Tax', 'A quarter goes.', 'After tax', '150', 75],
         ['Worn-out machines', 'Depreciation of 40 comes back, and 40 replace what is worn out.', 'Without growth investment', '150', 75],
@@ -929,6 +1116,11 @@ The base case is the most likely one :: It is often the management's wish. Reali
     intercorp: {
       before: R`- Assets, debts, equity: [the balance sheet](@fsa:balance).`,
       ask: R`A group has its own sales of **1,000**, a profit of **100** and debts of **300**. It holds **49%** of a subsidiary with sales of **500**, a profit of **50** and debts of **500**. The report shows debts of **300**. Then it buys **2% more**. Now it says: debts **800**. **What has changed?** In the business: practically nothing.`,
+      like: R`**How much of the neighbour's house do you put into your photo album?** With 3% you are a *guest*: you paste in the price of your ticket. With 49% you are a *flatmate*: one line, "my part of the house, 147". With 51% you hold the *keys*, and then the whole house comes into the album, every wall and every mortgage. Below there is a small note: "49% belongs to somebody else."
+
+From 49 to 51 only two bricks have changed hands. The album looks like that of a different family:
+
+<viz faAlbum>`,
       steps: R`### Step 1. How much do you have to say?
 | Holding | Role | In the books |
 |---|---|---|
@@ -977,6 +1169,16 @@ A company with a tiny equity, founded for a single purpose, for example to buy r
 
 ### Step 7. For the analyst
 Put everything on the same basis: either add the 49% holding proportionally (49% of sales and debts) for both companies being compared, or for neither. And note: the profit from a co-pilot's holding is not cash. Only the dividend is.`,
+      map: R`| In the album | Holdings | Our number |
+|---|---|---|
+| Guest | market value | 3% |
+| Flatmate, one line | equity method | 124.5 of profit, value 147 |
+| Keys: the whole house | consolidation | sales 1,500, debts 800 |
+| "Part of it belongs to Aunt Rosa" | non-controlling interest | 24.5 of the profit |
+
+**Paid for the view.** You buy a flat for 500. Walls, floor and kitchen together are worth 420. The other 80 you paid because you like the area and hope for good neighbours. This is goodwill. It cannot be sold on its own, and if a motorway is built, it is gone.
+
+> Where the picture stops being true: keys are visible. Real control can also exist with 40% if the rest is scattered among a thousand owners.`,
       check: R`?? You hold 30%. The company earns 100 and pays a dividend of 40. How does your line change?
 - +12
 + +18
@@ -1007,7 +1209,9 @@ Goodwill is the difference between price and book value :: First all identifiabl
 3. With control everything is added up at 100%, and the share of others is shown separately.
 4. The same facts give different sales, debts and margins just above and just below 50%.
 5. Separate bought growth from real growth, and profit shares from cash.`,
-      viz: { faHold: root => W(root, 'Two per cent more', 'What the report shows', [
+      viz: { faAlbum: root => Z.bars(root, { title: 'What is pasted into the album?', note: 'Group: sales 1,000, debts 300, profit 100. Subsidiary: 500, 500, 50.', max: 1550, sliders: [['h', 'Your holding', 1, 100, 1, 49, v => f(0)(v) + '%']], buttons: [['49%', (s, show, go) => go({ h: 49 }, 300)], ['51%', (s, show, go) => go({ h: 51 }, 300)]],
+        rows: v => { const c = v.h > 50; return [['Sales', c ? 1500 : 1000, c ? '1500' : '1000', C.water], ['Debts', c ? 800 : 300, c ? '800' : '300', C.bad], ['Profit for you, ×10', 10 * (100 + (v.h < 20 ? 0 : v.h / 100 * 50)), f(1)(100 + (v.h < 20 ? 0 : v.h / 100 * 50)), C.ok]]; },
+        out: v => `<span>${v.h < 20 ? '<b>Guest:</b> market value, and dividends when they come.' : v.h <= 50 ? '<b>Flatmate:</b> one line, equity method. The 500 of debt appear nowhere.' : `<b>Keys:</b> everything is added up, and ${f(0)(100 - v.h)}% belongs to others.`}</span>` }), faHold: root => W(root, 'Two per cent more', 'What the report shows', [
         ['At 49%', 'The holding is a single line.', 'Debts shown', '300', 37],
         ['At 51%', 'All debts of the subsidiary are now visible.', 'Debts shown', '800', 100],
         ['And the profit at 49%', 'Share of the subsidiary: 24.5.', 'Profit for the owners', '124.5', 99],
@@ -1017,6 +1221,11 @@ Goodwill is the difference between price and book value :: First all identifiabl
       before: R`- A long-term debt is the present value of its payments: [leases and bonds](@fsa:leases).
 - Duration: [interest rate risk](@bonds:duration).`,
       ask: R`A company promises its employees a pension. The obligation is **1,000** today, and **900** have been put aside. During the year nobody makes a mistake, contributions are paid, and the investments earn a good **8%**. Then the interest rate falls by **one point**, and suddenly **214** are missing instead of 58. **What kind of debt is this?**`,
+      like: R`**The promise to the grandchild.** Grandfather has promised: "On your eighteenth birthday you will get a car." He has a savings tin with 900, and today the car would cost 1,000. During the year he puts money in, the tin earns interest, and he also becomes one year older, so the birthday comes closer. All good. Then he reads: **interest rates have fallen.** The tin will earn less until then. So today he would need *much* more in it for the same car, although nobody has changed the car.
+
+The further away the birthday, the stronger this lever. Move the interest rate:
+
+<viz faTin>`,
       steps: R`### Step 1. Who bears the risk?
 | | Defined **contribution** | Defined **benefit** |
 |---|---|---|
@@ -1069,6 +1278,17 @@ Compare them with those of competitors. Somebody whose employees die earlier tha
 Add the 58 (or 214) to the debts. Count only the service cost as an operating expense: interest and return belong to financing. And look at the *contributions*: that is the money that really flows.
 
 **Shares as salary** follow the same spirit: options for employees are a cost, even if no money flows. The owners pay with a part of their company.`,
+      map: R`| Grandfather | Pension fund | Our number |
+|---|---|---|
+| Price of the car in today's money | present value of the obligation | 1,040 |
+| Another year of promises | service cost | +40 |
+| The birthday comes nearer | interest cost | +50 |
+| Savings tin | plan assets | 982 |
+| What is missing | funded status | −58, later −214 |
+
+**Who is worried?** If grandfather had said, "I will give you 5 a month, make something of it," the grandchild would have the worries (*defined contribution*). He said, "You will get a car." So *he* lies awake (*defined benefit*).
+
+> Where the picture stops being true: a birthday has a date. How long pensioners live nobody knows, and each additional year of life is another car.`,
       check: R`?? A company changes its assumption about salary growth from 3 to 2%. What happens today?
 + The obligation falls, and equity rises.
 - Salaries fall.
@@ -1100,7 +1320,9 @@ Share options for employees cost nothing :: They cost the shareholders a part of
 3. A fall in interest rates raises it by its duration, without anybody doing anything.
 4. The profit only shows the calm part, and surprises go past it into equity.
 5. An analyst treats the gap as debt and compares the assumptions with those of others.`,
-      viz: { faPen: root => G(root, 'The gap and the interest rate', 'Obligation of 1,040 with a duration of 15, at 5%', { x: [3, 7, 'Interest rate, %'], y: [700, 1500, 'Amount'], zero: false, vline: 5 }, [
+      viz: { faTin: root => Z.scale(root, { title: 'Promise against savings tin', note: 'Obligation 1,040, tin 982. The obligation has a duration of about 15 years.', names: ['Promised', 'In the tin'], sens: 420, eps: 6, sliders: [['d', 'Interest rate changes by', -2, 2, .1, 0, v => sg(1)(v) + ' points'], ['h', 'Duration of the investments', 0, 18, 1, 0, v => f(0)(v) + ' years']],
+        left: v => [['pensions', 1040 * (1 - .15 * v.d), C.bad]], right: v => [['fund', 982 * (1 - v.h / 100 * v.d), C.ok]],
+        out: v => { const g = 982 * (1 - v.h / 100 * v.d) - 1040 * (1 - .15 * v.d); return `<span>${g < 0 ? 'Missing' : 'Surplus'}: <b>${f(0)(Math.abs(g))}</b>. ${v.h > 13 ? 'The tin moves along with the promise: this is liability-driven investing.' : v.d < -.4 ? 'Nobody has done anything wrong, and yet the gap has grown.' : ''}</span>`; } }), faPen: root => G(root, 'The gap and the interest rate', 'Obligation of 1,040 with a duration of 15, at 5%', { x: [3, 7, 'Interest rate, %'], y: [700, 1500, 'Amount'], zero: false, vline: 5 }, [
         ['Obligation', r => 1040 * Math.exp(-.15 * (r - 5)), 'What is owed', 'It behaves like a very long bond.'],
         ['Fund in shares', () => 982, 'What is there', 'Shares do not react to rates in a predictable way (drawn as unchanged). At 4% the gap is 200, at 6% there is a surplus.'],
         ['Fund in long bonds', r => 982 * Math.exp(-.15 * (r - 5)), 'The protected fund', 'It moves along. The gap of 58 stays about the same whatever rates do.']]) }
@@ -1109,6 +1331,11 @@ Share options for employees cost nothing :: They cost the shareholders a part of
       before: R`- Exchange rate: how many units of one currency one unit of the other costs.
 - Assets and debts: [the balance sheet](@fsa:balance).`,
       ask: R`A European group has a factory in Mexico: cash and receivables **100**, machines and stock **400**, debts **350** (million pesos). The peso falls from **0.10 to 0.08** euros. Report 1 says: **"loss of 3 million euros"**. Report 2, on the same factory, says: **"gain of 5 million"**. **How can the same event have two signs?**`,
+      like: R`**Two ways to look at the holiday flat.** You own a flat in Mexico with a peso mortgage. The peso falls. *First view*: "My flat in Mexico is a small world of its own. It is worth 500 in pesos, of which 350 are owed. What is left is now worth less in euros." **Loss.** *Second view*: "I paid for the flat in euros back then, and it is as good as before. But the mortgage in pesos has become ridiculously small." **Gain.**
+
+Nobody has miscalculated. They only disagree about **which part is touched by the exchange rate**: everything, or only money and debts.
+
+<viz faMex>`,
       steps: R`### Step 1. Is the factory a person of its own?
 **Independent**: it buys, sells, thinks in pesos. Then the parent owns a *whole foreign company*.
 **Extended arm**: it assembles parts for the parent and really thinks in euros. Then the books should look *as if the parent had done everything itself*.
@@ -1156,6 +1383,16 @@ If prices double in three years (**hyperinflation**), amounts from different mon
 
 ### Step 7. What happens to ratios?
 With the current rate method all balance sheet items are multiplied by the same number: ratios such as current assets to debts stay as they were in pesos. With the temporal method they are distorted, as old and new rates are mixed.`,
+      map: R`| The flat | Currency translation | Our number |
+|---|---|---|
+| A small world of its own | current rate method | exposure 150, −3 |
+| My extended arm | temporal method | exposure −250, +5 |
+| Which language do the walls speak? | functional currency | pesos or euros |
+| Entered in the back of the notebook | CTA in equity | not in the profit |
+
+**The thermometer in Fahrenheit.** If you convert the temperature, it does not get warmer. Translation changes the numbers of the report, not the factory. It is different with a real bill in dollars that is due in three months: there money flows, and this really hurts.
+
+> Where the picture stops being true: you know how you think of your holiday flat. For a group the choice of the functional currency is a judgement, and it happens to decide on which side the gain appears.`,
       check: R`?? The foreign currency *rises*. The subsidiary is independent and has positive net assets. The parent's equity …
 + rises
 - falls
@@ -1186,13 +1423,20 @@ Growth in the report is growth of the business :: It contains exchange rates and
 3. Extended arm: money at today's rate, machines at the old one, and the difference goes into the profit.
 4. The exposures are net assets in one case and net monetary assets in the other, so the signs often differ.
 5. Judge growth in constant currency, and separate transaction, translation and economic effects.`,
-      viz: { faFx: root => G(root, 'One factory, two methods', 'Effect on the group, in millions of euros', { x: [.05, .15, 'Euros per peso after the change (0.10 before)'], y: [-14, 14, 'Gain or loss'], fx: v => v.toFixed(2), vline: .1 }, [
+      viz: { faMex: root => Z.bars(root, { title: 'The same peso, two reports', note: 'Million pesos: cash and receivables 100, machines and stock 400. Rate before: 0.10 euros.', signed: true, max: 16, sliders: [['e', 'Rate now', .06, .14, .005, .08, f(3)], ['d', 'Debts in pesos', 0, 500, 10, 350, f(0)]],
+        rows: v => { const x = v.e - .1, a = (500 - v.d) * x, b = (100 - v.d) * x; return [['A world of its own: everything', a, sg(1)(a) + ' m', a < 0 ? C.bad : C.ok], ['Extended arm: only money and debts', b, sg(1)(b) + ' m', b < 0 ? C.bad : C.ok]]; },
+        out: v => `<span>Touched by the rate: <b>${f(0)(500 - v.d)}</b> in the first view, <b>${sg(0)(100 - v.d)}</b> in the second. ${v.d > 100 && v.d < 500 ? 'Opposite signs, so opposite results.' : 'Same sign: now both reports agree on the direction.'}</span>` }), faFx: root => G(root, 'One factory, two methods', 'Effect on the group, in millions of euros', { x: [.05, .15, 'Euros per peso after the change (0.10 before)'], y: [-14, 14, 'Gain or loss'], fx: v => v.toFixed(2), vline: .1 }, [
         ['Independent', r => 150 * (r - .1), 'Current rate method', 'Net assets of +150: a rising line. A falling peso causes a loss, in equity.'],
         ['Extended arm', r => -250 * (r - .1), 'Temporal method', 'Net monetary assets of −250: a falling line. A falling peso brings a gain, in the profit.']]) }
     },
     banks: {
       before: R`- Leverage and return on equity: [ratio analysis](@fsa:ratios).`,
       ask: R`A bank has assets of **1,000** and equity of **80**. It earns **8.2**: a respectable 10% on equity. In the notes you find that **2% of the loans** are probably lost, and nothing has been booked. **How bad is this?** With a shoe factory it would be a detail. Here it costs more than an entire year's profit.`,
+      like: R`**A tightrope walker with an umbrella.** A shoemaker walks on a pavement: if he stumbles, he scrapes his knee. A bank walks on a rope: 92 of 100 steps are made with *other people's* money. Its umbrella for balance is the equity, 8 of 100. A gust of 2% is a breeze for the shoemaker. On the rope it takes away almost a fifth of the umbrella.
+
+That is why with a bank everybody stares at one thing: **how many loans will fail, and has this been admitted?**
+
+<viz faRope>`,
       steps: R`### Step 1. Money is the raw material
 A factory borrows money *in order to* buy leather. A bank borrows money in order to lend *money*. So debts are not its financing but its merchandise. The usual ratios fail: a leverage of 12 would be suicide for the factory, for the bank it is normal.
 
@@ -1239,6 +1483,17 @@ Two questions: do they insure at a sensible price (below 100% is good)? And are 
 
 ### Step 7. What does not work with banks
 No free cash flow, no EV/EBITDA: debts are raw material. Suitable are the return on equity, the ratio of price to book, dividends and [residual income](@equity:residual).`,
+      map: R`| On the rope | Bank | Our number |
+|---|---|---|
+| Umbrella | equity | 80 of 1,000 |
+| Gust of wind | hidden loan losses | 14 |
+| Part of the umbrella that is gone | share of equity | 17.5% |
+| Pay for a whole year on the rope | profit | 8.2 |
+| Looking down to see how far it is | provisions | first thing to check |
+
+**The greengrocer of money.** He buys apples for 1.5 and sells them for 5. Money is simply his apple. From the 27.2 that remain he pays the shop (15) and the apples that will rot (4). If he says "this year only half as many will rot", his profit is higher *immediately*. Whether it is true will be known in two years.
+
+> Where the picture stops being true: a rope walker falls alone. A bank falls together with others who hold on to the same rope.`,
       check: R`?? A bank grows its loans by 30% a year in a market that grows by 4%. What do you think?
 - Excellent sales
 + It is probably taking the risks others do not want, or is too cheap
@@ -1268,7 +1523,9 @@ A combined ratio above 100% means that the insurer is losing money :: The invest
 3. Equity is thin, so small errors in estimating losses have large effects.
 4. Look first at provisions, then at rates, liquidity and capital.
 5. Insurers receive money first and learn the costs later, so price and reserves decide.`,
-      viz: { faBank: root => W(root, 'How much equity survives?', 'Equity of 80 on assets of 1,000', [
+      viz: { faRope: root => Z.tub(root, { title: 'How much is left of the umbrella?', note: 'Assets 1,000, of which loans 700. Equity 80.', low: .45, sliders: [['l', 'Loans lost and not yet admitted', 0, 12, .25, 0, v => f(2)(v) + '%']],
+        level: v => (80 - 7 * v.l) / 100, outflow: v => ['Loss ' + f(1)(7 * v.l), Math.min(1, v.l / 10)], marks: [[.8, 'reported equity: 80'], [.45, 'here the supervisors come']],
+        out: v => `<span>Left: <b>${f(1)(80 - 7 * v.l)}</b>, that is ${f(1)((80 - 7 * v.l) / 10)}% of assets. ${v.l ? `This eats <b>${f(1)(7 * v.l / 8.2)}</b> years of profit.` : 'Now admit the 2% from the notes.'}</span>` }), faBank: root => W(root, 'How much equity survives?', 'Equity of 80 on assets of 1,000', [
         ['In the report', 'Everything looks solid.', 'Equity', '80', 100],
         ['Hidden loan losses', '2% of the loans.', 'After 14', '66', 82],
         ['Bonds at market value', 'Rates have risen by 2 points. Bonds of 300 with a duration of 5 have lost 30.', 'After 30', '36', 45],
@@ -1277,6 +1534,11 @@ A combined ratio above 100% means that the insurer is losing money :: The invest
     integrate: {
       before: R`- Leases as debts: [leases](@fsa:leases). Age of machines: [long-lived assets](@fsa:longlived). Return and leverage: [ratio analysis](@fsa:ratios).`,
       ask: R`**Company A** earns **22%** on its capital, its competitor **B** only **11%**. The share of A costs twice as much. Everyone says: "Simply the better company." **You have one afternoon and the annual reports. How do you find out whether this is true?**`,
+      like: R`**The detective.** There are two people in the room, one with muddy shoes, one with clean ones. A beginner writes down, "the second one is more orderly". The detective asks: *is there another reason?* Perhaps he has just come by taxi. Perhaps the shoes are new. Every innocent explanation leaves a trace at a certain place, and he goes there.
+
+22 against 11 are the muddy shoes. Go through the traces one by one:
+
+<viz faDet>`,
       steps: R`### Step 1. Begin with the doubt, not with the table
 22 against 11 in the same business. There are only a few possible reasons.
 1. A really is better.
@@ -1320,6 +1582,16 @@ Purpose → collect → make comparable → calculate → interpret → **decide
 
 ### Step 7. End with a decision
 Not "ROE is 22%", but: "*I expect 10 to 12% for A in three years, because it has to replace its machines. At the present price, this means that the share is too expensive. I would be wrong if the maintenance reports show that the machines last ten years longer.*" The last sentence is the most important. Without it the work is not finished.`,
+      map: R`| Detective work | Analysis | Our number |
+|---|---|---|
+| Muddy shoes | striking difference | 22% against 11% |
+| "He came by taxi" | A rents what B has bought | 15.6% |
+| "The shoes are new" | B's machines are younger | 10.5% |
+| Do the statements fit together? | words, profit, cash, balance sheet | contradictions |
+
+**Four witnesses.** Words, profit, cash and balance sheet are witnesses of the same evening. One can persuade one of them, perhaps two. All four hardly ever. So question them separately and look for the place where they contradict each other.
+
+> Where the picture stops being true: a detective wants the truth down to the last detail. An analyst has an afternoon, and "about 10 instead of 22" is enough to decide.`,
       check: R`?? Company X uses LIFO, Y FIFO, prices are rising. What do you do before comparing the margins?
 + Convert X to FIFO with the LIFO reserve
 - Compare anyway
@@ -1350,7 +1622,9 @@ The management knows best :: It knows most and also has the greatest interest in
 3. A rough correction in the right direction beats a precise number on the wrong basis.
 4. Look for contradictions between words, profit, cash and balance sheet.
 5. End with a decision, its reason, and the sentence that says when you would be wrong.`,
-      viz: { faAna: root => W(root, 'The miracle disappears', 'Return on capital of company A', [
+      viz: { faDet: root => (() => { const R = v => [(22 + (v.r > .5 ? 3 : 0) - (v.m > .5 ? 4 : 0)), 100 + (v.r > .5 ? 60 : 0) + (v.m > .5 ? 40 : 0)]; Z.bars(root, { title: 'Is A really better?', note: 'Return on capital. B earns 11%.', max: 24, sliders: [['r', 'Trace 1: rented shops counted as capital', 0, 1, 1, 0, v => v > .5 ? 'yes' : 'no'], ['m', 'Trace 2: machines as new as those of B', 0, 1, 1, 0, v => v > .5 ? 'yes' : 'no']],
+        rows: v => { const r = R(v), q = 100 * r[0] / r[1]; return [['Company A', q, f(1)(q) + '%', q > 14 ? C.hot : C.water], ['Company B', 11, '11.0%', C.soft]]; },
+        out: v => { const r = R(v); return `<span>A: ${f(0)(r[0])} earned on ${f(0)(r[1])} of capital. ${v.r > .5 && v.m > .5 ? '<b>Case solved:</b> A is not better, but older, and it rents.' : 'Something is not yet explained.'}</span>`; } }); })(), faAna: root => W(root, 'The miracle disappears', 'Return on capital of company A', [
         ['Reported', 'Twice as good as B.', 'As reported', '22%', 100],
         ['With the rented shops', 'What one uses permanently is capital.', 'With leases', '15.6%', 71],
         ['With machines of the same age', 'Old machines have hardly any book value and little depreciation.', 'And with new machines', '10.5%', 48],
