@@ -1,12 +1,20 @@
 /* Vezetett leckék a gépi tanulás moduljai köré (mezők leírása: js/theory.js eleje). */
 (() => {
   const R = String.raw, E = Math.exp, max = Math.max;
+  const Z = KT.scenes, C = Z.C, f = Z.f, sg = Z.sg; // mozgatható hasonlatok (js/scenes.js)
   KT.lessons('ml', {
     basics: {
       before: R`- Percentages and averages.
 
 Nothing else is needed. This is the first lesson on machine learning.`,
       ask: R`A bank has data on 1,000 finished loans, and **50** of them were not repaid. A program has learned from older loans and now predicts for each of the 1,000 whether it will fail. The salesman says proudly: **"Our program is right in 95% of all cases!"** Would you buy it?`,
+      like: R`In the **desert** a man earns his living as a weather forecaster. Every evening he says: "No rain tomorrow." He is right on 95 days out of 100. Is he a good forecaster? He has never said anything that would have helped anybody. On the five days when it matters he is always wrong.
+
+The salesman with his 95% may be this man. So the first question about every model is: **how good would somebody be who knows nothing?**
+
+Set how rare the failures are and how good the program is, and compare it with the man in the desert:
+
+<viz mlDesert>`,
       steps: R`### Step 1. What does "learning" mean here?
 Nobody wrote rules into the program. It was shown old loans together with their outcome, and it looked for patterns that separate the bad ones from the good ones. This is **supervised learning**: examples with solutions. If there were no solutions and the program only sorted similar customers together, it would be **unsupervised**. If it learned by trying and being rewarded, it would be **reinforcement learning**.
 
@@ -41,6 +49,18 @@ If the model is too simple, it makes the same mistake again and again (**bias**)
 
 ### Step 5. Why finance is harder than cat pictures
 There are millions of cat pictures but only one history of the stock market. A share price contains far more chance than pattern. And a cat does not change its face because somebody recognises it. Markets do: a pattern that many people know disappears.`,
+      map: R`| In the desert | Machine learning | Our number |
+|---|---|---|
+| Rain | the loan fails | 5% |
+| "Never any rain" | predicting "nobody fails" | accuracy 95% |
+| Rain that was announced | recall | 80% |
+| Announced rain that really came | precision | 50% |
+
+**The pupil who learns by heart.** Before the exam one pupil learns the answers of all old exams by heart. In a test with *the old questions* full marks, with new questions helpless. Another has understood three rules and makes a few mistakes in both. The second one is the model you want. *Overfitting* is learning by heart, and the **test set** is the exam with new questions. Whoever has seen it before the exam can only cheat himself.
+
+**The tailor.** A suit that is cut to every fold of your body on one afternoon fits perfectly on this afternoon. After dinner it no longer does. A sack fits always and never. Bias is the sack, variance is the suit that is too tight. A good tailor leaves a little room.
+
+> Where the picture stops being true: the desert stays a desert. On the stock market the climate changes *because* people act on the forecast.`,
       check: R`?? A program for detecting fraud never misses a fraud, but nine out of ten alarms are false. What is true?
 - High precision, low recall.
 + High recall, low precision.
@@ -74,7 +94,9 @@ In time series the split can be random :: Then the program learns from the futur
 3. Only results on data that the model has never seen count.
 4. Too simple models err systematically, too free ones learn chance by heart.
 5. In finance there is little data and much noise, and the patterns react to being used.`,
-      viz: { mlFit: root => KT.tools.curves(root, 'More freedom, better model?', 'Error depending on the freedom of the model (typical course)', { x: [1, 12, 'Freedom of the model'], y: [0, 10, 'Error'], zero: false }, [
+      viz: { mlDesert: root => Z.bars(root, { title: 'The program and the man in the desert', note: 'He always says: nobody fails. Out of 1,000 loans.', max: 100, sliders: [['b', 'Loans that fail', 1, 50, 1, 5, v => f(0)(v) + '%'], ['r', 'Failures found (recall)', 0, 100, 5, 80, v => f(0)(v) + '%'], ['w', 'Good loans flagged by mistake', 0, 30, 1, 4, v => f(0)(v) + '%']],
+        rows: v => { const h = v.b * v.r / 100, w = (100 - v.b) * v.w / 100, a = 100 - w - (v.b - h), p = h + w > 0 ? 100 * h / (h + w) : 0; return [['Right answers of the man in the desert', 100 - v.b, f(0)(100 - v.b) + '%', C.soft], ['Right answers of the program', a, f(0)(a) + '%', C.water], ['Failures that the program finds', v.r, f(0)(v.r) + '%', C.ok], ['Alarms that are right (precision)', p, f(0)(p) + '%', C.hot]]; },
+        out: v => { const h = v.b * v.r / 100, w = (100 - v.b) * v.w / 100, a = 100 - w - (v.b - h); return `<span>${a < 100 - v.b - .5 ? 'By accuracy the man in the desert wins, although he is useless.' : a < 100 - v.b + .5 ? 'By accuracy both are equally good. This shows how little accuracy says.' : 'Now the program is better even by this measure.'}</span>`; } }), mlFit: root => KT.tools.curves(root, 'More freedom, better model?', 'Error depending on the freedom of the model (typical course)', { x: [1, 12, 'Freedom of the model'], y: [0, 10, 'Error'], zero: false }, [
         ['Error on training data', x => 8 * E(-.35 * (x - 1)) + .2, 'What the program sees', 'The more freedom, the smaller the error on the data from which it learns. At the end almost zero. This looks wonderful.'],
         ['Part of chance that is learned', x => .055 * (x - 1) ** 2, 'What it learns by heart', 'But with more freedom it also learns the coincidences of this sample.'],
         ['Error on new data', x => 8 * E(-.35 * (x - 1)) + 1.2 + .055 * (x - 1) ** 2, 'What counts', 'The error on new data first falls and then rises again. The best freedom is in the middle, here at about 6. Only a validation set shows it.']]) }
@@ -93,6 +115,17 @@ In time series the split can be random :: Then the program learns from the futur
 | F | 60 | 40 | yes |
 
 A new customer has an income of **35** and debts of **43%**. **Will this customer repay?** We ask five methods. They will not agree.`,
+      like: R`You are looking for a restaurant in a foreign town, and five friends advise you, each in their own way.
+
+- The **neighbour** says: "Look at who is most like you and go where they go." (Nearest neighbours)
+- The **questioner** asks one question after another: "Fish or meat? Cheap or dear?" (Decision tree)
+- The **accountant** gives points and adds them up. (Regression, support vector machine)
+- The **strict accountant** wants a fee for every point you want to include. (LASSO)
+- The **crowd** lets a hundred questioners vote, each of whom knows only a part of the town. (Random forest)
+
+For most evenings they agree. The interesting evenings are the others. Move the new customer around on the map of the bank and watch when the advisers begin to quarrel:
+
+<viz mlFriends>`,
       steps: R`### Step 1. The neighbour: who is most similar?
 Measure the distance to each old customer. So that both columns count equally, use steps of 10 for both.
 %% Distance to customer D
@@ -125,6 +158,19 @@ A single tree is moody. Leave out customer F, and perhaps another question is be
 
 ### Step 6. What do you learn from the disagreement?
 Not that some methods are bad. The customer lies **at the border**, and an honest answer is "about fifty-fifty". Where all methods agree, you can trust them. Where they disagree, a human being should look.`,
+      map: R`| Friend | Method | Says about (35; 43) |
+|---|---|---|
+| Neighbour with one acquaintance | k-nearest, k = 1 | repays |
+| Neighbour with three | k = 3 | does not repay |
+| Questioner | decision tree at 45 | repays |
+| Accountant | score 25.5 against 25 | does not repay |
+| Crowd | random forest | 56 of 100 say no |
+
+**A straight fence through a field.** The support vector machine stands before a field with white and black sheep and puts up a fence between them, so that the strip on both sides is *as wide as possible*. Only the sheep closest to the fence decide where it stands. These are the support vectors. All others may walk about as they like.
+
+**Bagging and boosting** are two ways to use many weak helpers. *Bagging* asks a hundred people at the same time and takes the average, like guessing the weight of an ox at a fair. *Boosting* works like a relay of teachers: each one practises with the pupil only what went wrong with the one before.
+
+> Where the picture stops being true: a friend can tell you *why*. The crowd of 500 trees cannot, and in some countries a bank must give a rejected customer a reason.`,
       check: R`?? What happens to k-nearest neighbours if income is entered in euros (35,000) and debt in percent (43)?
 - Nothing.
 + Only income counts, because its differences are so much larger.
@@ -157,7 +203,9 @@ A tree with perfect separation is a good tree :: With six customers it is easy t
 3. Penalties such as LASSO and ridge keep a model small and protect against learning by heart.
 4. Many trees together are more stable than one: a forest votes, boosting corrects mistakes step by step.
 5. Start with a simple method, compare on new data, and look closely where the methods disagree.`,
-      viz: { mlVote: root => KT.tools.walk(root, 'Five opinions about one customer', 'Income 35, debt 43%; the bar shows how close to certain the method is', [
+      viz: { mlFriends: root => { const P = [[20, 50, 0], [25, 20, 1], [30, 60, 0], [45, 30, 1], [50, 70, 0], [60, 40, 1]]; Z.bars(root, { title: 'Ask four friends', note: 'To the right: will repay. To the left: will not repay. The length shows how sure the friend is.', signed: true, max: 1, sliders: [['x', 'Income (thousand)', 15, 65, 1, 35, f(0)], ['y', 'Debt, % of income', 15, 75, 1, 43, f(0)]],
+        rows: v => { const D = P.map(p => [Math.hypot(p[0] - v.x, p[1] - v.y), p[2]]).sort((a, b) => a[0] - b[0]), k1 = D[0][1] ? 1 : -1, k3 = (D[0][1] + D[1][1] + D[2][1]) * 2 / 3 - 1, t = v.y > 45 ? -1 : 1, c = (25 - (v.y - .5 * v.x)) / 20; return [['Neighbour: the most similar one', k1], ['Neighbour: the three most similar', k3], ['Questioner: debt above 45?', t], ['Accountant: debt minus half of income', max(-1, Math.min(1, c || .001))]].map(([n, x]) => [n, x, x > 0 ? 'repays' : 'does not', x > 0 ? C.ok : C.bad]); },
+        out: v => { const D = P.map(p => [Math.hypot(p[0] - v.x, p[1] - v.y), p[2]]).sort((a, b) => a[0] - b[0]), A = [D[0][1] > 0, D[0][1] + D[1][1] + D[2][1] > 1, v.y <= 45, v.y - .5 * v.x < 25], n = A.filter(Boolean).length; return `<span>${n === 4 || n === 0 ? `<b style="color:${C.ok}">All agree.</b> Here you can rely on them.` : `<b>${n} of 4</b> say "repays". The customer lies at the border: a person should look.`}</span>`; } }); }, mlVote: root => KT.tools.walk(root, 'Five opinions about one customer', 'Income 35, debt 43%; the bar shows how close to certain the method is', [
         ['The neighbour', 'Two of the three most similar customers did not repay.', 'k-nearest neighbours: 2 of 3', 'no', 67],
         ['The questioner', '43% is below the border of 45%, but only just.', 'Decision tree: 43 < 45', 'yes', 52],
         ['The accountant', 'The score of 25.5 lies just above the border of 25.', 'Score: 25.5 > 25', 'no', 51],
@@ -170,6 +218,13 @@ A tree with perfect separation is a good tree :: With six customers it is easy t
       ask: R`Six funds have had these yearly costs in tenths of a percent: **2, 3, 4, 10, 12, 14**. Nobody tells you which kinds of funds exist. **How can a computer, which knows nothing about funds, discover that there are two kinds?**
 
 And a second question: interest rates for 30 maturities move every day. **Must you really follow 30 numbers?**`,
+      like: R`Empty a basket of **socks** onto the bed. Nobody has told you which kinds there are. Still you begin to make piles: dark ones here, coloured ones there. After a while you look at a pile and notice that one sock fits better on the other one. You move it. When nothing moves any more, you have finished. That is **k-means**.
+
+The second half of the lesson is a **photograph**. You want to show a bicycle in *one* picture. From the front you see only a thin line. From the side you see everything that matters. The bicycle has three dimensions, the photo two, and hardly anything is lost, *if you stand on the right side*. PCA is the search for the best place to stand.
+
+How good a single photo is depends on how strongly the numbers hang together:
+
+<viz mlPhoto>`,
       steps: R`### Step 1. Making groups: guess, assign, move, repeat
 Choose two starting points, even bad ones: 2 and 3.
 %% k-means by hand
@@ -202,6 +257,19 @@ The two-year rate rises by 4, the ten-year rate by 5. Level: $9/\sqrt2=6.4$, slo
 
 ### Step 5. With 30 maturities
 The same calculation with 30 rates gives a level (85 to 90%), a slope (6 to 10%) and a curvature (1 to 3%). Three numbers instead of thirty, and hardly anything is lost.`,
+      map: R`| Socks and photo | Method | Our number |
+|---|---|---|
+| Piles | clusters | 2, 3, 4 and 10, 12, 14 |
+| The typical sock of a pile | centre | 3 and 12 |
+| "How many piles?" | the k you must choose | 2 |
+| View from the side | first component, the level | 95% |
+| What the photo does not show | second component, the slope | 5% |
+
+**Turning your head.** The two rates are given as "two-year" and "ten-year". You look at the same cloud of points with your head tilted by 45 degrees and call the directions "both together" and "against each other". No number has been changed. Only the place from which you look is different, and suddenly almost everything lies on one line.
+
+**An orchestra** plays 30 instruments. Whoever listens in the street does not hear 30 notes but "loud, bright, fast". Level, slope and curvature are these words for the yield curve.
+
+> Where the picture stops being true: with socks you see at once whether the piles make sense. The computer *always* finds two piles if you ask for two, even in a basket in which all socks are the same.`,
       check: R`?? You start k-means with other points and get other groups. What does this mean?
 - The program has an error.
 + k-means can end in different places, so start it several times and keep the tightest result.
@@ -235,7 +303,9 @@ PCA selects the most important columns :: It *mixes* all columns into new ones. 
 5. For interest rates level, slope and curvature are enough, and before any method all columns need the same scale.`,
       sym: R`x | Change of the two-year rate | In basis points on one day.
 y | Change of the ten-year rate | In basis points on one day.`,
-      viz: { mlPca: root => { let D; const mk = () => { let s = 5; const u = () => (s = (s * 16807) % 2147483647) / 2147483647, g = () => Math.sqrt(-2 * Math.log(u())) * Math.cos(6.28318 * u()); return Array.from({ length: 140 }, () => { const l = g() * 6.89, z = g() * 1.58; return [(l - z) / 1.41421, (l + z) / 1.41421]; }); };
+      viz: { mlPhoto: root => Z.bars(root, { title: 'How much fits into one photo?', note: 'Two interest rates, each with a typical daily change of 5 basis points.', max: 100, sliders: [['r', 'They move together (correlation)', -1, 1, .05, .9, f(2)]],
+        rows: v => { const a = 50 * (1 + v.r); return [['Seen along "both together" (level)', a, f(1)(a) + '%', C.hot], ['Seen along "against each other" (slope)', 100 - a, f(1)(100 - a) + '%', C.water]]; },
+        out: v => `<span>${Math.abs(v.r) < .15 ? 'A ball looks the same from every side: no photo is better than another, nothing can be left out.' : v.r > .8 ? 'One photo shows almost everything. You may throw the other away.' : v.r < -.8 ? 'Now the other side is the better place to stand.' : 'One photo is useful, but something important would be missing.'}</span>` }), mlPca: root => { let D; const mk = () => { let s = 5; const u = () => (s = (s * 16807) % 2147483647) / 2147483647, g = () => Math.sqrt(-2 * Math.log(u())) * Math.cos(6.28318 * u()); return Array.from({ length: 140 }, () => { const l = g() * 6.89, z = g() * 1.58; return [(l - z) / 1.41421, (l + z) / 1.41421]; }); };
         const { draw, C1, C2, C4, n0 } = KT.tools; KT.tools.stepper(root, '140 days in one picture', 'Daily changes of two interest rates in basis points', [
           ['Every point is a day', 'To the right: the two-year rate rose. Upwards: the ten-year rate rose. The cloud is narrow, because both usually move together.'],
           ['The long direction', 'Along this line the points are spread most. It means "both by the same amount": the level. It contains about 95% of the fluctuation.'],
@@ -247,6 +317,13 @@ y | Change of the ten-year rate | In basis points on one day.`,
       ask: R`A calculating unit receives the number **2** and should answer **2**. It multiplies its input by a weight, and the weight is **0.5** at first. So it answers 1, which is wrong. **How does it find the right weight by itself, without anybody telling it?**
 
 A language model does nothing else, only with hundreds of billions of weights.`,
+      like: R`You stand in a strange **shower**. The water is too cold. You turn the tap a little and wait: *better or worse?* Better, so a little further. When it is nearly right, you turn only by a hair. Nobody has explained to you how the pipes run behind the wall. You only used two things: **how wrong is it now, and in which direction does it get better?**
+
+This is how every neural network learns, only with billions of taps at the same time.
+
+And everybody knows the mistake too: turn the tap *too far*, and it becomes too hot, then too cold, then much too hot. The **learning rate** is how far you turn. Try 0.05, then 0.2, then 0.26:
+
+<viz mlShower>`,
       steps: R`### Step 1. One unit
 A **neuron** does three things: multiply inputs by weights, add, and pass the sum through a bend. The most common bend is "negative numbers become 0", called **ReLU**.
 $$\text{output}=\max(0,\ w\cdot x+b)$$
@@ -276,6 +353,23 @@ In a network of several layers a weight at the front affects the error only thro
 
 ### Step 6. Learning without a solution
 In **reinforcement learning** there is no right answer, only a reward. The program tries something, remembers what it brought in this situation, and must decide each time: *use* what has worked best so far, or *try* something new? Whoever never tries misses better ways. Whoever always tries never harvests.`,
+      map: R`| In the shower | Neural network | Our number |
+|---|---|---|
+| Tap | weight $w$ | 0.5 at the start |
+| Temperature you want | target | 2 |
+| Temperature you feel | output | 1 at first |
+| How wrong it is | error | 1 |
+| "Warmer is better" | slope of the error | −4 |
+| How far you turn | learning rate | 0.05 |
+| Nobody turns any more | learned | $w\approx1$ |
+
+**Downhill in the fog.** Another picture for the same thing: you stand on a mountain in the fog and want to go to the valley. You cannot see it. But you can feel with your foot where the ground falls, and take one step in this direction. The slope of the ground is the derivative. In steep places you take long steps, near the valley short ones, because the ground becomes flat there.
+
+**Backpropagation is a complaint in a company.** The customer complains to the shop. The shop finds out how much of it was its own fault and passes the rest on to the warehouse, the warehouse to the factory. In one single round, from the back to the front, everybody learns what share they had. Nobody has to try out every screw of the factory.
+
+**The bend (ReLU) is a valve:** it lets water through in one direction only. Pipes without valves can only make more or less of the same. With valves you can build a machine.
+
+> Where the picture stops being true: in the shower there is one best temperature. A large network has countless valleys, and nobody knows whether the one it has found is the deepest.`,
       check: R`?? The learning rate is 0.3 instead of 0.05. What happens in the first step?
 - The weight becomes exactly 1.
 + The weight jumps to 1.7, far beyond the goal.
@@ -312,7 +406,9 @@ Reinforcement learning can simply practise on the market :: It would need millio
       sym: R`w | Weight w | The number by which the input is multiplied. Learning means changing it.
 x | Input x | The number that the unit receives.
 b | Shift b | A number that is added. It moves the place of the bend.`,
-      viz: { mlLearn: root => KT.tools.curves(root, 'Downhill in the fog', 'Error depending on the weight, and the path of learning', { x: [0, 2, 'Weight'], y: [-.6, 4, 'Error'], fx: v => v.toFixed(1) }, [
+      viz: { mlShower: root => { const w = v => { let x = .5; const H = []; for (let i = 0; i < Math.round(v.n); i++) { x -= v.l * 8 * (x - 1); if (Math.abs(x) > 50) break; H.push(x); } return x; }; Z.bars(root, { title: 'Turn the tap', note: 'The unit receives 2 and should answer 2. How warm is it after some turns?', signed: true, max: 5, sliders: [['n', 'Turns', 0, 20, 1, 0, f(0)], ['l', 'How far you turn (learning rate)', .01, .28, .01, .05, f(2)]],
+        rows: v => { const x = w(v), o = max(0, 2 * x); return [['Temperature you want', 2, '2.00', C.ok], ['Temperature now', o, o > 50 ? 'very hot' : f(2)(o), C.hot], ['The tap (weight)', x, Math.abs(x) > 50 ? 'off the scale' : f(3)(x), C.water]]; },
+        out: v => { const x = w(v); return `<span>${v.l > .25 ? `<b style="color:${C.bad}">Too far each time:</b> it swings more and more wildly.` : v.l > .125 ? 'You overshoot each time, but the swings become smaller.' : Math.abs(x - 1) < .01 ? `<b style="color:${C.ok}">Just right.</b>` : 'Step by step it gets warmer.'}</span>`; } }); }, mlLearn: root => KT.tools.curves(root, 'Downhill in the fog', 'Error depending on the weight, and the path of learning', { x: [0, 2, 'Weight'], y: [-.6, 4, 'Error'], fx: v => v.toFixed(1) }, [
         ['Error', w => (2 * w - 2) ** 2, 'The valley', 'The best weight is 1. But the program does not see the whole curve. It only feels the slope at the place where it stands.'],
         ['Slope at 0.5', w => 1 - 4 * (w - .5), 'First look', 'At 0.5 the ground falls steeply to the right. So a large step to the right, to 0.70.'],
         ['Slope at 0.7', w => .36 - 2.4 * (w - .7), 'Second look', 'Here it is less steep. So the next step is smaller, to 0.82. The steps become small by themselves near the bottom.'],
@@ -327,6 +423,11 @@ b | Shift b | A number that is added. It moves the place of the bend.`,
 3. "Loss falls strongly"
 
 **Can a program that only counts words tell which news is good?** Try it by hand, and you will understand both the power and the limits of text analysis.`,
+      like: R`Tear up a **letter** into single words, throw them into a bag and shake it. Now give the bag to somebody and ask: was it a love letter or a reminder from the tax office? Surprisingly often the answer will be right: "darling" and "kiss" are words that do not appear in tax letters.
+
+But ask whether the writer *was left or did the leaving*, and the bag cannot help. "I left you" and "you left me" give almost the same shreds.
+
+That is the bag of words, with its strength and its limit. "Loss falls strongly" goes into the bag as good news and comes out as two bad words.`,
       steps: R`### Step 1. From words to a table
 Make everything lower case, cut into words, count.
 | | profit | loss | rises | falls | strongly |
@@ -368,6 +469,19 @@ Instead of a list, each word receives a **position** in a space, learned from mi
 - The model writes what is **plausible**, not what is true. Invented numbers look like real ones.
 - It may have **seen the future**: a model trained in 2025 "predicts" the year 2023 brilliantly.
 - Whatever you type in may **leave the company**.`,
+      map: R`| Letter and town | Text analysis | Our example |
+|---|---|---|
+| Shreds in the bag | bag of words | order is lost |
+| "Dear" is in every letter | common word, weight $\ln\frac33=0$ | says nothing |
+| "Subpoena" is in few | rare word, weight 1.10 | says a lot |
+| Two shreds glued together | pairs of words | "loss falls" |
+| Address in a town | embedding | "loss" lives next to "deficit" |
+
+**The map of a town of words.** Imagine that every word has an address. Words that keep the same company live in the same street: *loss, deficit, shortfall*. "Profit" lives in the opposite quarter. Even directions have a meaning: whoever walks from "Paris" to "France" and then walks the same way starting from "Rome" arrives at "Italy". Nobody has drawn this map by hand. It comes from millions of sentences, by watching which words are seen together.
+
+**A language model is a very well-read parrot with a talent.** It has read almost everything and continues every sentence in the way that sounds most likely. To do this well, it has to grasp a great deal. But if the likely continuation is wrong, it says it with the same calm voice. So use it like an extremely quick assistant on the first day at work: impressive, polite, and every number must be checked.
+
+> Where the picture stops being true: a parrot only repeats. A language model can build sentences that nobody has ever written, true ones and invented ones.`,
       check: R`?? In annual reports the word "liability" is counted as negative by a general word list. What is the problem?
 + In accounting it is a neutral technical term, so the list judges wrongly.
 - The word is too rare.

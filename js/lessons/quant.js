@@ -3,11 +3,19 @@
   const R = String.raw, E = Math.exp, sq = Math.sqrt, W = (...a) => KT.tools.walk(...a), G = (...a) => KT.tools.curves(...a);
   const N = (x, m, s) => E(-(((x - m) / s) ** 2) / 2) / s / sq(2 * Math.PI), LF = n => { let s = 0; for (let i = 2; i <= n; i++) s += Math.log(i); return s; };
   const bin = (k, n, p) => E(LF(n) - LF(k) - LF(n - k) + k * Math.log(p) + (n - k) * Math.log(1 - p));
+  const Z = KT.scenes, C = Z.C, f = Z.f, sg = Z.sg; // mozgatható hasonlatok (js/scenes.js)
   KT.lessons('quant', {
     returns: {
       before: R`- Percentages: 20 on 200 is 10%.
 - Nothing else. This lesson is the starting point for everything that follows.`,
       ask: R`A fund earned **+50%** in its first year and **−40%** in its second. The advertisement says: "On average **+5% a year**." You put in **100** at the start and, impressed by the first year, another **400** a year later. **How much money do you have now? And what return did you, and what return did the fund, really have?**`,
+      like: R`Put a photograph on a **photocopier**. First you press "enlarge to 150%". Then you take the copy and press "reduce to 60%". Is the result larger than the original? "Plus 50, minus 40, so plus 10," says the advertisement. The copier says: $1.50\cdot0.60=0.90$. The picture has become *smaller*.
+
+Returns are copier buttons. They do not add up. Each one works on *what came out before*. That is the whole difference between the arithmetic and the geometric mean.
+
+And your own return? You gave the copier a small photo for the first button and a *huge poster* for the second. So it matters to you much more what the second button did. Set both buttons and the size of the second deposit:
+
+<viz quCopy>`,
       steps: R`### Step 1. Simply follow the money
 %% Your account
 100\cdot1.50=150 || After the first year.
@@ -51,6 +59,20 @@ You buy units for 100 each month. The first time they cost 10, the second 15. Yo
 
 ### Step 6. Why experts use logarithms
 With logarithms, chaining becomes adding: $\ln1.5+\ln0.6=0.405-0.511=-0.105$, and $e^{-0.105}=0.90$. In addition, +50% followed by −33.3% gives zero, and the log returns +0.405 and −0.405 show this at once. That is why models calculate with **log returns**, and customers are shown simple ones.`,
+      map: R`| At the copier | Return | Our number |
+|---|---|---|
+| Average of the numbers on the buttons | arithmetic mean | +5% |
+| The one button that you could press twice with the same result | geometric mean | −5.1% |
+| How the machine worked | time-weighted return | −5.1% |
+| What became of all your pictures | money-weighted return $r$ | −29.8% |
+
+**Why do fluctuations cost money?** Try +50 and −50 on the figure: 0.75 is left, although the average is zero. After a loss of 50% you need a gain of 100% to be where you were, because the enlargement starts from a small picture. The stronger the buttons, the more is lost. This is what people mean by "volatility drag".
+
+**Why logarithms?** They translate copier buttons into *steps on a staircase*. "Times 1.5" becomes 0.405 steps up, "times 0.6" becomes 0.511 steps down. Steps can be added, and at the end you translate back.
+
+**Buying apples for the same amount each week** explains the harmonic mean. If they are cheap, you get many, if they are dear, few. So your average apple is cheaper than the average price on the sign.
+
+> Where the picture stops being true: a copier does the same every time. With real returns nobody knows the next button, and the arithmetic mean is still the right answer to the question "what do I expect for the coming year alone?".`,
       check: R`?? A fund loses 50%. Which gain does it need to be back where it started?
 - 50%
 + 100%
@@ -83,7 +105,9 @@ Returns of different periods can be compared directly :: Convert first. 2% a mon
 4. The time-weighted return judges the manager, the money-weighted return describes the investor.
 5. Real, leveraged and log returns are the same information, adjusted for prices, loans or easier calculation.`,
       sym: R`r | Your yearly return r | The single rate at which your payments grow to the final amount. It is found by trial.`,
-      viz: { quDrag: root => W(root, 'One investment, three stories', 'What became of 100 at the start, and of the 400 that followed', [
+      viz: { quCopy: root => Z.bars(root, { title: 'Two buttons and a poster', note: 'You start with 100. Before the second button you add your second deposit.', signed: true, max: 70, sliders: [['a', 'First year', -60, 80, 1, 50, v => sg(0)(v) + '%'], ['b', 'Second year', -60, 80, 1, -40, v => sg(0)(v) + '%'], ['d', 'Second deposit', 0, 800, 50, 400, f(0)]],
+        rows: v => { const A = 1 + v.a / 100, B = 1 + v.b / 100, end = (100 * A + v.d) * B, g = (sq(A * B) - 1) * 100, x = (-v.d + sq(v.d * v.d + 400 * end)) / 200, m = (x - 1) * 100, r = [['Average of the buttons (arithmetic)', (v.a + v.b) / 2], ['How the money grew (geometric)', g], ['Your own return (money-weighted)', m]]; return r.map(([n, y]) => [n, y, sg(1)(y) + '%', y < 0 ? C.bad : C.ok]); },
+        out: v => { const e = (100 * (1 + v.a / 100) + v.d) * (1 + v.b / 100); return `<span>You paid in <b>${f(0)(100 + v.d)}</b> and now have <b>${f(0)(e)}</b>.</span>`; } }), quDrag: root => W(root, 'One investment, three stories', 'What became of 100 at the start, and of the 400 that followed', [
         ['The first 100', 'A splendid year.', 'First 100 after year 1', '150', 50],
         ['Then the crash', '40% are lost, but on 150: that is 60, more than had been gained.', 'First 100 after year 2', '90', 30],
         ['The 400 that came late', 'They only saw the crash.', '400 after one year', '240', 80],
@@ -92,6 +116,11 @@ Returns of different periods can be compared directly :: Convert first. 2% a mon
     tvm: {
       before: R`- What a yearly return is: [returns](@quant:returns).`,
       ask: R`You are 30 and want to have **1,000 a month** (12,000 a year, in today's money) for **25 years** from the age of 65. After inflation your savings earn **3% a year**. **How much must you save each year from now on, and why is it so much less than you think?**`,
+      like: R`Roll a **snowball** down a long slope. At the top it is as small as a fist. For a long time nothing seems to happen. But the larger it is, the more snow sticks to it with every turn, and on the last metres it grows faster than you can run.
+
+Interest is the snow. What matters most is not how large the first ball is but **how long the slope is**. Whoever starts at 45 is standing halfway down and must begin with a much larger ball in order to arrive with the same size.
+
+<viz quSnow>`,
       steps: R`### Step 1. The exchange rate between today and later
 Put 1 aside today: in one year it is 1.03, in two $1.03^2=1.061$, in 35 years $1.03^{35}=2.81$. And backwards: 1 unit in 35 years is worth $1/2.81=0.355$ today.
 > You may only add amounts that have been brought to the **same date**. Choose the date yourself. Here the day of retirement is convenient.
@@ -134,6 +163,24 @@ At 45 only 20 years remain. The factor falls from 60.46 to 26.87, and $208{,}958
 | anything else | – | discount each payment and add up |
 
 The last line is the general rule, and it has a name: **cash flow additivity**. If two streams of payments are equal, they must cost the same, otherwise there would be a profit without risk. Forwards, swaps and options are priced with this sentence.`,
+      map: R`| On the slope | In the formula | Our number |
+|---|---|---|
+| Length of the slope | number of years $n$ | 35 |
+| Snow that sticks with each turn | interest $r$ | 3% |
+| A ball of 1 from the very top | $(1+r)^n$ | 2.81 |
+| A new ball started every year | annuity factor | 60.46 |
+| Size needed at the bottom | value of the pension | 208,958 |
+
+**Different dates are different currencies.** You would never add 100 dollars and 100 yen. In the same way you may not add 100 today and 100 in ten years. First change everything into *one* currency: the money of one single day. The interest rate is the exchange rate.
+
+%% The annuity as a sheet of paper with a corner cut off
+\frac{A}{r} || A fountain that gives $A$ every year for ever. It costs $A/r$, for then the interest alone feeds it.
+-\frac{A}{r}\cdot\frac{1}{(1+r)^n} || You give the fountain back after $n$ years. For this you get its price back, but only then, so less today.
+=A\cdot\frac{1-(1+r)^{-n}}{r} || What you really pay for the years in between.
+%%
+**The growing perpetuity** is a fountain that gives a little more every year. It costs $A/(r-g)$. If $g$ came close to $r$, nobody could pay for it any more: the fountain would grow as fast as money can.
+
+> Where the picture stops being true: snow sticks on every slope. Interest after inflation was close to zero or below it for years, and then the longest slope helps little.`,
       check: R`?? A foundation wants to give away 50,000 a year for ever. It earns 4% after inflation. How much capital does it need?
 - 500,000
 + 1,250,000
@@ -169,7 +216,9 @@ Growth g and rate r can be chosen freely in A/(r − g) :: Only if r is larger t
 r | Interest rate r | Yearly return on the savings. Here 3% after inflation.
 n | Number of payments n | For how many years the amount is paid.
 g | Growth rate g | By how much the payment grows each year.`,
-      viz: { quPens: root => { const S = t => 3456 * (1.03 ** t - 1) / .03 / 1000; G(root, 'A life in one curve', 'Savings in thousands, in today’s money', { x: [30, 90, 'Age'], y: [0, 230, 'Savings, thousands'], vline: 65 }, [
+      viz: { quSnow: root => Z.bars(root, { title: 'The same pension, another starting point', note: '12,000 a year from 65 to 90. How large must the yearly deposit be, and who pays the 300,000?', max: 300, sliders: [['a', 'You start at the age of', 20, 62, 1, 30, f(0)], ['r', 'Real return', 0, 7, .5, 3, v => f(1)(v) + '%']],
+        rows: v => { const r = v.r / 100, n = 65 - v.a, pv = r ? 12 * (1 - (1 + r) ** -25) / r : 300, k = r ? ((1 + r) ** n - 1) / r : n, A = pv / k; return [['You pay in yourself (thousands)', A * n, f(0)(A * n), C.water], ['The snow: interest (thousands)', 300 - A * n, f(0)(300 - A * n), C.hot]]; },
+        out: v => { const r = v.r / 100, n = 65 - v.a, pv = r ? 12 * (1 - (1 + r) ** -25) / r : 300, k = r ? ((1 + r) ** n - 1) / r : n; return `<span>Deposit a year: <b>${KT.tools.big(1000 * pv / k)}</b></span><span>${n > 25 ? 'A long slope: the snow does most of the work.' : 'A short slope: you must push almost everything yourself.'}</span>`; } }), quPens: root => { const S = t => 3456 * (1.03 ** t - 1) / .03 / 1000; G(root, 'A life in one curve', 'Savings in thousands, in today’s money', { x: [30, 90, 'Age'], y: [0, 230, 'Savings, thousands'], vline: 65 }, [
         ['Only what you paid in', a => a <= 65 ? 3.456 * (a - 30) : NaN, 'Without interest', 'A straight line that ends at 121,000. That would not be enough for eleven years of pension.'],
         ['Savings with interest', a => a <= 65 ? S(a - 30) : NaN, 'With interest on interest', 'At first almost no difference. Towards the end interest brings more each year than you pay in.'],
         ['Pension', a => a >= 65 ? 208.958 * 1.03 ** (a - 65) - 12 * (1.03 ** (a - 65) - 1) / .03 : NaN, 'Living from it', 'You take out 12,000 each year, but the rest goes on earning. So it lasts for 25 years. At 90 it is used up.']]); } }
@@ -177,6 +226,13 @@ g | Growth rate g | By how much the payment grows each year.`,
     moments: {
       before: R`- What a return is: [returns](@quant:returns).`,
       ask: R`A fund reports five monthly returns: **2, 3, 1, 4 and −10** per cent. A second one: **1, 2, 0, 1 and −4**. **Describe the first fund with as few numbers as possible so that somebody who has not seen the list is not surprised later. And do the two protect each other?**`,
+      like: R`Lay a **ruler** on your finger and put a coin on it for every month: one at 2, one at 3, one at 1, one at 4 and one far away at −10. Where must the finger be so that the ruler does not tip over? That place is the **mean**, 0. Look closely: four coins lie on one side, and a single one keeps the balance, because it is so far out.
+
+The **median** does not care about distances. It is the coin in the middle of the queue: 2.
+
+Move the coin of the fifth month and see who follows it and who does not:
+
+<viz quRuler>`,
       steps: R`### Step 1. The middle
 The **mean**: $(2+3+1+4-10)/5=0$. The **median** (sort, take the one in the middle): **2**. Both are correct and they tell different stories. In a typical month you earn 2, but on average nothing. If mean and median are far apart, one side is longer than the other.
 
@@ -207,6 +263,24 @@ Multiply the deviations month by month: $2\cdot1+3\cdot2+1\cdot0+4\cdot1+(-10)(-
 0.63 || The same calculation *without* the fifth month. One single month has made most of it.
 %%
 This is how correlation behaves in practice: in calm times it looks moderate, in the bad month it is close to 1.`,
+      map: R`| On the ruler | Number | Our fund |
+|---|---|---|
+| Balance point | mean | 0 |
+| Middle of the queue | median | 2 |
+| Typical distance of the coins from the finger | standard deviation | 5.7 |
+| Only the distances to the left | semideviation | 5.0 |
+| The ruler sticks out much further on one side | skewness | strongly negative |
+| Single coins lie extremely far out | kurtosis | above 3 |
+
+**Why divide by 4 and not by 5?** Think of a **notebook with five pages**: five data, five pages of information. For calculating the mean you have torn out one page. Four are left with which you can say something about the spread. Or think of five friends who must have 0 on average: four may choose their number freely, and the fifth has no choice left.
+
+**Why square?** Because the distances to the left and right would cancel out at the balance point. That is just the definition of the balance point.
+
+**Correlation is dancing.** +1: both dancers make the same step at the same time. −1: one goes forward when the other goes back. 0: they do not hear the same music. The two funds danced together at 0.63 in ordinary months, and when the lights went out, they held on to each other: 0.97.
+
+> Where the picture stops being true: coins stay where they lie. The next month brings a new coin, and it can lie further out than all the others so far.
+
+Idea from: [Martin, The use of analogies in teaching introductory statistics](https://jse.amstat.org/v11n2/martin.html).`,
       check: R`?? A street has nine houses at 300,000 and one at 5 million. Which number describes a typical house?
 - The mean
 + The median
@@ -238,7 +312,9 @@ Five values are enough for the kurtosis :: The higher the power, the more a sing
 3. The standard deviation is the typical distance from the mean, and semideviation counts only the bad side.
 4. Negative skewness with high kurtosis is the picture of many small gains and a rare large loss.
 5. Correlation measures only movement in a straight line, and a single extreme value can create it.`,
-      viz: { quShape: root => G(root, 'Same mean, same standard deviation', 'Three distributions with mean 0 and standard deviation 1', { x: [-5, 4, 'Return, in standard deviations'], y: [0, .62, 'How often'], fy: v => v.toFixed(1) }, [
+      viz: { quRuler: root => Z.bars(root, { title: 'Move one coin', note: 'Months: 2, 3, 1, 4 and the one you set.', signed: true, max: 14, sliders: [['x', 'Fifth month', -25, 25, 1, -10, v => sg(0)(v) + '%']],
+        rows: v => { const a = [2, 3, 1, 4, v.x], m = a.reduce((s, x) => s + x, 0) / 5, md = [...a].sort((x, y) => x - y)[2], s = sq(a.reduce((t, x) => t + (x - m) ** 2, 0) / 4); return [['Balance point (mean)', m, sg(1)(m), C.water], ['Middle of the queue (median)', md, sg(1)(md), C.ok], ['Typical distance (standard deviation)', s, f(1)(s), C.hot]]; },
+        out: v => `<span>${v.x < -5 ? 'One coin far out pulls the balance point and doubles the spread. The median does not move.' : v.x > 9 ? 'Now a stroke of luck does the same in the other direction.' : 'All coins lie close together: mean and median tell the same story.'}</span>` }), quShape: root => G(root, 'Same mean, same standard deviation', 'Three distributions with mean 0 and standard deviation 1', { x: [-5, 4, 'Return, in standard deviations'], y: [0, .62, 'How often'], fy: v => v.toFixed(1) }, [
         ['Bell curve', x => N(x, 0, 1), 'The yardstick', 'Skewness 0, kurtosis 3. Beyond −4 there is practically nothing.'],
         ['Fat tails', x => .9 * N(x, 0, .745) + .1 * N(x, 0, 2.236), 'Calm and wild months mixed', 'More very quiet months in the middle and more extremes outside. At first glance it looks harmless.'],
         ['Negative skew', x => .85 * N(x, .353, .55) + .15 * N(x, -2, .5), 'Small gains, rare large losses', 'The peak lies on the right, in the area of gains. The danger lies in the long left tail.']]) }
@@ -248,6 +324,13 @@ Five values are enough for the kurtosis :: The higher the power, the more a sing
       ask: R`A bank knows from experience that **2 of 100** customers do not repay their loan. It buys a warning system. Of those who later fail it recognises **80%**. Of the good ones it wrongly reports **10%**. Today the system reports customer Miller. **How likely is it that Miller will not repay?**
 
 Most people say "about 80%". The true figure is a sixth of that.`,
+      like: R`A **smoke alarm** goes off in a hotel with 1,000 rooms. In how many of the rooms with an alarm is there really a fire? The manufacturer says: "It recognises 80% of all fires." That sounds as if the answer were 80%. But most alarms come from *showers and toast*, simply because there are so many rooms without a fire.
+
+So look only at the rooms in which it is ringing, and count. The picture shows 100 of these rooms. Change how rare fires are:
+
+<viz quAlarm>
+
+If fires are very rare, even an excellent alarm is almost always wrong. That is not the fault of the alarm.`,
       steps: R`### Step 1. Do not calculate, count
 Imagine 1,000 customers.
 | | Fail | Repay | Together |
@@ -287,6 +370,24 @@ The **expected value** is the average over many Millers. This one Miller will br
 
 ### Step 5. Independent or not?
 Two loans with a failure probability of 2% each. If they have nothing to do with each other, both fail with $0.02\cdot0.02=0.04\%$. But if both customers work in the same factory, the second is likely to fail *given* that the first has: perhaps 50%. Then it is $0.02\cdot0.5=1\%$, 25 times as much. Multiplying is only allowed with the *conditional* probability.`,
+      map: R`| In the hotel | Bank | Our number |
+|---|---|---|
+| Rooms with a real fire | customers who fail, $P(F)$ | 2% |
+| Alarm in case of fire | $P(A\mid F)$ | 80% |
+| Alarm because of a shower | false alarm | 10% |
+| Rooms in which it rings | $P(A)$ | 11.4% |
+| Real fire if it rings | $P(F\mid A)$ | 14% |
+
+%% Bayes' formula in one sentence
+\frac{\text{real fires that ring}}{\text{everything that rings}}=\frac{16}{114}=14\% || Do not learn the formula. Learn the sentence.
+%%
+**Dogs and four legs.** All dogs have four legs. But not everything with four legs is a dog. $P(\text{alarm}\mid\text{failure})$ and $P(\text{failure}\mid\text{alarm})$ differ in exactly this way, and still people exchange them all the time.
+
+**The second witness.** After the first alarm the porter thinks: 14%. Then a guest says that she smells smoke. The porter does not start again from 2%. The 14% are the new beginning, and now it is 57%. This is what learning looks like: *yesterday's answer is today's question.*
+
+**The expected value is a casino's view.** A single player wins or loses. The casino sees a million games and knows almost to the cent what comes out. The bank is the casino, Miller is one game.
+
+> Where the picture stops being true: the second witness helps only if she is independent. If she has just been woken by the same alarm, she has not told you anything new.`,
       check: R`?? In a country 1 of 10,000 people is a terrorist. A test recognises 99% of them and has 1% false alarms. Somebody is reported. Probability that it is a terrorist?
 - 99%
 - 50%
@@ -320,7 +421,8 @@ Probabilities may always be multiplied :: Only for independent events. In a cris
       sym: R`F | The event F | The customer fails to repay.
 A | The event A | The system gives an alarm.
 P | Probability | Share of all cases in which something happens. The bar inside the brackets means "given".`,
-      viz: { quBayes: root => W(root, 'How each message shifts the probability', 'Probability that the customer fails', [
+      viz: { quAlarm: root => { const g = v => { const b = v.b * v.h, x = (100 - v.b) * v.w; return 100 * b / (b + x || 1); }; Z.crowd(root, { title: 'A hundred rooms in which it is ringing', note: 'How many of the alarms are real?', sliders: [['b', 'Fires (they fail)', .5, 50, .5, 2, v => f(1)(v) + '%'], ['h', 'Alarm if there is a fire', 10, 100, 5, 80, v => f(0)(v) + '%'], ['w', 'Alarm without a fire', 1, 50, 1, 10, v => f(0)(v) + '%']],
+        groups: v => [['really on fire', g(v), C.bad], ['shower or toast', 100 - g(v), C.water]], out: v => `<span>The alarm has raised the probability from <b>${f(1)(v.b)}%</b> to <b>${f(0)(g(v))}%</b>.</span>` }); }, quBayes: root => W(root, 'How each message shifts the probability', 'Probability that the customer fails', [
         ['Before', 'Without information Miller is like everyone else.', 'No message', '2%', 2],
         ['The first alarm', 'Seven times as likely, but still six of seven reported customers repay.', 'One alarm', '14%', 14],
         ['The second alarm', 'An independent second system also reports. Now it is more likely than not.', 'Two alarms', '57%', 57],
@@ -330,6 +432,14 @@ P | Probability | Share of all cases in which something happens. The bar inside 
       before: R`- What a probability and an expected value are: [probability](@quant:probability).
 - What a standard deviation is: [describing data](@quant:moments).`,
       ask: R`A bank has **100 loans**. Each fails within a year with a probability of **3%**. The bank can bear up to nine failures. **How likely are ten or more?** You will find four answers: "0.01%", "0.09%", "0.1%" and "8%". They differ only in the *story* one tells about the loans.`,
+      like: R`You organise an **outdoor party** for 100 guests, and each guest comes too late with a probability of 3%. You can cope with nine latecomers. How often will it be ten or more?
+
+- If each guest is late for a private reason (missed the bus, lost the key), ten at the same time hardly ever happens.
+- But perhaps on one evening out of ten there is a **thunderstorm**, and then *everybody's* bus is late.
+
+On average 3 guests are late in both cases. In the first case ten latecomers are a miracle, in the second a rainy Saturday. A distribution is not a formula first of all. It is **a story about why things happen**. Choose your limit and compare the stories:
+
+<viz quLate>`,
       steps: R`### Step 1. The story of the coin: binomial
 Each loan is a coin that shows "failure" with 3%. The coins do not know each other. How probable is it that none fails? $0.97^{100}=4.8\%$. Exactly one? One of the 100 fails, 99 do not, and there are 100 possibilities:
 %% Counting failures
@@ -371,6 +481,24 @@ A share changes by a small *percentage* each day. Percentages are multiplied, an
 | ratio of two of these | *F* | are two variances equal? does a regression explain anything? |
 | a share between 0 and 1 | beta | recovery rates |
 | everything equally likely | uniform | raw material of every simulation |`,
+      map: R`| Story about the guests | Distribution | Ten or more late |
+|---|---|---|
+| Each one tosses a private coin | binomial | 0.09% |
+| Late arrivals drip in like raindrops, three per evening | Poisson | 0.1% |
+| Many small influences add up | normal | 0.01% |
+| One evening in ten there is a storm | mixture | about 8% |
+
+**Raindrops on a paving stone.** That is Poisson. You do not count how many drops *could* have fallen. You only know: three per minute on average. And the waiting time for the next drop has no memory. That it has been dry for two minutes does not mean that a drop is due.
+
+**A thousand people push a car**, some forwards, some backwards, each a little. Where does it end up? Almost always near the middle, hardly ever far out. This is the bell curve: it appears wherever many small, independent pushes *add up*.
+
+**And if the pushes multiply?** Then things cannot become negative, but they can become very large, like the size of towns or the price of a share: lognormal.
+
+**Off the peg.** Choosing a distribution is like buying a jacket. First the cut (which story?), then the size (which parameters?). The right size of the wrong cut still does not fit.
+
+> Where the picture stops being true: at a party you would see the storm. In the data of nine quiet years there is no sign that a tenth one is coming.
+
+Idea from: the clothing rack is from [Martin, The use of analogies in teaching introductory statistics](https://jse.amstat.org/v11n2/martin.html).`,
       check: R`?? Which distribution suits the number of cyber-attacks on a bank per month?
 - Normal
 + Poisson
@@ -407,7 +535,9 @@ k | Number of events k | How many failures one asks about.
 p | Probability of a single failure | Here 3% for each loan.
 \lambda | Average number of events λ | How many events one expects in the period. Here 3 a year.
 P | Probability | Share of all possible years in which exactly k events happen.`,
-      viz: { quDist: root => { const F = f => x => { const k = Math.round(x); return k < 0 ? NaN : 100 * f(k); }; G(root, 'How many of 100 loans fail?', 'Probability of each number, average 3 in every case', { x: [0, 22, 'Number of failures'], y: [0, 26, 'Probability, %'], vline: 9.5 }, [
+      viz: { quLate: root => { const po = k => E(-3 + k * Math.log(3) - LF(k)), T = (g, k) => { let s = 0; for (let i = 0; i < k; i++) s += g(i); return Math.max(0, 100 * (1 - s)); }; Z.bars(root, { title: 'The same average, four stories', note: '100 guests, on average 3 are late. How likely is it that at least this many are late?', max: 100, sliders: [['k', 'At least', 1, 16, 1, 10, f(0)]],
+        rows: v => { const k = Math.round(v.k), p = x => x < .005 ? 'below 0.01%' : (x < 1 ? f(2) : f(1))(x) + '%', a = T(i => bin(i, 100, .03), k), b = T(po, k), c = 100 * (1 - window.KTPlot.normCdf((k - 3) / 1.706)), d = .9 * T(i => bin(i, 100, .02), k) + .1 * T(i => bin(i, 100, .12), k); return [['Private coins (binomial)', a, p(a), C.water], ['Raindrops (Poisson)', b, p(b), C.water], ['Many small pushes (normal)', c, p(c), C.water], ['With a storm (mixture)', d, p(d), C.bad]]; },
+        out: v => `<span>${v.k < 5 ? 'In the middle all stories say almost the same.' : 'Far out they differ by factors, and this is where risk lives.'}</span>` }); }, quDist: root => { const F = f => x => { const k = Math.round(x); return k < 0 ? NaN : 100 * f(k); }; G(root, 'How many of 100 loans fail?', 'Probability of each number, average 3 in every case', { x: [0, 22, 'Number of failures'], y: [0, 26, 'Probability, %'], vline: 9.5 }, [
         ['Independent', F(k => bin(k, 100, .03)), 'The loans do not know each other', 'Almost everything lies between 0 and 7. To the right of the dashed line there is practically nothing.'],
         ['Bell curve', x => 100 * N(x, 3, 1.706), 'The approximation', 'Good in the middle, too thin on the right.'],
         ['Common economy', F(k => .9 * bin(k, 100, .02) + .1 * bin(k, 100, .12)), 'Good and bad years mixed', 'The same average. But a second hill appears at about 12. It is the bad year, and it decides whether the bank survives.']]); } }
@@ -416,6 +546,13 @@ P | Probability | Share of all possible years in which exactly k events happen.`
       before: R`- Expected value and conditional probability: [probability](@quant:probability).
 - Covariance and correlation: [describing data](@quant:moments).`,
       ask: R`Next year brings a **recession** (20%), an **ordinary year** (50%) or a **boom** (30%). Shares then earn **−20, 8 and 25%**, bonds **6, 4 and 1%**. You own only bonds, because you want as little risk as possible. **Can adding shares make your portfolio *safer*?**`,
+      like: R`On an island there are two shops. One sells **umbrellas**, the other **ice cream**. Each of them alone is a risky business: if it rains, nobody buys ice cream, and in sunshine nobody buys umbrellas. But whoever owns *both* earns something every day.
+
+Nobody has made the weather more reliable. The two risks have simply been put together in such a way that they *cancel*.
+
+Your bonds are the umbrellas, and shares are the ice cream. The question of the lesson is: how much ice cream should an umbrella shop sell? Mix them:
+
+<viz quIsland>`,
       steps: R`### Step 1. Each on its own
 %% Expected return
 0.2\cdot(-20)+0.5\cdot8+0.3\cdot25=7.5 || Shares.
@@ -468,6 +605,24 @@ The own risks disappear, the common one stays. The limit is $20\%\cdot\sqrt{0.3}
 
 ### Step 6. How far is the edge?
 Which mixture has the smallest probability of falling below a threshold, say 2%? For each: (expected return − threshold) ÷ standard deviation. For pure bonds $1.5/1.8=0.83$, for the 10% mixture $1.9/0.5=3.8$. The larger the figure, the more standard deviations of safety (**Roy's safety-first ratio**). If the threshold is the riskless rate, it is called the **Sharpe ratio**.`,
+      map: R`| On the island | Portfolio | Our number |
+|---|---|---|
+| Weather | state of the economy | recession, ordinary, boom |
+| Umbrellas | bonds | +6 in rain, +1 in sunshine |
+| Ice cream | shares | −20 in rain, +25 in sunshine |
+| "When one goes well, the other goes badly" | covariance $\sigma_{AB}$ | −26.75 |
+| Best mixture for calm sleep | minimum of $\sigma_p$ | about 10% ice cream |
+
+%% Why the middle term is the most important one
+w_A^2\sigma_A^2 || How restless the ice cream shop is by itself.
++\,w_B^2\sigma_B^2 || How restless the umbrella shop is by itself.
++\,2w_Aw_B\,\sigma_{AB} || And whether they are restless on the *same* days. If not, this part is negative and eats up the others.
+%%
+**Two people in a rowing boat.** Each of them sways. If both sway to the same side at the same time, the boat capsizes. If they sway in opposite directions, the boat lies still. For the boat it is not important how much each sways, but *whether they do it together*.
+
+**A choir of 100 singers.** Everyone is sometimes a little out of tune, and in a choir this disappears. But if the *piano* is out of tune by a semitone, all sing wrong together, and a hundred more singers do not help. The 11% that remain in the table of step 5 are the piano.
+
+> Where the picture stops being true: rain and sunshine exclude each other. Shares and bonds do not always. In 2022 both fell in the same year: it was a storm in which nobody wanted umbrellas or ice cream.`,
       check: R`?? Two investments each have a volatility of 10% and a correlation of 1. What is the volatility of half and half?
 + 10%
 - 7.1%
@@ -507,7 +662,9 @@ w_A | Weight of the first investment | Share of the money in shares. Here 10%.
 w_B | Weight of the second investment | Share of the money in bonds. Here 90%.
 a | Any first number a | Only for remembering the school formula.
 b | Any second number b | Only for remembering the school formula.`,
-      viz: { quMix: root => { const f = r => w => { const a = w / 100, b = 1 - a; return sq(Math.max(0, a * a * 243.25 + b * b * 3.25 + 2 * a * b * r * 15.596 * 1.803)); }; G(root, 'Risk of the mixture', 'Standard deviation for each share of equities', { x: [0, 100, 'Percentage in shares'], y: [0, 16, 'Standard deviation'] }, [
+      viz: { quIsland: root => Z.bars(root, { title: 'How much ice cream should the umbrella shop sell?', note: 'Result of the mixed shop in each kind of weather, in per cent.', signed: true, max: 26, sliders: [['w', 'Ice cream (shares)', 0, 100, 1, 0, v => f(0)(v) + '%']], buttons: [['Find the calmest mixture', (s, show, go) => go({ w: 9.9 }, 900)]],
+        rows: v => { const w = v.w / 100, S = [-20, 8, 25].map((a, i) => w * a + (1 - w) * [6, 4, 1][i]), m = .2 * S[0] + .5 * S[1] + .3 * S[2], d = sq(.2 * (S[0] - m) ** 2 + .5 * (S[1] - m) ** 2 + .3 * (S[2] - m) ** 2); return [...S.map((x, i) => [['Rain: recession', 'Mixed weather: ordinary year', 'Sunshine: boom'][i], x, sg(1)(x), x < 0 ? C.bad : C.water]), ['On average', m, sg(1)(m), C.ok], ['How restless (standard deviation)', d, f(1)(d), C.hot]]; },
+        out: v => `<span>${v.w < 1 ? 'Only umbrellas: calm, but not the calmest.' : v.w < 20 ? 'A little ice cream makes the shop calmer <b>and</b> better paid.' : 'Now the ice cream decides: every rainy day hurts.'}</span>` }), quMix: root => { const f = r => w => { const a = w / 100, b = 1 - a; return sq(Math.max(0, a * a * 243.25 + b * b * 3.25 + 2 * a * b * r * 15.596 * 1.803)); }; G(root, 'Risk of the mixture', 'Standard deviation for each share of equities', { x: [0, 100, 'Percentage in shares'], y: [0, 16, 'Standard deviation'] }, [
         ['Correlation +1', f(1), 'No protection', 'A straight line between the two: the average of the risks.'],
         ['Correlation 0', f(0), 'Independent', 'The line sags. Risk is smaller than the average, without costing return.'],
         ['Correlation −0.95', f(-.951), 'Our example', 'The curve almost touches zero at about 10% shares. Here the two nearly cancel out.']]); } }
@@ -516,6 +673,13 @@ b | Any second number b | Only for remembering the school formula.`,
       before: R`- Mean and standard deviation: [describing data](@quant:moments).
 - The bell curve: [the important distributions](@quant:dists).`,
       ask: R`A fund has existed for **60 months**. It earned **0.8% a month** on average, with a standard deviation of **4%**. The brochure says: "10% a year." **How certain is it that the fund really earns money and has not just been lucky?**`,
+      like: R`How do you know whether a **pot of soup** has enough salt? You do not drink the whole pot. You take *one spoonful*. That is enough, whether the pot holds two litres or two hundred, on one condition: **the soup has been stirred well**.
+
+The spoon is your sample: 60 months. The pot is the truth: how good the fund really is. The larger the spoon, the more certain you are. But you never taste exactly the average of the pot.
+
+How far off can one spoonful be? In the picture each dot is one possible spoonful, one possible history of 60 months of the *same* fund. Red dots are histories in which the good fund looks like a bad one:
+
+<viz quSpoon>`,
       steps: R`### Step 1. The mean is itself a matter of luck
 Imagine 1,000 parallel worlds with the same fund and the same skill, but different luck. In each one sees 60 months and calculates the mean. In one 0.3 comes out, in another 1.4. How much do these means scatter? This is what we need to know, and one can calculate it without parallel worlds.
 
@@ -557,6 +721,23 @@ No formula corrects a bad sample. More data of the same kind only make you more 
 
 ### Step 7. If you do not trust any formula: bootstrap
 Write the 60 returns on slips of paper. Draw 60 times *with replacement*, note the mean. Repeat 10,000 times. The spread of the 10,000 means is your standard error. It works for quantities without a formula too, such as the median or the Sharpe ratio.`,
+      map: R`| In the kitchen | Statistics | Our number |
+|---|---|---|
+| The pot | the true mean | unknown |
+| The spoon | sample of $60$ months | 0.8% a month |
+| Lumps in the soup | standard deviation of one month | 4% |
+| How much spoonfuls differ | standard error | 0.52 |
+| Not stirred, only tasted from the top | biased sample | survivorship |
+
+**Four times the spoon for half the error.** The lumps partly cancel out in the spoon, but only partly. That is where the root comes from: $4/\sqrt{60}=0.52$, and $4/\sqrt{240}=0.26$.
+
+**Archer and target.** You see where the arrow is stuck, but not the target. Whoever knows that the archer usually misses by about half a metre can draw a circle *around the arrow* and say: the centre of the target is probably in here. If somebody draws such circles all their life, 95 of 100 of them contain the centre. This single one either does or does not. That is all that "95%" means.
+
+**Bootstrap is a bag of slips.** You have only one spoonful and cannot get another. So you pour it into a small bowl and take spoons *from the bowl* again and again. How much these differ tells you how much spoons from the pot would have differed.
+
+> Where the picture stops being true: soup does not change while you taste it. A fund does: another manager, more money, another market. Sixty months may come from five different pots.
+
+Idea from: the archer is from [Martin, The use of analogies in teaching introductory statistics](https://jse.amstat.org/v11n2/martin.html).`,
       check: R`?? A survey of 1,000 people has an error of 3 points. A country ten times as large is surveyed. How many people for the same error?
 + 1,000
 - 10,000
@@ -589,7 +770,8 @@ A large sample is a good sample :: Only if it has been drawn fairly. A large bia
 3. By the central limit theorem averages are nearly normal, even if the single values are not.
 4. A confidence interval is a net that catches the true value in 95 of 100 cases.
 5. No amount of data helps against a sample that was not drawn fairly.`,
-      viz: { quClt: root => { const g = (k, x) => { const t = (x + sq(k)) * sq(k); if (t <= 0) return 0; let lg = LF(k - 1); return E((k - 1) * Math.log(t) - t - lg) * sq(k); }; G(root, 'How averages become bell-shaped', 'Averages of a very lopsided quantity, all brought to the same width', { x: [-3, 4, 'Distance from the true mean, in standard errors'], y: [0, 1.05, 'How often'], fy: v => v.toFixed(1) }, [
+      viz: { quSpoon: root => Z.cloud(root, { title: 'One truth, many spoonfuls', note: 'The fund really earns the amount you set. Each dot is the average that somebody could observe.', side: 'left', x: [-2, 4, 'observed average per month, %', [-1, 0, 1, 2, 3]], sliders: [['n', 'Months observed', 6, 600, 6, 60, f(0)], ['m', 'Truth', 0, 2, .1, .8, v => f(1)(v) + '%']],
+        dist: v => ({ m: v.m, s: 4 / sq(v.n), k: 0 }), out: (v, p) => `<span>Standard error: <b>${f(2)(4 / sq(v.n))}</b></span><span>Histories in which the average is below zero: <b>${f(1)(100 * p)}%</b></span><span>${v.n < 96 ? 'Too few months to tell skill from luck.' : 'Slowly the cloud moves away from zero.'}</span>` }), quClt: root => { const g = (k, x) => { const t = (x + sq(k)) * sq(k); if (t <= 0) return 0; let lg = LF(k - 1); return E((k - 1) * Math.log(t) - t - lg) * sq(k); }; G(root, 'How averages become bell-shaped', 'Averages of a very lopsided quantity, all brought to the same width', { x: [-3, 4, 'Distance from the true mean, in standard errors'], y: [0, 1.05, 'How often'], fy: v => v.toFixed(1) }, [
         ['1 value', x => g(1, x), 'A single observation', 'Extremely lopsided: many small values, a few very large ones. Nothing like a bell.'],
         ['Average of 4', x => g(4, x), 'Average of four', 'The corner disappears, a hump forms.'],
         ['Average of 60', x => g(60, x), 'Average of sixty', 'Almost symmetric.'],
@@ -598,6 +780,13 @@ A large sample is a good sample :: Only if it has been drawn fairly. A large bia
     testing: {
       before: R`- Standard error and confidence interval: [from the sample to the population](@quant:sampling). We go on with the same fund.`,
       ask: R`The fund with **0.8% a month** (60 months, standard deviation 4%) wants your money. **How would a judge decide whether its success is proven?** And what changes if you learn that the company launched **20 such funds** and only shows you the best?`,
+      like: R`In a **court** the accused is innocent until proven guilty. The judge does not ask: "Is he guilty?" The judge asks: *"If he were innocent, how strange would this evidence be?"* Only if it would be very strange is he convicted.
+
+The accused is the sentence "this fund has no skill". The evidence is 0.8% a month. In an innocent world one sees something like this in 12.7% of cases. That is not strange enough. The fund is not convicted of having skill.
+
+But the lesson has a second part, and it is more important for real life: **what if the prosecutor has brought twenty accused and shows you only the one who looks most suspicious?**
+
+<viz quCourt>`,
       steps: R`### Step 1. Assume innocence
 The judge starts with the assumption that there is *nothing*: the true mean is zero. This is the **null hypothesis**. The fund has to bring evidence against it. If the evidence is weak, the judge does not say "it is zero" but "not proven".
 
@@ -643,6 +832,24 @@ A trading system earns 0.01% per trade, tested on a million trades: $t=5$. It ex
 | few data, ranks, strange distributions | non-parametric tests, which only use the order |
 
 They all have the same construction: *what I see minus what I would expect, divided by the usual error*.`,
+      map: R`| In court | Test | Our number |
+|---|---|---|
+| "Innocent until proven guilty" | null hypothesis | true mean is 0 |
+| Strangeness of the evidence | $t$ and p-value | 1.55 and 12.7% |
+| "Beyond reasonable doubt" | significance level | 5% |
+| An innocent person is convicted | type I error | 5% |
+| A guilty person goes free | type II error | 66% here |
+| "Not proven" | not rejected | is not the same as innocent |
+
+**The formula is a question of volume.** $t$ is *signal divided by noise*. You are listening to a quiet voice (0.8) in a loud room (0.52). At 1.55 you think that you have heard something. At 3 you would be sure. You can hear better if the voice gets louder, or if the room gets quieter, which here means: more months.
+
+**The Texas sharpshooter** fires at a barn wall and afterwards paints the target around the densest group of holes. Whoever tries twenty strategies and shows the best has done the same. So the target must be painted *before* the shot.
+
+**Significant and important.** A very fine balance proves that you have become heavier after eating one pea. It is true, and it does not matter.
+
+> Where the picture stops being true: a court must come to a decision. In research "not proven" is a perfectly good end, and the case may be opened again with more data at any time.
+
+Idea from: the trial and the noise are from [Martin, The use of analogies in teaching introductory statistics](https://jse.amstat.org/v11n2/martin.html).`,
       check: R`?? p-value 3%. What does this mean?
 - With 97% probability the fund is skilled.
 + Without skill, one would see such a result or a more extreme one in 3% of cases.
@@ -676,7 +883,9 @@ One may look at the data first and then formulate the hypothesis :: Then the hyp
 4. False alarms and overlooked effects are exchanged for each other, and only more data reduce both.
 5. Whoever tests many ideas finds false successes, so the limit must be stricter.`,
       sym: R`t | Test statistic t | How many standard errors the result lies from the assumed value.`,
-      viz: { quTest: root => G(root, 'The two worlds', 'How the mean of 60 months scatters, in per cent per month', { x: [-1.8, 2.6, 'Observed mean, %'], y: [0, .85, 'How often'], fy: v => v.toFixed(1), fx: v => v.toFixed(1), vline: 1.03 }, [
+      viz: { quCourt: root => Z.bars(root, { title: 'How many have you tried?', note: 'None of the funds has any skill. How likely is it that at least one looks convincing?', max: 100, sliders: [['n', 'Funds tried', 1, 100, 1, 1, f(0)], ['a', 'Level for each one', .1, 10, .1, 5, v => f(1)(v) + '%']], buttons: [['Bonferroni: divide by the number', (s, show, go) => go({ a: Math.max(.1, Math.round(50 / s.n.value) / 10) }, 700)]],
+        rows: v => { const p = 100 * (1 - (1 - v.a / 100) ** v.n); return [['At least one false success', p, f(0)(p) + '%', p > 20 ? C.bad : C.ok], ['False successes on average', v.n * v.a / 100 * 10, f(1)(v.n * v.a / 100), C.hot]]; },
+        out: v => `<span>${v.n < 2 ? 'One honest attempt.' : 'Whoever shows you only the best one has not lied, and you still know nothing.'}</span>` }), quTest: root => G(root, 'The two worlds', 'How the mean of 60 months scatters, in per cent per month', { x: [-1.8, 2.6, 'Observed mean, %'], y: [0, .85, 'How often'], fy: v => v.toFixed(1), fx: v => v.toFixed(1), vline: 1.03 }, [
         ['World without skill', x => N(x, 0, .516), 'The null hypothesis', 'Means around zero. Only to the right of the dashed line at 1.03 (or left of −1.03) does the judge say "proven". That happens by chance in 5% of cases.'],
         ['World with 0.8% of skill', x => N(x, .8, .516), 'A really good fund', 'Its means scatter around 0.8. But most of the hill still lies to the left of the line: in two of three cases the skill is not recognised.'],
         ['The same with 240 months', x => N(x, .8, .258) / 2, 'More data', 'With four times as many data the hill becomes narrow (drawn at half height), and the limit moves to 0.51. Now the skill is recognised in almost nine of ten cases.']]) }
@@ -815,6 +1024,13 @@ R^2 | Explained part R² | Share of the ups and downs that the line explains, be
     multireg: {
       before: R`- The best line, R² and the t-test of a slope: [linear regression](@quant:regression).`,
       ask: R`Four flats were sold: **40 m²** for **170**, **60 m²** for **230** (both outside the centre), **80 m²** for **330** and **100 m²** for **390** (both in the centre), in thousands. **What does one square metre cost?** A colleague calculates 3.8. You say 3.0. Who is right?`,
+      like: R`You want to know what the **salt** does in a soup. Your colleague compares many soups and finds: "The more salt, the better the taste, by 3.8 points per spoon." But in the soups with much salt there was also more **pepper**. The colleague has given the salt the praise for the pepper.
+
+How can you find out what the salt alone does? You compare soups with the *same amount of pepper*. That is what multiple regression does, with pencil and paper: it holds the pepper still and moves only the salt.
+
+The flats are the soups, size is the salt, location is the pepper. Set how much the location is really worth, and how strongly large flats and good location occur together:
+
+<viz quSoup>`,
       steps: R`### Step 1. The colleague's line
 Size to the right, price upwards.
 %% One variable
@@ -860,6 +1076,27 @@ With the first two the coefficients are still right, but you believe in them too
 \frac{1}{1+e^{-(-4+0.8\cdot5)}}=50\% || Five.
 e^{0.8}=2.2 || Each additional sign multiplies the *odds* (failures to non-failures) by 2.2.
 %%`,
+      map: R`| In the kitchen | Regression | Our number |
+|---|---|---|
+| Effect of the salt alone | coefficient of size | 3.0 |
+| Effect of the pepper | coefficient of the dummy variable | 40 |
+| Salt and pepper come together | relation between size and location | 0.02 per m² |
+| What the colleague sees | coefficient with omitted variable | 3.8 |
+
+%% The colleague's mistake, taken apart
+3.0 || What the salt really does.
++\,40\cdot0.02=0.8 || Pepper does 40, and with each spoon of salt comes 0.02 of pepper.
+=3.8 || Both together, all written on the bill of the salt.
+%%
+**Explorers on an island** show the other problem. Each explorer (variable) may claim the land that nobody has mapped before. If two land on the same beach, they quarrel about the same land: that is *multicollinearity*. How large the island is ($R^2$) you know very well. Who discovered what, nobody can say.
+
+**Adjusted R² is a doorman** who asks everybody: "What are you bringing?" Each new variable makes the party a little larger, even if it only stands in the corner. The doorman deducts an entrance fee, and whoever does not bring at least that much makes the result worse.
+
+**Logistic regression** is the volume knob of a radio. It can be turned as far as you like, but the loudness always stays between zero and full.
+
+> Where the picture stops being true: in the kitchen you can cook a new soup with much salt and no pepper. In finance there is often no such flat, and then nobody can separate the two effects, however good the software is.
+
+Idea from: the explorers are from [Martin, The use of analogies in teaching introductory statistics](https://jse.amstat.org/v11n2/martin.html).`,
       check: R`?? A regression finds that ice cream sales increase drownings. Temperature is added. What happens to the coefficient of ice cream?
 + It falls to about zero.
 - It rises.
@@ -894,7 +1131,9 @@ In a logistic regression 0.8 means 80% more probability :: It means that the odd
 5. For yes-or-no questions the logistic curve turns a line into a probability.`,
       sym: R`x | Number of warning signs x | The explaining quantity in the logistic example.
 e | The number e | About 2.718. The basis of growth and of the S-curve.`,
-      viz: { quOmit: root => G(root, 'One line or two?', 'Price of flats, in thousands', { x: [30, 110, 'Size, m²'], y: [100, 450, 'Price'], zero: false }, [
+      viz: { quSoup: root => Z.bars(root, { title: 'Who gets the praise?', note: 'One square metre is really worth 3.0. The colleague has forgotten the location.', max: 8, sliders: [['c', 'Location is worth', 0, 120, 5, 40, f(0)], ['g', 'Goes together with size', -.03, .03, .005, .02, v => sg(3)(v)]],
+        rows: v => { const b = v.c * v.g; return [['What a square metre really does', 3, '3.0', C.ok], ['Praise that belongs to the location', Math.abs(b), sg(1)(b), C.bad], ['What the colleague finds', 3 + b, f(1)(3 + b), C.hot]]; },
+        out: v => { const b = v.c * v.g; return `<span>${Math.abs(b) < .02 ? 'No error: the forgotten thing has no effect, or has nothing to do with size.' : b > 0 ? 'Too much praise for the size.' : 'Too little: large flats lie in worse places here, and this hides a part of their value.'}</span>`; } }), quOmit: root => G(root, 'One line or two?', 'Price of flats, in thousands', { x: [30, 110, 'Size, m²'], y: [100, 450, 'Price'], zero: false }, [
         ['Outside the centre', x => x <= 72 ? 50 + 3 * x : NaN, 'The flats outside', 'From 40 m² for 170 to 60 m² for 230. Slope 3.0.'],
         ['In the centre', x => x >= 68 ? 90 + 3 * x : NaN, 'The flats in the centre', 'The same slope of 3.0, but 40 higher.'],
         ['Colleague’s single line', x => 14 + 3.8 * x, 'One line through everything', 'It has to climb from the lower to the upper line, so it is steeper. The 3.8 are a mixture of size and location.']]) }
@@ -903,6 +1142,11 @@ e | The number e | About 2.718. The basis of growth and of the S-curve.`,
       before: R`- The important distributions: [distributions](@quant:dists).
 - The standard error: [from the sample to the population](@quant:sampling).`,
       ask: R`You retire with **500,000** and want to take out **25,000 at the start of each year for 30 years**. Your portfolio earns **4% a year on average** after inflation, with a volatility of **12%**. The calculator says: "At 4% every year you still have 163,000 at the end." **How likely is it that the money runs out anyway?**`,
+      like: R`How good are your chances in a **game of patience** with cards? You could try to calculate it. The mathematician Stanislaw Ulam tried this in 1946, when he was ill in bed, and soon gave up. Then he had a better idea: *play a hundred games and count how many come out.* His friends named the method after a casino, Monte Carlo.
+
+Your retirement is such a game. Nobody can calculate it exactly, because the order of good and bad years matters. So let 2,000 retired people live at the same time, each with their own luck, and count at whose place the money runs out.
+
+<viz quLives>`,
       steps: R`### Step 1. What is wrong with the calculator?
 It assumes 4% *every* year. In reality +20 and −15 alternate. A bad year at the start is worse than at the end: you sell units cheaply that are then missing in the recovery. There is no simple formula for this. So one lets chance play.
 
@@ -948,6 +1192,21 @@ The computer gives a number between 0 and 1, all equally likely. Read it as a pr
 
 ### Step 7. The limit of the method
 Change the average return from 4 to 3%, and the probability of running out rises from 49% to well over 60%. Nobody knows whether 3 or 4 is right. So the error of your *assumption* is twenty times larger than the error of the simulation. A million runs do not help against it.`,
+      map: R`| Playing cards | Simulation | Our number |
+|---|---|---|
+| Shuffle | draw random returns | 30 years |
+| Play one game | one life | runs out or not |
+| Play many games | 10,000 lives | 49% run out |
+| "I was only unlucky in the test games" | standard error | 0.5 points |
+| Wrong cards in the pack | wrong assumptions | no number of games helps |
+
+**Why does the order matter?** Two people climb the same stairs, up and down the same steps, only in another order. Without a rucksack they arrive at the same height. But you carry a rucksack from which 25,000 fall out every year. If the first steps go down, you sell many units cheaply, and when it goes up again, they are missing.
+
+**For one more decimal place, a hundred times as many games.** It is the spoon in the soup again: the error falls with the root. That is why one uses tricks. *Antithetic* means: for each life play its mirror image too, as if you played one game with the pack and one with the pack turned round. *Control variate* means: play a second game at the same table whose result you know. If it comes out too high, the table is crooked, and you correct the first as well.
+
+> Where the picture stops being true: in the pack there are exactly 52 cards, and you know them. In the market nobody knows the pack. If the average is 3 and not 4%, a million games give a very precise wrong answer.
+
+Idea from: Ulam's own account of how the Monte Carlo method began.`,
       check: R`?? 1,000 runs give an error of 1.6 points. How many for 0.4?
 - 4,000
 + 16,000
@@ -980,7 +1239,9 @@ The average result is what will happen :: The average over all lives is 279,000,
 3. The error falls with the root of the number of runs, whatever the number of uncertain quantities.
 4. Antithetic numbers and control variates save work, the bootstrap saves assumptions.
 5. The result can never be better than the assumptions, and these are usually the largest error.`,
-      viz: { quRuin: root => W(root, 'When does the money run out?', 'Share of 400,000 simulated lives without money, withdrawing 25,000 a year', [
+      viz: { quLives: root => { let N0; const run = v => { if (!N0) { const r = window.KTPlot.rng(12); N0 = Array.from({ length: 2000 }, () => Array.from({ length: 30 }, () => window.KTPlot.normal(r))); } let k = 0; N0.forEach(z => { let w = 500; for (let i = 0; i < 30; i++) { w -= v.w; if (w < 0) { k++; return; } w *= Math.max(.05, 1 + (v.m + v.s * z[i]) / 100); } }); return k / 20; }; let last; Z.crowd(root, { title: 'A hundred retired people', note: 'Everybody starts with 500,000 and lives for 30 years. Counted from 2,000 simulated lives.', sliders: [['w', 'Withdrawal a year (thousands)', 5, 45, 1, 25, f(0)], ['m', 'Average return', 0, 8, .5, 4, v => f(1)(v) + '%'], ['s', 'Fluctuation', 0, 25, 1, 12, v => f(0)(v) + '%']],
+        groups: v => { last = run(v); return [['the money runs out', last, C.bad], ['the money lasts', 100 - last, C.ok]]; },
+        out: v => `<span>${v.s < .5 ? 'Without fluctuation there is only one life: everybody has the same fate.' : `With one more point of average return it would be another number. Try it: this matters more than the number of lives.`}</span>` }); }, quRuin: root => W(root, 'When does the money run out?', 'Share of 400,000 simulated lives without money, withdrawing 25,000 a year', [
         ['After 15 years', 'Only the very unlucky ones: several bad years right at the beginning.', 'After 15 years', '2%', 2],
         ['After 20 years', 'Now the consequences of the early years appear.', 'After 20 years', '15%', 15],
         ['After 25 years', 'One in three.', 'After 25 years', '33%', 33],

@@ -1,6 +1,7 @@
 /* Vezetett leckék az idősoros modulok köré (mezők leírása: js/theory.js eleje). */
 (() => {
   const R = String.raw, sq = Math.sqrt;
+  const Z = KT.scenes, C = Z.C, f = Z.f, sg = Z.sg; // mozgatható hasonlatok (js/scenes.js)
   KT.lessons('ts', {
     stationary: {
       before: R`- **Mean** and **standard deviation**: the average of numbers and their typical distance from it.
@@ -8,6 +9,13 @@
       ask: R`The interest margin of a bank has fluctuated around **10** for years. This month it is **20**. The management asks: **what will it be next month, in three months, in two years, and how sure are you?**
 
 The answer depends on a single property of the series: its memory.`,
+      like: R`Put a cup of hot **coffee** on the table. The room has 10 degrees more or less for ever, the coffee has 20. What temperature will it have in an hour, in three hours, tomorrow?
+
+The coffee always loses the same *part of the difference* to the room, here a fifth per hour. So: 18, then 16.4, then 15.1. Tomorrow it is as cold as the room. You can forecast this without knowing anything about coffee. You need two numbers: the *temperature of the room* and *how fast it cools*.
+
+A stationary series is such a cup, with one addition: somebody keeps opening the window or lighting a candle nearby. Those are the surprises. Let time run and watch both: how the middle cools down, and how the uncertainty grows and then stops.
+
+<viz tsCup>`,
       steps: R`### Step 1. Do the rules stay the same?
 Before you learn from the past, check that the past has something to say. A series is **stationary** if its average, its fluctuation and the connection between neighbouring values do not change over time. The margin has fluctuated around 10 for years, so this fits. A share price would not: it has no home.
 
@@ -40,6 +48,21 @@ Sometimes a shock acts twice and is then gone completely. A strike lowers delive
 | 3 | 5.1 | 0 |
 
 So the picture of the autocorrelations tells which model fits: **fading slowly** means AR, **cut off suddenly** means MA.`,
+      map: R`| The cup | AR(1) model | Our number |
+|---|---|---|
+| Temperature of the room | average $\mu$ | 10 |
+| Temperature now | $x_{t-1}$ | 20 |
+| Part of the difference that is left after an hour | memory $\phi$ | 0.8 |
+| Window and candle | surprise $\varepsilon_t$ | typically 2 |
+| Difference halved | half-life | 3.1 months |
+
+**What would $\phi=1$ mean?** A perfect thermos flask. Nothing cools down, every warming stays for ever. Then there is no room temperature to which the coffee returns. That is the random walk, the subject of [the next lesson](@ts:nonstat).
+
+**What would $\phi=0$ mean?** The cup forgets everything within an hour. Each hour is a new draw. This is white noise.
+
+**The MA model is an echo.** You call once into the valley, and one second later you hear yourself, half as loud, then nothing. An echo does not fade slowly. It comes back once and is gone. So if you want to know which model fits, listen: *does it fade like heat, or does it stop like an echo?*
+
+> Where the picture stops being true: the room of a cup stays the same. The margin of a bank can move to another room, after a new law or a new competitor, and then the forecast returns to an average that no longer exists.`,
       check: R`?? The coefficient is 0.2 instead of 0.8. What does this mean for the forecast?
 + After a month the margin is almost back at its average.
 - The margin stays away from its average longer.
@@ -77,7 +100,9 @@ x_{t-1} | Value a month before | The previous value of the series.
 \phi | Memory φ | Which part of a deviation is still there one period later. Here 0.8.
 \mu | Average μ | The home level of the series. Here 10.
 \varepsilon_t | Surprise ε | The new, unpredictable part of this month.`,
-      viz: { tsAr: root => KT.tools.curves(root, 'How a deviation fades', 'Forecast after a value of 20, average 10', { x: [0, 24, 'Months from today'], y: [0, 22, 'Forecast'], zero: false }, [
+      viz: { tsCup: root => Z.cloud(root, { title: 'Coffee in a room', note: 'Each dot is one possible value. The dashed line is the forecast. The room has 10.', color: C.hot, x: [-2, 26, 'value of the margin', [0, 5, 10, 15, 20, 25]], sliders: [['t', 'Months from now', 0, 24, .1, 1, f(1)], ['p', 'Memory φ', 0, 1, .05, .8, f(2)]], buttons: [['Let time run', (s, show, go) => { s.t.value = 0; show(); go({ t: 24 }, 4000); }]],
+        dist: v => { const q = v.p ** (2 * v.t); return { m: 10 + 10 * v.p ** v.t, s: v.t < .05 ? .01 : 2 * (v.p > .999 ? sq(v.t) : sq((1 - q) / (1 - v.p * v.p))) }; },
+        out: v => `<span>Forecast: <b>${f(1)(10 + 10 * v.p ** v.t)}</b></span><span>Uncertainty: <b>${f(1)(v.t < .05 ? 0 : 2 * (v.p > .999 ? sq(v.t) : sq((1 - v.p ** (2 * v.t)) / (1 - v.p * v.p))))}</b></span><span>${v.p > .999 ? 'A thermos flask: nothing returns, the uncertainty grows for ever.' : `It never becomes larger than ${f(1)(2 / sq(1 - v.p * v.p))}.`}</span>` }), tsAr: root => KT.tools.curves(root, 'How a deviation fades', 'Forecast after a value of 20, average 10', { x: [0, 24, 'Months from today'], y: [0, 22, 'Forecast'], zero: false }, [
         ['Average', () => 10, 'The home', 'In the long run every forecast ends here.'],
         ['Memory 0.8', t => 10 + 10 * .8 ** t, 'Our series', 'Half of the deviation is gone after about three months.'],
         ['Memory 0.95', t => 10 + 10 * .95 ** t, 'A long memory', 'After two years almost a third of the deviation is still there. Such series are hard to distinguish from a random walk.'],
@@ -213,6 +238,17 @@ x_{100} | Value after 100 days | Today's value plus all 100 surprises.
       before: R`- **Return**: the change in price in percent. **Volatility**: the standard deviation of returns.
 - **Variance**: volatility squared. Variances can be added and averaged, volatilities cannot.`,
       ask: R`A share has moved by about **1%** a day for months. Yesterday it fell by **4%**. **How large is the risk today?** Three methods give three answers: 1.03%, 1.38% and 1.48%. Which one do you believe, and what will it be in a month?`,
+      like: R`Throw a stone into a calm **pond**. The water does not become smooth again at once. The waves go on, and only slowly do they die down. If a second stone falls in before that, the waves add up. And even on a windless day the pond is never smooth like glass: there is always a small ripple.
+
+Volatility is such a pond. This explains the three numbers of the GARCH model in a single picture:
+
+- the **ripple** that never disappears: $\omega$,
+- how high a wave **the stone** makes: $\alpha$,
+- how much of **yesterday's waves** is still there today: $\beta$.
+
+Throw a stone (a daily return) and then let the days pass:
+
+<viz tsPond>`,
       steps: R`### Step 1. The slow answer: a simple average
 Take the average of the last 250 squared returns. 249 of them are about 1, one is 16.
 $$\sqrt{\frac{249\cdot1+16}{250}}=1.03\%$$
@@ -251,6 +287,24 @@ The distance from home fades by the factor $\alpha+\beta=0.98$ a day.
 
 ### Step 6. A by-product: why there are so many extreme days
 Each day by itself may follow a bell curve. But the width of the bell changes: narrow in quiet weeks, wide in stormy ones. If you put all days into one picture, you see a high peak and thick ends. The **fat tails** of financial data are to a large part nothing but a mixture of calm and storm.`,
+      map: R`| The pond | GARCH | Our number |
+|---|---|---|
+| Stone | yesterday's squared return $u_{n-1}^2$ | 16 |
+| Height of its wave | $\alpha\cdot16$ | 1.28 |
+| Yesterday's waves that are still there | $\beta\,\sigma_{n-1}^2$ | 0.90 |
+| Ripple | $\omega$ | 0.02 |
+| The pond on an ordinary day | long-run variance | 1.00 |
+| Waves of the stone halved | half-life | 34 days |
+
+%% Read the formula like the pond
+\sigma_n^2=\omega+\alpha\,u_{n-1}^2+\beta\,\sigma_{n-1}^2 || Waves today = ripple + new stone + what is left of yesterday.
+0.02+1.28+0.90=2.20 || Our pond after the crash.
+%%
+**Three observers at the pond.** The first notes the average of the last 250 days: the stone hardly shows in it, 1.03%. The second (EWMA) sees the waves but believes that they stay for ever, 1.38%, because the pond of EWMA has no ripple to which it returns. The third (GARCH) sees the waves *and* knows the pond: 1.48%, and calmer in a month.
+
+**Aftershocks.** People who study earthquakes know the same thing: a large quake is followed by smaller ones, and they become rarer from day to day. Nobody can say *when* the next large one will come. But whoever has just felt one is right to stand in the doorway for some time.
+
+> Where the picture stops being true: for the pond it does not matter from which side the stone comes. For shares it does: a fall of 4% makes higher waves than a rise of 4%. For this there are models with an extra term.`,
       check: R`?? In a GARCH model α is raised and β lowered, their sum stays the same. How does the estimate behave?
 + More nervously: it jumps up after news and falls faster afterwards.
 - More calmly.
@@ -290,7 +344,9 @@ Volatility for a month is daily volatility times the root of 21 :: Only if volat
 \omega | Base ω | A small constant that gives the variance a home level.
 \alpha | Reaction α | How strongly yesterday's news counts.
 \beta | Memory β | How much of the old estimate is kept.`,
-      viz: { tsVol: root => KT.tools.curves(root, 'After the storm', 'Forecast of daily volatility after a fall of 4%', { x: [0, 150, 'Trading days from today'], y: [.8, 1.7, 'Volatility per day, %'], zero: false, fy: v => v.toFixed(1) }, [
+      viz: { tsPond: root => Z.bars(root, { title: 'A stone in the pond', note: 'Before the stone the daily volatility was 1%. Then come quiet days of 1%.', max: 3.2, sliders: [['u', 'The stone: return of one day', 0, 8, .5, 4, v => f(1)(v) + '%'], ['d', 'Days afterwards', 1, 120, 1, 1, f(0)]],
+        rows: v => { const n = v.d - 1, u = v.u * v.u, a = v.d <= 250 ? (249 + u) / 250 : 1, e = 1 + .94 ** n * .06 * (u - 1), g = 1 + .98 ** n * .08 * (u - 1); return [['Average of 250 days', sq(a), f(2)(sq(a)) + '%', C.soft], ['EWMA, after quiet days', sq(e), f(2)(sq(e)) + '%', C.water], ['GARCH forecast for this day', sq(g), f(2)(sq(g)) + '%', C.hot]]; },
+        out: v => `<span>${v.d < 2 ? 'The day after: the waves are at their highest.' : v.d < 60 ? 'The waves are dying down.' : 'Only the ripple is left. The simple average still remembers the stone as clearly as on the first day.'}</span>` }), tsVol: root => KT.tools.curves(root, 'After the storm', 'Forecast of daily volatility after a fall of 4%', { x: [0, 150, 'Trading days from today'], y: [.8, 1.7, 'Volatility per day, %'], zero: false, fy: v => v.toFixed(1) }, [
         ['Average of 250 days', () => 1.03, 'The simple average', 'It has hardly noticed the storm and stays at 1.03%.'],
         ['EWMA', () => 1.38, 'EWMA', 'It reacts at once, but believes that today’s level will last for ever.'],
         ['GARCH, reaction 0.08', t => sq(1 + 1.2 * .98 ** t), 'GARCH', 'It reacts and then returns home. After 34 days half of the excess variance is gone.'],
