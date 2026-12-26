@@ -1,10 +1,16 @@
 /* Vezetett leckék a részvények moduljai köré (mezők leírása: js/theory.js eleje). */
 (() => {
   const R = String.raw, W = (...a) => KT.tools.walk(...a), G = (...a) => KT.tools.curves(...a);
+  const Z = KT.scenes, C = Z.C, f = Z.f, sg = Z.sg; // mozgatható hasonlatok (js/scenes.js)
   KT.lessons('equity', {
     markets: {
       before: R`- A share is a part of a company that can be sold to somebody else. Nothing more is needed.`,
       ask: R`Your app shows a share at **20.00**. You tap "buy 1,000 at market price". A second later the confirmation says: average price **20.051**. **Where do the 51 units go, and to whom?** And a friend tells you that with the bank's money you could buy double the amount. **At what price will the bank sell your shares without asking you?**`,
+      like: R`**The flea market.** On one side sit people with apples and little signs: 20.02 for these three hundred, 20.05 for those five hundred, 20.10 for the thousand at the back. On the other side stand people who say what they would pay. In between is an empty strip. The "price of 20.00" is a number painted on the ground in the middle of the strip. **Nobody is standing there.**
+
+Whoever does not want to wait walks across the strip and buys sign by sign. Whoever has time sets up his own sign and hopes that somebody crosses over. Walk across:
+
+<viz eqFlea>`,
       steps: R`### Step 1. Look behind the screen: the order book
 There is not *one* price. There are two queues.
 | Want to buy (**bids**) | | Want to sell (**asks**) | |
@@ -53,6 +59,19 @@ In a **short sale** you borrow a share, sell it at 100, and hope to buy it back 
 
 ### Step 7. What all this is good for
 Anna wants her money back in two years, Ben's factory needs ten. The exchange solves this: Ben keeps the money for ever, and Anna sells her share to Carla. In the **primary market** Ben gets money, in the **secondary market** only the owner changes. Without the second nobody would buy in the first.`,
+      map: R`| At the flea market | Stock exchange | Our number |
+|---|---|---|
+| Signs of the sellers | asks | 20.02, 20.05, 20.10 |
+| What people call out | bids | 19.98, 19.95 |
+| The empty strip | spread | 0.04 |
+| Walking across | market order | average 20.051 |
+| Putting up your own sign | limit order | 20.00 or nothing |
+
+**The dealer in second-hand cars** buys for 19.98 and sells for 20.02. Among his customers there are some who know that the car had an accident. From these he always loses. So he makes the strip wider for *everybody*. The less one can see from outside, the wider it becomes.
+
+**The pawnshop.** The bank that lends you half of the purchase money looks at your shares every evening. If they are hardly worth more than the loan, it does not phone for long: it sells.
+
+> Where the picture stops being true: at the flea market the signs stay where they are. In the electronic order book most of them disappear the moment somebody approaches.`,
       check: R`?? You want to sell a rarely traded share. What is the more sensible order?
 - Market order
 + Limit order
@@ -85,7 +104,9 @@ A narrow spread is a sign of a good company :: It is a sign of much trading and 
 4. Buying on credit doubles gains and losses and lets the bank decide when you must sell.
 5. The secondary market gives companies nothing directly, but without it nobody would finance them.`,
       sym: R`P | Share price P | The price at which the bank's limit is just reached.`,
-      viz: { eqMargin: root => G(root, 'How much of it is still yours?', '100 shares bought at 100, half with borrowed money', { x: [45, 140, 'Share price'], y: [-110, 100, 'Per cent'], vline: 66.67 }, [
+      viz: { eqFlea: root => (() => { const A = [[300, 20.02], [500, 20.05], [1000, 20.10]], buy = q => { let r = q, c = 0; const t = A.map(a => { const k = Math.min(r, a[0]); r -= k; c += k * a[1]; return k; }); return [t, c]; }; Z.bars(root, { title: 'You buy at any price', note: 'What each seller hands over to you.', max: 1000, sliders: [['q', 'Shares you want at once', 100, 1800, 100, 1000, f(0)]],
+        rows: v => { const t = buy(v.q)[0]; return A.map((a, i) => ['Seller at ' + f(2)(a[1]), t[i], f(0)(t[i]) + ' of ' + a[0], [C.ok, C.hot, C.bad][i]]); },
+        out: v => { const c = buy(v.q)[1]; return `<span>Average price: <b>${f(3)(c / v.q)}</b>. Paid for not waiting: <b>${f(0)(c - 20 * v.q)}</b> in total.</span>`; } }); })(), eqMargin: root => G(root, 'How much of it is still yours?', '100 shares bought at 100, half with borrowed money', { x: [45, 140, 'Share price'], y: [-110, 100, 'Per cent'], vline: 66.67 }, [
         ['Change in the share, %', p => p - 100, 'The share', 'At the dashed line of 66.67 it has fallen by a third.'],
         ['Change in your money, %', p => 2 * (p - 100), 'Your money', 'Twice as steep: at 66.67 two thirds are gone, at 50 everything.'],
         ['Your part of the value, %', p => 100 * (p - 50) / p, 'The view of the bank', 'At a price of 100 half is yours. At 66.67 it is only a quarter: now the bank reacts.']]) }
@@ -94,6 +115,11 @@ A narrow spread is a sign of a good company :: It is a sign of much trading and 
       before: R`- Returns in per cent: [returns](@quant:returns).
 - Market value of a company = share price times number of shares.`,
       ask: R`A small country has only three companies. **A**: price 100, 1 million shares. **B**: price 20, 10 million shares. **C**: price 50, 2 million shares. Today A rises to **110**, B falls to **19**, C rises to **60**. **By how much did "the market" rise?** The newspapers write 11.2%, 8.3% and 5.0%. All three have calculated correctly.`,
+      like: R`**What was the weather in the country?** Three newspapers ask three weather stations. The first counts the station on the *highest mountain* most, because it is so high. The second takes the plain average. The third asks how many *people* live at each station and what they experienced. None of them is lying. They answer different questions, and only the third one tells you how many people got wet.
+
+Move the prices and watch the three newspapers quarrel:
+
+<viz eqNews>`,
       steps: R`### Step 1. What happened
 | | Price change | Market value before | after |
 |---|---|---|---|
@@ -138,6 +164,16 @@ A fund writes: "+6.0% a year, the index only +5.0%." The index is a **price inde
 
 ### Step 7. Maintenance
 **Rebalancing** brings weights back to target. **Reconstitution** exchanges members. If it becomes known that a share will enter a large index, all index funds must buy on the same day. Others know this and buy earlier. So index funds buy dear and sell cheap: a cost that appears on no bill.`,
+      map: R`| Weather report | Index | Our number |
+|---|---|---|
+| The highest mountain counts most | price-weighted | 11.2% |
+| Every station once | equally weighted | 8.3% |
+| Each person once | weighted by market value | 5.0% |
+| Only people who can leave the house | free float | shares that are really traded |
+
+**The mirror.** An index by market value is like a mirror: if somebody grows in the room, he grows in the mirror by himself. All other indexes are paintings. If something changes in the room, somebody has to go and repaint, and paint costs money.
+
+> Where the picture stops being true: weather stations cannot become fashionable. A share can, and then the mirror shows most of what is dearest at the moment.`,
       check: R`?? A price-weighted index contains X (price 500, small company) and Y (price 50, giant). Which moves the index more?
 + X
 - Y
@@ -170,7 +206,9 @@ The level of an index says how expensive the market is :: It says nothing. 40,00
 3. Only a value-weighted index needs almost no trading.
 4. Always compare including dividends, for over decades they make up more than half of the result.
 5. Changes in the members of an index cause hidden costs for those who copy it.`,
-      viz: { eqTr: root => G(root, 'With and without dividends', '1 invested', { x: [0, 40, 'Years'], y: [0, 16, 'Value'] }, [
+      viz: { eqNews: root => (() => { const P = [[100, 1], [20, 10], [50, 2]]; Z.bars(root, { title: 'Three headlines from one day', note: 'A: price 100, 1 million shares. B: 20, 10 million. C: 50, 2 million.', signed: true, max: 35, sliders: [['a', 'A changes by', -30, 30, 1, 10, v => sg(0)(v) + '%'], ['b', 'B changes by', -30, 30, 1, -5, v => sg(0)(v) + '%'], ['c', 'C changes by', -30, 30, 1, 20, v => sg(0)(v) + '%']],
+        rows: v => { const d = [v.a, v.b, v.c], w = g => { const s = P.reduce((t, p) => t + g(p), 0); return P.reduce((t, p, i) => t + g(p) / s * d[i], 0); }, r = [w(p => p[0]), w(() => 1), w(p => p[0] * p[1])]; return [['By share price (the high mountain)', r[0], sg(1)(r[0]) + '%', C.bad], ['All alike', r[1], sg(1)(r[1]) + '%', C.hot], ['By market value (the people)', r[2], sg(1)(r[2]) + '%', C.ok]]; },
+        out: v => `<span>All investors together: from 400 to <b>${f(0)(400 + v.a + 2 * v.b + v.c)}</b> million.</span>` }); })(), eqTr: root => G(root, 'With and without dividends', '1 invested', { x: [0, 40, 'Years'], y: [0, 16, 'Value'] }, [
         ['Price index', t => 1.05 ** t, 'The number in the news', 'After 40 years 7.0.'],
         ['With dividends', t => 1.07 ** t, 'What investors really had', '15.0. More than half of the final amount comes from dividends and the interest on them.'],
         ['Fund with "+6%"', t => 1.06 ** t, 'The fund in the advertisement', 'Above the first curve, below the second. In truth it lost against the market.']]) }
@@ -179,6 +217,11 @@ The level of an index says how expensive the market is :: It says nothing. 40,00
       before: R`- Beta: [CAPM](@port:capm).
 - p-value and many attempts: [hypothesis testing](@quant:testing).`,
       ask: R`At 10.00 a company reports profits that are 20% higher than a year ago. The share **falls by 4%** within a second. At 10.05 you read the news and want to buy: "Good news, cheaper price!" **Why did the share fall, and what have you still to gain at 10.05?**`,
+      like: R`**The surprise party that was no surprise.** You come home, thirty friends shout "surprise!", and you smile only politely. You had seen the cake in the fridge. The joy was *already used up*. The share knew of +30% and got +20%. This was not good news, it was a smaller cake than the one in the fridge.
+
+**The banknote on the pavement.** An economist walks past a hundred-euro note: "If it were real, somebody would already have picked it up." This is funny, but on a busy square he is almost always right. Notes lie longer only where few people pass or where it is hard to bend down. Set expectations against results:
+
+<viz eqParty>`,
       steps: R`### Step 1. What was already in the price?
 Yesterday analysts expected **+30%**. This hope was in yesterday's price. The news is not "+20%" but "10 points less than expected". So the fall is logical.
 > Prices do not react to news but to **surprises**.
@@ -218,6 +261,17 @@ If everyone believed that prices were always right, nobody would check them, and
 
 ### Step 7. What does it mean for you?
 Do not ask "is the market efficient?" but "**is it efficient here, for me, after costs?**". Three questions before each purchase: Why does this opportunity exist? Who is on the other side? Why has nobody else taken it? Without an answer it is probably an error of yours.`,
+      map: R`| At the party | Market | Our number |
+|---|---|---|
+| Cake in the fridge | expected growth, already in the price | +30% |
+| The real cake | reported growth | +20% |
+| Disappointment | surprise | −10 points |
+| Music that everybody hears anyway | market and beta | 1.3% |
+| What was only due to this evening | abnormal return | −5.3% |
+
+**Why does an attentive market look like a drunk?** Because everything one could have known has already been used up. Only what nobody knew is left, and that comes from the left as often as from the right.
+
+> Where the picture stops being true: a note on the pavement belongs to whoever bends down. An overpriced share can become even dearer first and bankrupt the person who bends down.`,
       check: R`?? A share rises for five days in a row. In a weakly efficient market this means for tomorrow …
 - a further rise is likely
 - a fall is due
@@ -247,7 +301,9 @@ Because some investors beat the market, it is not efficient :: Among 100,000 coi
 3. The weak form concerns past prices, the semi-strong public information, the strong also secrets.
 4. An abnormal return is the difference from what beta and the market would have led one to expect.
 5. Errors remain where correcting them is expensive or dangerous, and knowledge of them wears off.`,
-      viz: { eqEvent: root => { const j = (a, d) => t => t < 0 ? 0 : a + d * (1 - Math.exp(-t / 12)); G(root, 'What happens after a surprise?', 'Schematic: accumulated abnormal return after unexpectedly good profits', { x: [-20, 60, 'Days before and after the news'], y: [-1, 8, 'Per cent'], vline: 0 }, [
+      viz: { eqParty: root => Z.bars(root, { title: 'The cake in the fridge', note: 'The share reacts only to the difference. Simplified: 0.53 points for each point of surprise.', signed: true, max: 45, sliders: [['e', 'Expected growth of profits', -20, 40, 1, 30, v => sg(0)(v) + '%'], ['r', 'Reported growth of profits', -20, 40, 1, 20, v => sg(0)(v) + '%']],
+        rows: v => [['Seen in the fridge: expected', v.e, sg(0)(v.e) + '%', C.soft], ['Announced', v.r, sg(0)(v.r) + '%', C.water], ['Surprise', v.r - v.e, sg(0)(v.r - v.e) + ' points', v.r < v.e ? C.bad : C.ok]],
+        out: v => `<span>Price jump apart from the market: <b>${sg(1)(.53 * (v.r - v.e))}%</b>. ${v.r > 0 && v.r < v.e ? 'Good news and a falling price: no contradiction.' : v.r < 0 && v.r > v.e ? 'Bad news and a rising price: people had feared worse.' : ''}</span>` }), eqEvent: root => { const j = (a, d) => t => t < 0 ? 0 : a + d * (1 - Math.exp(-t / 12)); G(root, 'What happens after a surprise?', 'Schematic: accumulated abnormal return after unexpectedly good profits', { x: [-20, 60, 'Days before and after the news'], y: [-1, 8, 'Per cent'], vline: 0 }, [
         ['Efficient market', j(4, 0), 'As in the textbook', 'A jump, then calm. On the next day there is nothing left to gain.'],
         ['What is often measured', j(4, 2), 'Reality', 'After the jump the line climbs a little further for weeks. News is digested slowly, above all with small companies.'],
         ['Rumours beforehand', t => t < 0 ? 2.2 * Math.exp(t / 6) : 4, 'When somebody knows more', 'If the line rises *before* the news, someone has probably talked.'.replace('*before*', '<i>before</i>')]]); } }
@@ -255,6 +311,11 @@ Because some investors beat the market, it is not efficient :: Among 100,000 coi
     shares: {
       before: R`- What a bond is: [the kinds of bonds](@bonds:types).`,
       ask: R`A company earns **20** in a normal year, **50** in a good one and **5** in a bad one, before paying its lenders and owners. Lenders are due **8** of interest, preference shareholders **4**. **How much is left for ordinary shareholders? And why do the shares fluctuate so much more than the business?**`,
+      like: R`**The queue at the buffet.** The lenders stand at the front and take *exactly* 8 plates, never more, never fewer. Behind them the preference shareholders take 4. The ordinary shareholders come last and get **whatever is left on the table**. On poor days they look at empty bowls. On good days they carry away everything, and nobody in front of them can demand a second helping.
+
+That is why the last person experiences the ups and downs of the kitchen in a magnified way. Fill the buffet:
+
+<viz eqBuffet>`,
       steps: R`### Step 1. The queue at the counter
 Employees, suppliers and tax office have already been paid. (We ignore tax on profits here.)
 | | Bad | Normal | Good |
@@ -304,6 +365,16 @@ A bank buys shares in Tokyo, locks them away and issues certificates in dollars:
 
 ### Step 7. Listed or private
 Private: no daily price, less information, difficult to sell, in return more time and direct influence. More in [private equity](@pe:basics).`,
+      map: R`| At the buffet | Company | Our number |
+|---|---|---|
+| Exactly 8 plates, first | lenders | 8 |
+| 4 plates, if there is something left | preference shares | 4 |
+| All the rest, last | ordinary shares | 0, 8 or 38 |
+| Nobody asks you to refill the bowls | limited liability | never below 0 |
+
+**The coupon that is never used up.** A preference share pays 4 each year, for ever. How much money must lie in the bank at 6% so that 4 come out each year? 66.7. This is all there is to its price.
+
+> Where the picture stops being true: at the buffet you see the bowls. In a company those who fill them decide when to report how full they are.`,
       check: R`?? A company skips the dividend on cumulative preference shares of 5 for two years. In the third year things go well. What do ordinary shareholders get?
 - The usual dividend at once
 + Nothing until 15 per preference share have been paid
@@ -335,7 +406,9 @@ A high share price means a valuable company :: What counts is price times number
 3. Preference shares are valued like eternal bonds, with a place between lenders and shareholders.
 4. Voting rights can be separated from money, and then the ownership of a minority decides.
 5. The ratio of market to book value compares the return earned with the return demanded.`,
-      viz: { eqResidual: root => G(root, 'Who gets how much?', 'For every amount the company earns', { x: [0, 50, 'Earned before lenders and owners'], y: [0, 50, 'Paid out to each group'], vline: 20 }, [
+      viz: { eqBuffet: root => (() => { const D = v => { const a = Math.min(v.e, v.l), b = Math.min(v.e - a, 4); return [a, b, v.e - a - b]; }; Z.bars(root, { title: 'Who gets what?', note: 'In a normal year 20 are earned.', max: 50, sliders: [['e', 'Earned this year', 0, 60, 1, 20, f(0)], ['l', 'Interest for the lenders', 0, 20, 1, 8, f(0)]],
+        rows: v => { const d = D(v); return [['First: lenders', d[0], f(0)(d[0]) + ' of ' + f(0)(v.l), C.water], ['Then: preference shares', d[1], f(0)(d[1]) + ' of 4', C.hot], ['Last: ordinary shares', d[2], f(0)(d[2]), C.ok]]; },
+        out: v => { const n = 20 - v.l - 4, d = D(v)[2]; return `<span>Kitchen compared with a normal year: <b>${sg(0)(100 * (v.e / 20 - 1))}%</b>. ${n > 0 ? `Ordinary shares: <b>${sg(0)(100 * (d / n - 1))}%</b>.` : ''}</span>`; } }); })(), eqResidual: root => G(root, 'Who gets how much?', 'For every amount the company earns', { x: [0, 50, 'Earned before lenders and owners'], y: [0, 50, 'Paid out to each group'], vline: 20 }, [
         ['Lenders', x => Math.min(x, 8), 'First the lenders', 'Up to 8 they get everything, after that nothing more.'],
         ['Preference shares', x => Math.min(Math.max(0, x - 8), 4), 'Then the preference shares', 'Between 8 and 12 it is their turn.'],
         ['Ordinary shares', x => Math.max(0, x - 12), 'The rest', 'Up to 12 nothing. From there every additional unit belongs to them. The picture is that of a call option on the company.']]) }
@@ -343,6 +416,11 @@ A high share price means a valuable company :: What counts is price times number
     issuance: {
       before: R`- What a share is and what the primary market is: [markets](@equity:markets).`,
       ask: R`A share costs **25**. The company needs money and offers every shareholder **one new share at 20 for every four old ones**. You hold four. **Is this a gift of 5? And what if you do nothing?**`,
+      like: R`**One more person at the pizza.** Four people have ordered a pizza for 100. A fifth joins and puts down 20. He does not get a fifth of the *old* pizza as a gift: the 20 go into the kitchen and buy more pizza. Now 120 of pizza are divided into five: 24 each. The old slices have become a little smaller, the new one a little larger than what he paid. If the fifth person *is you yourself*, you move money from one pocket to the other.
+
+It only becomes unpleasant if somebody else may join cheaply and you were asleep. Change the discount:
+
+<viz eqPizza>`,
       steps: R`### Step 1. Calculate before and after
 %% The value of a small piece of the company
 4\cdot25=100 || Your four old shares.
@@ -394,6 +472,16 @@ One share at 300 becomes three at 100. Nobody is richer. Nevertheless prices oft
 | Payment day | the money arrives |
 
 Buying the day before "to collect the dividend" brings nothing except tax.`,
+      map: R`| At the table | Rights issue | Our number |
+|---|---|---|
+| Pizza before | four old shares | 100 |
+| Money for more pizza | price of the new share | 20 |
+| Size of each slice afterwards | price after the issue | 24 |
+| Your place at the table, which you may sell | subscription right | 1 per old share |
+
+**The auction and its curse.** At the auction of an old suitcase nobody knows what is in it. If you get it cheaply and without a fight, ask yourself why *nobody else wanted it*. With a new share you get everything you ordered precisely when those who know the business have stayed away. To make you come nevertheless, it has to be offered a bit too cheaply on average.
+
+> Where the picture stops being true: a pizza does not change its taste because somebody joins. If a company needs fresh money, this itself is news, and the price often falls by more than the arithmetic says.`,
       check: R`?? A share at 60, rights issue 1 for 2 at 45. Price afterwards?
 - 52.50
 + 55
@@ -424,7 +512,9 @@ After a split the share is cheaper :: One gets a third for a third of the money.
 3. In an IPO the seller knows more than the buyers, and bank, prospectus and discount bridge the gap.
 4. Uninformed investors receive many of the poor issues and few of the good ones.
 5. Buybacks and splits change the number of pieces, not the size of the cake.`,
-      viz: { eqIpo: root => W(root, 'Who earns on the first day?', 'A company sells 10 million shares', [
+      viz: { eqPizza: root => (() => { const T = v => (v.n * 25 + v.s) / (v.n + 1); Z.bars(root, { title: 'Before and after the new slice', note: 'You hold as many old shares as are needed for one new one. Old price: 25.', max: 26, sliders: [['s', 'Price of the new share', 5, 25, .5, 20, f(1)], ['n', 'Old shares per new one', 1, 10, 1, 4, f(0)]],
+        rows: v => [['Old price', 25, '25.00', C.soft], ['Price afterwards', T(v), f(2)(T(v)), C.water], ['Value of one right', 25 - T(v), f(2)(25 - T(v)), C.hot]],
+        out: v => `<span>You take part: gain <b>0.00</b>. You sell the rights: gain <b>0.00</b>. You throw the letter away: <b style="color:${C.bad}">−${f(2)(v.n * (25 - T(v)))}</b>.</span>` }); })(), eqIpo: root => W(root, 'Who earns on the first day?', 'A company sells 10 million shares', [
         ['The family', 'It receives 20 per share.', 'Family gets', '200 m', 87],
         ['The first day', 'The share closes at 23. Whoever was allotted shares could sell at this price.', 'Value in the evening', '230 m', 100],
         ['Left on the table', 'The difference belongs to the clients of the bank. It is the largest item of the costs, and appears on no bill.', 'Given away', '30 m', 13],
@@ -433,6 +523,11 @@ After a split the share is cheaper :: One gets a third for a third of the money.
     industry: {
       before: R`- Return on capital: profit divided by the money invested. The **cost of capital** is what investors demand for it.`,
       ask: R`Airlines transport billions of people, nobody can do without them, and their managers are capable. Yet over decades they have hardly earned their cost of capital. A company with three competitors that checks **lifts** earns 25%. **Why does the less important business earn so much more?**`,
+      like: R`**Two lemonade stands.** One is on a beach where *anybody* can set up a table. On hot days you earn well, and the next day there are ten tables. The other is in a castle courtyard with a single gate, and you have the key. The beach is larger, prettier and more important. And yet the money is made in the castle.
+
+Porter's five forces are five ways in which something can get out of the courtyard: neighbours, newcomers, other drinks, those who sell you lemons, and those who bargain. Open the gates one after the other:
+
+<viz eqGate>`,
       steps: R`### Step 1. Profit is a cake with five guests
 Usefulness for society and profit for owners are two different things. Michael Porter asks: *who can take something from us, and how easily?*
 | Who? | How do they take it? | Airlines | Lift maintenance |
@@ -469,6 +564,17 @@ Does a manufacturer of film cameras compete with other film cameras? In 2005 it 
 
 ### Step 7. What can the single company do?
 Three ways: be the **cheapest**, be **different** (and get more for it), or serve a **niche** better than anyone else. Whoever tries everything at once ends up between two stools.`,
+      map: R`| Lemonade | Industry | Example |
+|---|---|---|
+| Anybody can set up a table | low barriers to entry | airlines, solar panels |
+| Key to the only gate | high barriers | lift maintenance: 25% |
+| Cola machine round the corner | substitutes | train, video call |
+| Only one farmer sells lemons | power of suppliers | two aircraft makers |
+| Customers who compare signs | power of customers | tickets on the internet |
+
+**Why one squares in the Herfindahl index.** In a room four people are talking, one of them very loudly. How dominated is the conversation? The loud one counts not only because of his share but also because one *hears* his share again and again. $40^2$ is 1,600, $5^2$ only 25: eight times as large, sixty-four times the weight.
+
+> Where the picture stops being true: gates can be opened from outside. The castle of the taxi firms stood for a hundred years, and then came an app.`,
       check: R`?? A new industry grows by 40% a year. Any start-up can enter with 100,000. What return do you expect in the long run?
 - High, because of growth
 + About the cost of capital, or less
@@ -500,7 +606,9 @@ Few competitors means peace :: Two with high fixed costs and equal products can 
 3. Growth attracts competitors, only barriers protect profits.
 4. Concentration can be measured, but few competitors are no guarantee of peace.
 5. Define an industry by what the customer would do instead.`,
-      viz: { eqLife: root => { const S = t => 100 / (1 + Math.exp(-(t - 14) / 3.2)) - (t > 36 ? 1.9 * (t - 36) ** 1.15 : 0); G(root, 'The life of an industry', 'Schematic', { x: [0, 50, 'Years since the first product'], y: [-30, 110, 'Index'] }, [
+      viz: { eqGate: root => (() => { const L = [['n', 'Newcomers'], ['c', 'Competitors'], ['s', 'Substitutes'], ['l', 'Suppliers'], ['k', 'Customers']]; Z.tub(root, { title: 'How much profit stays in the courtyard?', note: 'Each slider: how easily somebody can take something away. A rough picture, not a formula.', low: .22, sliders: L.map(([k, t]) => [k, t, 0, 10, 1, 1, f(0)]), buttons: [['Lift maintenance', (s, show, go) => go({ n: 1, c: 2, s: 0, l: 1, k: 1 })], ['Airlines', (s, show, go) => go({ n: 8, c: 10, s: 5, l: 8, k: 10 })]],
+        level: v => .95 - .019 * (v.n + v.c + v.s + v.l + v.k), outflow: v => ['taken by others', (v.n + v.c + v.s + v.l + v.k) / 50], inflow: () => ['what customers pay', .7], marks: [[.25, 'cost of capital']],
+        out: v => { const t = v.n + v.c + v.s + v.l + v.k; return `<span>${t < 12 ? 'A castle with one gate: a small business can earn 25%.' : t > 36 ? 'An open beach: useful for everybody, profitable for nobody.' : 'In between. Which gate is widest open?'}</span>`; } }); })(), eqLife: root => { const S = t => 100 / (1 + Math.exp(-(t - 14) / 3.2)) - (t > 36 ? 1.9 * (t - 36) ** 1.15 : 0); G(root, 'The life of an industry', 'Schematic', { x: [0, 50, 'Years since the first product'], y: [-30, 110, 'Index'] }, [
         ['Sales', S, 'Sales', 'Slow beginnings, explosion, saturation, decline.'],
         ['Number of companies', t => 3 + 85 * Math.exp(-(((t - 13) / 6) ** 2)) + 10 / (1 + Math.exp(-(t - 15) / 2)), 'Companies', 'They come with growth, and there are too many. Around year 18 the shake-out begins.'],
         ['Return above cost of capital', t => -20 * Math.exp(-t / 4) + 18 * Math.exp(-(((t - 9) / 4) ** 2)) - 22 * Math.exp(-(((t - 19) / 3.5) ** 2)) + 14 / (1 + Math.exp(-(t - 25) / 2)), 'Profits', 'First losses, then a short golden age, a deep valley during the shake-out, and calm profits for the few survivors.']]); } }
@@ -508,6 +616,11 @@ Few competitors means peace :: Two with high fixed costs and equal products can 
     company: {
       before: R`- What protects profits: [industry analysis](@equity:industry).`,
       ask: R`Two companies each earn **100** and want to grow by **6% a year**. **Lena's** company earns **24%** on new investments, **Otto's** only **8%**. Investors demand **8%**. **Which is worth more, and by how much?** Hint: with Otto growth is worth *nothing at all*.`,
+      like: R`**Two gardeners.** Lena plants a seed and harvests twenty-four grains. Otto harvests eight. In this village a grain borrowed also costs eight. If Otto plants more, he works more, has a larger field, and **is left with exactly as much as before**. His garden grows, his wealth does not. With Lena every additional bed is a treasure.
+
+So first ask not how fast a garden grows but what a seed brings:
+
+<viz eqSeed>`,
       steps: R`### Step 1. Growth costs money
 To earn 6 more next year, one must invest something today. How much depends on the return.
 %% What must be put back?
@@ -560,6 +673,17 @@ Sales 100, variable costs 40%, fixed costs 45, interest 5. What happens at ±10%
 
 ### Step 6. What does the boss do with the money?
 In ten years a chief executive decides on an amount as large as the entire company: reinvest, buy others, repay debt, distribute. Look back: What did the last three takeovers bring? Were shares bought back when they were cheap or when everyone was cheerful? This **capital allocation** says more than any interview.`,
+      map: R`| In the garden | Company | Our number |
+|---|---|---|
+| Harvest per seed | return on new capital | 24% and 8% |
+| Seed set aside | share of profit reinvested | 25 and 75 |
+| What may be eaten | money for the owners | 75 and 25 |
+| Price of borrowed grain | what investors demand | 8% |
+| Value of the garden | | 3,750 and 1,250 |
+
+**The moat.** Why does Lena harvest twenty-four? If it is only the weather, soon everybody will do so. If there is a well that nobody else has, it will last. "We work harder" is not a well.
+
+> Where the picture stops being true: seeds of the same kind bring the same harvest. In a company the tenth project is usually worse than the first.`,
       check: R`?? A company with a return of 6% on new projects and capital costs of 9% doubles its size in five years. The share price …
 + falls, compared with a company that stays small and distributes
 - doubles
@@ -592,7 +716,9 @@ Growing companies are worth more :: Only if they earn more on new money than it 
 3. High returns last only if a mechanism such as costs, brand, switching costs, network or law protects them.
 4. Fixed costs and interest make profits fluctuate more than sales.
 5. How management uses the money over many years is the most important track record.`,
-      viz: { eqGrow: root => { const v = roi => g => 100 * (1 - g / roi) / (8 - g) ; G(root, 'What is growth worth?', 'Value of a company with a profit of 100 and capital costs of 8%', { x: [0, 6.5, 'Growth, % a year'], y: [0, 45, 'Value, hundreds'] }, [
+      viz: { eqSeed: root => (() => { const V = (g, r) => 100 * (1 - g / r) / (.08 - g / 100); Z.bars(root, { title: 'What is growth worth?', note: 'Profit 100. Investors demand 8%. Value without any growth: 1,250.', max: 4200, sliders: [['g', 'Growth', 0, 6, .25, 6, v => f(2)(v) + '%'], ['r', 'Harvest per seed: return on new money', 6, 30, .5, 24, v => f(1)(v) + '%']], buttons: [['Lena', (s, show, go) => go({ r: 24 })], ['Otto', (s, show, go) => go({ r: 8 })]],
+        rows: v => { const p = 100 * v.g / v.r; return [['Seed: put back into the ground', 25 * p, f(0)(p), C.hot], ['Eaten: left for the owners', 25 * (100 - p), f(0)(100 - p), C.ok], ['Value of the garden', Math.max(0, V(v.g, v.r)), f(0)(V(v.g, v.r)), C.water]]; },
+        out: v => { const d = V(v.g, v.r) - 1250; return `<span>${Math.abs(d) < 1 ? 'Growth is worth <b>nothing at all</b>.' : d > 0 ? `Growth is worth <b>${f(0)(d)}</b>.` : `Growth <b style="color:${C.bad}">destroys ${f(0)(-d)}</b>.`}</span>`; } }); })(), eqGrow: root => { const v = roi => g => 100 * (1 - g / roi) / (8 - g) ; G(root, 'What is growth worth?', 'Value of a company with a profit of 100 and capital costs of 8%', { x: [0, 6.5, 'Growth, % a year'], y: [0, 45, 'Value, hundreds'] }, [
         ['Return on new money 8%', g => v(8)(g), 'Otto', 'A horizontal line at 1,250. He may grow or not, it is all the same.'],
         ['24%', g => v(24)(g), 'Lena', 'With growth of 6% the value triples.'],
         ['6.7%', g => Math.max(0, v(6.7)(g)), 'Someone worse than Otto', 'The more this company grows, the less it is worth. At 6% more than half of its value is gone.']]); } }
@@ -600,6 +726,9 @@ Growing companies are worth more :: Only if they earn more on new money than it 
     approaches: {
       before: R`- Present value: [the time value of money](@quant:tvm).`,
       ask: R`A company owns **two buildings** worth 60 and has **debts of 20**. It earns **5 a year**, growing by 2%. Comparable companies cost **14 times** their profit. Investors demand 9%. You get three values: **40, 73 and 70**. The share price corresponds to **65**. **What do you do with three different answers?**`,
+      like: R`**Three ways to weigh an elephant.** You have no scales large enough. You can add up the parts from a book of anatomy (*assets*). You can let him step onto a raft and see how deep it sinks (*what does he do? money flows*). Or you ask the zoo next door how heavy theirs is (*comparison*). Nobody expects the same number three times. But if one says 4 tons, one 4.3 and one 11, you have learnt something: **somebody has assumed something wrong, and you know where to look.**
+
+<viz eqEle>`,
       steps: R`### Step 1. Three questions about a house
 | Question about a house | For a company | Name |
 |---|---|---|
@@ -649,6 +778,16 @@ Now you only have to judge whether 1.2% is plausible. This is easier than knowin
 
 ### Step 7. Equity or everything?
 Whoever buys the whole company also takes over its debts and its cash. **Enterprise value** = shares + debts − cash. Compare a flat with a mortgage: it costs what you pay the seller plus what you now owe the bank.`,
+      map: R`| With the elephant | Valuation | Our number |
+|---|---|---|
+| Sum of the parts | assets minus debts | 40 |
+| How deep the raft sinks | present value of future money | 73 |
+| The elephant next door | multiples | 70 |
+| How much the raft wobbles | sensitivity to assumptions | 56 to 86 |
+
+**Leave room to the wall.** When parking backwards in the dark you do not stop at the estimated distance but earlier. The margin of safety is this half metre. It does not mean that you drive badly. It means that you know that you cannot see well.
+
+> Where the picture stops being true: an elephant weighs what it weighs, even if nobody measures. A company has no value written inside it, only opinions about its future.`,
       check: R`?? Your model says 50, the price is 47. Buy?
 - Yes, 6% too cheap
 + No, your model is not that precise.
@@ -680,7 +819,9 @@ Average the three values and you are done :: Averaging throws away the most valu
 4. The best question is often what would have to happen for the present price to be right.
 5. The method must suit the company, and enterprise value includes debts.`,
       sym: R`g | Growth g | By how much profit grows per year, for ever.`,
-      viz: { eqFoot: root => W(root, 'The valuation at a glance', 'Lowest and highest reasonable value of each method (the bar shows the upper end)', [
+      viz: { eqEle: root => (() => { const V = v => 5 * (1 + v.g / 100) / ((v.r - v.g) / 100); Z.bars(root, { title: 'Three scales, one company', note: 'Assets 60, debts 20, profit 5. The share price corresponds to 65.', max: 130, sliders: [['g', 'Eternal growth', 0, 5, .25, 2, v => f(2)(v) + '%'], ['r', 'Demanded return', 7, 12, .25, 9, v => f(2)(v) + '%'], ['m', 'Neighbours cost … times profit', 6, 25, .5, 14, f(1)]],
+        rows: v => [['Adding up the parts', 40, '40', C.soft], ['The raft: future money', V(v), f(0)(V(v)), C.water], ['The neighbour', 5 * v.m, f(0)(5 * v.m), C.hot], ['Price on the market', 65, '65', C.ink]],
+        out: v => `<span>${V(v) > 65 * 1.25 ? 'With these assumptions it looks like a bargain. Would you still sleep well with one point less growth?' : V(v) < 65 * .8 ? 'With these assumptions it is far too dear.' : 'The price lies within what can be defended.'}</span>` }); })(), eqFoot: root => W(root, 'The valuation at a glance', 'Lowest and highest reasonable value of each method (the bar shows the upper end)', [
         ['Assets', 'Buildings could bring in 55 to 65, minus 20 of debts.', 'Assets', '35 – 45', 52],
         ['Comparison', 'Neighbours cost 12 to 16 times.', 'Multiples', '60 – 80', 93],
         ['Future money', 'With different growth and return.', 'Cash flow', '56 – 86', 100],
@@ -689,6 +830,11 @@ Average the three values and you are done :: Averaging throws away the most valu
     ddm: {
       before: R`- The perpetuity with growth: [the time value of money](@quant:tvm).`,
       ask: R`A company has just paid a dividend of **2.00**. For the next **four years** it will grow by **12% a year**, after that by **4%** for ever. You demand **9%**. The share costs **50**. **What is it worth to you? And how much of it lies in the distant future that nobody can see?**`,
+      like: R`**The apple tree with a strange contract.** You buy the *right to all future apples*. Next year's apple is almost as good as one today. An apple in fifty years is hardly worth a bite, because you have to wait so long for it. But the tree carries a little more each year. So two forces pull: waiting makes apples smaller (9%), growth makes them larger (4%). What counts is only **how much stronger waiting is than growth**: 5 points.
+
+That is why the difference stands in the denominator. If growth came close to waiting, you would pay any price for the tree, and that is the sign that the assumption is nonsense:
+
+<viz eqTree>`,
       steps: R`### Step 1. Start with a simple machine
 A machine pays 5 next year and 2% more each year after that. Elsewhere you get 5%. Value: $5/(0.05-0.02)=167$. Why minus growth? Each year you *lose* 5% through waiting and *gain* 2% through the increase. A net 3% remain. A share is such a machine.
 %% Gordon model
@@ -733,6 +879,17 @@ In reality growth does not drop overnight from 12 to 4 but gradually, say over e
 
 ### Step 8. "And if there is no dividend?"
 Then the company keeps the money in order to pay more later. If it *never* pays anything, neither dividends nor buybacks nor through a sale, the share is indeed worthless. For companies without dividends use [free cash flow](@equity:fcf).`,
+      map: R`| With the tree | Dividend model | Our number |
+|---|---|---|
+| Next year's apples | $D_1$ | 2.24 |
+| How impatient you are | $r$ | 9% |
+| How much more it carries each year | $g$ | 4% |
+| Apples of the young years | first stage | 8.57 |
+| All the others | second stage, brought back | 46.37 |
+
+**"But I will sell the tree in three years."** To whom? To somebody who buys the right to all apples *after* year three. He calculates exactly as you do. So for you it makes no difference whether you eat the late apples yourself or sell them.
+
+> Where the picture stops being true: a tree cannot decide to carry no apples for five years because the farmer builds a cellar. Companies do, and then dividends say little about the value.`,
       check: R`?? r = 8%, g = 3%, next dividend 2.50. Value?
 - 31
 + 50
@@ -768,7 +925,9 @@ A higher dividend makes the share more valuable :: Money paid out is missing in 
 r | Required return r | What you demand per year. Here 9%.
 g | Eternal growth g | Growth of the dividend in the calm phase. Here 4%.
 D_5 | Dividend in year 5 | The first one that grows by only 4%.`,
-      viz: { eqDdm: root => { const pv = 8.5658, D4 = 3.14704, k = 1.09 ** 4; G(root, 'Half a point of growth', 'Value of the share for different growth in the calm phase', { x: [0, 7, 'Growth after year 4, %'], y: [0, 130, 'Value'], vline: 4 }, [
+      viz: { eqTree: root => (() => { const V = v => { let d = 2, s = 0; for (let t = 1; t <= 4; t++) { d *= 1 + v.h / 100; s += d / (1 + v.r / 100) ** t; } const e = d * (1 + v.g / 100) / ((v.r - v.g) / 100) / (1 + v.r / 100) ** 4; return [s, e]; }; Z.bars(root, { title: 'Where does the value of the tree lie?', note: 'Last dividend 2.00, four lively years, then calm for ever.', sliders: [['h', 'Growth in the four lively years', 0, 25, 1, 12, v => f(0)(v) + '%'], ['g', 'Growth afterwards, for ever', 0, 6, .25, 4, v => f(2)(v) + '%'], ['r', 'Your impatience (demanded return)', 7, 13, .25, 9, v => f(2)(v) + '%']],
+        rows: v => { const x = V(v); return [['Apples of the next four years', x[0], f(2)(x[0]), C.ok], ['All later apples', x[1], f(2)(x[1]), C.hot], ['What the tree is worth', x[0] + x[1], f(2)(x[0] + x[1]), C.water]]; },
+        out: v => { const x = V(v); return `<span><b>${f(0)(100 * x[1] / (x[0] + x[1]))}%</b> of the value lies in years that nobody can see. Waiting minus growth: ${f(2)(v.r - v.g)} points.</span>`; } }); })(), eqDdm: root => { const pv = 8.5658, D4 = 3.14704, k = 1.09 ** 4; G(root, 'Half a point of growth', 'Value of the share for different growth in the calm phase', { x: [0, 7, 'Growth after year 4, %'], y: [0, 130, 'Value'], vline: 4 }, [
         ['The four lively years', () => pv, 'What can be foreseen', '8.57, whatever happens later.'],
         ['Total value', g => pv + D4 * (1 + g / 100) / (.09 - g / 100) / k, 'And the rest', 'At 4% growth 54.9, at 6% 87. The closer growth comes to the required return, the more the curve shoots up.'],
         ['Price', () => 50, 'The price of 50', 'It crosses the curve at 3.4%. So this is the growth the market expects if it also demands 9%.']]); } }
@@ -777,6 +936,13 @@ D_5 | Dividend in year 5 | The first one that grows by only 4%.`,
       before: R`- Perpetuity with growth and terminal value: [dividend discount models](@equity:ddm).
 - Depreciation: machines lose value each year. This is counted as a cost, although no money flows.`,
       ask: R`You are thinking of buying a whole bakery chain. Sales **500**, operating costs **380**, depreciation **30**, tax **25%**, new ovens **45**, additional stock **10**, interest **12**, new loans **8**, debts **200**. The books show a profit of **58.5**. **How much could you really take out each year, and what is the chain worth?**`,
+      like: R`**The kitchen till of the bakery.** In the evening you want to know how much you may take home without the bakery being poorer tomorrow. The books say 58.5. But the flour for next week is already bought and must be paid. The new oven came yesterday. And there is also something nice: the old oven "cost" 30 this year in the books, though nobody took money out of the till.
+
+> Free cash flow is what you can take out of the till **without the bakery having to close earlier because of it**.
+
+Set the purchases, and look what happens if somebody "forgets" the oven:
+
+<viz eqTill>`,
       steps: R`### Step 1. From sales to money that belongs to *everyone*
 %% Free cash flow to the firm (FCFF)
 500-380-30=90 || Operating profit.
@@ -822,6 +988,17 @@ If one forecasts three years individually and then uses the formula, 87% of the 
 - **FCFF** if the debt ratio changes: new loans and repayments make FCFE jump wildly.
 - **FCFE** if the debt ratio is stable.
 - **Neither** for banks: for them, debts are raw material. There use dividends or [residual income](@equity:residual).`,
+      map: R`| In the bakery | Free cash flow | Our number |
+|---|---|---|
+| What can be taken out before anyone is paid | FCFF | 42.5 |
+| What *you* can take home | FCFE | 41.5 |
+| Oven bought years ago | depreciation, added back | +30 |
+| Oven bought yesterday | investment | −45 |
+| Price of the whole house, then subtract the mortgage | company minus debts | 875.5 − 200 |
+
+**Two rulers.** One measures the whole house, one your part of it. Whoever measures the whole house with the ruler for your part gets a precise number that means nothing. Money for all: WACC. Money for owners: what owners demand.
+
+> Where the picture stops being true: a baker knows whether the oven will last another year. From outside you only see that suddenly less is being invested, and you must guess why.`,
       check: R`?? A company sells more on credit, and customers pay later. Profit rises. Free cash flow …
 - rises just as much
 + may fall, because money is tied up in unpaid bills
@@ -854,7 +1031,9 @@ Free cash flow has to be positive :: Growing companies invest more than they ear
 3. FCFF belongs to all providers of capital and is discounted at the WACC, FCFE belongs to the owners and at their required return.
 4. Growth without investment is an error that greatly inflates the value.
 5. Most of the value lies in the terminal value, so the last forecast year must be a normal one.`,
-      viz: { eqFcf: root => W(root, 'From sales to free money', 'The bakery chain', [
+      viz: { eqTill: root => (() => { const F = v => 67.5 + 30 - v.c - v.n; Z.bars(root, { title: 'From the books to the till', note: 'Bakery chain: operating profit after tax 67.5, depreciation 30. Growth 3%, WACC 8%.', signed: true, max: 100, sliders: [['c', 'New ovens', 0, 90, 5, 45, f(0)], ['n', 'More flour and unpaid bills', -20, 40, 1, 10, f(0)]],
+        rows: v => [['Profit after tax', 67.5, '67.5', C.soft], ['Depreciation: no money left the till', 30, '+30', C.ok], ['Ovens', -v.c, sg(0)(-v.c), C.bad], ['Flour and unpaid bills', -v.n, sg(0)(-v.n), C.hot], ['May be taken out', F(v), f(1)(F(v)), C.water]],
+        out: v => `<span>Value of the whole chain: <b>${f(1)(F(v) * 1.03 / .05)}</b>, minus 200 of debt: <b>${f(1)(F(v) * 1.03 / .05 - 200)}</b>. ${v.c <= 30 && v.n <= 0 ? 'Eternal growth without a new oven: this only exists on paper.' : ''}</span>` }); })(), eqFcf: root => W(root, 'From sales to free money', 'The bakery chain', [
         ['Sales', 'Everything the customers pay.', 'Sales', '500', 100],
         ['Flour, wages, rent', '380 go at once.', 'After operating costs', '120', 24],
         ['Tax', '25% of 90 (after depreciation of 30).', 'After tax', '97.5', 19.5],
@@ -865,6 +1044,11 @@ Free cash flow has to be positive :: Growing companies invest more than they ear
       before: R`- The Gordon model: [dividend discount models](@equity:ddm).
 - Enterprise value: [approaches to valuation](@equity:approaches).`,
       ask: R`Two companies in the same industry each earn **1.00 per share**. **Snail** costs **8.57**, **Hare** **20**. Both distribute 60% of their profits, and investors demand 9% from both. A colleague says: "Snail is less than half the price. A bargain!" **What does the price of 20 say about Hare, and who is cheap?**`,
+      like: R`**Price per square metre.** One flat costs 3,000 per square metre, the other 7,000. Is the first one a bargain? Not if it lies next to a motorway. The price per square metre is an excellent *question*: **what does the dearer one have that justifies this?** With shares it is called growth, risk and payout.
+
+So turn the question round: at which growth is 20 times earnings exactly right?
+
+<viz eqFlat>`,
       steps: R`### Step 1. The price per square metre
 **P/E** = price divided by earnings: 8.6 and 20. This is like the price per square metre of a flat: quick, understandable, and no verdict. A flat by the sea costs more per square metre than one next to a motorway, and yet can be the better purchase.
 
@@ -911,6 +1095,16 @@ A steel producer: boom year earnings 10, price 60, P/E **6**. Crisis year: earni
 2. Take the **median**, one outlier ruins the mean.
 3. Correct for differences: higher growth, higher multiple.
 4. Ask whether the whole industry is too expensive.`,
+      map: R`| On the property market | Shares | Our number |
+|---|---|---|
+| Price per square metre | P/E | 8.6 and 20 |
+| Motorway or sea | growth, risk, payout | 2% and 6% |
+| "What would a flat in this location have to cost?" | justified P/E | $0.60/(0.09-g)$ |
+| Is the mortgage included? | numerator and denominator must fit | EV/EBITDA |
+
+**The bargain of the unfinished house.** Two houses cost the same per square metre, but one still has a mortgage that you take over. Whoever compares only the asking prices buys the debts as well. This is why there is enterprise value.
+
+> Where the picture stops being true: square metres can be measured. Earnings are an estimate by the accountant, and precisely the companies that look cheap often have earnings that will not last.`,
       check: R`?? Payout 50%, required return 10%, growth 5%. Justified P/E?
 - 5
 + 10
@@ -946,7 +1140,9 @@ The PEG ratio (P/E divided by growth) settles the matter :: It ignores risk and 
 E_1 | Earnings next year | Profit per share expected for the coming year.
 r | Required return r | What investors demand per year. Here 9%.
 g | Growth g | How fast earnings and dividends grow for ever.`,
-      viz: { eqPe: root => G(root, 'Which P/E is justified?', '60% of earnings are distributed', { x: [0, 7, 'Growth, % a year'], y: [0, 40, 'P/E'], vline: 6 }, [
+      viz: { eqFlat: root => (() => { const P = (g, r, p) => p / (r - g); Z.bars(root, { title: 'What is behind the multiple?', note: 'Payout of 60% of profits. Snail costs 8.6 times earnings, Hare 20 times.', max: 32, sliders: [['g', 'Growth you believe in', 0, 7, .1, 4, v => f(1)(v) + '%'], ['r', 'Return demanded', 8, 12, .25, 9, v => f(2)(v) + '%']],
+        rows: v => [['Snail on the market', 8.57, '8.6', C.soft], ['Justified by your assumptions', P(v.g, v.r, 60), f(1)(P(v.g, v.r, 60)), C.water], ['Hare on the market', 20, '20.0', C.hot]],
+        out: v => `<span>Snail is right with growth of <b>${f(1)(v.r - 7)}%</b>, Hare with <b>${f(1)(v.r - 3)}%</b>. The question is only which of the two you believe.</span>` }); })(), eqPe: root => G(root, 'Which P/E is justified?', '60% of earnings are distributed', { x: [0, 7, 'Growth, % a year'], y: [0, 40, 'P/E'], vline: 6 }, [
         ['Required return 9%', g => 60 / (9 - g), 'An ordinary company', 'At 2% growth 8.6, at 6% exactly 20. The curve becomes steeper and steeper.'],
         ['Required return 11%', g => 60 / (11 - g), 'A riskier one', 'With the same growth it deserves a much lower multiple: at 6% only 12.'],
         ['Required return 7.5%', g => 60 / (7.5 - g), 'A very stable one', 'At 6% growth it would be 40. Small differences in risk have large effects.']]) }
@@ -955,6 +1151,11 @@ g | Growth g | How fast earnings and dividends grow for ever.`,
       before: R`- Present value and terminal value: [dividend discount models](@equity:ddm).
 - **Book value**: what the owners have put in and left in the company.`,
       ask: R`Your brother-in-law's shop contains **100** of your money and makes a profit of **15** a year. Investors demand **10%** for such a risk. **How much is the shop worth?** The interesting thing: you already know most of the answer today, without any forecast.`,
+      like: R`**The taxi driver who owns his car.** In the evening he counts: 15 earned. A colleague says: "But you could have *rented out* the car for 10 and slept." So by driving he really earned only 5. The other 10 would have come anyway. The accountant writes down 15, because nobody sends him an invoice for his own car.
+
+Only the 5 are a success. The value of his business is the car itself, *plus* all future fives. And these get smaller, because other drivers see that this corner is a good one:
+
+<viz eqTaxi>`,
       steps: R`### Step 1. Profit is not yet a success
 The accountant deducts the interest for the bank, but nothing for *your* 100. You, however, could have earned 10 elsewhere.
 %% Residual income
@@ -999,6 +1200,17 @@ The same idea for all providers of capital: operating profit after tax minus WAC
 
 ### Step 7. The weak point
 It trusts the books. If a change in value goes directly into equity, bypassing the income statement (for example currency differences), a part is missing. The condition is called **clean surplus**: new book value = old + profit − dividend. Where brands and software are not in the books, the return on equity looks too high.`,
+      map: R`| With the taxi | Residual income | Our number |
+|---|---|---|
+| The car | $B_0$ | 100 |
+| Rent the car would have brought | demanded return on it | 10 |
+| Earned by driving | $RI_t$ | 5 |
+| Other drivers come to the corner | persistence ω | 0.6 |
+| Value of car and corner | $V_0$ | 110 |
+
+**Why this is practical.** With the apple tree 84% of the value lay in the fog. Here 100 of 110 are parked in front of the door, and you argue only about the last 10.
+
+> Where the picture stops being true: anybody can see the car. Book value depends on accounting rules, and with a software company the car often does not stand in the books at all.`,
       check: R`?? A company earns 7% on its equity, investors demand 10%. Its value relative to the books?
 - Above
 + Below
@@ -1035,7 +1247,9 @@ B_0 | Book value today | What the owners have put in and left in it. Here 100.
 RI_t | Residual income in year t | Profit minus the required return on the book value.
 r | Required return r | What owners demand per year. Here 10%.
 t | Year t | Number of years from now.`,
-      viz: { eqRi: root => G(root, 'How long does the excess last?', 'Residual income in each year, 5 in the first', { x: [1, 15, 'Year'], y: [0, 6, 'Residual income'] }, [
+      viz: { eqTaxi: root => (() => { const R = v => v.p - v.k, val = v => 100 + R(v) / (1 + v.k / 100 - v.w); Z.bars(root, { title: 'The car and the good corner', note: '100 of own money in the shop.', max: 210, sliders: [['p', 'Profit a year', 0, 25, .5, 15, f(1)], ['k', 'What the money would earn elsewhere', 5, 15, .5, 10, v => f(1)(v) + '%'], ['w', 'Left of the excess each year (ω)', 0, 1, .05, .6, f(2)]],
+        rows: v => [['The car: book value', 100, '100', C.soft], ['The good corner: future excess', Math.max(0, val(v) - 100), sg(1)(val(v) - 100), val(v) < 100 ? C.bad : C.ok], ['Value', Math.max(0, val(v)), f(1)(val(v)), C.water]],
+        out: v => `<span>Excess this year: ${f(1)(v.p)} − ${f(1)(v.k)} = <b>${sg(1)(R(v))}</b>. ${R(v) < 0 ? 'The books show a profit, and yet value is being destroyed.' : ''}</span>` }); })(), eqRi: root => G(root, 'How long does the excess last?', 'Residual income in each year, 5 in the first', { x: [1, 15, 'Year'], y: [0, 6, 'Residual income'] }, [
         ['ω = 1', () => 5, 'For ever', 'Nobody ever copies the business. Value 150.'],
         ['ω = 0.6', t => 5 * .6 ** (t - 1), 'The average', 'After three years only 1.8 are left. Value 110.'],
         ['ω = 0.9', t => 5 * .9 ** (t - 1), 'A strong brand', 'It takes seven years until half has gone. Value 125.']]) }
@@ -1044,6 +1258,11 @@ t | Year t | Number of years from now.`,
       before: R`- Three approaches to valuation: [approaches](@equity:approaches).
 - Free cash flow: [free cash flow](@equity:fcf).`,
       ask: R`A brewery is for sale. The books show an operating profit of **300**. The owner pays himself a salary of **40**, although a manager would cost **120**. The building belongs to him, rent is **24** below the market. The family car (**12** a year) runs through the company. You could buy **100%** or **10%**. **Is 10% worth a tenth?** Not even nearly.`,
+      like: R`**The house of your aunt.** She says: "It costs me hardly anything and brings me 300 a year." You look closer: your uncle does all the repairs for free, the garden belongs to the neighbour, who lends it, and she also drives her private car from this money. For *you* the house would bring 208.
+
+And now she offers you not the house but **a tenth of it**. You may not decide who lives there, you may not sell the kitchen, and there is nobody who would take this tenth off you. What would you pay for it?
+
+<viz eqAunt>`,
       steps: R`### Step 1. What would a stranger earn?
 %% Normalise
 300-80=220 || A manager costs 80 more than the owner has taken.
@@ -1092,6 +1311,17 @@ All four are right. Whoever gives a value without a purpose has not finished the
 
 ### Step 6. Beware of the starting point
 Published multiples of listed companies apply to *small holdings that can be sold at once*. Multiples from takeovers contain a *control premium*. Before applying a discount one has to know which kind of value one started from. Otherwise one deducts something that was never in it.`,
+      map: R`| With your aunt | Private company | Our number |
+|---|---|---|
+| "300 a year" | reported operating profit | 300 |
+| Uncle's free work, borrowed garden, private car | normalisation | −80, −24, +12 |
+| What a stranger would have | normalised profit | 208 |
+| No say in the matter | discount for lack of control | 20% |
+| Nobody takes it off you | discount for lack of marketability | 25% |
+
+**The shop window.** In the sale it says "20% off, and a further 25% off at the till". Nobody expects 45%. The till deducts from what is left: $0.80\cdot0.75=0.60$.
+
+> Where the picture stops being true: with the aunt you know the purpose. With companies the same piece has several values, depending on whether the tax office, a competitor or a court asks.`,
       check: R`?? The owner pays rent of 50 to himself, the market rent is 30. How do you correct the profit?
 + Plus 20
 - Minus 20
@@ -1123,7 +1353,9 @@ One takes the multiples of listed companies :: They are larger, more diversified
 3. A small holding is worth less than its share, since it brings neither control nor a quick sale.
 4. Discounts are multiplied, and one has to know what they start from.
 5. The purpose determines the definition of value, so several values can be right at once.`,
-      viz: { eqPriv: root => W(root, 'From the books to your 10%', 'The brewery', [
+      viz: { eqAunt: root => (() => { Z.bars(root, { title: 'From a tenth to what somebody pays', note: 'The whole brewery is worth 1,339.', max: 140, sliders: [['c', 'Discount: no say', 0, 40, 1, 20, v => f(0)(v) + '%'], ['l', 'Discount: hard to sell', 0, 50, 1, 25, v => f(0)(v) + '%']],
+        rows: v => { const a = 133.9, b = a * (1 - v.c / 100), c = b * (1 - v.l / 100); return [['A tenth of the whole', a, f(1)(a), C.soft], ['… without a say', b, f(1)(b), C.hot], ['… and without a buyer', c, f(1)(c), C.bad]]; },
+        out: v => `<span>Together <b>${f(0)(100 * (1 - (1 - v.c / 100) * (1 - v.l / 100)))}%</b>, not ${f(0)(v.c + v.l)}%: the second discount only applies to what the first has left.</span>` }); })(), eqPriv: root => W(root, 'From the books to your 10%', 'The brewery', [
         ['In the books', 'Operating profit of 300 at 6.5 times. This is how the owner would like to calculate.', '10% of 6.5 · 300', '195', 100],
         ['Normalised', 'A stranger earns only 208.', '10% of the real value', '134', 69],
         ['Without control', 'You may vote, but it changes nothing.', '− 20%', '107', 55],

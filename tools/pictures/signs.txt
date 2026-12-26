@@ -459,3 +459,5 @@ corr-meanrev: a=amr
 @lreal = Real rate l | The surcharge for waiting: what a safe investment pays above inflation.
 @rhop = Risk premium ρ | The surcharge for uncertainty: what is demanded on top because the payment may fail or come at a bad time.
 macro-dcf: l=lreal ρ=rhop
+@divD = Divisor D | The number by which the total is divided. It is changed when shares are split or exchanged, so that the index does not jump.
+price-index: D=divD
